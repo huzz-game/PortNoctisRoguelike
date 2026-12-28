@@ -1,0 +1,668 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/hud/battle_tutorial_overlay.gd" id="1_scr"]
+[ext_resource type="Theme" path="res://ui/theme/main_theme.tres" id="2_theme"]
+[ext_resource type="Texture2D" path="res://assets/portraits/portrait_yao_128x128.png" id="3_yao"]
+[ext_resource type="PackedScene" path="res://ui/common/ui_highlight_frame.tscn" id="4_hi"]
+[ext_resource type="Texture2D" path="res://ui/theme/textures/ui_icon_star_leap_24x24.png" id="5_leap"]
+[ext_resource type="Texture2D" path="res://ui/theme/textures/ui_key_space_glyph_18x8.png" id="6_spc"]
+[ext_resource type="Texture2D" path="res://ui/theme/textures/ui_arrow_down_9x7.png" id="7_arrow_dn"]
+[ext_resource type="Texture2D" path="res://ui/theme/textures/ui_arrow_up_9x7.png" id="8_arrow_up"]
+[ext_resource type="Texture2D" path="res://ui/theme/textures/ui_icon_collapse_left_11x11.png" id="9_arrow_l"]
+[ext_resource type="Texture2D" path="res://ui/theme/textures/ui_icon_expand_right_11x11.png" id="10_arrow_r"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_subtitle_band"]
+content_margin_left = 18.0
+content_margin_top = 5.0
+content_margin_right = 20.0
+content_margin_bottom = 5.0
+bg_color = Color(0.025, 0.032, 0.075, 0.72)
+border_width_top = 1
+border_width_bottom = 1
+border_color = Color(0.847, 0.659, 0.286, 0.36)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_portrait_mini"]
+content_margin_left = 1.0
+content_margin_top = 1.0
+content_margin_right = 1.0
+content_margin_bottom = 1.0
+bg_color = Color(0.04, 0.048, 0.095, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.92, 0.75, 0.36, 0.92)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_move_card"]
+content_margin_left = 14.0
+content_margin_top = 10.0
+content_margin_right = 14.0
+content_margin_bottom = 10.0
+bg_color = Color(0.045, 0.056, 0.12, 0.82)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.847, 0.659, 0.286, 0.82)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_key_idle"]
+bg_color = Color(0.118, 0.145, 0.245, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 3
+border_color = Color(0.48, 0.72, 0.92, 0.95)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_key_pulse"]
+bg_color = Color(0.24, 0.44, 0.64, 0.88)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 3
+border_color = Color(0.76, 0.96, 1, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_key_lit"]
+bg_color = Color(0.955, 0.775, 0.28, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 3
+border_color = Color(1, 0.95, 0.66, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_callout"]
+content_margin_left = 12.0
+content_margin_top = 8.0
+content_margin_right = 14.0
+content_margin_bottom = 8.0
+bg_color = Color(0.052, 0.068, 0.148, 0.95)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.85, 0.38, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_keycap_spc_bright"]
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 8.0
+content_margin_bottom = 4.0
+bg_color = Color(0.13, 0.30, 0.46, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 4
+border_color = Color(0.62, 0.94, 1, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_keycap_q_bright"]
+content_margin_left = 10.0
+content_margin_top = 4.0
+content_margin_right = 10.0
+content_margin_bottom = 4.0
+bg_color = Color(0.96, 0.78, 0.28, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 4
+border_color = Color(1, 0.96, 0.68, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_xp_badge"]
+content_margin_left = 7.0
+content_margin_top = 3.0
+content_margin_right = 7.0
+content_margin_bottom = 3.0
+bg_color = Color(0.12, 0.24, 0.34, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 2
+border_color = Color(0.55, 0.90, 0.96, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_toast"]
+content_margin_left = 14.0
+content_margin_top = 5.0
+content_margin_right = 14.0
+content_margin_bottom = 5.0
+bg_color = Color(0.068, 0.105, 0.175, 0.94)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.98, 0.85, 0.42, 1)
+anti_aliasing = false
+
+[node name="BattleTutorialOverlay" type="Control"]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_scr")
+
+[node name="ConfirmToast" type="PanelContainer" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -124.0
+offset_top = 64.0
+offset_right = 124.0
+offset_bottom = 96.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_toast")
+
+[node name="ToastLabel" type="Label" parent="ConfirmToast"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.64, 1)
+theme_override_font_sizes/font_size = 14
+text = "✓ 星跃闪避！"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="StoryRadioCard" type="PanelContainer" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -380.0
+offset_top = -138.0
+offset_right = 380.0
+offset_bottom = -94.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_subtitle_band")
+
+[node name="HBox" type="HBoxContainer" parent="StoryRadioCard"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="PortraitFrame" type="PanelContainer" parent="StoryRadioCard/HBox"]
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_portrait_mini")
+
+[node name="Portrait" type="TextureRect" parent="StoryRadioCard/HBox/PortraitFrame"]
+texture_filter = 1
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("3_yao")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TextVBox" type="HBoxContainer" parent="StoryRadioCard/HBox"]
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="HeaderRow" type="HBoxContainer" parent="StoryRadioCard/HBox/TextVBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="SpeakerLabel" type="Label" parent="StoryRadioCard/HBox/TextVBox/HeaderRow"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.878, 0.49, 1)
+theme_override_font_sizes/font_size = 18
+text = "阿曜："
+
+[node name="RoleLabel" type="Label" parent="StoryRadioCard/HBox/TextVBox/HeaderRow"]
+visible = false
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.68, 0.77, 0.9, 1)
+theme_override_font_sizes/font_size = 12
+text = ""
+
+[node name="BodyRich" type="RichTextLabel" parent="StoryRadioCard/HBox/TextVBox"]
+custom_minimum_size = Vector2(260, 0)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_colors/default_color = Color(0.96, 0.96, 0.99, 1)
+theme_override_font_sizes/normal_font_size = 18
+bbcode_enabled = true
+text = "刚推开北门……旧罗盘怎么烫成这样？"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+
+[node name="MoveGuideCard" type="PanelContainer" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -84.0
+offset_top = -234.0
+offset_right = 84.0
+offset_bottom = -138.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_move_card")
+
+[node name="VBox" type="VBoxContainer" parent="MoveGuideCard"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="UpArrow" type="TextureRect" parent="MoveGuideCard/VBox"]
+modulate = Color(0.75, 0.92, 1, 0.9)
+texture_filter = 1
+custom_minimum_size = Vector2(12, 9)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+texture = ExtResource("8_arrow_up")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TopRow" type="HBoxContainer" parent="MoveGuideCard/VBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="KeyW" type="Control" parent="MoveGuideCard/VBox/TopRow"]
+custom_minimum_size = Vector2(36, 28)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="IdleBg" type="Panel" parent="MoveGuideCard/VBox/TopRow/KeyW"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_key_idle")
+
+[node name="PulseBg" type="Panel" parent="MoveGuideCard/VBox/TopRow/KeyW"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_key_pulse")
+
+[node name="LitBg" type="Panel" parent="MoveGuideCard/VBox/TopRow/KeyW"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_key_lit")
+
+[node name="KeyLabel" type="Label" parent="MoveGuideCard/VBox/TopRow/KeyW"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.96, 0.97, 1, 1)
+theme_override_font_sizes/font_size = 14
+text = "W"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BotRow" type="HBoxContainer" parent="MoveGuideCard/VBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 5
+alignment = 1
+
+[node name="LeftArrow" type="TextureRect" parent="MoveGuideCard/VBox/BotRow"]
+modulate = Color(0.75, 0.92, 1, 0.9)
+texture_filter = 1
+custom_minimum_size = Vector2(10, 10)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("9_arrow_l")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="KeyA" type="Control" parent="MoveGuideCard/VBox/BotRow"]
+custom_minimum_size = Vector2(36, 28)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="IdleBg" type="Panel" parent="MoveGuideCard/VBox/BotRow/KeyA"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_key_idle")
+
+[node name="PulseBg" type="Panel" parent="MoveGuideCard/VBox/BotRow/KeyA"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_key_pulse")
+
+[node name="LitBg" type="Panel" parent="MoveGuideCard/VBox/BotRow/KeyA"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_key_lit")
+
+[node name="KeyLabel" type="Label" parent="MoveGuideCard/VBox/BotRow/KeyA"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.96, 0.97, 1, 1)
+theme_override_font_sizes/font_size = 14
+text = "A"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="KeyS" type="Control" parent="MoveGuideCard/VBox/BotRow"]
+custom_minimum_size = Vector2(36, 28)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="IdleBg" type="Panel" parent="MoveGuideCard/VBox/BotRow/KeyS"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_key_idle")
+
+[node name="PulseBg" type="Panel" parent="MoveGuideCard/VBox/BotRow/KeyS"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_key_pulse")
+
+[node name="LitBg" type="Panel" parent="MoveGuideCard/VBox/BotRow/KeyS"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_key_lit")
+
+[node name="KeyLabel" type="Label" parent="MoveGuideCard/VBox/BotRow/KeyS"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.96, 0.97, 1, 1)
+theme_override_font_sizes/font_size = 14
+text = "S"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="KeyD" type="Control" parent="MoveGuideCard/VBox/BotRow"]
+custom_minimum_size = Vector2(36, 28)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="IdleBg" type="Panel" parent="MoveGuideCard/VBox/BotRow/KeyD"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_key_idle")
+
+[node name="PulseBg" type="Panel" parent="MoveGuideCard/VBox/BotRow/KeyD"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_key_pulse")
+
+[node name="LitBg" type="Panel" parent="MoveGuideCard/VBox/BotRow/KeyD"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_key_lit")
+
+[node name="KeyLabel" type="Label" parent="MoveGuideCard/VBox/BotRow/KeyD"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.96, 0.97, 1, 1)
+theme_override_font_sizes/font_size = 14
+text = "D"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RightArrow" type="TextureRect" parent="MoveGuideCard/VBox/BotRow"]
+modulate = Color(0.75, 0.92, 1, 0.9)
+texture_filter = 1
+custom_minimum_size = Vector2(10, 10)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("10_arrow_r")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SkillCalloutRig" type="Control" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="HudFocusFrame" parent="SkillCalloutRig" instance=ExtResource("4_hi")]
+layout_mode = 0
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 720.0
+offset_top = 640.0
+offset_right = 784.0
+offset_bottom = 704.0
+
+[node name="CalloutCard" type="PanelContainer" parent="SkillCalloutRig"]
+layout_mode = 0
+offset_left = 640.0
+offset_top = 540.0
+offset_right = 840.0
+offset_bottom = 592.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_callout")
+
+[node name="HBox" type="HBoxContainer" parent="SkillCalloutRig/CalloutCard"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="SkillIcon" type="TextureRect" parent="SkillCalloutRig/CalloutCard/HBox"]
+texture_filter = 1
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("5_leap")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="KeyBadgeSpace" type="PanelContainer" parent="SkillCalloutRig/CalloutCard/HBox"]
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_keycap_spc_bright")
+
+[node name="SpcHBox" type="HBoxContainer" parent="SkillCalloutRig/CalloutCard/HBox/KeyBadgeSpace"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="Glyph" type="TextureRect" parent="SkillCalloutRig/CalloutCard/HBox/KeyBadgeSpace/SpcHBox"]
+texture_filter = 1
+custom_minimum_size = Vector2(18, 8)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("6_spc")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Lbl" type="Label" parent="SkillCalloutRig/CalloutCard/HBox/KeyBadgeSpace/SpcHBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.92, 0.99, 1, 1)
+theme_override_font_sizes/font_size = 13
+text = "Space"
+
+[node name="KeyBadgeQ" type="PanelContainer" parent="SkillCalloutRig/CalloutCard/HBox"]
+visible = false
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_keycap_q_bright")
+
+[node name="Lbl" type="Label" parent="SkillCalloutRig/CalloutCard/HBox/KeyBadgeQ"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.08, 0.06, 0.12, 1)
+theme_override_font_sizes/font_size = 15
+text = "Q"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="KeyBadgeXp" type="PanelContainer" parent="SkillCalloutRig/CalloutCard/HBox"]
+visible = false
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_xp_badge")
+
+[node name="Lbl" type="Label" parent="SkillCalloutRig/CalloutCard/HBox/KeyBadgeXp"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.78, 0.96, 1, 1)
+theme_override_font_sizes/font_size = 13
+text = "→ Lv.2"
+
+[node name="InfoVBox" type="VBoxContainer" parent="SkillCalloutRig/CalloutCard/HBox"]
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="TitleLabel" type="Label" parent="SkillCalloutRig/CalloutCard/HBox/InfoVBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.93, 0.62, 1)
+theme_override_font_sizes/font_size = 15
+text = "星跃闪避"
+
+[node name="SubLabel" type="Label" parent="SkillCalloutRig/CalloutCard/HBox/InfoVBox"]
+visible = false
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.68, 0.92, 1, 1)
+theme_override_font_sizes/font_size = 12
+text = ""
+
+[node name="DownArrow" type="TextureRect" parent="SkillCalloutRig"]
+modulate = Color(1, 0.88, 0.36, 1)
+texture_filter = 1
+layout_mode = 0
+offset_left = 740.0
+offset_top = 602.0
+offset_right = 767.0
+offset_bottom = 623.0
+mouse_filter = 2
+texture = ExtResource("7_arrow_dn")
+expand_mode = 1
+stretch_mode = 5

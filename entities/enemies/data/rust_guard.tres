@@ -1,0 +1,85 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://core/data/enemy_data.gd" id="1_s"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/enemy_rust_guard_144_f0.png" id="2_f0"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/enemy_rust_guard_144_f1.png" id="3_f1"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/enemy_rust_guard_144_f2.png" id="4_f2"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/enemy_rust_guard_144_f3.png" id="5_f3"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/enemy_rust_guard_144_f4.png" id="6_f4"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/enemy_rust_guard_144_f5.png" id="7_f5"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/enemy_rust_guard_144_f6.png" id="8_f6"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/rust_guard/attack_f0.png" id="10_a0"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/rust_guard/attack_f1.png" id="11_a1"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/rust_guard/attack_f2.png" id="12_a2"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/rust_guard/attack_f3.png" id="13_a3"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/rust_guard/attack_f4.png" id="14_a4"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/rust_guard/attack_f5.png" id="15_a5"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/rust_guard/attack_f6.png" id="16_a6"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/rust_guard/charge_f0.png" id="17_c0"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/rust_guard/charge_f1.png" id="18_c1"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/rust_guard/charge_f2.png" id="19_c2"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/rust_guard/charge_f3.png" id="20_c3"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/rust_guard/charge_f4.png" id="21_c4"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/rust_guard/charge_f5.png" id="22_c5"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/rust_guard/charge_f6.png" id="23_c6"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/rust_guard/charge_f7.png" id="24_c7"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/rust_guard/charge_f8.png" id="25_c8"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/rust_guard/charge_f9.png" id="26_c9"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/rust_guard/charge_f10.png" id="27_c10"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/rust_guard/charge_f11.png" id="28_c11"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/rust_guard/charge_f12.png" id="29_c12"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/rust_guard/guard_break_f0.png" id="30_g0"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/rust_guard/guard_break_f1.png" id="31_g1"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/rust_guard/guard_break_f2.png" id="32_g2"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/rust_guard/guard_break_f3.png" id="33_g3"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/rust_guard/guard_break_f4.png" id="34_g4"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/rust_guard/guard_break_f5.png" id="35_g5"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/rust_guard/guard_break_f6.png" id="36_g6"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/rust_guard/guard_break_f7.png" id="37_g7"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/rust_guard/guard_break_f8.png" id="38_g8"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/rust_guard/death_f0.png" id="39_d0"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/rust_guard/death_f1.png" id="40_d1"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/rust_guard/death_f2.png" id="41_d2"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/rust_guard/death_f3.png" id="42_d3"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/rust_guard/death_f4.png" id="43_d4"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/rust_guard/death_f5.png" id="44_d5"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/rust_guard/death_f6.png" id="45_d6"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/rust_guard/death_f7.png" id="46_d7"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/rust_guard/death_f8.png" id="47_d8"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/rust_guard/idle_f0.png" id="48_i0"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/rust_guard/idle_f1.png" id="49_i1"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/rust_guard/idle_f2.png" id="50_i2"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/rust_guard/idle_f3.png" id="51_i3"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/rust_guard/idle_f4.png" id="52_i4"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/rust_guard/idle_f5.png" id="53_i5"]
+
+[resource]
+script = ExtResource("1_s")
+enemy_id = &"rust_guard"
+display_name = "锈甲潮卫"
+tier = 1
+sprite_texture = ExtResource("2_f0")
+anim_frames = Array[Texture2D]([ExtResource("2_f0"), ExtResource("3_f1"), ExtResource("4_f2"), ExtResource("5_f3"), ExtResource("6_f4"), ExtResource("7_f5"), ExtResource("8_f6")])
+anim_fps = 7.5
+idle_frames = Array[Texture2D]([ExtResource("48_i0"), ExtResource("49_i1"), ExtResource("50_i2"), ExtResource("51_i3"), ExtResource("52_i4"), ExtResource("53_i5")])
+idle_fps = 6.0
+death_frames = Array[Texture2D]([ExtResource("39_d0"), ExtResource("40_d1"), ExtResource("41_d2"), ExtResource("42_d3"), ExtResource("43_d4"), ExtResource("44_d5"), ExtResource("45_d6"), ExtResource("46_d7"), ExtResource("47_d8")])
+death_fps = 12.0
+action_clips = {
+&"attack": [ExtResource("10_a0"), ExtResource("11_a1"), ExtResource("12_a2"), ExtResource("13_a3"), ExtResource("14_a4"), ExtResource("15_a5"), ExtResource("16_a6")],
+&"charge": [ExtResource("17_c0"), ExtResource("18_c1"), ExtResource("19_c2"), ExtResource("20_c3"), ExtResource("21_c4"), ExtResource("22_c5"), ExtResource("23_c6"), ExtResource("24_c7"), ExtResource("25_c8"), ExtResource("26_c9"), ExtResource("27_c10"), ExtResource("28_c11"), ExtResource("29_c12")],
+&"guard_break": [ExtResource("30_g0"), ExtResource("31_g1"), ExtResource("32_g2"), ExtResource("33_g3"), ExtResource("34_g4"), ExtResource("35_g5"), ExtResource("36_g6"), ExtResource("37_g7"), ExtResource("38_g8")]
+}
+sprite_offset_y = -64.0
+foot_radius = 30.0
+preferred_stop_distance = 72.0
+hurtbox_radius = 44.0
+hurtbox_height = 116.0
+hurtbox_offset_y = -60.0
+max_hp = 1100.0
+move_speed = 74.0
+contact_damage = 25.0
+knockback_resist = 0.86
+xp_drops = 18
+star_core_drops = 7
+trait_front_block = true

@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://core/data/weapon_data.gd" id="1_s"]
+[ext_resource type="Texture2D" path="res://assets/icons/icon_w14_star_swords_64x64.png" id="2_i"]
+
+[resource]
+script = ExtResource("1_s")
+weapon_id = &"w14_star_swords"
+display_name = "星轨剑阵"
+short_desc = "锁强敌齐射穿透星剑"
+school_name = "占星晶格"
+icon = ExtResource("2_i")
+pattern = 14
+scaling_tags = 57
+awakened_scaling_tags = 2
+awakened_name = "万星裁决"
+awakened_desc = "末柄主剑贯穿 · 十字裁决斩"
+base_damage_mult = 0.84
+damage_mult_per_level = 0.20
+base_cooldown = 1.65
+cooldown_reduction_per_level = 0.1
+base_projectiles = 2
+projectile_speed = 640.0
+base_pierce = 2
+base_range = 560.0
+base_radius = 16.0
+knockback = 40.0
+cuts_enemy_light_orbs = false

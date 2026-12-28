@@ -1,0 +1,75 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://weapons/w09_hearth_pulse/hearth_pulse_field.gd" id="1_script"]
+[ext_resource type="SpriteFrames" path="res://assets/vfx/pixelfx/w09_hearth_fissure_frames.tres" id="2_fan"]
+[ext_resource type="SpriteFrames" path="res://assets/vfx/pixelfx/w09_hearth_flare_frames.tres" id="3_flare"]
+[ext_resource type="Script" path="res://core/weapons/melee_hitbox_debug_draw.gd" id="4_dbg"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasMat_unshaded"]
+light_mode = 1
+
+[node name="HearthPulseField" type="Node2D"]
+script = ExtResource("1_script")
+
+[node name="FanLayer" type="Node2D" parent="."]
+z_index = -2
+
+[node name="FanPlane0" type="Node2D" parent="FanLayer"]
+scale = Vector2(1, 0.62)
+
+[node name="Fan0" type="AnimatedSprite2D" parent="FanLayer/FanPlane0"]
+visible = false
+texture_filter = 1
+material = SubResource("CanvasMat_unshaded")
+offset = Vector2(76, 0)
+sprite_frames = ExtResource("2_fan")
+
+[node name="FanPlane1" type="Node2D" parent="FanLayer"]
+scale = Vector2(1, 0.62)
+
+[node name="Fan1" type="AnimatedSprite2D" parent="FanLayer/FanPlane1"]
+visible = false
+texture_filter = 1
+material = SubResource("CanvasMat_unshaded")
+offset = Vector2(76, 0)
+sprite_frames = ExtResource("2_fan")
+
+[node name="FanPlane2" type="Node2D" parent="FanLayer"]
+scale = Vector2(1, 0.62)
+
+[node name="Fan2" type="AnimatedSprite2D" parent="FanLayer/FanPlane2"]
+visible = false
+texture_filter = 1
+material = SubResource("CanvasMat_unshaded")
+offset = Vector2(76, 0)
+sprite_frames = ExtResource("2_fan")
+
+[node name="FanPlane3" type="Node2D" parent="FanLayer"]
+scale = Vector2(1, 0.62)
+
+[node name="Fan3" type="AnimatedSprite2D" parent="FanLayer/FanPlane3"]
+visible = false
+texture_filter = 1
+material = SubResource("CanvasMat_unshaded")
+offset = Vector2(76, 0)
+sprite_frames = ExtResource("2_fan")
+
+[node name="FlareLayer" type="Node2D" parent="."]
+z_index = -2
+
+[node name="Flare0" type="AnimatedSprite2D" parent="FlareLayer"]
+visible = false
+texture_filter = 1
+material = SubResource("CanvasMat_unshaded")
+sprite_frames = ExtResource("3_flare")
+
+[node name="Flare1" type="AnimatedSprite2D" parent="FlareLayer"]
+visible = false
+texture_filter = 1
+material = SubResource("CanvasMat_unshaded")
+sprite_frames = ExtResource("3_flare")
+
+[node name="HitboxDebugDraw" type="Node2D" parent="."]
+visible = false
+z_index = 40
+script = ExtResource("4_dbg")

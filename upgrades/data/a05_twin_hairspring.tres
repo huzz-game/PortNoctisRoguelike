@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="AceSealData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://core/data/ace_seal_data.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/icons/icon_a05_twin_hairspring_64x64.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_script")
+ace_id = &"a05_twin_hairspring"
+display_name = "停摆双游丝"
+mentor_label = "克洛亲授"
+min_level = 6
+icon = ExtResource("2_icon")
+short_desc = "冷却上限升至50%(立获+12%) · 星跃令全武装剩余冷却-1.0s"
+delta_summary = "冷却+12% (上限50%)\n星跃全冷却 -1.0s (2.0s ICD)"

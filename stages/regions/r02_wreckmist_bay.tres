@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="RegionData" format=3]
+
+[ext_resource type="Script" path="res://core/data/region_data.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://ui/theme/textures/ui_region_wreckmist_192x96.png" id="2_vista"]
+[ext_resource type="SpriteFrames" path="res://ui/theme/textures/region_loops/wreckmist_bay_vista_frames.tres" id="3_vista_frames"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/region_preview_wreckmist_bay.mp3" id="4_preview_bgm"]
+
+[resource]
+script = ExtResource("1_script")
+region_id = &"wreckmist_bay"
+roman_numeral = "Ⅱ"
+display_name = "沉舟雾湾"
+subtitle = "远征舰队残骸与迷雾浅海"
+required_bounty_rank = 7
+prerequisite_region_id = &"wisteria_shallows"
+unlock_hint = "击败紫霜浅滩镇域首领《深潮拟态·海市》解锁"
+stage_scene_path = "res://stages/wreckmist_bay/wreckmist_bay.tscn"
+vista_texture = ExtResource("2_vista")
+vista_frames = ExtResource("3_vista_frames")
+preview_bgm = ExtResource("4_preview_bgm")
+boss_icon_id = &"galleon"
+boss_name = "黄金船骸·贪婪号"
+boss_hint = "倒计时 02:00 降临 · 舷炮链弹与沉船锚链压迫"
+trait_icon_id = &"fog"
+trait_title = "浓雾潮涌"
+trait_desc = "十五年前远征舰队墓场；浓雾周期压缩外围视野，需借灯柱与星油桶破雾清潮。"
+ambient_night_color = Color(0.048, 0.078, 0.155, 0)

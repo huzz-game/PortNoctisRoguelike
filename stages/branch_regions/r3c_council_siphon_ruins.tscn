@@ -1,0 +1,245 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://stages/branch_regions/branch_region_base.gd" id="1_script"]
+[ext_resource type="Resource" path="res://stages/regions/r3c_council_siphon_ruins.tres" id="2_region"]
+[ext_resource type="Texture2D" path="res://stages/branch_regions/assets/arenas/arena_r3c_council_siphon_ruins.png" id="3_tile"]
+[ext_resource type="Texture2D" path="res://stages/branch_regions/assets/prop_siphon_drill_96x128.png" id="4_prop"]
+[ext_resource type="PackedScene" path="res://stages/common/outpost_structure.tscn" id="5_outpost"]
+
+[ext_resource type="Texture2D" path="res://stages/branch_regions/assets/vfx_light_pool_white_320x240.png" id="w5_pool_lg"]
+[ext_resource type="Texture2D" path="res://stages/branch_regions/assets/vfx_light_pool_white_224x168.png" id="w5_pool_sm"]
+[ext_resource type="Texture2D" path="res://stages/branch_regions/assets/prop_siphon_drill_96x128_shadow.png" id="w5_sh_drill"]
+[ext_resource type="Texture2D" path="res://stages/sol_crater/assets/prop_crater_brazier_64x96.png" id="w5_prop_0"]
+[ext_resource type="Texture2D" path="res://stages/sol_crater/assets/prop_crater_brazier_64x96_shadow.png" id="w5_sh_0"]
+[ext_resource type="Texture2D" path="res://stages/branch_regions/assets/prop_r3c_collector_core_128x96.png" id="w5_prop_1"]
+[ext_resource type="Texture2D" path="res://stages/branch_regions/assets/prop_r3c_collector_core_128x96_shadow.png" id="w5_sh_1"]
+[ext_resource type="Texture2D" path="res://stages/sol_crater/assets/prop_r3_obsidian_ember_spire_128x112.png" id="w5_prop_2"]
+[ext_resource type="Texture2D" path="res://stages/sol_crater/assets/prop_r3_obsidian_ember_spire_128x112_shadow.png" id="w5_sh_2"]
+
+[sub_resource type="CanvasItemMaterial" id="CIM_w5_add"]
+blend_mode = 1
+light_mode = 1
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h"]
+size = Vector2(2880, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v"]
+size = Vector2(32, 2112)
+
+[node name="CouncilSiphonRuins" type="Node2D"]
+y_sort_enabled = true
+script = ExtResource("1_script")
+region_data = ExtResource("2_region")
+branch_mechanic_id = &"r3c_siphon_drills"
+
+[node name="GroundFloor" type="TextureRect" parent="."]
+z_index = -10
+texture_filter = 1
+offset_right = 2880.0
+offset_bottom = 2112.0
+texture = ExtResource("3_tile")
+stretch_mode = 2
+
+[node name="BoundaryWalls" type="StaticBody2D" parent="."]
+
+[node name="NorthWall" type="CollisionShape2D" parent="BoundaryWalls"]
+position = Vector2(1440, 144)
+shape = SubResource("RectangleShape2D_h")
+
+[node name="SouthWall" type="CollisionShape2D" parent="BoundaryWalls"]
+position = Vector2(1440, 1968)
+shape = SubResource("RectangleShape2D_h")
+
+[node name="WestWall" type="CollisionShape2D" parent="BoundaryWalls"]
+position = Vector2(144, 1056)
+shape = SubResource("RectangleShape2D_v")
+
+[node name="EastWall" type="CollisionShape2D" parent="BoundaryWalls"]
+position = Vector2(2736, 1056)
+shape = SubResource("RectangleShape2D_v")
+
+[node name="PlayerSpawn" type="Marker2D" parent="."]
+position = Vector2(1440, 1084)
+
+[node name="Streetlamps" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Props" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="DynamicProps" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="MechanicLayer" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="SiphonDrills" type="Node2D" parent="MechanicLayer"]
+
+[node name="Drill0" type="Sprite2D" parent="MechanicLayer/SiphonDrills"]
+texture_filter = 1
+position = Vector2(1040, 820)
+texture = ExtResource("4_prop")
+
+[node name="Shadow" type="Sprite2D" parent="MechanicLayer/SiphonDrills/Drill0"]
+z_index = -1
+modulate = Color(1, 1, 1, 0.92)
+texture_filter = 1
+texture = ExtResource("w5_sh_drill")
+
+[node name="Drill1" type="Sprite2D" parent="MechanicLayer/SiphonDrills"]
+texture_filter = 1
+position = Vector2(1840, 820)
+flip_h = true
+texture = ExtResource("4_prop")
+
+[node name="Shadow" type="Sprite2D" parent="MechanicLayer/SiphonDrills/Drill1"]
+z_index = -1
+modulate = Color(1, 1, 1, 0.92)
+texture_filter = 1
+flip_h = true
+texture = ExtResource("w5_sh_drill")
+
+[node name="Drill2" type="Sprite2D" parent="MechanicLayer/SiphonDrills"]
+texture_filter = 1
+position = Vector2(1440, 1288)
+texture = ExtResource("4_prop")
+
+[node name="Shadow" type="Sprite2D" parent="MechanicLayer/SiphonDrills/Drill2"]
+z_index = -1
+modulate = Color(1, 1, 1, 0.92)
+texture_filter = 1
+texture = ExtResource("w5_sh_drill")
+
+[node name="CoastalOutpost" parent="." instance=ExtResource("5_outpost")]
+position = Vector2(1216, 1228)
+outpost_id = &"h8_starwatch_spire"
+
+[node name="W5WarmPools" type="Node2D" parent="."]
+z_index = -4
+
+[node name="Pool_Drill0" type="Sprite2D" parent="W5WarmPools"]
+modulate = Color(1.0, 0.20, 0.36, 0.62)
+material = SubResource("CIM_w5_add")
+position = Vector2(1040, 836)
+texture = ExtResource("w5_pool_lg")
+
+[node name="Pool_Drill1" type="Sprite2D" parent="W5WarmPools"]
+modulate = Color(1.0, 0.20, 0.36, 0.62)
+material = SubResource("CIM_w5_add")
+position = Vector2(1840, 836)
+texture = ExtResource("w5_pool_lg")
+
+[node name="Pool_Drill2" type="Sprite2D" parent="W5WarmPools"]
+modulate = Color(1.0, 0.20, 0.36, 0.62)
+material = SubResource("CIM_w5_add")
+position = Vector2(1440, 1304)
+texture = ExtResource("w5_pool_lg")
+
+[node name="Pool_Core" type="Sprite2D" parent="W5WarmPools"]
+modulate = Color(1.0, 0.26, 0.42, 0.60)
+material = SubResource("CIM_w5_add")
+position = Vector2(1440, 964)
+texture = ExtResource("w5_pool_lg")
+
+[node name="Pool_BrazierW" type="Sprite2D" parent="W5WarmPools"]
+modulate = Color(1.0, 0.24, 0.36, 0.48)
+material = SubResource("CIM_w5_add")
+position = Vector2(1240, 988)
+texture = ExtResource("w5_pool_sm")
+
+[node name="Pool_BrazierE" type="Sprite2D" parent="W5WarmPools"]
+modulate = Color(1.0, 0.24, 0.36, 0.48)
+material = SubResource("CIM_w5_add")
+position = Vector2(1640, 988)
+texture = ExtResource("w5_pool_sm")
+
+[node name="Pool_Player" type="Sprite2D" parent="W5WarmPools"]
+modulate = Color(1.0, 0.80, 0.40, 0.56)
+material = SubResource("CIM_w5_add")
+position = Vector2(1440, 1112)
+texture = ExtResource("w5_pool_sm")
+
+[node name="W5BiomeProps" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="CollectorCore" type="Node2D" parent="W5BiomeProps"]
+position = Vector2(1440, 964)
+
+[node name="Shadow" type="Sprite2D" parent="W5BiomeProps/CollectorCore"]
+z_index = -1
+modulate = Color(1, 1, 1, 0.92)
+texture_filter = 1
+position = Vector2(0, -36)
+texture = ExtResource("w5_sh_1")
+
+[node name="Sprite" type="Sprite2D" parent="W5BiomeProps/CollectorCore"]
+texture_filter = 1
+position = Vector2(0, -36)
+texture = ExtResource("w5_prop_1")
+
+[node name="EmberSpire_0" type="Node2D" parent="W5BiomeProps"]
+position = Vector2(1148, 1148)
+
+[node name="Shadow" type="Sprite2D" parent="W5BiomeProps/EmberSpire_0"]
+z_index = -1
+modulate = Color(1, 1, 1, 0.90)
+texture_filter = 1
+position = Vector2(0, -42)
+texture = ExtResource("w5_sh_2")
+
+[node name="Sprite" type="Sprite2D" parent="W5BiomeProps/EmberSpire_0"]
+texture_filter = 1
+position = Vector2(0, -42)
+texture = ExtResource("w5_prop_2")
+
+[node name="EmberSpire_1" type="Node2D" parent="W5BiomeProps"]
+position = Vector2(1736, 1152)
+
+[node name="Shadow" type="Sprite2D" parent="W5BiomeProps/EmberSpire_1"]
+z_index = -1
+modulate = Color(1, 1, 1, 0.90)
+texture_filter = 1
+position = Vector2(0, -42)
+flip_h = true
+texture = ExtResource("w5_sh_2")
+
+[node name="Sprite" type="Sprite2D" parent="W5BiomeProps/EmberSpire_1"]
+texture_filter = 1
+position = Vector2(0, -42)
+flip_h = true
+texture = ExtResource("w5_prop_2")
+
+[node name="CraterBrazier_2" type="Node2D" parent="W5BiomeProps"]
+position = Vector2(1240, 984)
+
+[node name="Shadow" type="Sprite2D" parent="W5BiomeProps/CraterBrazier_2"]
+z_index = -1
+modulate = Color(1, 1, 1, 0.88)
+texture_filter = 1
+position = Vector2(0, -34)
+texture = ExtResource("w5_sh_0")
+
+[node name="Sprite" type="Sprite2D" parent="W5BiomeProps/CraterBrazier_2"]
+texture_filter = 1
+position = Vector2(0, -34)
+texture = ExtResource("w5_prop_0")
+
+[node name="CraterBrazier_3" type="Node2D" parent="W5BiomeProps"]
+position = Vector2(1640, 984)
+
+[node name="Shadow" type="Sprite2D" parent="W5BiomeProps/CraterBrazier_3"]
+z_index = -1
+modulate = Color(1, 1, 1, 0.88)
+texture_filter = 1
+position = Vector2(0, -34)
+flip_h = true
+texture = ExtResource("w5_sh_0")
+
+[node name="Sprite" type="Sprite2D" parent="W5BiomeProps/CraterBrazier_3"]
+texture_filter = 1
+position = Vector2(0, -34)
+flip_h = true
+texture = ExtResource("w5_prop_0")
+
+[node name="W5TwilightModulate" type="CanvasModulate" parent="."]
+color = Color(0.78, 0.76, 0.90, 1)

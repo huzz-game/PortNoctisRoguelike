@@ -1,0 +1,235 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/hub/dialogue_overlay.gd" id="1_script"]
+[ext_resource type="Theme" path="res://ui/theme/main_theme.tres" id="2_theme"]
+[ext_resource type="Texture2D" path="res://assets/portraits/portrait_old_anchor_128x128.png" id="3_portrait"]
+[ext_resource type="Texture2D" path="res://ui/theme/textures/ui_icon_close_24x24.png" id="4_ic_close"]
+[ext_resource type="Texture2D" path="res://ui/theme/textures/ui_arrow_down_9x7.png" id="5_arrow_dn"]
+
+[node name="DialogueOverlay" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_script")
+
+[node name="DialoguePanel" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 200.0
+offset_top = -20.0
+offset_right = -200.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_type_variation = &"DialogueWindow"
+
+[node name="HBox" type="HBoxContainer" parent="DialoguePanel"]
+layout_mode = 2
+theme_override_constants/separation = 22
+
+[node name="AvatarCol" type="VBoxContainer" parent="DialoguePanel/HBox"]
+custom_minimum_size = Vector2(140, 0)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 5
+alignment = 1
+
+[node name="PortraitFrame" type="PanelContainer" parent="DialoguePanel/HBox/AvatarCol"]
+custom_minimum_size = Vector2(136, 136)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_type_variation = &"SlotFrame"
+
+[node name="Portrait" type="TextureRect" parent="DialoguePanel/HBox/AvatarCol/PortraitFrame"]
+texture_filter = 1
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+texture = ExtResource("3_portrait")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SpeakerLabel" type="Label" parent="DialoguePanel/HBox/AvatarCol"]
+texture_filter = 2
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.941, 0.659, 1)
+theme_override_font_sizes/font_size = 16
+text = "老锚"
+horizontal_alignment = 1
+
+[node name="TextCol" type="VBoxContainer" parent="DialoguePanel/HBox"]
+custom_minimum_size = Vector2(0, 166)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_constants/separation = 8
+
+[node name="TitleLabel" type="Label" parent="DialoguePanel/HBox/TextCol"]
+custom_minimum_size = Vector2(0, 20)
+texture_filter = 2
+layout_mode = 2
+theme_override_colors/font_color = Color(0.76, 0.67, 0.48, 0.92)
+theme_override_font_sizes/font_size = 13
+text = "落星酒馆老板"
+
+[node name="BodyLabel" type="RichTextLabel" parent="DialoguePanel/HBox/TextCol"]
+custom_minimum_size = Vector2(0, 64)
+texture_filter = 2
+layout_mode = 2
+theme_override_colors/default_color = Color(0.94, 0.95, 0.98, 1)
+theme_override_constants/line_separation = 4
+theme_override_font_sizes/normal_font_size = 18
+bbcode_enabled = true
+text = "炉火正温，带回来的星核我都替你分拣妥当了。趁夜潮还没漫过北门，今夜想让我替你的随身器物做哪项整备？"
+fit_content = true
+scroll_active = false
+autowrap_mode = 3
+
+[node name="FooterRow" type="HBoxContainer" parent="DialoguePanel/HBox/TextCol"]
+custom_minimum_size = Vector2(0, 62)
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="ActionCol" type="VBoxContainer" parent="DialoguePanel/HBox/TextCol/FooterRow"]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+theme_override_constants/separation = 4
+
+[node name="ForgeChoiceBtn" type="Button" parent="DialoguePanel/HBox/TextCol/FooterRow/ActionCol"]
+texture_filter = 2
+layout_mode = 2
+size_flags_horizontal = 0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_type_variation = &"DialogueOptionButton"
+text = "刻录星核附魔"
+alignment = 0
+
+[node name="SealChoiceBtn" type="Button" parent="DialoguePanel/HBox/TextCol/FooterRow/ActionCol"]
+texture_filter = 2
+layout_mode = 2
+size_flags_horizontal = 0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_type_variation = &"DialogueOptionButton"
+text = "拓制『仿刻星印』（◆80）"
+alignment = 0
+
+[node name="NextBtn" type="Button" parent="DialoguePanel/HBox/TextCol/FooterRow/ActionCol"]
+visible = false
+texture_filter = 2
+layout_mode = 2
+size_flags_horizontal = 0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_type_variation = &"DialogueOptionButton"
+text = "下一位同伴"
+alignment = 0
+
+[node name="FooterSpacer" type="Control" parent="DialoguePanel/HBox/TextCol/FooterRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="RightFooter" type="HBoxContainer" parent="DialoguePanel/HBox/TextCol/FooterRow"]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+alignment = 2
+
+[node name="ContinueHintRow" type="HBoxContainer" parent="DialoguePanel/HBox/TextCol/FooterRow/RightFooter"]
+visible = false
+custom_minimum_size = Vector2(0, 34)
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 2
+
+[node name="PageBadge" type="Label" parent="DialoguePanel/HBox/TextCol/FooterRow/RightFooter/ContinueHintRow"]
+texture_filter = 2
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(0.72, 0.76, 0.86, 0.85)
+theme_override_font_sizes/font_size = 12
+text = "1 / 3"
+
+[node name="ContinueLabel" type="Label" parent="DialoguePanel/HBox/TextCol/FooterRow/RightFooter/ContinueHintRow"]
+texture_filter = 2
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(1, 0.89, 0.52, 0.96)
+theme_override_font_sizes/font_size = 13
+text = "点击 / Space 继续"
+
+[node name="ContinueArrow" type="TextureRect" parent="DialoguePanel/HBox/TextCol/FooterRow/RightFooter/ContinueHintRow"]
+modulate = Color(1, 0.89, 0.52, 1)
+texture_filter = 1
+custom_minimum_size = Vector2(12, 10)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("5_arrow_dn")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CloseRow" type="HBoxContainer" parent="DialoguePanel/HBox/TextCol/FooterRow/RightFooter"]
+custom_minimum_size = Vector2(0, 34)
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 2
+
+[node name="EndPageBadge" type="Label" parent="DialoguePanel/HBox/TextCol/FooterRow/RightFooter/CloseRow"]
+visible = false
+texture_filter = 2
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(0.72, 0.76, 0.86, 0.85)
+theme_override_font_sizes/font_size = 12
+text = "3 / 3"
+
+[node name="CloseHintLabel" type="Label" parent="DialoguePanel/HBox/TextCol/FooterRow/RightFooter/CloseRow"]
+texture_filter = 2
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(1, 0.89, 0.52, 0.96)
+theme_override_font_sizes/font_size = 13
+text = "点击 / Space"
+
+[node name="CloseBtn" type="Button" parent="DialoguePanel/HBox/TextCol/FooterRow/RightFooter/CloseRow"]
+texture_filter = 2
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 4
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_type_variation = &"DialogueFooterButton"
+text = "离开"
+alignment = 2
+
+[node name="TopCloseBtn" type="Button" parent="DialoguePanel/HBox"]
+texture_filter = 1
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+tooltip_text = "关闭 (ESC)"
+theme_type_variation = &"CloseIconButton"
+icon = ExtResource("4_ic_close")
+icon_alignment = 1
+
+[connection signal="mouse_entered" from="DialoguePanel/HBox/TextCol/FooterRow/ActionCol/ForgeChoiceBtn" to="." method="_on_option_hovered" binds= [0]]
+[connection signal="pressed" from="DialoguePanel/HBox/TextCol/FooterRow/ActionCol/ForgeChoiceBtn" to="." method="_on_forge_choice_pressed"]
+[connection signal="mouse_entered" from="DialoguePanel/HBox/TextCol/FooterRow/ActionCol/SealChoiceBtn" to="." method="_on_option_hovered" binds= [1]]
+[connection signal="pressed" from="DialoguePanel/HBox/TextCol/FooterRow/ActionCol/SealChoiceBtn" to="." method="_on_seal_choice_pressed"]
+[connection signal="mouse_entered" from="DialoguePanel/HBox/TextCol/FooterRow/ActionCol/NextBtn" to="." method="_on_option_hovered" binds= [2]]
+[connection signal="pressed" from="DialoguePanel/HBox/TextCol/FooterRow/ActionCol/NextBtn" to="." method="_on_next_pressed"]
+[connection signal="mouse_entered" from="DialoguePanel/HBox/TextCol/FooterRow/RightFooter/CloseRow/CloseBtn" to="." method="_on_close_hovered"]
+[connection signal="pressed" from="DialoguePanel/HBox/TextCol/FooterRow/RightFooter/CloseRow/CloseBtn" to="." method="_on_close_pressed"]
+[connection signal="pressed" from="DialoguePanel/HBox/TopCloseBtn" to="." method="_on_close_pressed"]

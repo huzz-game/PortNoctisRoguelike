@@ -1,0 +1,267 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://ui/hub/hub_guide_hud.gd" id="1_guide"]
+[ext_resource type="Theme" path="res://ui/theme/main_theme.tres" id="2_theme"]
+[ext_resource type="Texture2D" path="res://ui/theme/textures/cursor_star_compass_32x32.png" id="3_compass"]
+[ext_resource type="Texture2D" path="res://ui/theme/textures/ui_ptr_beacon_24x24.png" id="4_beacon"]
+[ext_resource type="Texture2D" path="res://ui/theme/textures/ui_ptr_reliquary_24x24.png" id="5_bounty"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_root"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_chip_idle"]
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 8.0
+content_margin_bottom = 4.0
+bg_color = Color(0.055, 0.067, 0.141, 0.90)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.45, 0.56, 0.74, 0.88)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_chip_hover"]
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 8.0
+content_margin_bottom = 4.0
+bg_color = Color(0.10, 0.125, 0.24, 0.95)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1.0, 0.85, 0.44, 0.96)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_map_btn"]
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 8.0
+content_margin_bottom = 4.0
+bg_color = Color(0.063, 0.082, 0.176, 0.94)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.84, 0.67, 0.30, 0.94)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_map_pulse"]
+bg_color = Color(1, 0.85, 0.42, 0)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.88, 0.48, 0.92)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+anti_aliasing = false
+
+[node name="HubGuideHud" type="PanelContainer"]
+texture_filter = 2
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -456.0
+offset_top = 12.0
+offset_right = -118.0
+offset_bottom = 52.0
+grow_horizontal = 0
+mouse_filter = 2
+theme = ExtResource("2_theme")
+theme_override_styles/panel = SubResource("StyleBoxEmpty_root")
+script = ExtResource("1_guide")
+
+[node name="TopRightRow" type="HBoxContainer" parent="."]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+alignment = 2
+
+[node name="ChipsCol" type="VBoxContainer" parent="TopRightRow"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="MainChipBtn" type="Button" parent="TopRightRow/ChipsCol"]
+custom_minimum_size = Vector2(154, 34)
+layout_mode = 2
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_chip_idle")
+theme_override_styles/hover = SubResource("StyleBoxFlat_chip_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_chip_hover")
+text = ""
+
+[node name="HBox" type="HBoxContainer" parent="TopRightRow/ChipsCol/MainChipBtn"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_right = -8.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="Icon" type="TextureRect" parent="TopRightRow/ChipsCol/MainChipBtn/HBox"]
+texture_filter = 1
+custom_minimum_size = Vector2(18, 18)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("4_beacon")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="GoalLabel" type="Label" parent="TopRightRow/ChipsCol/MainChipBtn/HBox"]
+texture_filter = 2
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.92, 0.58, 1)
+theme_override_font_sizes/font_size = 13
+text = "老锚"
+vertical_alignment = 1
+
+[node name="ProgressLabel" type="Label" parent="TopRightRow/ChipsCol/MainChipBtn/HBox"]
+texture_filter = 2
+custom_minimum_size = Vector2(28, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.549, 0.878, 0.922, 1)
+theme_override_font_sizes/font_size = 12
+text = "Z1"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="SubChipBtn" type="Button" parent="TopRightRow/ChipsCol"]
+visible = false
+custom_minimum_size = Vector2(154, 30)
+layout_mode = 2
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_chip_idle")
+theme_override_styles/hover = SubResource("StyleBoxFlat_chip_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_chip_hover")
+text = ""
+
+[node name="HBox" type="HBoxContainer" parent="TopRightRow/ChipsCol/SubChipBtn"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_right = -8.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="Icon" type="TextureRect" parent="TopRightRow/ChipsCol/SubChipBtn/HBox"]
+texture_filter = 1
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("5_bounty")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TitleLabel" type="Label" parent="TopRightRow/ChipsCol/SubChipBtn/HBox"]
+texture_filter = 2
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.84, 0.90, 0.98, 1)
+theme_override_font_sizes/font_size = 12
+text = "悬赏考核"
+vertical_alignment = 1
+
+[node name="ProgressLabel" type="Label" parent="TopRightRow/ChipsCol/SubChipBtn/HBox"]
+texture_filter = 2
+custom_minimum_size = Vector2(36, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.549, 0.878, 0.922, 1)
+theme_override_font_sizes/font_size = 12
+text = "进行中"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="HintLabel" type="Label" parent="TopRightRow/ChipsCol"]
+visible = false
+texture_filter = 2
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.74, 0.82, 0.94, 0.94)
+theme_override_font_sizes/font_size = 13
+text = ""
+
+[node name="MapBtn" type="Button" parent="TopRightRow"]
+custom_minimum_size = Vector2(92, 34)
+layout_mode = 2
+size_flags_vertical = 0
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_map_btn")
+theme_override_styles/hover = SubResource("StyleBoxFlat_chip_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_chip_hover")
+text = ""
+
+[node name="PulseBorder" type="Panel" parent="TopRightRow/MapBtn"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_map_pulse")
+
+[node name="HBox" type="HBoxContainer" parent="TopRightRow/MapBtn"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 6.0
+offset_right = -6.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="Icon" type="TextureRect" parent="TopRightRow/MapBtn/HBox"]
+texture_filter = 1
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("3_compass")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="TopRightRow/MapBtn/HBox"]
+texture_filter = 2
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.92, 0.58, 1)
+theme_override_font_sizes/font_size = 13
+text = "[M] 地图"
+vertical_alignment = 1

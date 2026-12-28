@@ -1,0 +1,54 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://assets/vfx/shader_warmup.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/vfx/pixel_spark_8x8.png" id="2_spark"]
+[ext_resource type="Shader" path="res://assets/shaders/screen_transition.gdshader" id="3_trans_sh"]
+[ext_resource type="Shader" path="res://ui/menus/main_menu/title_harbor_live.gdshader" id="4_title_sh"]
+
+[sub_resource type="ShaderMaterial" id="Mat_trans_warmup"]
+shader = ExtResource("3_trans_sh")
+shader_parameter/mode = 2
+shader_parameter/progress = 0.5
+shader_parameter/invert_dir = 0.0
+
+[sub_resource type="ShaderMaterial" id="Mat_title_warmup"]
+shader = ExtResource("4_title_sh")
+shader_parameter/u_time = 0.2
+shader_parameter/u_ending_mode = 0
+
+[sub_resource type="CanvasItemMaterial" id="CIM_boot_particles"]
+light_mode = 1
+
+[node name="ShaderWarmup" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 8.0
+offset_bottom = 8.0
+mouse_filter = 2
+script = ExtResource("1_script")
+warmup_group = &"boot"
+initial_wait_frames = 0
+auto_run = true
+
+[node name="SwTransition" type="ColorRect" parent="."]
+visible = false
+material = SubResource("Mat_trans_warmup")
+layout_mode = 0
+offset_right = 4.0
+offset_bottom = 4.0
+mouse_filter = 2
+
+[node name="SwTitleHarbor" type="Sprite2D" parent="."]
+visible = false
+material = SubResource("Mat_title_warmup")
+position = Vector2(2, 2)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_spark")
+
+[node name="SwBootParticles" type="CPUParticles2D" parent="."]
+visible = false
+material = SubResource("CIM_boot_particles")
+position = Vector2(2, 2)
+amount = 2
+texture = ExtResource("2_spark")
+lifetime = 0.3

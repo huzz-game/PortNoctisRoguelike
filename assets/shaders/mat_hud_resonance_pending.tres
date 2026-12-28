@@ -1,0 +1,6 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/hud_resonance_pending.gdshader" id="1_res"]
+
+[resource]
+shader = ExtResource("1_res")

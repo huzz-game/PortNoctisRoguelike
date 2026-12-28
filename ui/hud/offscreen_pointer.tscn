@@ -1,0 +1,70 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://ui/theme/textures/ui_ptr_ring_bg_44x44.png" id="1_bg"]
+[ext_resource type="Texture2D" path="res://ui/theme/textures/ui_ptr_arrow_24x24.png" id="2_arrow"]
+[ext_resource type="Texture2D" path="res://ui/theme/textures/ui_ptr_ring_rim_44x44.png" id="3_rim"]
+[ext_resource type="Texture2D" path="res://ui/theme/textures/ui_ptr_boss_24x24.png" id="4_icon"]
+
+[node name="OffscreenPointer" type="Control"]
+custom_minimum_size = Vector2(76, 76)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 76.0
+offset_bottom = 76.0
+pivot_offset = Vector2(38, 38)
+mouse_filter = 2
+
+[node name="RingBg" type="TextureRect" parent="."]
+texture_filter = 1
+layout_mode = 0
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 60.0
+offset_bottom = 60.0
+mouse_filter = 2
+texture = ExtResource("1_bg")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ArrowPivot" type="Control" parent="."]
+layout_mode = 0
+offset_right = 76.0
+offset_bottom = 76.0
+pivot_offset = Vector2(38, 38)
+mouse_filter = 2
+
+[node name="ArrowTip" type="TextureRect" parent="ArrowPivot"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 28.0
+offset_top = 2.0
+offset_right = 48.0
+offset_bottom = 22.0
+mouse_filter = 2
+texture = ExtResource("2_arrow")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="RingRim" type="TextureRect" parent="."]
+texture_filter = 1
+layout_mode = 0
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 60.0
+offset_bottom = 60.0
+mouse_filter = 2
+texture = ExtResource("3_rim")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Icon" type="TextureRect" parent="."]
+texture_filter = 1
+layout_mode = 0
+offset_left = 26.0
+offset_top = 26.0
+offset_right = 50.0
+offset_bottom = 50.0
+mouse_filter = 2
+texture = ExtResource("4_icon")
+expand_mode = 1
+stretch_mode = 5

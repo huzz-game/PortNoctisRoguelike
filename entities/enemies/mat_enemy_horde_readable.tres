@@ -1,0 +1,8 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/enemy_horde_readability.gdshader" id="1_sh"]
+
+[resource]
+shader = ExtResource("1_sh")
+shader_parameter/rim_color = Color(1, 0.45, 0.62, 0.65)
+shader_parameter/contrast_boost = 1.16

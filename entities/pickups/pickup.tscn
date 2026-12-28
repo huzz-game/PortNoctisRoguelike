@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://entities/pickups/pickup.gd" id="1_pk"]
+[ext_resource type="Texture2D" path="res://entities/pickups/assets/pickup_stardust_16x16.png" id="2_tex"]
+
+[node name="Pickup" type="Sprite2D"]
+z_index = 2
+texture_filter = 1
+texture = ExtResource("2_tex")
+script = ExtResource("1_pk")

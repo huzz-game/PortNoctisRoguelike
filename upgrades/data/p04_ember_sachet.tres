@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="WickData" format=3]
+
+[ext_resource type="Script" path="res://core/data/wick_data.gd" id="1_s"]
+[ext_resource type="Texture2D" path="res://assets/icons/icon_p04_ember_sachet_64x64.png" id="2_i"]
+
+[resource]
+script = ExtResource("1_s")
+wick_id = &"p04_ember_sachet"
+display_name = "余烬香囊"
+short_desc = "增加生命回复与最大生命"
+icon = ExtResource("2_i")
+max_level = 5
+max_hp_per_lvl = 16.0
+hp_regen_per_lvl = 0.65

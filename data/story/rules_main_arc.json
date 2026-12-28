@@ -1,0 +1,548 @@
+{
+  "schema_version": 3,
+  "pack_id": "main_arc",
+  "rules": [
+    {
+      "rule_id": "sr_act0_welcome",
+      "category": "main_arc",
+      "trigger_event": "hub_entered",
+      "priority": 100,
+      "once": true,
+      "when": [
+        {
+          "fact": "stat.night_count",
+          "op": ">=",
+          "value": 0
+        }
+      ],
+      "then": [
+        {
+          "action": "queue_npc_dialogue",
+          "npc": "old_anchor",
+          "speaker": "老锚",
+          "priority": 100,
+          "text": "潮退了。去浅滩把北门总灯闸推亮，岸边不对劲的玩意儿顺手捎回来。记住，别过零点。"
+        },
+        {
+          "action": "discover_clue",
+          "clue_id": "c06_star_disk_anchor"
+        },
+        {
+          "action": "discover_clue",
+          "clue_id": "c08_scratched_zero"
+        }
+      ]
+    },
+    {
+      "rule_id": "sr_act1_g1_1_opened",
+      "category": "main_arc",
+      "trigger_event": "mechanism_changed",
+      "priority": 95,
+      "once": true,
+      "when": [
+        {
+          "fact": "mech.g1_1_north_lamp_gate",
+          "op": "==",
+          "value": "open"
+        }
+      ],
+      "then": [
+        {
+          "action": "discover_clue",
+          "clue_id": "c01_north_whistle"
+        },
+        {
+          "action": "add_rep",
+          "faction": "starfall",
+          "delta": 10
+        }
+      ]
+    },
+    {
+      "rule_id": "sr_act1_night2_reseal_shock",
+      "category": "main_arc",
+      "trigger_event": "hub_entered",
+      "priority": 96,
+      "once": true,
+      "when": [
+        {
+          "fact": "mech.g1_1_north_lamp_gate",
+          "op": "==",
+          "value": "resealed"
+        }
+      ],
+      "then": [
+        {
+          "action": "discover_clue",
+          "clue_id": "c02_reseal_curse"
+        },
+        {
+          "action": "queue_npc_dialogue",
+          "npc": "old_anchor",
+          "speaker": "老锚",
+          "priority": 96,
+          "text": "昨晚刚亮的灯闸，天没亮就叫摇铃客锈死了。想省事就硬砸，想一劳永逸，去炼金角找琉璃讨罐蚀锈油。"
+        }
+      ]
+    },
+    {
+      "rule_id": "sr_act1_g1_1_purified_outpost_h6",
+      "category": "main_arc",
+      "trigger_event": "mechanism_changed",
+      "priority": 94,
+      "once": true,
+      "when": [
+        {
+          "fact": "mech.g1_1_north_lamp_gate",
+          "op": "==",
+          "value": "purified"
+        }
+      ],
+      "then": [
+        {
+          "action": "unlock_hub",
+          "hub_id": "h6_wisteria_lighthouse"
+        },
+        {
+          "action": "advance_outpost",
+          "outpost_id": "h6"
+        },
+        {
+          "action": "discover_clue",
+          "clue_id": "c03_bell_ash_sample"
+        },
+        {
+          "action": "add_rep",
+          "faction": "starfall",
+          "delta": 15
+        }
+      ]
+    },
+    {
+      "rule_id": "sr_act1_g1_2_hydrology",
+      "category": "main_arc",
+      "trigger_event": "mechanism_changed",
+      "priority": 92,
+      "once": true,
+      "when": [
+        {
+          "fact": "mech.g1_2_tide_sluice",
+          "op": "in",
+          "value": [
+            "open",
+            "purified"
+          ]
+        }
+      ],
+      "then": [
+        {
+          "action": "discover_clue",
+          "clue_id": "c04_hydrology_map"
+        }
+      ]
+    },
+    {
+      "rule_id": "sr_act1_haishi_defeated_act2_open",
+      "category": "main_arc",
+      "trigger_event": "night_ended",
+      "priority": 98,
+      "once": true,
+      "when": [
+        {
+          "fact": "flag.cleared.wisteria_shallows",
+          "op": "==",
+          "value": true
+        }
+      ],
+      "then": [
+        {
+          "action": "unlock_character",
+          "character_id": "wuzhong"
+        },
+        {
+          "action": "unlock_weapon_rubbing",
+          "weapon_id": "w15_echo_bell"
+        },
+        {
+          "action": "unlock_region",
+          "region_id": "wreckmist_bay"
+        },
+        {
+          "action": "unlock_hub",
+          "hub_id": "h4_sanctum_terrace"
+        },
+        {
+          "action": "unlock_hub",
+          "hub_id": "h9_tavern_cellar"
+        },
+        {
+          "action": "discover_clue",
+          "clue_id": "c10_haishi_gaze"
+        },
+        {
+          "action": "discover_clue",
+          "clue_id": "c11_mist_route"
+        },
+        {
+          "action": "queue_npc_dialogue",
+          "npc": "wuzhong",
+          "speaker": "雾钟",
+          "priority": 98,
+          "text": "海市散了，雾湾的水道听得见了。《回声钟波》我留在了老锚炉边。今夜出港，算我一个。"
+        }
+      ]
+    },
+    {
+      "rule_id": "sr_act2_g2_1_purified_outpost_h7",
+      "category": "main_arc",
+      "trigger_event": "mechanism_changed",
+      "priority": 93,
+      "once": true,
+      "when": [
+        {
+          "fact": "mech.g2_1_pontoon_bridge",
+          "op": "==",
+          "value": "purified"
+        }
+      ],
+      "then": [
+        {
+          "action": "unlock_hub",
+          "hub_id": "h7_driftwood_flotilla"
+        },
+        {
+          "action": "advance_outpost",
+          "outpost_id": "h7"
+        },
+        {
+          "action": "discover_clue",
+          "clue_id": "c13_council_bridge_lock"
+        },
+        {
+          "action": "add_rep",
+          "faction": "expedition_kin",
+          "delta": 20
+        }
+      ]
+    },
+    {
+      "rule_id": "sr_act2_galleon_defeated_act3_open",
+      "category": "main_arc",
+      "trigger_event": "night_ended",
+      "priority": 98,
+      "once": true,
+      "when": [
+        {
+          "fact": "flag.cleared.wreckmist_bay",
+          "op": "==",
+          "value": true
+        }
+      ],
+      "then": [
+        {
+          "action": "unlock_character",
+          "character_id": "aland"
+        },
+        {
+          "action": "unlock_weapon_rubbing",
+          "weapon_id": "w16_tidebreaker_halberd"
+        },
+        {
+          "action": "unlock_region",
+          "region_id": "sol_crater"
+        },
+        {
+          "action": "unlock_hub",
+          "hub_id": "h5_underchannel_market"
+        },
+        {
+          "action": "discover_clue",
+          "clue_id": "c20_black_cat_pact"
+        },
+        {
+          "action": "queue_npc_dialogue",
+          "npc": "aland",
+          "speaker": "阿兰德",
+          "priority": 98,
+          "text": "贪婪号沉了，弟兄们的徽章拿回来了。碎潮圣戟在我手里，坠坑那趟，我跟你进。"
+        }
+      ]
+    },
+    {
+      "rule_id": "sr_act3_rank3_ledger_312",
+      "category": "main_arc",
+      "trigger_event": "rank_promoted",
+      "priority": 96,
+      "once": true,
+      "when": [
+        {
+          "fact": "state.bounty_rank",
+          "op": "<=",
+          "value": 3
+        }
+      ],
+      "then": [
+        {
+          "action": "discover_clue",
+          "clue_id": "c28_312_loss_ledger"
+        },
+        {
+          "action": "queue_npc_dialogue",
+          "npc": "old_anchor",
+          "speaker": "老锚",
+          "priority": 96,
+          "text": "桌角那叠烂账你翻过了？七年了，我一笔一笔核的——他们往坠坑每挖一镐，主核就多烧三倍的命。议会这是在拆城烧火。"
+        }
+      ]
+    },
+    {
+      "rule_id": "sr_act3_g3_1_purified_outpost_h8",
+      "category": "main_arc",
+      "trigger_event": "mechanism_changed",
+      "priority": 92,
+      "once": true,
+      "when": [
+        {
+          "fact": "mech.g3_1_chain_bridge",
+          "op": "==",
+          "value": "purified"
+        }
+      ],
+      "then": [
+        {
+          "action": "unlock_hub",
+          "hub_id": "h8_starwatch_spire"
+        },
+        {
+          "action": "advance_outpost",
+          "outpost_id": "h8"
+        },
+        {
+          "action": "add_rep",
+          "faction": "old_schools",
+          "delta": 20
+        }
+      ]
+    },
+    {
+      "rule_id": "sr_act3_rank2_zero_microtext",
+      "category": "main_arc",
+      "trigger_event": "rank_promoted",
+      "priority": 95,
+      "once": true,
+      "when": [
+        {
+          "fact": "state.bounty_rank",
+          "op": "<=",
+          "value": 2
+        }
+      ],
+      "then": [
+        {
+          "action": "discover_clue",
+          "clue_id": "c39_zero_microtext"
+        },
+        {
+          "action": "queue_npc_dialogue",
+          "npc": "shuoxing",
+          "speaker": "烁星",
+          "priority": 95,
+          "text": "快去碑前！你二阶印刚落，#0 栏位顶上那层死锈自己震裂了——下面藏着八个字，绝对是林栖留的手笔！"
+        }
+      ]
+    },
+    {
+      "rule_id": "sr_cross_rank2_forced_hand",
+      "category": "main_arc",
+      "trigger_event": "rank_promoted",
+      "priority": 94,
+      "once": true,
+      "when": [
+        {
+          "fact": "state.bounty_rank",
+          "op": "<=",
+          "value": 2
+        }
+      ],
+      "then": [
+        {
+          "action": "queue_npc_dialogue",
+          "npc": "old_anchor",
+          "speaker": "老锚",
+          "priority": 94,
+          "text": "别盯着那八个字发呆了——圣台光穹刚才又缩了一圈！胸口这破铁压得老子喘不过气，今晚若不把渊口外层冠核撬回来续光，下城明晚就得冻死一半人。"
+        }
+      ]
+    },
+    {
+      "rule_id": "sr_act4_ending_a_fracture",
+      "category": "ending",
+      "trigger_event": "ending_completed",
+      "priority": 100,
+      "once": true,
+      "when": [
+        {
+          "fact": "flag.post_ending_a",
+          "op": "==",
+          "value": true
+        }
+      ],
+      "then": [
+        {
+          "action": "discover_clue",
+          "clue_id": "c41_post_a_letter"
+        },
+        {
+          "action": "discover_clue",
+          "clue_id": "c43_prison_star_fall"
+        },
+        {
+          "action": "discover_clue",
+          "clue_id": "c45_three_embers_map"
+        },
+        {
+          "action": "unlock_ace_seal",
+          "ace_id": "a06_zero_star_seal"
+        }
+      ]
+    },
+    {
+      "rule_id": "sr_act4_post_a_anchor_oath_truth",
+      "category": "ending",
+      "trigger_event": "npc_talked",
+      "priority": 95,
+      "once": true,
+      "when": [
+        {
+          "fact": "flag.post_ending_a",
+          "op": "==",
+          "value": true
+        },
+        {
+          "fact": "flag.talked.old_anchor",
+          "op": "==",
+          "value": true
+        }
+      ],
+      "then": [
+        {
+          "action": "discover_clue",
+          "clue_id": "c42_anchor_death_oath"
+        },
+        {
+          "action": "queue_npc_dialogue",
+          "npc": "old_anchor",
+          "speaker": "老锚",
+          "priority": 95,
+          "text": "七年前那小子要断核，我脚像灌了铅，一步迈不动——胸口这破铭文死活不肯放人。这笔账，老头子欠他七年。"
+        }
+      ]
+    },
+    {
+      "rule_id": "sr_act5_ending_b_ready",
+      "category": "ending",
+      "trigger_event": "any",
+      "priority": 99,
+      "once": true,
+      "when": [
+        {
+          "fact": "flag.ending_b_ready",
+          "op": "==",
+          "value": true
+        }
+      ],
+      "then": [
+        {
+          "action": "discover_clue",
+          "clue_id": "c52_companions_united"
+        },
+        {
+          "action": "discover_clue",
+          "clue_id": "c53_reverse_kindle"
+        },
+        {
+          "action": "queue_npc_dialogue",
+          "npc": "old_anchor",
+          "speaker": "老锚",
+          "priority": 99,
+          "text": "火种齐了，人也齐了。胸口这块老铁烫得睡不着——今晚我跟你们下渊口，省得老骨头生锈。"
+        }
+      ]
+    },
+    {
+      "rule_id": "sr_act5_ending_b_done",
+      "category": "ending",
+      "trigger_event": "ending_completed",
+      "priority": 100,
+      "once": true,
+      "when": [
+        {
+          "fact": "flag.ending_b_done",
+          "op": "==",
+          "value": true
+        }
+      ],
+      "then": [
+        {
+          "action": "discover_clue",
+          "clue_id": "c54_anchor_shatter_oath"
+        }
+      ]
+    },
+    {
+      "rule_id": "sr_act5_ending_c_ready",
+      "category": "ending",
+      "trigger_event": "any",
+      "priority": 99,
+      "once": true,
+      "when": [
+        {
+          "fact": "flag.ending_c_ready",
+          "op": "==",
+          "value": true
+        }
+      ],
+      "then": [
+        {
+          "action": "discover_clue",
+          "clue_id": "c49_zero_pass_formed"
+        },
+        {
+          "action": "discover_clue",
+          "clue_id": "c56_close_compass_ritual"
+        },
+        {
+          "action": "queue_npc_dialogue",
+          "npc": "klo",
+          "speaker": "克洛",
+          "priority": 99,
+          "text": "通行证和三座天平碑对上拍了，误差为零。渊口守卫认得旧罗盘，别急着拔刀——停下来，散掉星核，把盖子合上。"
+        }
+      ]
+    },
+    {
+      "rule_id": "sr_act5_ending_c_done",
+      "category": "ending",
+      "trigger_event": "ending_completed",
+      "priority": 100,
+      "once": true,
+      "when": [
+        {
+          "fact": "flag.ending_c_done",
+          "op": "==",
+          "value": true
+        }
+      ],
+      "then": [
+        {
+          "action": "discover_clue",
+          "clue_id": "c55_2359_time_seam"
+        },
+        {
+          "action": "discover_clue",
+          "clue_id": "c59_true_sunrise"
+        }
+      ]
+    }
+  ]
+}

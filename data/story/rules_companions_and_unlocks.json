@@ -1,0 +1,616 @@
+{
+  "schema_version": 3,
+  "pack_id": "companions_and_interlocks",
+  "rules": [
+    {
+      "rule_id": "sr_unlock_shuoxing_500_kills",
+      "category": "character_unlock",
+      "trigger_event": "enemy_killed",
+      "priority": 92,
+      "once": true,
+      "when": [
+        {
+          "fact": "stat.total_kills",
+          "op": ">=",
+          "value": 500
+        }
+      ],
+      "then": [
+        {
+          "action": "unlock_character",
+          "character_id": "shuoxing"
+        },
+        {
+          "action": "unlock_weapon_rubbing",
+          "weapon_id": "w11_star_prism"
+        },
+        {
+          "action": "queue_npc_dialogue",
+          "npc": "shuoxing",
+          "speaker": "烁星",
+          "priority": 92,
+          "text": "够了够了，这批潮兽的星辉读数够把学院那三卷老黄历全推翻！《折射光棱》我调好了，走，去深处测活的！"
+        }
+      ]
+    },
+    {
+      "rule_id": "sr_unlock_beryl_3_awakenings",
+      "category": "character_unlock",
+      "trigger_event": "night_ended",
+      "priority": 93,
+      "once": true,
+      "when": [
+        {
+          "fact": "stat.awaken_count",
+          "op": ">=",
+          "value": 3
+        }
+      ],
+      "then": [
+        {
+          "action": "unlock_character",
+          "character_id": "beryl"
+        },
+        {
+          "action": "unlock_weapon_rubbing",
+          "weapon_id": "w08_star_oil_flask"
+        },
+        {
+          "action": "discover_clue",
+          "clue_id": "c15_ash_homology"
+        },
+        {
+          "action": "queue_npc_dialogue",
+          "npc": "beryl",
+          "speaker": "琉璃",
+          "priority": 93,
+          "text": "别碰那只烧杯——还烫着！我烧了三炉潮兽铁灰，析出来的星晶跟圣台主核一模一样！《炼金火瓶》拿去，我非把这鬼东西的底拆出来不可！"
+        }
+      ]
+    },
+    {
+      "rule_id": "sr_unlock_klo_midnight_escape",
+      "category": "character_unlock",
+      "trigger_event": "night_ended",
+      "priority": 94,
+      "once": true,
+      "when": [
+        {
+          "fact": "state.bounty_rank",
+          "op": "<=",
+          "value": 4
+        },
+        {
+          "fact": "stat.midnight_escapes",
+          "op": ">=",
+          "value": 1
+        }
+      ],
+      "then": [
+        {
+          "action": "unlock_character",
+          "character_id": "klo"
+        },
+        {
+          "action": "unlock_weapon_rubbing",
+          "weapon_id": "w13_timesand_saw"
+        },
+        {
+          "action": "unlock_ace_seal",
+          "ace_id": "a08_midnight_pact"
+        },
+        {
+          "action": "discover_clue",
+          "clue_id": "c07_fifteen_min_window"
+        },
+        {
+          "action": "queue_npc_dialogue",
+          "npc": "klo",
+          "speaker": "克洛",
+          "priority": 94,
+          "text": "过零点还能整着回来的，你是头几个。我这块双盘表在你过线那秒漏了一拍——《时砂锯轮》归你用，我想看清下一拍。"
+        }
+      ]
+    },
+    {
+      "rule_id": "sr_rival_chixiao_first_meet",
+      "category": "rival",
+      "trigger_event": "hub_entered",
+      "priority": 82,
+      "once": true,
+      "when": [
+        {
+          "fact": "state.bounty_rank",
+          "op": "<=",
+          "value": 8
+        },
+        {
+          "fact": "stat.night_count",
+          "op": ">=",
+          "value": 3
+        }
+      ],
+      "then": [
+        {
+          "action": "discover_clue",
+          "clue_id": "c19_chixiao_orders"
+        },
+        {
+          "action": "queue_npc_dialogue",
+          "npc": "old_anchor",
+          "speaker": "老锚",
+          "priority": 82,
+          "text": "圣台那个叫赤枭的小子刚派人来北门递话，说首席的位子轮不到叛徒徒弟。出港留个后眼。"
+        }
+      ]
+    },
+    {
+      "rule_id": "sr_bond_assist_unlock",
+      "category": "skill_unlock",
+      "trigger_event": "npc_talked",
+      "priority": 85,
+      "once": true,
+      "when": [
+        {
+          "fact": "unlock.char.wuzhong",
+          "op": "==",
+          "value": true
+        },
+        {
+          "fact": "flag.talked.wuzhong",
+          "op": "==",
+          "value": true
+        }
+      ],
+      "then": [
+        {
+          "action": "set_flag",
+          "flag": "flag.bond_assist_unlocked",
+          "value": true
+        },
+        {
+          "action": "add_bond",
+          "npc": "wuzhong",
+          "delta": 1
+        },
+        {
+          "action": "queue_npc_dialogue",
+          "npc": "wuzhong",
+          "speaker": "雾钟",
+          "priority": 80,
+          "text": "这枚借火钟印贴身带着。被暗潮围死时敲一下，钟声会替你震开身前的乱芒。"
+        }
+      ]
+    },
+    {
+      "rule_id": "sr_level10_combat_mastery",
+      "category": "skill_unlock",
+      "trigger_event": "level_up",
+      "priority": 75,
+      "once": true,
+      "when": [
+        {
+          "fact": "stat.highest_level",
+          "op": ">=",
+          "value": 10
+        }
+      ],
+      "then": [
+        {
+          "action": "set_flag",
+          "flag": "flag.reached_lv10",
+          "value": true
+        },
+        {
+          "action": "add_rep",
+          "faction": "starfall",
+          "delta": 8
+        }
+      ]
+    },
+    {
+      "rule_id": "sr_bell_ringer_slayer_hint",
+      "category": "combat_react",
+      "trigger_event": "enemy_killed",
+      "priority": 78,
+      "once": true,
+      "when": [
+        {
+          "fact": "stat.kill.bell_ringer",
+          "op": ">=",
+          "value": 1
+        }
+      ],
+      "then": [
+        {
+          "action": "discover_clue",
+          "clue_id": "c03_bell_ash_sample"
+        },
+        {
+          "action": "add_bond",
+          "npc": "beryl",
+          "delta": 1
+        }
+      ]
+    },
+    {
+      "rule_id": "sr_anchor_monocle_foreshadow",
+      "category": "companion_arc",
+      "trigger_event": "npc_talked",
+      "priority": 76,
+      "once": true,
+      "when": [
+        {
+          "fact": "flag.talked.old_anchor",
+          "op": "==",
+          "value": true
+        },
+        {
+          "fact": "state.bounty_rank",
+          "op": "<=",
+          "value": 4
+        }
+      ],
+      "then": [
+        {
+          "action": "discover_clue",
+          "clue_id": "c33_anchor_monocle_crack"
+        },
+        {
+          "action": "add_bond",
+          "npc": "old_anchor",
+          "delta": 1
+        }
+      ]
+    },
+    {
+      "rule_id": "sr_recalled_banter_reactive",
+      "category": "banter",
+      "trigger_event": "hub_entered",
+      "priority": 40,
+      "once": false,
+      "cooldown_nights": 2,
+      "when": [
+        {
+          "fact": "state.last_run_outcome",
+          "op": "==",
+          "value": "recalled"
+        },
+        {
+          "fact": "flag.post_ending_a",
+          "op": "==",
+          "value": false
+        }
+      ],
+      "then": [
+        {
+          "action": "queue_npc_dialogue",
+          "npc": "old_anchor",
+          "speaker": "老锚",
+          "priority": 40,
+          "text": "又摔回地砖上了？还好星核没撒。拍拍灰，去炉边把家伙再磨两下。"
+        }
+      ]
+    },
+    {
+      "rule_id": "sr_cross_beryl_aland_bulkhead",
+      "category": "character_interlock",
+      "trigger_event": "hub_entered",
+      "priority": 91,
+      "once": true,
+      "when": [
+        {
+          "fact": "clue.c15_ash_homology",
+          "op": "==",
+          "value": true
+        },
+        {
+          "fact": "clue.c14_flagship_seal_log",
+          "op": "==",
+          "value": true
+        },
+        {
+          "fact": "unlock.char.aland",
+          "op": "==",
+          "value": true
+        }
+      ],
+      "then": [
+        {
+          "action": "add_bond",
+          "npc": "aland",
+          "delta": 1
+        },
+        {
+          "action": "add_bond",
+          "npc": "beryl",
+          "delta": 1
+        },
+        {
+          "action": "queue_npc_dialogue",
+          "npc": "aland",
+          "speaker": "阿兰德",
+          "priority": 91,
+          "text": "琉璃那张化验单我看过了。十五年前撞碎旗舰甲板的不是野兽——它们列着阵，像在把我们赶出禁区。"
+        }
+      ]
+    },
+    {
+      "rule_id": "sr_cross_wuzhong_klo_rhythm",
+      "category": "character_interlock",
+      "trigger_event": "hub_entered",
+      "priority": 91,
+      "once": true,
+      "when": [
+        {
+          "fact": "clue.c16_bell_rubbing",
+          "op": "==",
+          "value": true
+        },
+        {
+          "fact": "clue.c24_halted_clocks",
+          "op": "==",
+          "value": true
+        },
+        {
+          "fact": "unlock.char.klo",
+          "op": "==",
+          "value": true
+        }
+      ],
+      "then": [
+        {
+          "action": "add_bond",
+          "npc": "wuzhong",
+          "delta": 1
+        },
+        {
+          "action": "add_bond",
+          "npc": "klo",
+          "delta": 1
+        },
+        {
+          "action": "queue_npc_dialogue",
+          "npc": "klo",
+          "speaker": "克洛",
+          "priority": 91,
+          "text": "雾钟的钟铭拓片和校准室十二座停摆钟对上频了。九百秒退潮窗跟海底低鸣同根同源，海潮只是幌子。"
+        }
+      ]
+    },
+    {
+      "rule_id": "sr_cross_shuoxing_anchor_312",
+      "category": "character_interlock",
+      "trigger_event": "hub_entered",
+      "priority": 91,
+      "once": true,
+      "when": [
+        {
+          "fact": "clue.c23_star_tablet",
+          "op": "==",
+          "value": true
+        },
+        {
+          "fact": "clue.c28_312_loss_ledger",
+          "op": "==",
+          "value": true
+        },
+        {
+          "fact": "unlock.char.shuoxing",
+          "op": "==",
+          "value": true
+        }
+      ],
+      "then": [
+        {
+          "action": "add_bond",
+          "npc": "shuoxing",
+          "delta": 1
+        },
+        {
+          "action": "queue_npc_dialogue",
+          "npc": "shuoxing",
+          "speaker": "烁星",
+          "priority": 91,
+          "text": "对上了！星轨石板上的暗斑频率跟老锚那本 312% 账簿完全吻合——坠坑巨核和圣台主核本来就是一体，议会每挖一镐都在放全城的血！"
+        }
+      ]
+    },
+    {
+      "rule_id": "sr_post_a_ember_council",
+      "category": "character_interlock",
+      "trigger_event": "hub_entered",
+      "priority": 97,
+      "once": true,
+      "when": [
+        {
+          "fact": "flag.post_ending_a",
+          "op": "==",
+          "value": true
+        },
+        {
+          "fact": "clue.c45_three_embers_map",
+          "op": "==",
+          "value": true
+        }
+      ],
+      "then": [
+        {
+          "action": "queue_npc_dialogue",
+          "npc": "shuoxing",
+          "speaker": "烁星",
+          "priority": 97,
+          "text": "都别愣着了，分工！我算浅滩星轨，雾钟听雾湾钟波，克洛盯坠坑零点，琉璃稳火，阿兰德压阵——三座原初祭坛只在过 00:00 后浮出水面，拿完火种必须从信标活着带回来！"
+        }
+      ]
+    },
+    {
+      "rule_id": "sr_oath_wuzhong",
+      "category": "companion_oath",
+      "trigger_event": "oath_completed",
+      "priority": 96,
+      "once": true,
+      "when": [
+        {
+          "fact": "flag.oath.wuzhong",
+          "op": "==",
+          "value": true
+        }
+      ],
+      "then": [
+        {
+          "action": "add_bond",
+          "npc": "wuzhong",
+          "delta": 2
+        },
+        {
+          "action": "queue_npc_dialogue",
+          "npc": "wuzhong",
+          "speaker": "雾钟",
+          "priority": 96,
+          "text": "故乡的钟声沉在海底三百年了。这一回，我不为逃雾敲钟——我陪你敲给渊底听。"
+        }
+      ]
+    },
+    {
+      "rule_id": "sr_oath_shuoxing",
+      "category": "companion_oath",
+      "trigger_event": "oath_completed",
+      "priority": 96,
+      "once": true,
+      "when": [
+        {
+          "fact": "flag.oath.shuoxing",
+          "op": "==",
+          "value": true
+        }
+      ],
+      "then": [
+        {
+          "action": "add_bond",
+          "npc": "shuoxing",
+          "delta": 2
+        },
+        {
+          "action": "queue_npc_dialogue",
+          "npc": "shuoxing",
+          "speaker": "烁星",
+          "priority": 96,
+          "text": "学院把我赶出门，说我疯了。行啊，今晚我就拿这面《折光魔镜》把真星光照进他们眼皮底下！"
+        }
+      ]
+    },
+    {
+      "rule_id": "sr_oath_aland",
+      "category": "companion_oath",
+      "trigger_event": "oath_completed",
+      "priority": 96,
+      "once": true,
+      "when": [
+        {
+          "fact": "flag.oath.aland",
+          "op": "==",
+          "value": true
+        }
+      ],
+      "then": [
+        {
+          "action": "add_bond",
+          "npc": "aland",
+          "delta": 2
+        },
+        {
+          "action": "queue_npc_dialogue",
+          "npc": "aland",
+          "speaker": "阿兰德",
+          "priority": 96,
+          "text": "十五年前我没护住舰队。这回旗不倒，我不退。渊口前，我替你们挡第一枪。"
+        }
+      ]
+    },
+    {
+      "rule_id": "sr_oath_klo",
+      "category": "companion_oath",
+      "trigger_event": "oath_completed",
+      "priority": 96,
+      "once": true,
+      "when": [
+        {
+          "fact": "flag.oath.klo",
+          "op": "==",
+          "value": true
+        }
+      ],
+      "then": [
+        {
+          "action": "add_bond",
+          "npc": "klo",
+          "delta": 2
+        },
+        {
+          "action": "queue_npc_dialogue",
+          "npc": "klo",
+          "speaker": "克洛",
+          "priority": 96,
+          "text": "钟楼教我们只记录时间、不插手结局。我把怀表弦上满了——这次，我站你这边。"
+        }
+      ]
+    },
+    {
+      "rule_id": "sr_oath_beryl",
+      "category": "companion_oath",
+      "trigger_event": "oath_completed",
+      "priority": 96,
+      "once": true,
+      "when": [
+        {
+          "fact": "flag.oath.beryl",
+          "op": "==",
+          "value": true
+        }
+      ],
+      "then": [
+        {
+          "action": "add_bond",
+          "npc": "beryl",
+          "delta": 2
+        },
+        {
+          "action": "queue_npc_dialogue",
+          "npc": "beryl",
+          "speaker": "琉璃",
+          "priority": 96,
+          "text": "哼，别以为我是为了什么大道理——白昼药剂差最后一把真火，我可不准你死在渊口里！"
+        }
+      ]
+    },
+    {
+      "rule_id": "sr_oath_old_anchor",
+      "category": "companion_oath",
+      "trigger_event": "oath_completed",
+      "priority": 96,
+      "once": true,
+      "when": [
+        {
+          "fact": "flag.oath.old_anchor",
+          "op": "==",
+          "value": true
+        }
+      ],
+      "then": [
+        {
+          "action": "add_bond",
+          "npc": "old_anchor",
+          "delta": 2
+        },
+        {
+          "action": "queue_npc_dialogue",
+          "npc": "old_anchor",
+          "speaker": "老锚",
+          "priority": 96,
+          "text": "三百年了，头一回有人把炉边每道星纹都敲亮。拿好这枚老铁印——别给老头子丢人。"
+        }
+      ]
+    }
+  ]
+}

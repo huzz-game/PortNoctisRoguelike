@@ -1,0 +1,48 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://stages/hub/assets/harbor_v2/prop_alchemy_still_96x96.png" id="1_tex"]
+[ext_resource type="Script" path="res://components/world_prop/world_prop_25d.gd" id="2_prop"]
+
+[node name="AlchemyWorkbench" type="Node2D"]
+script = ExtResource("2_prop")
+prop_id = &"alchemy_workbench"
+blocks_movement = true
+blocks_projectiles = true
+blocks_sight = true
+supports_xray_occlusion = true
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture_filter = 1
+texture = ExtResource("1_tex")
+centered = false
+offset = Vector2(-48, -79)
+
+[node name="Move_L0" type="StaticBody2D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape_0" type="CollisionPolygon2D" parent="Move_L0"]
+build_mode = 0
+polygon = PackedVector2Array(-42.0, -14.0, 42.0, -14.0, 42.0, 12.0, -42.0, 12.0)
+
+[node name="Projectile" type="StaticBody2D" parent="."]
+collision_layer = 512
+collision_mask = 0
+
+[node name="Shape_0" type="CollisionPolygon2D" parent="Projectile"]
+polygon = PackedVector2Array(-42.0, -14.0, 42.0, -14.0, 42.0, 12.0, -42.0, 12.0)
+
+[node name="Sight" type="StaticBody2D" parent="."]
+collision_layer = 2048
+collision_mask = 0
+
+[node name="Shape_0" type="CollisionPolygon2D" parent="Sight"]
+polygon = PackedVector2Array(-42.0, -14.0, 42.0, -14.0, 42.0, 12.0, -42.0, 12.0)
+
+[node name="XRayOccludeArea" type="Area2D" parent="." groups=["xray_occlude_y_sort"]]
+collision_layer = 1
+collision_mask = 0
+monitoring = false
+
+[node name="OccludePoly" type="CollisionPolygon2D" parent="XRayOccludeArea"]
+polygon = PackedVector2Array(5.00, -77.00, 9.00, -77.00, 14.00, -68.00, 12.00, -64.00, 12.00, -45.00, 23.00, -37.00, 25.00, -47.00, 28.00, -48.00, 30.00, -33.00, 38.00, -28.00, 38.00, -22.00, 33.00, -19.00, 32.00, -1.00, 27.00, 0.00, 23.00, -5.00, -3.00, 6.00, -4.00, 12.00, -10.00, 14.00, -13.00, 12.00, -14.00, 7.00, -26.00, 1.00, -33.00, 2.00, -35.00, 0.00, -35.00, -16.00, -40.00, -19.00, -40.00, -26.00, -32.00, -30.00, -32.00, -49.00, -34.00, -53.00, -31.00, -60.00, -27.00, -63.00, -22.00, -63.00, -19.00, -60.00, -16.00, -55.00, -17.00, -41.00, -12.00, -36.00, -13.00, -44.00, -6.00, -52.00, -7.00, -69.00)

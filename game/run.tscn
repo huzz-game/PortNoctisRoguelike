@@ -1,0 +1,557 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/run.gd" id="1_run"]
+[ext_resource type="Theme" path="res://ui/theme/main_theme.tres" id="2_theme"]
+[ext_resource type="Shader" path="res://assets/shaders/sharp_bilinear.gdshader" id="3_sharp"]
+[ext_resource type="Shader" path="res://assets/shaders/dynamic_night_light.gdshader" id="4_light"]
+[ext_resource type="PackedScene" path="res://stages/wisteria_shallows/wisteria_shallows.tscn" id="5_stage"]
+[ext_resource type="PackedScene" path="res://entities/player/player.tscn" id="6_player"]
+[ext_resource type="Script" path="res://core/pool/object_pool.gd" id="7_pool"]
+[ext_resource type="PackedScene" path="res://entities/enemies/enemy_base.tscn" id="8_enemy"]
+[ext_resource type="PackedScene" path="res://entities/projectiles/projectile.tscn" id="9_proj"]
+[ext_resource type="PackedScene" path="res://assets/vfx/ground_hazard.tscn" id="10_hazard"]
+[ext_resource type="PackedScene" path="res://entities/pickups/pickup.tscn" id="11_pickup"]
+[ext_resource type="PackedScene" path="res://assets/vfx/floating_text.tscn" id="12_ftext"]
+[ext_resource type="PackedScene" path="res://assets/vfx/pixel_vfx_pool.tscn" id="13_vfx"]
+[ext_resource type="Script" path="res://weapons/weapon_manager.gd" id="14_wmgr"]
+[ext_resource type="PackedScene" path="res://ui/hud/battle_hud.tscn" id="15_hud"]
+[ext_resource type="PackedScene" path="res://ui/touch_controls/touch_controls.tscn" id="16_touch"]
+[ext_resource type="PackedScene" path="res://ui/level_up/level_up_overlay.tscn" id="17_lvlup"]
+[ext_resource type="PackedScene" path="res://ui/pause/run_modal.tscn" id="19_runmodal"]
+[ext_resource type="PackedScene" path="res://weapons/w07_lamp_post/star_wedge_field.tscn" id="20_wedge_field"]
+[ext_resource type="ShaderMaterial" path="res://assets/shaders/mat_screen_transition.tres" id="21_trans"]
+[ext_resource type="PackedScene" path="res://weapons/w15_echo_bell/echo_bell_field.tscn" id="21_bell_field"]
+[ext_resource type="PackedScene" path="res://weapons/w03_meteor_rain/meteor_rain_field.tscn" id="22_meteor_field"]
+[ext_resource type="PackedScene" path="res://stages/trials/pocket_trial_host.tscn" id="23_trial_host"]
+[ext_resource type="PackedScene" path="res://weapons/w04_soul_butterfly/soul_butterfly_field.tscn" id="24_butterfly_field"]
+[ext_resource type="PackedScene" path="res://weapons/w05_thunder_spire/thunder_spire_field.tscn" id="25_thunder_field"]
+[ext_resource type="PackedScene" path="res://weapons/w08_star_oil_flask/oil_flask_field.tscn" id="26_oil_flask_field"]
+[ext_resource type="PackedScene" path="res://ui/hud/balance_telemetry_panel.tscn" id="27_bal_panel"]
+[ext_resource type="PackedScene" path="res://weapons/w09_hearth_pulse/hearth_pulse_field.tscn" id="28_hearth_field"]
+[ext_resource type="PackedScene" path="res://weapons/w10_molten_mine/molten_mine_field.tscn" id="29_mine_field"]
+[ext_resource type="PackedScene" path="res://weapons/w16_tidebreaker_halberd/tide_halberd_field.tscn" id="30_halberd_field"]
+[ext_resource type="PackedScene" path="res://weapons/w17_tidal_harpoon/tidal_harpoon_field.tscn" id="31_harpoon_field"]
+[ext_resource type="PackedScene" path="res://weapons/w11_star_prism/star_prism_beam_field.tscn" id="55_prism_beam_field"]
+[ext_resource type="SpriteFrames" path="res://assets/vfx/pixelfx/w14_star_sword_frames.tres" id="32_sword_frames"]
+[ext_resource type="SpriteFrames" path="res://assets/vfx/pixelfx/w18_beacon_lantern_frames.tres" id="33_beacon_frames"]
+[ext_resource type="Texture2D" path="res://assets/vfx/pixelfx/w18_overload_beam.png" id="34_beacon_beam"]
+[ext_resource type="ShaderMaterial" path="res://assets/shaders/mat_thunder_zone_field.tres" id="35_warm_th_zone"]
+[ext_resource type="ShaderMaterial" path="res://assets/shaders/mat_thunder_burst_fx.tres" id="36_warm_th_burst"]
+[ext_resource type="ShaderMaterial" path="res://assets/shaders/mat_thunder_sky_strike.tres" id="37_warm_th_strike"]
+[ext_resource type="ShaderMaterial" path="res://assets/shaders/mat_oil_fire_pool.tres" id="38_warm_oil_pool"]
+[ext_resource type="ShaderMaterial" path="res://weapons/w15_echo_bell/mat_echo_bell_wave.tres" id="39_warm_bell_wave"]
+[ext_resource type="ShaderMaterial" path="res://weapons/w15_echo_bell/mat_echo_bell_spirit.tres" id="40_warm_bell_sp"]
+[ext_resource type="ShaderMaterial" path="res://entities/enemies/mat_enemy_melee_telegraph.tres" id="41_warm_telegraph"]
+[ext_resource type="ShaderMaterial" path="res://weapons/w03_meteor_rain/mat_meteor_crater.tres" id="42_warm_crater"]
+[ext_resource type="ShaderMaterial" path="res://assets/shaders/mat_overload_burn_fx.tres" id="43_warm_ov_burn"]
+[ext_resource type="ShaderMaterial" path="res://assets/shaders/mat_energy_cell_splash_fx.tres" id="44_warm_e_splash"]
+[ext_resource type="ShaderMaterial" path="res://assets/shaders/mat_hud_slot_fx.tres" id="45_warm_slot_fx"]
+[ext_resource type="PackedScene" path="res://ui/world_map/world_map_overlay.tscn" id="46_world_map"]
+[ext_resource type="PackedScene" path="res://ui/story/story_chronicle_overlay.tscn" id="47_story"]
+[ext_resource type="PackedScene" path="res://ui/hud/salvage_minigame_bar.tscn" id="48_salvage"]
+[ext_resource type="PackedScene" path="res://ui/hub/belt_satchel_overlay.tscn" id="49_satchel"]
+[ext_resource type="PackedScene" path="res://components/interactable/interactable.tscn" id="50_interact"]
+[ext_resource type="Texture2D" path="res://stages/hub/assets/harbor_v2/prop_pact_stele_64x96.png" id="51_flare_tex"]
+[ext_resource type="PackedScene" path="res://ui/hud/battle_tutorial_overlay.tscn" id="52_tutorial"]
+[ext_resource type="Texture2D" path="res://ui/theme/textures/ui_arrow_down_9x7.png" id="53_tut_arrow"]
+[ext_resource type="Texture2D" path="res://stages/hub/assets/tavern_v3/point_light_soft_256.png" id="54_tut_glow"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMat_sharp"]
+shader = ExtResource("3_sharp")
+shader_parameter/sharpness = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMat_night"]
+shader = ExtResource("4_light")
+shader_parameter/ambient_color = Color(0.055, 0.068, 0.165, 0.0)
+shader_parameter/warm_tint = Color(1, 0.84, 0.45, 1)
+shader_parameter/viewport_size = Vector2(1280, 720)
+shader_parameter/light_count = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasMat_orbit_unshaded"]
+light_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasMat_tut_add"]
+blend_mode = 1
+light_mode = 1
+
+[node name="Run" type="Control"]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_run")
+
+[node name="WorldViewportContainer" type="SubViewportContainer" parent="."]
+process_mode = 1
+texture_filter = 2
+material = SubResource("ShaderMat_sharp")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch = true
+
+[node name="WorldSubViewport" type="SubViewport" parent="WorldViewportContainer"]
+handle_input_locally = false
+snap_2d_transforms_to_pixel = true
+snap_2d_vertices_to_pixel = true
+canvas_item_default_texture_filter = 0
+size = Vector2i(1280, 720)
+render_target_update_mode = 4
+
+[node name="ShaderWarmupLayer" type="CanvasLayer" parent="WorldViewportContainer/WorldSubViewport"]
+layer = -1
+
+[node name="WarmThZone" type="ColorRect" parent="WorldViewportContainer/WorldSubViewport/ShaderWarmupLayer"]
+material = ExtResource("35_warm_th_zone")
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 8.0
+offset_bottom = 8.0
+mouse_filter = 2
+color = Color(1, 0.00392157, 0, 1)
+
+[node name="WarmThBurstA" type="ColorRect" parent="WorldViewportContainer/WorldSubViewport/ShaderWarmupLayer"]
+material = ExtResource("36_warm_th_burst")
+offset_left = 10.0
+offset_top = 4.0
+offset_right = 14.0
+offset_bottom = 8.0
+mouse_filter = 2
+color = Color(1, 0, 0, 1)
+
+[node name="WarmThBurstB" type="ColorRect" parent="WorldViewportContainer/WorldSubViewport/ShaderWarmupLayer"]
+material = ExtResource("36_warm_th_burst")
+offset_left = 16.0
+offset_top = 4.0
+offset_right = 20.0
+offset_bottom = 8.0
+mouse_filter = 2
+color = Color(1, 0.00784314, 0, 1)
+
+[node name="WarmThStrike" type="ColorRect" parent="WorldViewportContainer/WorldSubViewport/ShaderWarmupLayer"]
+material = ExtResource("37_warm_th_strike")
+offset_left = 22.0
+offset_top = 4.0
+offset_right = 26.0
+offset_bottom = 8.0
+mouse_filter = 2
+color = Color(1, 0.00392157, 0, 1)
+
+[node name="WarmOilPool" type="ColorRect" parent="WorldViewportContainer/WorldSubViewport/ShaderWarmupLayer"]
+material = ExtResource("38_warm_oil_pool")
+offset_left = 28.0
+offset_top = 4.0
+offset_right = 32.0
+offset_bottom = 8.0
+mouse_filter = 2
+color = Color(1, 0.00392157, 0, 1)
+
+[node name="WarmBellWave" type="ColorRect" parent="WorldViewportContainer/WorldSubViewport/ShaderWarmupLayer"]
+material = ExtResource("39_warm_bell_wave")
+offset_left = 34.0
+offset_top = 4.0
+offset_right = 38.0
+offset_bottom = 8.0
+mouse_filter = 2
+
+[node name="WarmBellSpirit" type="ColorRect" parent="WorldViewportContainer/WorldSubViewport/ShaderWarmupLayer"]
+material = ExtResource("40_warm_bell_sp")
+offset_left = 40.0
+offset_top = 4.0
+offset_right = 44.0
+offset_bottom = 8.0
+mouse_filter = 2
+
+[node name="WarmTelegraph" type="ColorRect" parent="WorldViewportContainer/WorldSubViewport/ShaderWarmupLayer"]
+material = ExtResource("41_warm_telegraph")
+offset_left = 46.0
+offset_top = 4.0
+offset_right = 50.0
+offset_bottom = 8.0
+mouse_filter = 2
+
+[node name="WarmCrater" type="ColorRect" parent="WorldViewportContainer/WorldSubViewport/ShaderWarmupLayer"]
+material = ExtResource("42_warm_crater")
+offset_left = 52.0
+offset_top = 4.0
+offset_right = 56.0
+offset_bottom = 8.0
+mouse_filter = 2
+
+[node name="WarmOvBurn" type="ColorRect" parent="WorldViewportContainer/WorldSubViewport/ShaderWarmupLayer"]
+material = ExtResource("43_warm_ov_burn")
+offset_left = 58.0
+offset_top = 4.0
+offset_right = 62.0
+offset_bottom = 8.0
+mouse_filter = 2
+
+[node name="WarmESplash" type="ColorRect" parent="WorldViewportContainer/WorldSubViewport/ShaderWarmupLayer"]
+material = ExtResource("44_warm_e_splash")
+offset_left = 64.0
+offset_top = 4.0
+offset_right = 68.0
+offset_bottom = 8.0
+mouse_filter = 2
+
+[node name="WarmSlotFx" type="ColorRect" parent="WorldViewportContainer/WorldSubViewport/ShaderWarmupLayer"]
+material = ExtResource("45_warm_slot_fx")
+offset_left = 70.0
+offset_top = 4.0
+offset_right = 74.0
+offset_bottom = 8.0
+mouse_filter = 2
+
+[node name="WorldRoot" type="Node2D" parent="WorldViewportContainer/WorldSubViewport"]
+y_sort_enabled = true
+
+[node name="StageHost" type="Node2D" parent="WorldViewportContainer/WorldSubViewport/WorldRoot"]
+y_sort_enabled = true
+
+[node name="WisteriaShallows" parent="WorldViewportContainer/WorldSubViewport/WorldRoot/StageHost" instance=ExtResource("5_stage")]
+
+[node name="Player" parent="WorldViewportContainer/WorldSubViewport/WorldRoot" instance=ExtResource("6_player")]
+position = Vector2(1152, 768)
+
+[node name="OrbitLayer" type="Node2D" parent="WorldViewportContainer/WorldSubViewport/WorldRoot"]
+z_index = 4
+
+[node name="SwordArchSlots" type="Node2D" parent="WorldViewportContainer/WorldSubViewport/WorldRoot/OrbitLayer"]
+z_as_relative = false
+z_index = -1
+
+[node name="SwordSlot0" type="AnimatedSprite2D" parent="WorldViewportContainer/WorldSubViewport/WorldRoot/OrbitLayer/SwordArchSlots"]
+visible = false
+texture_filter = 1
+material = SubResource("CanvasMat_orbit_unshaded")
+sprite_frames = ExtResource("32_sword_frames")
+
+[node name="SwordSlot1" type="AnimatedSprite2D" parent="WorldViewportContainer/WorldSubViewport/WorldRoot/OrbitLayer/SwordArchSlots"]
+visible = false
+texture_filter = 1
+material = SubResource("CanvasMat_orbit_unshaded")
+sprite_frames = ExtResource("32_sword_frames")
+
+[node name="SwordSlot2" type="AnimatedSprite2D" parent="WorldViewportContainer/WorldSubViewport/WorldRoot/OrbitLayer/SwordArchSlots"]
+visible = false
+texture_filter = 1
+material = SubResource("CanvasMat_orbit_unshaded")
+sprite_frames = ExtResource("32_sword_frames")
+
+[node name="SwordSlot3" type="AnimatedSprite2D" parent="WorldViewportContainer/WorldSubViewport/WorldRoot/OrbitLayer/SwordArchSlots"]
+visible = false
+texture_filter = 1
+material = SubResource("CanvasMat_orbit_unshaded")
+sprite_frames = ExtResource("32_sword_frames")
+
+[node name="SwordSlot4" type="AnimatedSprite2D" parent="WorldViewportContainer/WorldSubViewport/WorldRoot/OrbitLayer/SwordArchSlots"]
+visible = false
+texture_filter = 1
+material = SubResource("CanvasMat_orbit_unshaded")
+sprite_frames = ExtResource("32_sword_frames")
+
+[node name="SwordSlot5" type="AnimatedSprite2D" parent="WorldViewportContainer/WorldSubViewport/WorldRoot/OrbitLayer/SwordArchSlots"]
+visible = false
+texture_filter = 1
+material = SubResource("CanvasMat_orbit_unshaded")
+sprite_frames = ExtResource("32_sword_frames")
+
+[node name="BeaconLanternSlots" type="Node2D" parent="WorldViewportContainer/WorldSubViewport/WorldRoot/OrbitLayer"]
+
+[node name="Lantern0" type="AnimatedSprite2D" parent="WorldViewportContainer/WorldSubViewport/WorldRoot/OrbitLayer/BeaconLanternSlots"]
+visible = false
+z_as_relative = false
+z_index = 11
+texture_filter = 1
+material = SubResource("CanvasMat_orbit_unshaded")
+sprite_frames = ExtResource("33_beacon_frames")
+
+[node name="Lantern1" type="AnimatedSprite2D" parent="WorldViewportContainer/WorldSubViewport/WorldRoot/OrbitLayer/BeaconLanternSlots"]
+visible = false
+z_as_relative = false
+z_index = 11
+texture_filter = 1
+material = SubResource("CanvasMat_orbit_unshaded")
+sprite_frames = ExtResource("33_beacon_frames")
+
+[node name="Lantern2" type="AnimatedSprite2D" parent="WorldViewportContainer/WorldSubViewport/WorldRoot/OrbitLayer/BeaconLanternSlots"]
+visible = false
+z_as_relative = false
+z_index = 11
+texture_filter = 1
+material = SubResource("CanvasMat_orbit_unshaded")
+sprite_frames = ExtResource("33_beacon_frames")
+
+[node name="Lantern3" type="AnimatedSprite2D" parent="WorldViewportContainer/WorldSubViewport/WorldRoot/OrbitLayer/BeaconLanternSlots"]
+visible = false
+z_as_relative = false
+z_index = 11
+texture_filter = 1
+material = SubResource("CanvasMat_orbit_unshaded")
+sprite_frames = ExtResource("33_beacon_frames")
+
+[node name="Beam0" type="Sprite2D" parent="WorldViewportContainer/WorldSubViewport/WorldRoot/OrbitLayer/BeaconLanternSlots"]
+visible = false
+z_as_relative = false
+z_index = 6
+texture_filter = 1
+material = SubResource("CanvasMat_orbit_unshaded")
+texture = ExtResource("34_beacon_beam")
+
+[node name="Beam1" type="Sprite2D" parent="WorldViewportContainer/WorldSubViewport/WorldRoot/OrbitLayer/BeaconLanternSlots"]
+visible = false
+z_as_relative = false
+z_index = 6
+texture_filter = 1
+material = SubResource("CanvasMat_orbit_unshaded")
+texture = ExtResource("34_beacon_beam")
+
+[node name="Beam2" type="Sprite2D" parent="WorldViewportContainer/WorldSubViewport/WorldRoot/OrbitLayer/BeaconLanternSlots"]
+visible = false
+z_as_relative = false
+z_index = 6
+texture_filter = 1
+material = SubResource("CanvasMat_orbit_unshaded")
+texture = ExtResource("34_beacon_beam")
+
+[node name="Beam3" type="Sprite2D" parent="WorldViewportContainer/WorldSubViewport/WorldRoot/OrbitLayer/BeaconLanternSlots"]
+visible = false
+z_as_relative = false
+z_index = 6
+texture_filter = 1
+material = SubResource("CanvasMat_orbit_unshaded")
+texture = ExtResource("34_beacon_beam")
+
+[node name="EventsLayer" type="Node2D" parent="WorldViewportContainer/WorldSubViewport/WorldRoot"]
+y_sort_enabled = true
+
+[node name="EbbSignalFlare" type="Node2D" parent="WorldViewportContainer/WorldSubViewport/WorldRoot/EventsLayer"]
+visible = false
+position = Vector2(1600, 1184)
+
+[node name="FlareSprite" type="Sprite2D" parent="WorldViewportContainer/WorldSubViewport/WorldRoot/EventsLayer/EbbSignalFlare"]
+modulate = Color(1, 0.88, 0.48, 1)
+texture_filter = 1
+position = Vector2(0, -32)
+texture = ExtResource("51_flare_tex")
+
+[node name="FlareInteract" parent="WorldViewportContainer/WorldSubViewport/WorldRoot/EventsLayer/EbbSignalFlare" instance=ExtResource("50_interact")]
+zone_id = &"ebb_signal_flare"
+prompt_text = "[E] 发射退潮信号弹 · 提前召出首领 (+120 星核)"
+interaction_radius = 84.0
+
+[node name="TutorialStardustBeacon" type="Node2D" parent="WorldViewportContainer/WorldSubViewport/WorldRoot/EventsLayer"]
+visible = false
+z_index = 24
+
+[node name="BeaconHalo" type="Sprite2D" parent="WorldViewportContainer/WorldSubViewport/WorldRoot/EventsLayer/TutorialStardustBeacon"]
+modulate = Color(1, 0.88, 0.42, 0.72)
+material = SubResource("CanvasMat_tut_add")
+scale = Vector2(0.28, 0.28)
+texture = ExtResource("54_tut_glow")
+
+[node name="BeaconArrow" type="Sprite2D" parent="WorldViewportContainer/WorldSubViewport/WorldRoot/EventsLayer/TutorialStardustBeacon"]
+modulate = Color(1, 0.94, 0.46, 1)
+texture_filter = 1
+position = Vector2(0, -24)
+scale = Vector2(2, 2)
+texture = ExtResource("53_tut_arrow")
+
+[node name="StarWedgeField" parent="WorldViewportContainer/WorldSubViewport/WorldRoot" instance=ExtResource("20_wedge_field")]
+
+[node name="EchoBellField" parent="WorldViewportContainer/WorldSubViewport/WorldRoot" instance=ExtResource("21_bell_field")]
+
+[node name="MeteorRainField" parent="WorldViewportContainer/WorldSubViewport/WorldRoot" instance=ExtResource("22_meteor_field")]
+
+[node name="SoulButterflyField" parent="WorldViewportContainer/WorldSubViewport/WorldRoot" instance=ExtResource("24_butterfly_field")]
+
+[node name="ThunderSpireField" parent="WorldViewportContainer/WorldSubViewport/WorldRoot" instance=ExtResource("25_thunder_field")]
+
+[node name="OilFlaskField" parent="WorldViewportContainer/WorldSubViewport/WorldRoot" instance=ExtResource("26_oil_flask_field")]
+
+[node name="HearthPulseField" parent="WorldViewportContainer/WorldSubViewport/WorldRoot" instance=ExtResource("28_hearth_field")]
+
+[node name="MoltenMineField" parent="WorldViewportContainer/WorldSubViewport/WorldRoot" instance=ExtResource("29_mine_field")]
+
+[node name="TideHalberdField" parent="WorldViewportContainer/WorldSubViewport/WorldRoot" instance=ExtResource("30_halberd_field")]
+
+[node name="TidalHarpoonField" parent="WorldViewportContainer/WorldSubViewport/WorldRoot" instance=ExtResource("31_harpoon_field")]
+
+[node name="StarPrismBeamField" parent="WorldViewportContainer/WorldSubViewport/WorldRoot" instance=ExtResource("55_prism_beam_field")]
+
+[node name="HazardPool" type="Node" parent="WorldViewportContainer/WorldSubViewport/WorldRoot"]
+script = ExtResource("7_pool")
+scene = ExtResource("10_hazard")
+initial_size = 16
+max_size = 96
+
+[node name="PickupPool" type="Node" parent="WorldViewportContainer/WorldSubViewport/WorldRoot"]
+script = ExtResource("7_pool")
+scene = ExtResource("11_pickup")
+initial_size = 64
+max_size = 320
+manage_collision = false
+
+[node name="StarCorePool" type="Node" parent="WorldViewportContainer/WorldSubViewport/WorldRoot"]
+script = ExtResource("7_pool")
+scene = ExtResource("11_pickup")
+initial_size = 16
+max_size = 128
+manage_collision = false
+
+[node name="EnemyPool" type="Node2D" parent="WorldViewportContainer/WorldSubViewport/WorldRoot"]
+y_sort_enabled = true
+script = ExtResource("7_pool")
+scene = ExtResource("8_enemy")
+initial_size = 64
+max_size = 320
+
+[node name="ProjectilePool" type="Node" parent="WorldViewportContainer/WorldSubViewport/WorldRoot"]
+script = ExtResource("7_pool")
+scene = ExtResource("9_proj")
+initial_size = 80
+max_size = 520
+manage_collision = false
+
+[node name="FloatingTextPool" type="Node" parent="WorldViewportContainer/WorldSubViewport/WorldRoot"]
+script = ExtResource("7_pool")
+scene = ExtResource("12_ftext")
+initial_size = 24
+max_size = 44
+manage_collision = false
+
+[node name="PixelVfxPool" parent="WorldViewportContainer/WorldSubViewport/WorldRoot" instance=ExtResource("13_vfx")]
+z_index = 10
+
+[node name="WeaponManager" type="Node" parent="WorldViewportContainer/WorldSubViewport/WorldRoot"]
+script = ExtResource("14_wmgr")
+
+[node name="PocketTrialHost" parent="WorldViewportContainer/WorldSubViewport" instance=ExtResource("23_trial_host")]
+visible = false
+position = Vector2(8000, 8000)
+
+[node name="DynamicLightLayer" type="CanvasLayer" parent="WorldViewportContainer/WorldSubViewport"]
+layer = 5
+
+[node name="DynamicLightOverlay" type="ColorRect" parent="WorldViewportContainer/WorldSubViewport/DynamicLightLayer"]
+material = SubResource("ShaderMat_night")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="CrispUILayer" type="CanvasLayer" parent="."]
+layer = 10
+
+[node name="BattleHud" parent="CrispUILayer" instance=ExtResource("15_hud")]
+process_mode = 3
+
+[node name="BattleTutorialOverlay" parent="CrispUILayer" instance=ExtResource("52_tutorial")]
+process_mode = 3
+z_index = 16
+
+[node name="BeltSatchelOverlay" parent="CrispUILayer" instance=ExtResource("49_satchel")]
+process_mode = 3
+z_index = 14
+
+[node name="SalvageMinigameBar" parent="CrispUILayer" instance=ExtResource("48_salvage")]
+visible = false
+z_index = 11
+
+[node name="BalanceTelemetryPanel" parent="CrispUILayer" instance=ExtResource("27_bal_panel")]
+visible = false
+process_mode = 3
+z_index = 12
+
+[node name="TouchControls" parent="CrispUILayer" instance=ExtResource("16_touch")]
+visible = false
+process_mode = 1
+
+[node name="LevelUpOverlay" parent="CrispUILayer" instance=ExtResource("17_lvlup")]
+visible = false
+process_mode = 3
+
+[node name="RunModal" parent="CrispUILayer" instance=ExtResource("19_runmodal")]
+visible = false
+process_mode = 3
+z_index = 20
+
+[node name="WorldMapOverlay" parent="CrispUILayer" instance=ExtResource("46_world_map")]
+visible = false
+process_mode = 3
+z_index = 24
+
+[node name="StoryChronicleOverlay" parent="CrispUILayer" instance=ExtResource("47_story")]
+visible = false
+process_mode = 3
+z_index = 30
+
+[node name="TransitionFade" type="ColorRect" parent="CrispUILayer"]
+visible = false
+process_mode = 3
+z_index = 40
+material = ExtResource("21_trans")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.031, 0.027, 0.063, 1)
+
+[connection signal="xp_changed" from="WorldViewportContainer/WorldSubViewport/WorldRoot/Player" to="." method="_on_player_xp_changed"]
+[connection signal="energy_changed" from="WorldViewportContainer/WorldSubViewport/WorldRoot/Player" to="." method="_on_player_energy_changed"]
+[connection signal="player_hit_feedback" from="WorldViewportContainer/WorldSubViewport/WorldRoot/Player" to="." method="_on_player_hit_feedback"]
+[connection signal="player_dodged" from="WorldViewportContainer/WorldSubViewport/WorldRoot/Player" to="." method="_on_player_dodged"]
+[connection signal="lethal_guard_burst" from="WorldViewportContainer/WorldSubViewport/WorldRoot/Player" to="." method="_on_player_lethal_guard_burst"]
+[connection signal="player_died" from="WorldViewportContainer/WorldSubViewport/WorldRoot/Player" to="." method="_on_player_died"]
+[connection signal="dashed" from="WorldViewportContainer/WorldSubViewport/WorldRoot/Player" to="." method="_on_player_dashed"]
+[connection signal="overload_activated" from="WorldViewportContainer/WorldSubViewport/WorldRoot/Player" to="." method="_on_player_overload_activated"]
+[connection signal="trial_poise_hit" from="WorldViewportContainer/WorldSubViewport/WorldRoot/Player" to="." method="_on_player_trial_poise_hit"]
+[connection signal="trial_finished" from="WorldViewportContainer/WorldSubViewport/PocketTrialHost" to="." method="_on_pocket_trial_finished"]
+[connection signal="trial_orb_requested" from="WorldViewportContainer/WorldSubViewport/PocketTrialHost" to="." method="_on_pocket_trial_orb_requested"]
+[connection signal="trial_lightning_hit_player" from="WorldViewportContainer/WorldSubViewport/PocketTrialHost" to="." method="_on_pocket_trial_lightning_hit_player"]
+[connection signal="trial_pillar_hit" from="WorldViewportContainer/WorldSubViewport/PocketTrialHost" to="." method="_on_pocket_trial_pillar_hit"]
+[connection signal="loadout_changed" from="WorldViewportContainer/WorldSubViewport/WorldRoot/WeaponManager" to="." method="_on_loadout_changed"]
+[connection signal="weapon_awakened" from="WorldViewportContainer/WorldSubViewport/WorldRoot/WeaponManager" to="." method="_on_weapon_awakened"]
+[connection signal="friendly_projectile_requested" from="WorldViewportContainer/WorldSubViewport/WorldRoot/WeaponManager" to="." method="_on_friendly_projectile_requested"]
+[connection signal="friendly_zone_requested" from="WorldViewportContainer/WorldSubViewport/WorldRoot/WeaponManager" to="." method="_on_friendly_zone_requested"]
+[connection signal="star_wedge_requested" from="WorldViewportContainer/WorldSubViewport/WorldRoot/WeaponManager" to="." method="_on_star_wedge_requested"]
+[connection signal="echo_bell_requested" from="WorldViewportContainer/WorldSubViewport/WorldRoot/WeaponManager" to="." method="_on_echo_bell_requested"]
+[connection signal="meteor_rain_requested" from="WorldViewportContainer/WorldSubViewport/WorldRoot/WeaponManager" to="." method="_on_meteor_rain_requested"]
+[connection signal="soul_butterfly_requested" from="WorldViewportContainer/WorldSubViewport/WorldRoot/WeaponManager" to="." method="_on_soul_butterfly_requested"]
+[connection signal="thunder_spire_requested" from="WorldViewportContainer/WorldSubViewport/WorldRoot/WeaponManager" to="." method="_on_thunder_spire_requested"]
+[connection signal="oil_flask_requested" from="WorldViewportContainer/WorldSubViewport/WorldRoot/WeaponManager" to="." method="_on_oil_flask_requested"]
+[connection signal="weapon_field_triggered" from="WorldViewportContainer/WorldSubViewport/WorldRoot/WeaponManager" to="." method="_on_weapon_field_triggered"]
+[connection signal="orbit_hit_requested" from="WorldViewportContainer/WorldSubViewport/WorldRoot/WeaponManager" to="." method="_on_orbit_hit_requested"]
+[connection signal="wedge_hit_requested" from="WorldViewportContainer/WorldSubViewport/WorldRoot/StarWedgeField" to="." method="_on_wedge_hit_requested"]
+[connection signal="circuit_detonated" from="WorldViewportContainer/WorldSubViewport/WorldRoot/StarWedgeField" to="." method="_on_circuit_detonated"]
+[connection signal="wave_hit_requested" from="WorldViewportContainer/WorldSubViewport/WorldRoot/EchoBellField" to="." method="_on_echo_bell_wave_hit"]
+[connection signal="enemy_orb_cut" from="WorldViewportContainer/WorldSubViewport/WorldRoot/EchoBellField" to="." method="_on_echo_bell_orb_cut"]
+[connection signal="bell_chime_pulsed" from="WorldViewportContainer/WorldSubViewport/WorldRoot/EchoBellField" to="." method="_on_echo_bell_chime_pulsed"]
+[connection signal="meteor_hit_requested" from="WorldViewportContainer/WorldSubViewport/WorldRoot/MeteorRainField" to="." method="_on_meteor_hit_requested"]
+[connection signal="crater_tick_requested" from="WorldViewportContainer/WorldSubViewport/WorldRoot/MeteorRainField" to="." method="_on_meteor_crater_tick_requested"]
+[connection signal="meteor_impact_pulsed" from="WorldViewportContainer/WorldSubViewport/WorldRoot/MeteorRainField" to="." method="_on_meteor_impact_pulsed"]
+[connection signal="butterfly_hit_requested" from="WorldViewportContainer/WorldSubViewport/WorldRoot/SoulButterflyField" to="." method="_on_soul_butterfly_hit_requested"]
+[connection signal="soul_heal_requested" from="WorldViewportContainer/WorldSubViewport/WorldRoot/SoulButterflyField" to="." method="_on_soul_butterfly_heal_requested"]
+[connection signal="thunder_hit_requested" from="WorldViewportContainer/WorldSubViewport/WorldRoot/ThunderSpireField" to="." method="_on_thunder_spire_hit_requested"]
+[connection signal="thunder_slammed" from="WorldViewportContainer/WorldSubViewport/WorldRoot/ThunderSpireField" to="." method="_on_thunder_spire_slammed"]
+[connection signal="thunder_pull_requested" from="WorldViewportContainer/WorldSubViewport/WorldRoot/ThunderSpireField" to="." method="_on_thunder_spire_pull_requested"]
+[connection signal="oil_flask_hit_requested" from="WorldViewportContainer/WorldSubViewport/WorldRoot/OilFlaskField" to="." method="_on_oil_flask_hit_requested"]
+[connection signal="oil_flask_shattered" from="WorldViewportContainer/WorldSubViewport/WorldRoot/OilFlaskField" to="." method="_on_oil_flask_shattered"]
+[connection signal="sanctuary_spring_pulse" from="WorldViewportContainer/WorldSubViewport/WorldRoot/OilFlaskField" to="." method="_on_beryl_sanctuary_spring_pulse"]
+[connection signal="prism_beam_hit_requested" from="WorldViewportContainer/WorldSubViewport/WorldRoot/StarPrismBeamField" to="." method="_on_prism_beam_hit_requested"]
+[connection signal="choice_selected" from="CrispUILayer/LevelUpOverlay" to="." method="_on_level_up_choice_selected"]
+[connection signal="reroll_requested" from="CrispUILayer/LevelUpOverlay" to="." method="_on_level_up_reroll_requested"]
+[connection signal="resume_pressed" from="CrispUILayer/RunModal" to="." method="_on_resume_pressed"]
+[connection signal="return_tavern_pressed" from="CrispUILayer/RunModal" to="." method="_on_return_tavern_pressed"]
+[connection signal="close_pressed" from="CrispUILayer/WorldMapOverlay" to="." method="_on_world_map_closed"]

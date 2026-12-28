@@ -1,0 +1,46 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://stages/hub/harbor_w1/props/sprites/prop_harbor_rowboat.png" id="1_tex"]
+[ext_resource type="Texture2D" path="res://stages/hub/harbor_w1/props/sprites/prop_harbor_rowboat_normal.png" id="10_nrm"]
+[ext_resource type="Texture2D" path="res://stages/hub/harbor_w1/props/sprites/prop_harbor_rowboat_height.png" id="11_hgt"]
+[ext_resource type="Shader" path="res://assets/shaders/world_25d_modular_lit.gdshader" id="12_lit"]
+[ext_resource type="Texture2D" path="res://stages/hub/harbor_w1/props/sprites/prop_harbor_rowboat_attr.png" id="13_attr"]
+
+
+[sub_resource type="ShaderMaterial" id="Mat_lit"]
+shader = ExtResource("12_lit")
+shader_parameter/use_flat_ground = 0.0
+shader_parameter/base_z_px = 0.0
+shader_parameter/normal_tex = ExtResource("10_nrm")
+shader_parameter/height_tex = ExtResource("11_hgt")
+shader_parameter/use_surface_attr = 1.0
+shader_parameter/surface_attr_tex = ExtResource("13_attr")
+
+[node name="HarborRowboat" type="Node2D"]
+visibility_layer = 16
+metadata/softtop_spec = "{\"archetype\": \"rect\", \"prop_id\": \"harbor_rowboat\", \"sheet_id\": \"cal_harbor_rowboat\", \"world_move_polys\": [[[-56.0, -23.0], [56.0, -23.0], [56.0, 23.0], [-56.0, 23.0]]]}"
+metadata/water_optical_class = "FLOATING_LOW"
+metadata/water_interaction = {
+"piercing_crop_px": [32, 65],
+"splash_piercing": true
+}
+
+[node name="HullShadow" type="Sprite2D" parent="."]
+visibility_layer = 16
+modulate = Color(0.05, 0.10, 0.20, 0.56)
+z_index = -1
+texture_filter = 1
+position = Vector2(0, 3)
+texture = ExtResource("1_tex")
+centered = false
+offset = Vector2(-72, -20)
+region_enabled = true
+region_rect = Rect2(0, 32, 138, 36)
+
+[node name="Sprite" type="Sprite2D" parent="."]
+visibility_layer = 16
+material = SubResource("Mat_lit")
+texture_filter = 1
+texture = ExtResource("1_tex")
+centered = false
+offset = Vector2(-72, -52)

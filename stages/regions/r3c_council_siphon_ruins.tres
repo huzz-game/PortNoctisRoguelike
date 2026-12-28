@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="RegionData" format=3]
+
+[ext_resource type="Script" path="res://core/data/region_data.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://ui/theme/textures/ui_region_sol_crater_192x96.png" id="2_vista"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/bgm_branch_r3_mirror_siphon.mp3" id="3_bgm"]
+
+[resource]
+script = ExtResource("1_script")
+region_id = &"council_siphon_ruins"
+roman_numeral = "Ⅲ-C"
+display_name = "议会掘核废阵"
+subtitle = "失控青铜抽核钻机与高压电网遗址"
+required_bounty_rank = 4
+prerequisite_region_id = &"sol_crater"
+unlock_hint = "击败《残日狱卒》并满足勘探条件解锁"
+stage_scene_path = "res://stages/branch_regions/r3c_council_siphon_ruins.tscn"
+vista_texture = ExtResource("2_vista")
+preview_bgm = ExtResource("3_bgm")
+boss_icon_id = &"senate_siphon_colossus"
+boss_name = "元老御用·嵌核重铠"
+boss_hint = "倒计时 02:00 降临 · 60%/30% 双阶段锁血转阶段"
+trait_icon_id = &"lantern"
+trait_title = "过载抽核钻机"
+trait_desc = "3 座抽核钻机轮流过载拉出危红电网，击毁供能阀麻痹周围并爆星核与线圈。"
+ambient_night_color = Color(0.072, 0.044, 0.125, 0)

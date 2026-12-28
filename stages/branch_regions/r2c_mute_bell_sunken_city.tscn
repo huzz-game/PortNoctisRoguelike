@@ -1,0 +1,230 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://stages/branch_regions/branch_region_base.gd" id="1_script"]
+[ext_resource type="Resource" path="res://stages/regions/r2c_mute_bell_sunken_city.tres" id="2_region"]
+[ext_resource type="Texture2D" path="res://stages/branch_regions/assets/arenas/arena_r2c_mute_bell_sunken_city.png" id="3_tile"]
+[ext_resource type="Texture2D" path="res://stages/branch_regions/assets/prop_resonance_pillar_64x96.png" id="4_prop"]
+[ext_resource type="PackedScene" path="res://stages/common/outpost_structure.tscn" id="5_outpost"]
+
+[ext_resource type="Texture2D" path="res://stages/branch_regions/assets/vfx_light_pool_white_320x240.png" id="w5_pool_lg"]
+[ext_resource type="Texture2D" path="res://stages/branch_regions/assets/vfx_light_pool_white_224x168.png" id="w5_pool_sm"]
+[ext_resource type="Texture2D" path="res://stages/branch_regions/assets/prop_resonance_pillar_64x96_shadow.png" id="w5_sh_pil"]
+[ext_resource type="Texture2D" path="res://stages/hub/assets/world_v3_props/prop_stone_brazier.png" id="w5_prop_0"]
+[ext_resource type="Texture2D" path="res://stages/hub/assets/world_v3_props/prop_stone_brazier_shadow.png" id="w5_sh_0"]
+[ext_resource type="Texture2D" path="res://stages/branch_regions/assets/prop_r2c_sunken_mute_bell_144x128.png" id="w5_prop_1"]
+[ext_resource type="Texture2D" path="res://stages/branch_regions/assets/prop_r2c_sunken_mute_bell_144x128_shadow.png" id="w5_sh_1"]
+
+[sub_resource type="CanvasItemMaterial" id="CIM_w5_add"]
+blend_mode = 1
+light_mode = 1
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h"]
+size = Vector2(2880, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v"]
+size = Vector2(32, 2112)
+
+[node name="MuteBellSunkenCity" type="Node2D"]
+y_sort_enabled = true
+script = ExtResource("1_script")
+region_data = ExtResource("2_region")
+branch_mechanic_id = &"r2c_mute_bell"
+
+[node name="GroundFloor" type="TextureRect" parent="."]
+z_index = -10
+texture_filter = 1
+offset_right = 2880.0
+offset_bottom = 2112.0
+texture = ExtResource("3_tile")
+stretch_mode = 2
+
+[node name="BoundaryWalls" type="StaticBody2D" parent="."]
+
+[node name="NorthWall" type="CollisionShape2D" parent="BoundaryWalls"]
+position = Vector2(1440, 144)
+shape = SubResource("RectangleShape2D_h")
+
+[node name="SouthWall" type="CollisionShape2D" parent="BoundaryWalls"]
+position = Vector2(1440, 1968)
+shape = SubResource("RectangleShape2D_h")
+
+[node name="WestWall" type="CollisionShape2D" parent="BoundaryWalls"]
+position = Vector2(144, 1056)
+shape = SubResource("RectangleShape2D_v")
+
+[node name="EastWall" type="CollisionShape2D" parent="BoundaryWalls"]
+position = Vector2(2736, 1056)
+shape = SubResource("RectangleShape2D_v")
+
+[node name="PlayerSpawn" type="Marker2D" parent="."]
+position = Vector2(1440, 1056)
+
+[node name="Streetlamps" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Props" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="DynamicProps" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="MechanicLayer" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="ResonancePillars" type="Node2D" parent="MechanicLayer"]
+
+[node name="Pillar0" type="Sprite2D" parent="MechanicLayer/ResonancePillars"]
+texture_filter = 1
+position = Vector2(1072, 856)
+texture = ExtResource("4_prop")
+
+[node name="Shadow" type="Sprite2D" parent="MechanicLayer/ResonancePillars/Pillar0"]
+z_index = -1
+modulate = Color(1, 1, 1, 0.90)
+texture_filter = 1
+texture = ExtResource("w5_sh_pil")
+
+[node name="Pillar1" type="Sprite2D" parent="MechanicLayer/ResonancePillars"]
+texture_filter = 1
+position = Vector2(1808, 856)
+flip_h = true
+texture = ExtResource("4_prop")
+
+[node name="Shadow" type="Sprite2D" parent="MechanicLayer/ResonancePillars/Pillar1"]
+z_index = -1
+modulate = Color(1, 1, 1, 0.90)
+texture_filter = 1
+flip_h = true
+texture = ExtResource("w5_sh_pil")
+
+[node name="Pillar2" type="Sprite2D" parent="MechanicLayer/ResonancePillars"]
+texture_filter = 1
+position = Vector2(1072, 1252)
+texture = ExtResource("4_prop")
+
+[node name="Shadow" type="Sprite2D" parent="MechanicLayer/ResonancePillars/Pillar2"]
+z_index = -1
+modulate = Color(1, 1, 1, 0.90)
+texture_filter = 1
+texture = ExtResource("w5_sh_pil")
+
+[node name="Pillar3" type="Sprite2D" parent="MechanicLayer/ResonancePillars"]
+texture_filter = 1
+position = Vector2(1808, 1252)
+flip_h = true
+texture = ExtResource("4_prop")
+
+[node name="Shadow" type="Sprite2D" parent="MechanicLayer/ResonancePillars/Pillar3"]
+z_index = -1
+modulate = Color(1, 1, 1, 0.90)
+texture_filter = 1
+flip_h = true
+texture = ExtResource("w5_sh_pil")
+
+[node name="CoastalOutpost" parent="." instance=ExtResource("5_outpost")]
+position = Vector2(1216, 1228)
+outpost_id = &"h7_driftwood_flotilla"
+
+[node name="W5WarmPools" type="Node2D" parent="."]
+z_index = -4
+
+[node name="Pool_BrazierW" type="Sprite2D" parent="W5WarmPools"]
+modulate = Color(1.0, 0.66, 0.24, 0.62)
+material = SubResource("CIM_w5_add")
+position = Vector2(1284, 956)
+texture = ExtResource("w5_pool_lg")
+
+[node name="Pool_BrazierE" type="Sprite2D" parent="W5WarmPools"]
+modulate = Color(1.0, 0.66, 0.24, 0.62)
+material = SubResource("CIM_w5_add")
+position = Vector2(1596, 956)
+texture = ExtResource("w5_pool_lg")
+
+[node name="Pool_Bell" type="Sprite2D" parent="W5WarmPools"]
+modulate = Color(0.36, 0.88, 1.0, 0.46)
+material = SubResource("CIM_w5_add")
+position = Vector2(1440, 916)
+texture = ExtResource("w5_pool_lg")
+
+[node name="Pool_Pil0" type="Sprite2D" parent="W5WarmPools"]
+modulate = Color(0.32, 0.86, 1.0, 0.48)
+material = SubResource("CIM_w5_add")
+position = Vector2(1072, 872)
+texture = ExtResource("w5_pool_sm")
+
+[node name="Pool_Pil1" type="Sprite2D" parent="W5WarmPools"]
+modulate = Color(0.32, 0.86, 1.0, 0.48)
+material = SubResource("CIM_w5_add")
+position = Vector2(1808, 872)
+texture = ExtResource("w5_pool_sm")
+
+[node name="Pool_Pil2" type="Sprite2D" parent="W5WarmPools"]
+modulate = Color(0.32, 0.86, 1.0, 0.48)
+material = SubResource("CIM_w5_add")
+position = Vector2(1072, 1268)
+texture = ExtResource("w5_pool_sm")
+
+[node name="Pool_Pil3" type="Sprite2D" parent="W5WarmPools"]
+modulate = Color(0.32, 0.86, 1.0, 0.48)
+material = SubResource("CIM_w5_add")
+position = Vector2(1808, 1268)
+texture = ExtResource("w5_pool_sm")
+
+[node name="Pool_Player" type="Sprite2D" parent="W5WarmPools"]
+modulate = Color(1.0, 0.80, 0.42, 0.48)
+material = SubResource("CIM_w5_add")
+position = Vector2(1440, 1084)
+texture = ExtResource("w5_pool_sm")
+
+[node name="W5BiomeProps" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="SunkenMuteBell" type="Node2D" parent="W5BiomeProps"]
+position = Vector2(1440, 916)
+
+[node name="Shadow" type="Sprite2D" parent="W5BiomeProps/SunkenMuteBell"]
+z_index = -1
+modulate = Color(1, 1, 1, 0.92)
+texture_filter = 1
+position = Vector2(0, -48)
+texture = ExtResource("w5_sh_1")
+
+[node name="Sprite" type="Sprite2D" parent="W5BiomeProps/SunkenMuteBell"]
+texture_filter = 1
+position = Vector2(0, -48)
+texture = ExtResource("w5_prop_1")
+
+[node name="SunkenBrazier_2" type="Node2D" parent="W5BiomeProps"]
+position = Vector2(1284, 948)
+
+[node name="Shadow" type="Sprite2D" parent="W5BiomeProps/SunkenBrazier_2"]
+z_index = -1
+modulate = Color(1, 1, 1, 0.88)
+texture_filter = 1
+position = Vector2(0, -24)
+texture = ExtResource("w5_sh_0")
+
+[node name="Sprite" type="Sprite2D" parent="W5BiomeProps/SunkenBrazier_2"]
+texture_filter = 1
+position = Vector2(0, -24)
+texture = ExtResource("w5_prop_0")
+
+[node name="SunkenBrazier_3" type="Node2D" parent="W5BiomeProps"]
+position = Vector2(1596, 948)
+
+[node name="Shadow" type="Sprite2D" parent="W5BiomeProps/SunkenBrazier_3"]
+z_index = -1
+modulate = Color(1, 1, 1, 0.88)
+texture_filter = 1
+position = Vector2(0, -24)
+flip_h = true
+texture = ExtResource("w5_sh_0")
+
+[node name="Sprite" type="Sprite2D" parent="W5BiomeProps/SunkenBrazier_3"]
+texture_filter = 1
+position = Vector2(0, -24)
+flip_h = true
+texture = ExtResource("w5_prop_0")
+
+[node name="W5TwilightModulate" type="CanvasModulate" parent="."]
+color = Color(0.76, 0.80, 0.92, 1)

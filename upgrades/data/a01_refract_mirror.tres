@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="AceSealData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://core/data/ace_seal_data.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/icons/icon_a01_refract_mirror_64x64.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_script")
+ace_id = &"a01_refract_mirror"
+display_name = "折跃星镜"
+mentor_label = "烁星亲授"
+min_level = 6
+icon = ExtResource("2_icon")
+short_desc = "暴击率+16% · 溢出转爆伤升至1:2.4 · 弹道首暴分裂2道45%碎芒"
+delta_summary = "暴击+16% · 溢出1:2.4\n首暴分裂×2 (0.20s ICD)"

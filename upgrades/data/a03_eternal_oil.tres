@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="AceSealData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://core/data/ace_seal_data.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/icons/icon_a03_eternal_oil_64x64.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_script")
+ace_id = &"a03_eternal_oil"
+display_name = "永昼星油"
+mentor_label = "琉璃亲授"
+min_level = 6
+icon = ExtResource("2_icon")
+short_desc = "直伤挂轻灼烧 · 灼烧/域内目标易伤+20% · 持续+40%(上限235%)"
+delta_summary = "持续+40% (上限235%)\n灼烧与友域易伤 +20%"

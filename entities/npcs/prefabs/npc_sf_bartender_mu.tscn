@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://entities/npcs/hub_npc.tscn" id="1_base"]
+[ext_resource type="Texture2D" path="res://entities/npcs/sf_bartender_mu/idle_south_0.png" id="2_tex"]
+
+[node name="NpcBartenderMu" instance=ExtResource("1_base")]
+preset_npc_id = "sf_bartender_mu"
+
+[node name="Sprite2D" parent="." index="1"]
+texture = ExtResource("2_tex")
+
+[node name="NameLabel" parent="." index="4"]
+text = "老木"

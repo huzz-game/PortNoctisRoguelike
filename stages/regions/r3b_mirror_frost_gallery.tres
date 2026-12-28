@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="RegionData" format=3]
+
+[ext_resource type="Script" path="res://core/data/region_data.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://ui/theme/textures/ui_region_sol_crater_192x96.png" id="2_vista"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/bgm_branch_r3_mirror_siphon.mp3" id="3_bgm"]
+
+[resource]
+script = ExtResource("1_script")
+region_id = &"mirror_frost_gallery"
+roman_numeral = "Ⅲ-B"
+display_name = "裂镜寒晶廊"
+subtitle = "黑曜折射棱镜与星霜长廊"
+required_bounty_rank = 4
+prerequisite_region_id = &"sol_crater"
+unlock_hint = "击败《残日狱卒》并升至 4 阶解锁"
+stage_scene_path = "res://stages/branch_regions/r3b_mirror_frost_gallery.tscn"
+vista_texture = ExtResource("2_vista")
+preview_bgm = ExtResource("3_bgm")
+boss_icon_id = &"myriad_prism_doll"
+boss_name = "千面折光偶"
+boss_hint = "倒计时 02:00 降临 · 60%/30% 双阶段锁血转阶段"
+trait_icon_id = &"lantern"
+trait_title = "光学棱镜反射"
+trait_desc = "6 面双面黑曜镜晶墙反射弹道，我方弹道每次反射增伤 +20%（最多 3 跳）。"
+ambient_night_color = Color(0.062, 0.052, 0.158, 0)

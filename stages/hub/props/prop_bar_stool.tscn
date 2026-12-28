@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://stages/hub/assets/tavern_v3/props/prop_bar_stool_canvas.tres" id="1_tex"]
+[ext_resource type="Script" path="res://components/world_prop/world_prop_25d.gd" id="2_prop"]
+
+[node name="BarStool" type="Node2D"]
+script = ExtResource("2_prop")
+prop_id = &"bar_stool"
+blocks_movement = true
+blocks_projectiles = false
+blocks_sight = false
+supports_xray_occlusion = false
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture_filter = 1
+texture = ExtResource("1_tex")
+centered = false
+offset = Vector2(-10, -27)
+
+[node name="Move_L0" type="StaticBody2D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape_0" type="CollisionPolygon2D" parent="Move_L0"]
+build_mode = 0
+polygon = PackedVector2Array(8.12, -0.02, 7.51, 1.90, 5.75, 3.53, 3.11, 4.62, 0.00, 5.00, -3.11, 4.62, -5.75, 3.53, -7.51, 1.90, -8.12, -0.02, -7.51, -1.94, -5.75, -3.57, -3.11, -4.66, -0.00, -5.04, 3.11, -4.66, 5.75, -3.57, 7.51, -1.94)

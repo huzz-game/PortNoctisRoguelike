@@ -1,0 +1,13 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/player_xray_silhouette.gdshader" id="1_sh"]
+
+[resource]
+shader = ExtResource("1_sh")
+shader_parameter/count0 = 0
+shader_parameter/count1 = 0
+shader_parameter/silhouette_tint = Color(0.42, 0.86, 0.96, 1)
+shader_parameter/silhouette_deep = Color(0.14, 0.34, 0.48, 1)
+shader_parameter/tint_mix = 0.88
+shader_parameter/xray_opacity = 0.48
+shader_parameter/edge_boost = 0.35

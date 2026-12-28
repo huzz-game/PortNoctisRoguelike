@@ -1,0 +1,403 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://assets/vfx/pixel_vfx_pool.gd" id="1_vfx"]
+[ext_resource type="Texture2D" path="res://assets/vfx/pixel_spark_8x8.png" id="2_spark"]
+[ext_resource type="SpriteFrames" path="res://assets/vfx/pixelfx/combat_pixelfx_frames.tres" id="3_frames"]
+
+[sub_resource type="CanvasItemMaterial" id="CIM_vfx_unshaded"]
+light_mode = 1
+
+[node name="PixelVfxPool" type="Node2D"]
+z_index = 25
+material = SubResource("CIM_vfx_unshaded")
+script = ExtResource("1_vfx")
+
+[node name="WarmSparks0" type="CPUParticles2D" parent="."]
+use_parent_material = true
+texture_filter = 1
+emitting = false
+amount = 8
+texture = ExtResource("2_spark")
+lifetime = 0.24
+one_shot = true
+explosiveness = 0.95
+local_coords = true
+spread = 65.0
+gravity = Vector2(0, 60)
+initial_velocity_min = 75.0
+initial_velocity_max = 175.0
+scale_amount_min = 0.5
+scale_amount_max = 0.95
+color = Color(1, 0.88, 0.45, 0.96)
+
+[node name="WarmSparks1" type="CPUParticles2D" parent="."]
+use_parent_material = true
+texture_filter = 1
+emitting = false
+amount = 8
+texture = ExtResource("2_spark")
+lifetime = 0.24
+one_shot = true
+explosiveness = 0.95
+local_coords = true
+spread = 65.0
+gravity = Vector2(0, 60)
+initial_velocity_min = 75.0
+initial_velocity_max = 175.0
+scale_amount_min = 0.5
+scale_amount_max = 0.95
+color = Color(1, 0.88, 0.45, 0.96)
+
+[node name="WarmSparks2" type="CPUParticles2D" parent="."]
+use_parent_material = true
+texture_filter = 1
+emitting = false
+amount = 8
+texture = ExtResource("2_spark")
+lifetime = 0.24
+one_shot = true
+explosiveness = 0.95
+local_coords = true
+spread = 65.0
+gravity = Vector2(0, 60)
+initial_velocity_min = 75.0
+initial_velocity_max = 175.0
+scale_amount_min = 0.5
+scale_amount_max = 0.95
+color = Color(1, 0.88, 0.45, 0.96)
+
+[node name="WarmSparks3" type="CPUParticles2D" parent="."]
+use_parent_material = true
+texture_filter = 1
+emitting = false
+amount = 8
+texture = ExtResource("2_spark")
+lifetime = 0.24
+one_shot = true
+explosiveness = 0.95
+local_coords = true
+spread = 65.0
+gravity = Vector2(0, 60)
+initial_velocity_min = 75.0
+initial_velocity_max = 175.0
+scale_amount_min = 0.5
+scale_amount_max = 0.95
+color = Color(1, 0.88, 0.45, 0.96)
+
+[node name="WarmSparks4" type="CPUParticles2D" parent="."]
+use_parent_material = true
+texture_filter = 1
+emitting = false
+amount = 8
+texture = ExtResource("2_spark")
+lifetime = 0.24
+one_shot = true
+explosiveness = 0.95
+local_coords = true
+spread = 65.0
+gravity = Vector2(0, 60)
+initial_velocity_min = 75.0
+initial_velocity_max = 175.0
+scale_amount_min = 0.5
+scale_amount_max = 0.95
+color = Color(1, 0.88, 0.45, 0.96)
+
+[node name="BlockSparks0" type="CPUParticles2D" parent="."]
+use_parent_material = true
+texture_filter = 1
+emitting = false
+amount = 10
+texture = ExtResource("2_spark")
+lifetime = 0.24
+one_shot = true
+explosiveness = 1.0
+local_coords = true
+spread = 75.0
+gravity = Vector2(0, 40)
+initial_velocity_min = 95.0
+initial_velocity_max = 200.0
+scale_amount_min = 0.6
+scale_amount_max = 1.05
+color = Color(0.84, 0.95, 1.0, 1.0)
+
+[node name="BlockSparks1" type="CPUParticles2D" parent="."]
+use_parent_material = true
+texture_filter = 1
+emitting = false
+amount = 10
+texture = ExtResource("2_spark")
+lifetime = 0.24
+one_shot = true
+explosiveness = 1.0
+local_coords = true
+spread = 75.0
+gravity = Vector2(0, 40)
+initial_velocity_min = 95.0
+initial_velocity_max = 200.0
+scale_amount_min = 0.6
+scale_amount_max = 1.05
+color = Color(0.84, 0.95, 1.0, 1.0)
+
+[node name="BlockSparks2" type="CPUParticles2D" parent="."]
+use_parent_material = true
+texture_filter = 1
+emitting = false
+amount = 10
+texture = ExtResource("2_spark")
+lifetime = 0.24
+one_shot = true
+explosiveness = 1.0
+local_coords = true
+spread = 75.0
+gravity = Vector2(0, 40)
+initial_velocity_min = 95.0
+initial_velocity_max = 200.0
+scale_amount_min = 0.6
+scale_amount_max = 1.05
+color = Color(0.84, 0.95, 1.0, 1.0)
+
+[node name="CrimsonSparks0" type="CPUParticles2D" parent="."]
+use_parent_material = true
+texture_filter = 1
+emitting = false
+amount = 14
+texture = ExtResource("2_spark")
+lifetime = 0.34
+one_shot = true
+explosiveness = 0.95
+local_coords = true
+spread = 180.0
+gravity = Vector2(0, 30)
+initial_velocity_min = 75.0
+initial_velocity_max = 195.0
+scale_amount_min = 0.7
+scale_amount_max = 1.25
+color = Color(1.0, 0.271, 0.345, 0.96)
+
+[node name="CrimsonSparks1" type="CPUParticles2D" parent="."]
+use_parent_material = true
+texture_filter = 1
+emitting = false
+amount = 14
+texture = ExtResource("2_spark")
+lifetime = 0.34
+one_shot = true
+explosiveness = 0.95
+local_coords = true
+spread = 180.0
+gravity = Vector2(0, 30)
+initial_velocity_min = 75.0
+initial_velocity_max = 195.0
+scale_amount_min = 0.7
+scale_amount_max = 1.25
+color = Color(1.0, 0.271, 0.345, 0.96)
+
+[node name="CrimsonSparks2" type="CPUParticles2D" parent="."]
+use_parent_material = true
+texture_filter = 1
+emitting = false
+amount = 14
+texture = ExtResource("2_spark")
+lifetime = 0.34
+one_shot = true
+explosiveness = 0.95
+local_coords = true
+spread = 180.0
+gravity = Vector2(0, 30)
+initial_velocity_min = 75.0
+initial_velocity_max = 195.0
+scale_amount_min = 0.7
+scale_amount_max = 1.25
+color = Color(1.0, 0.271, 0.345, 0.96)
+
+[node name="CrimsonSparks3" type="CPUParticles2D" parent="."]
+use_parent_material = true
+texture_filter = 1
+emitting = false
+amount = 14
+texture = ExtResource("2_spark")
+lifetime = 0.34
+one_shot = true
+explosiveness = 0.95
+local_coords = true
+spread = 180.0
+gravity = Vector2(0, 30)
+initial_velocity_min = 75.0
+initial_velocity_max = 195.0
+scale_amount_min = 0.7
+scale_amount_max = 1.25
+color = Color(1.0, 0.271, 0.345, 0.96)
+
+[node name="AnimFx0" type="AnimatedSprite2D" parent="."]
+use_parent_material = true
+visible = false
+z_index = 2
+texture_filter = 1
+sprite_frames = ExtResource("3_frames")
+animation = &"hit_spark"
+
+[node name="AnimFx1" type="AnimatedSprite2D" parent="."]
+use_parent_material = true
+visible = false
+z_index = 2
+texture_filter = 1
+sprite_frames = ExtResource("3_frames")
+animation = &"hit_spark"
+
+[node name="AnimFx2" type="AnimatedSprite2D" parent="."]
+use_parent_material = true
+visible = false
+z_index = 2
+texture_filter = 1
+sprite_frames = ExtResource("3_frames")
+animation = &"hit_spark"
+
+[node name="AnimFx3" type="AnimatedSprite2D" parent="."]
+use_parent_material = true
+visible = false
+z_index = 2
+texture_filter = 1
+sprite_frames = ExtResource("3_frames")
+animation = &"hit_spark"
+
+[node name="AnimFx4" type="AnimatedSprite2D" parent="."]
+use_parent_material = true
+visible = false
+z_index = 2
+texture_filter = 1
+sprite_frames = ExtResource("3_frames")
+animation = &"hit_spark"
+
+[node name="AnimFx5" type="AnimatedSprite2D" parent="."]
+use_parent_material = true
+visible = false
+z_index = 2
+texture_filter = 1
+sprite_frames = ExtResource("3_frames")
+animation = &"hit_spark"
+
+[node name="AnimFx6" type="AnimatedSprite2D" parent="."]
+use_parent_material = true
+visible = false
+z_index = 2
+texture_filter = 1
+sprite_frames = ExtResource("3_frames")
+animation = &"hit_spark"
+
+[node name="AnimFx7" type="AnimatedSprite2D" parent="."]
+use_parent_material = true
+visible = false
+z_index = 2
+texture_filter = 1
+sprite_frames = ExtResource("3_frames")
+animation = &"hit_spark"
+
+[node name="AnimFx8" type="AnimatedSprite2D" parent="."]
+use_parent_material = true
+visible = false
+z_index = 2
+texture_filter = 1
+sprite_frames = ExtResource("3_frames")
+animation = &"hit_spark"
+
+[node name="AnimFx9" type="AnimatedSprite2D" parent="."]
+use_parent_material = true
+visible = false
+z_index = 2
+texture_filter = 1
+sprite_frames = ExtResource("3_frames")
+animation = &"hit_spark"
+
+[node name="AnimFx10" type="AnimatedSprite2D" parent="."]
+use_parent_material = true
+visible = false
+z_index = 2
+texture_filter = 1
+sprite_frames = ExtResource("3_frames")
+animation = &"hit_spark"
+
+[node name="AnimFx11" type="AnimatedSprite2D" parent="."]
+use_parent_material = true
+visible = false
+z_index = 2
+texture_filter = 1
+sprite_frames = ExtResource("3_frames")
+animation = &"hit_spark"
+
+[node name="DeathFx0" type="Sprite2D" parent="."]
+use_parent_material = true
+visible = false
+z_index = -18
+texture_filter = 1
+
+[node name="DeathFx1" type="Sprite2D" parent="."]
+use_parent_material = true
+visible = false
+z_index = -18
+texture_filter = 1
+
+[node name="DeathFx2" type="Sprite2D" parent="."]
+use_parent_material = true
+visible = false
+z_index = -18
+texture_filter = 1
+
+[node name="DeathFx3" type="Sprite2D" parent="."]
+use_parent_material = true
+visible = false
+z_index = -18
+texture_filter = 1
+
+[node name="DeathFx4" type="Sprite2D" parent="."]
+use_parent_material = true
+visible = false
+z_index = -18
+texture_filter = 1
+
+[node name="DeathFx5" type="Sprite2D" parent="."]
+use_parent_material = true
+visible = false
+z_index = -18
+texture_filter = 1
+
+[node name="CustomVfx0" type="AnimatedSprite2D" parent="."]
+use_parent_material = true
+visible = false
+z_index = 2
+texture_filter = 1
+sprite_frames = ExtResource("3_frames")
+
+[node name="CustomVfx1" type="AnimatedSprite2D" parent="."]
+use_parent_material = true
+visible = false
+z_index = 2
+texture_filter = 1
+sprite_frames = ExtResource("3_frames")
+
+[node name="CustomVfx2" type="AnimatedSprite2D" parent="."]
+use_parent_material = true
+visible = false
+z_index = 2
+texture_filter = 1
+sprite_frames = ExtResource("3_frames")
+
+[node name="CustomVfx3" type="AnimatedSprite2D" parent="."]
+use_parent_material = true
+visible = false
+z_index = 2
+texture_filter = 1
+sprite_frames = ExtResource("3_frames")
+
+[node name="CustomVfx4" type="AnimatedSprite2D" parent="."]
+use_parent_material = true
+visible = false
+z_index = 2
+texture_filter = 1
+sprite_frames = ExtResource("3_frames")
+
+[node name="CustomVfx5" type="AnimatedSprite2D" parent="."]
+use_parent_material = true
+visible = false
+z_index = 2
+texture_filter = 1
+sprite_frames = ExtResource("3_frames")

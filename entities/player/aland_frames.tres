@@ -1,0 +1,1813 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/idle_south_0.png" id="1_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/idle_south_1.png" id="2_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/idle_south_2.png" id="3_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/idle_south_3.png" id="4_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/idle_south_4.png" id="5_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/idle_south_5.png" id="6_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/idle_south_6.png" id="7_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/idle_south_7.png" id="8_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/idle_east_0.png" id="9_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/idle_east_1.png" id="10_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/idle_east_2.png" id="11_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/idle_east_3.png" id="12_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/idle_east_4.png" id="13_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/idle_east_5.png" id="14_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/idle_east_6.png" id="15_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/idle_east_7.png" id="16_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/idle_north_0.png" id="17_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/idle_north_1.png" id="18_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/idle_north_2.png" id="19_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/idle_north_3.png" id="20_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/idle_north_4.png" id="21_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/idle_north_5.png" id="22_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/idle_north_6.png" id="23_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/idle_north_7.png" id="24_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/idle_west_0.png" id="25_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/idle_west_1.png" id="26_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/idle_west_2.png" id="27_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/idle_west_3.png" id="28_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/idle_west_4.png" id="29_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/idle_west_5.png" id="30_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/idle_west_6.png" id="31_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/idle_west_7.png" id="32_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/walk_south_0.png" id="33_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/walk_south_1.png" id="34_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/walk_south_2.png" id="35_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/walk_south_3.png" id="36_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/walk_south_4.png" id="37_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/walk_south_5.png" id="38_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/walk_south_6.png" id="39_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/walk_south_7.png" id="40_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/walk_east_0.png" id="41_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/walk_east_1.png" id="42_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/walk_east_2.png" id="43_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/walk_east_3.png" id="44_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/walk_east_4.png" id="45_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/walk_east_5.png" id="46_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/walk_east_6.png" id="47_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/walk_east_7.png" id="48_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/walk_north_0.png" id="49_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/walk_north_1.png" id="50_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/walk_north_2.png" id="51_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/walk_north_3.png" id="52_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/walk_north_4.png" id="53_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/walk_north_5.png" id="54_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/walk_north_6.png" id="55_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/walk_north_7.png" id="56_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/walk_west_0.png" id="57_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/walk_west_1.png" id="58_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/walk_west_2.png" id="59_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/walk_west_3.png" id="60_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/walk_west_4.png" id="61_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/walk_west_5.png" id="62_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/walk_west_6.png" id="63_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/walk_west_7.png" id="64_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/cast_south_0.png" id="65_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/cast_south_1.png" id="66_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/cast_south_2.png" id="67_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/cast_south_3.png" id="68_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/cast_south_4.png" id="69_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/cast_south_5.png" id="70_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/cast_south_6.png" id="71_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/cast_south_7.png" id="72_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/cast_east_0.png" id="73_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/cast_east_1.png" id="74_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/cast_east_2.png" id="75_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/cast_east_3.png" id="76_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/cast_east_4.png" id="77_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/cast_east_5.png" id="78_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/cast_east_6.png" id="79_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/cast_east_7.png" id="80_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/cast_north_0.png" id="81_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/cast_north_1.png" id="82_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/cast_north_2.png" id="83_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/cast_north_3.png" id="84_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/cast_north_4.png" id="85_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/cast_north_5.png" id="86_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/cast_north_6.png" id="87_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/cast_north_7.png" id="88_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/cast_west_0.png" id="89_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/cast_west_1.png" id="90_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/cast_west_2.png" id="91_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/cast_west_3.png" id="92_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/cast_west_4.png" id="93_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/cast_west_5.png" id="94_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/cast_west_6.png" id="95_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/cast_west_7.png" id="96_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/guard_south_0.png" id="97_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/guard_south_1.png" id="98_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/guard_south_2.png" id="99_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/guard_south_3.png" id="100_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/guard_south_4.png" id="101_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/guard_south_5.png" id="102_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/guard_south_6.png" id="103_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/guard_south_7.png" id="104_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/guard_east_0.png" id="105_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/guard_east_1.png" id="106_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/guard_east_2.png" id="107_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/guard_east_3.png" id="108_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/guard_east_4.png" id="109_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/guard_east_5.png" id="110_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/guard_east_6.png" id="111_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/guard_east_7.png" id="112_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/guard_north_0.png" id="113_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/guard_north_1.png" id="114_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/guard_north_2.png" id="115_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/guard_north_3.png" id="116_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/guard_north_4.png" id="117_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/guard_north_5.png" id="118_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/guard_north_6.png" id="119_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/guard_north_7.png" id="120_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/guard_west_0.png" id="121_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/guard_west_1.png" id="122_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/guard_west_2.png" id="123_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/guard_west_3.png" id="124_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/guard_west_4.png" id="125_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/guard_west_5.png" id="126_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/guard_west_6.png" id="127_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/guard_west_7.png" id="128_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/armed_idle_south_0.png" id="129_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/armed_idle_south_1.png" id="130_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/armed_idle_south_2.png" id="131_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/armed_idle_south_3.png" id="132_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/armed_idle_south_4.png" id="133_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/armed_idle_south_5.png" id="134_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/armed_idle_south_6.png" id="135_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/armed_idle_south_7.png" id="136_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/armed_idle_east_0.png" id="137_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/armed_idle_east_1.png" id="138_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/armed_idle_east_2.png" id="139_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/armed_idle_east_3.png" id="140_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/armed_idle_east_4.png" id="141_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/armed_idle_east_5.png" id="142_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/armed_idle_east_6.png" id="143_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/armed_idle_east_7.png" id="144_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/armed_idle_north_0.png" id="145_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/armed_idle_north_1.png" id="146_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/armed_idle_north_2.png" id="147_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/armed_idle_north_3.png" id="148_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/armed_idle_north_4.png" id="149_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/armed_idle_north_5.png" id="150_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/armed_idle_north_6.png" id="151_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/armed_idle_north_7.png" id="152_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/armed_idle_west_0.png" id="153_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/armed_idle_west_1.png" id="154_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/armed_idle_west_2.png" id="155_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/armed_idle_west_3.png" id="156_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/armed_idle_west_4.png" id="157_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/armed_idle_west_5.png" id="158_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/armed_idle_west_6.png" id="159_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/armed_idle_west_7.png" id="160_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/armed_walk_south_0.png" id="161_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/armed_walk_south_1.png" id="162_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/armed_walk_south_2.png" id="163_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/armed_walk_south_3.png" id="164_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/armed_walk_south_4.png" id="165_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/armed_walk_south_5.png" id="166_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/armed_walk_south_6.png" id="167_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/armed_walk_south_7.png" id="168_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/armed_walk_east_0.png" id="169_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/armed_walk_east_1.png" id="170_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/armed_walk_east_2.png" id="171_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/armed_walk_east_3.png" id="172_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/armed_walk_east_4.png" id="173_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/armed_walk_east_5.png" id="174_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/armed_walk_east_6.png" id="175_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/armed_walk_east_7.png" id="176_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/armed_walk_north_0.png" id="177_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/armed_walk_north_1.png" id="178_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/armed_walk_north_2.png" id="179_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/armed_walk_north_3.png" id="180_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/armed_walk_north_4.png" id="181_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/armed_walk_north_5.png" id="182_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/armed_walk_north_6.png" id="183_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/armed_walk_north_7.png" id="184_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/armed_walk_west_0.png" id="185_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/armed_walk_west_1.png" id="186_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/armed_walk_west_2.png" id="187_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/armed_walk_west_3.png" id="188_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/armed_walk_west_4.png" id="189_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/armed_walk_west_5.png" id="190_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/armed_walk_west_6.png" id="191_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/armed_walk_west_7.png" id="192_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/axe_slash_south_2.png" id="193_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/axe_slash_south_3.png" id="194_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/axe_slash_south_4.png" id="195_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/axe_slash_south_5.png" id="196_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/axe_slash_south_6.png" id="197_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/axe_slash_south_7.png" id="198_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/axe_slash_east_3.png" id="199_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/axe_slash_east_4.png" id="200_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/axe_slash_east_5.png" id="201_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/axe_slash_east_6.png" id="202_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/axe_slash_east_7.png" id="203_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/axe_slash_east_0.png" id="204_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/axe_slash_north_1.png" id="205_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/axe_slash_north_2.png" id="206_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/axe_slash_north_3.png" id="207_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/axe_slash_north_5.png" id="208_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/axe_slash_north_6.png" id="209_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/axe_slash_north_7.png" id="210_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/axe_slash_west_3.png" id="211_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/axe_slash_west_4.png" id="212_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/axe_slash_west_5.png" id="213_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/axe_slash_west_6.png" id="214_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/axe_slash_west_7.png" id="215_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/axe_slash_west_0.png" id="216_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/run_axe_slash_south_0.png" id="217_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/run_axe_slash_south_1.png" id="218_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/run_axe_slash_south_2.png" id="219_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/run_axe_slash_south_3.png" id="220_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/run_axe_slash_south_4.png" id="221_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/run_axe_slash_south_5.png" id="222_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/run_axe_slash_east_0.png" id="223_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/run_axe_slash_east_1.png" id="224_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/run_axe_slash_east_2.png" id="225_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/run_axe_slash_east_3.png" id="226_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/run_axe_slash_east_4.png" id="227_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/run_axe_slash_east_5.png" id="228_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/run_axe_slash_north_0.png" id="229_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/run_axe_slash_north_1.png" id="230_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/run_axe_slash_north_2.png" id="231_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/run_axe_slash_north_3.png" id="232_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/run_axe_slash_north_4.png" id="233_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/run_axe_slash_north_5.png" id="234_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/run_axe_slash_west_0.png" id="235_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/run_axe_slash_west_1.png" id="236_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/run_axe_slash_west_2.png" id="237_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/run_axe_slash_west_3.png" id="238_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/run_axe_slash_west_4.png" id="239_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/run_axe_slash_west_5.png" id="240_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/kite_axe_slash_south_0.png" id="241_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/kite_axe_slash_south_1.png" id="242_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/kite_axe_slash_south_2.png" id="243_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/kite_axe_slash_south_3.png" id="244_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/kite_axe_slash_south_4.png" id="245_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/kite_axe_slash_south_5.png" id="246_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/kite_axe_slash_east_0.png" id="247_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/kite_axe_slash_east_1.png" id="248_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/kite_axe_slash_east_2.png" id="249_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/kite_axe_slash_east_3.png" id="250_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/kite_axe_slash_east_4.png" id="251_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/kite_axe_slash_east_5.png" id="252_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/kite_axe_slash_north_0.png" id="253_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/kite_axe_slash_north_1.png" id="254_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/kite_axe_slash_north_2.png" id="255_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/kite_axe_slash_north_3.png" id="256_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/kite_axe_slash_north_4.png" id="257_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/kite_axe_slash_north_5.png" id="258_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/kite_axe_slash_west_0.png" id="259_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/kite_axe_slash_west_1.png" id="260_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/kite_axe_slash_west_2.png" id="261_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/kite_axe_slash_west_3.png" id="262_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/kite_axe_slash_west_4.png" id="263_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/kite_axe_slash_west_5.png" id="264_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/axe_throw_south_0.png" id="265_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/axe_throw_south_1.png" id="266_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/axe_throw_south_2.png" id="267_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/axe_throw_south_3.png" id="268_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/axe_throw_south_4.png" id="269_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/axe_throw_south_5.png" id="270_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/axe_throw_south_6.png" id="271_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/axe_throw_south_7.png" id="272_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/axe_throw_east_0.png" id="273_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/axe_throw_east_1.png" id="274_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/axe_throw_east_2.png" id="275_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/axe_throw_east_3.png" id="276_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/axe_throw_east_4.png" id="277_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/axe_throw_east_5.png" id="278_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/axe_throw_east_6.png" id="279_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/axe_throw_east_7.png" id="280_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/axe_throw_north_0.png" id="281_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/axe_throw_north_1.png" id="282_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/axe_throw_north_2.png" id="283_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/axe_throw_north_3.png" id="284_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/axe_throw_north_4.png" id="285_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/axe_throw_north_5.png" id="286_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/axe_throw_north_6.png" id="287_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/axe_throw_north_7.png" id="288_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/axe_throw_west_0.png" id="289_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/axe_throw_west_1.png" id="290_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/axe_throw_west_2.png" id="291_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/axe_throw_west_3.png" id="292_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/axe_throw_west_4.png" id="293_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/axe_throw_west_5.png" id="294_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/axe_throw_west_6.png" id="295_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/axe_throw_west_7.png" id="296_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/axe_whirlwind_192_0.png" id="297_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/axe_whirlwind_192_1.png" id="298_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/axe_whirlwind_192_2.png" id="299_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/axe_whirlwind_192_3.png" id="300_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/axe_whirlwind_192_4.png" id="301_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/axe_whirlwind_192_5.png" id="302_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/axe_whirlwind_192_6.png" id="303_f"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/aland_split/full/axe_whirlwind_192_7.png" id="304_f"]
+
+[resource]
+animations = [
+{
+"frames": [
+{
+"duration": 1.0,
+"texture": ExtResource("1_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("2_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("3_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("4_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("5_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("6_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("7_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("8_f")
+}
+],
+"loop": true,
+"name": &"idle_south",
+"speed": 6.0
+},
+{
+"frames": [
+{
+"duration": 1.0,
+"texture": ExtResource("9_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("10_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("11_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("12_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("13_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("14_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("15_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("16_f")
+}
+],
+"loop": true,
+"name": &"idle_east",
+"speed": 6.0
+},
+{
+"frames": [
+{
+"duration": 1.0,
+"texture": ExtResource("17_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("18_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("19_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("20_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("21_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("22_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("23_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("24_f")
+}
+],
+"loop": true,
+"name": &"idle_north",
+"speed": 6.0
+},
+{
+"frames": [
+{
+"duration": 1.0,
+"texture": ExtResource("25_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("26_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("27_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("28_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("29_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("30_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("31_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("32_f")
+}
+],
+"loop": true,
+"name": &"idle_west",
+"speed": 6.0
+},
+{
+"frames": [
+{
+"duration": 1.0,
+"texture": ExtResource("33_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("34_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("35_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("36_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("37_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("38_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("39_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("40_f")
+}
+],
+"loop": true,
+"name": &"walk_south",
+"speed": 10.0
+},
+{
+"frames": [
+{
+"duration": 1.0,
+"texture": ExtResource("41_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("42_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("43_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("44_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("45_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("46_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("47_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("48_f")
+}
+],
+"loop": true,
+"name": &"walk_east",
+"speed": 10.0
+},
+{
+"frames": [
+{
+"duration": 1.0,
+"texture": ExtResource("49_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("50_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("51_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("52_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("53_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("54_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("55_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("56_f")
+}
+],
+"loop": true,
+"name": &"walk_north",
+"speed": 10.0
+},
+{
+"frames": [
+{
+"duration": 1.0,
+"texture": ExtResource("57_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("58_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("59_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("60_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("61_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("62_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("63_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("64_f")
+}
+],
+"loop": true,
+"name": &"walk_west",
+"speed": 10.0
+},
+{
+"frames": [
+{
+"duration": 1.0,
+"texture": ExtResource("65_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("66_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("67_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("68_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("69_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("70_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("71_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("72_f")
+}
+],
+"loop": false,
+"name": &"cast_south",
+"speed": 12.0
+},
+{
+"frames": [
+{
+"duration": 1.0,
+"texture": ExtResource("73_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("74_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("75_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("76_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("77_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("78_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("79_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("80_f")
+}
+],
+"loop": false,
+"name": &"cast_east",
+"speed": 12.0
+},
+{
+"frames": [
+{
+"duration": 1.0,
+"texture": ExtResource("81_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("82_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("83_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("84_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("85_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("86_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("87_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("88_f")
+}
+],
+"loop": false,
+"name": &"cast_north",
+"speed": 12.0
+},
+{
+"frames": [
+{
+"duration": 1.0,
+"texture": ExtResource("89_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("90_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("91_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("92_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("93_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("94_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("95_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("96_f")
+}
+],
+"loop": false,
+"name": &"cast_west",
+"speed": 12.0
+},
+{
+"frames": [
+{
+"duration": 1.0,
+"texture": ExtResource("97_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("98_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("99_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("100_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("101_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("102_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("103_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("104_f")
+}
+],
+"loop": false,
+"name": &"guard_south",
+"speed": 12.0
+},
+{
+"frames": [
+{
+"duration": 1.0,
+"texture": ExtResource("105_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("106_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("107_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("108_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("109_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("110_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("111_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("112_f")
+}
+],
+"loop": false,
+"name": &"guard_east",
+"speed": 12.0
+},
+{
+"frames": [
+{
+"duration": 1.0,
+"texture": ExtResource("113_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("114_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("115_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("116_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("117_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("118_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("119_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("120_f")
+}
+],
+"loop": false,
+"name": &"guard_north",
+"speed": 12.0
+},
+{
+"frames": [
+{
+"duration": 1.0,
+"texture": ExtResource("121_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("122_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("123_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("124_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("125_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("126_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("127_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("128_f")
+}
+],
+"loop": false,
+"name": &"guard_west",
+"speed": 12.0
+},
+{
+"frames": [
+{
+"duration": 1.0,
+"texture": ExtResource("129_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("130_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("131_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("132_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("133_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("134_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("135_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("136_f")
+}
+],
+"loop": true,
+"name": &"armed_idle_south",
+"speed": 6.0
+},
+{
+"frames": [
+{
+"duration": 1.0,
+"texture": ExtResource("137_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("138_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("139_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("140_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("141_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("142_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("143_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("144_f")
+}
+],
+"loop": true,
+"name": &"armed_idle_east",
+"speed": 6.0
+},
+{
+"frames": [
+{
+"duration": 1.0,
+"texture": ExtResource("145_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("146_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("147_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("148_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("149_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("150_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("151_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("152_f")
+}
+],
+"loop": true,
+"name": &"armed_idle_north",
+"speed": 6.0
+},
+{
+"frames": [
+{
+"duration": 1.0,
+"texture": ExtResource("153_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("154_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("155_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("156_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("157_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("158_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("159_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("160_f")
+}
+],
+"loop": true,
+"name": &"armed_idle_west",
+"speed": 6.0
+},
+{
+"frames": [
+{
+"duration": 1.0,
+"texture": ExtResource("161_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("162_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("163_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("164_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("165_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("166_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("167_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("168_f")
+}
+],
+"loop": true,
+"name": &"armed_walk_south",
+"speed": 10.0
+},
+{
+"frames": [
+{
+"duration": 1.0,
+"texture": ExtResource("169_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("170_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("171_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("172_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("173_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("174_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("175_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("176_f")
+}
+],
+"loop": true,
+"name": &"armed_walk_east",
+"speed": 10.0
+},
+{
+"frames": [
+{
+"duration": 1.0,
+"texture": ExtResource("177_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("178_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("179_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("180_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("181_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("182_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("183_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("184_f")
+}
+],
+"loop": true,
+"name": &"armed_walk_north",
+"speed": 10.0
+},
+{
+"frames": [
+{
+"duration": 1.0,
+"texture": ExtResource("185_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("186_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("187_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("188_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("189_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("190_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("191_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("192_f")
+}
+],
+"loop": true,
+"name": &"armed_walk_west",
+"speed": 10.0
+},
+{
+"frames": [
+{
+"duration": 1.0,
+"texture": ExtResource("193_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("194_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("195_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("196_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("197_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("198_f")
+}
+],
+"loop": false,
+"name": &"axe_slash_south",
+"speed": 20.0
+},
+{
+"frames": [
+{
+"duration": 1.0,
+"texture": ExtResource("199_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("200_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("201_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("202_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("203_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("204_f")
+}
+],
+"loop": false,
+"name": &"axe_slash_east",
+"speed": 20.0
+},
+{
+"frames": [
+{
+"duration": 1.0,
+"texture": ExtResource("205_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("206_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("207_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("208_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("209_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("210_f")
+}
+],
+"loop": false,
+"name": &"axe_slash_north",
+"speed": 20.0
+},
+{
+"frames": [
+{
+"duration": 1.0,
+"texture": ExtResource("211_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("212_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("213_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("214_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("215_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("216_f")
+}
+],
+"loop": false,
+"name": &"axe_slash_west",
+"speed": 20.0
+},
+{
+"frames": [
+{
+"duration": 1.0,
+"texture": ExtResource("217_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("218_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("219_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("220_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("221_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("222_f")
+}
+],
+"loop": false,
+"name": &"run_axe_slash_south",
+"speed": 20.0
+},
+{
+"frames": [
+{
+"duration": 1.0,
+"texture": ExtResource("223_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("224_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("225_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("226_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("227_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("228_f")
+}
+],
+"loop": false,
+"name": &"run_axe_slash_east",
+"speed": 20.0
+},
+{
+"frames": [
+{
+"duration": 1.0,
+"texture": ExtResource("229_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("230_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("231_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("232_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("233_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("234_f")
+}
+],
+"loop": false,
+"name": &"run_axe_slash_north",
+"speed": 20.0
+},
+{
+"frames": [
+{
+"duration": 1.0,
+"texture": ExtResource("235_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("236_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("237_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("238_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("239_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("240_f")
+}
+],
+"loop": false,
+"name": &"run_axe_slash_west",
+"speed": 20.0
+},
+{
+"frames": [
+{
+"duration": 1.0,
+"texture": ExtResource("241_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("242_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("243_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("244_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("245_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("246_f")
+}
+],
+"loop": false,
+"name": &"kite_axe_slash_south",
+"speed": 20.0
+},
+{
+"frames": [
+{
+"duration": 1.0,
+"texture": ExtResource("247_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("248_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("249_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("250_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("251_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("252_f")
+}
+],
+"loop": false,
+"name": &"kite_axe_slash_east",
+"speed": 20.0
+},
+{
+"frames": [
+{
+"duration": 1.0,
+"texture": ExtResource("253_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("254_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("255_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("256_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("257_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("258_f")
+}
+],
+"loop": false,
+"name": &"kite_axe_slash_north",
+"speed": 20.0
+},
+{
+"frames": [
+{
+"duration": 1.0,
+"texture": ExtResource("259_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("260_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("261_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("262_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("263_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("264_f")
+}
+],
+"loop": false,
+"name": &"kite_axe_slash_west",
+"speed": 20.0
+},
+{
+"frames": [
+{
+"duration": 1.0,
+"texture": ExtResource("265_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("266_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("267_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("268_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("269_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("270_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("271_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("272_f")
+}
+],
+"loop": false,
+"name": &"axe_throw_south",
+"speed": 20.0
+},
+{
+"frames": [
+{
+"duration": 1.0,
+"texture": ExtResource("273_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("274_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("275_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("276_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("277_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("278_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("279_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("280_f")
+}
+],
+"loop": false,
+"name": &"axe_throw_east",
+"speed": 20.0
+},
+{
+"frames": [
+{
+"duration": 1.0,
+"texture": ExtResource("281_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("282_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("283_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("284_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("285_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("286_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("287_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("288_f")
+}
+],
+"loop": false,
+"name": &"axe_throw_north",
+"speed": 20.0
+},
+{
+"frames": [
+{
+"duration": 1.0,
+"texture": ExtResource("289_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("290_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("291_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("292_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("293_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("294_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("295_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("296_f")
+}
+],
+"loop": false,
+"name": &"axe_throw_west",
+"speed": 20.0
+},
+{
+"frames": [
+{
+"duration": 1.0,
+"texture": ExtResource("297_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("298_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("299_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("300_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("301_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("302_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("303_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("304_f")
+}
+],
+"loop": true,
+"name": &"axe_whirlwind",
+"speed": 18.0
+}
+]

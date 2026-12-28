@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://core/data/weapon_data.gd" id="1_s"]
+[ext_resource type="Texture2D" path="res://assets/icons/icon_w18_beacon_drone_64x64.png" id="2_i"]
+
+[resource]
+script = ExtResource("1_s")
+weapon_id = &"w18_beacon_drone"
+display_name = "航标浮游灯"
+short_desc = "悬浮铜灯贯通点射强敌"
+school_name = "镇海声戟"
+icon = ExtResource("2_i")
+pattern = 17
+scaling_tags = 57
+awakened_scaling_tags = 0
+awakened_name = "无日灯阵"
+awakened_desc = "四灯强贯通 · 超载齐射光柱"
+base_damage_mult = 0.5
+damage_mult_per_level = 0.12
+base_cooldown = 1.18
+cooldown_reduction_per_level = 0.06
+base_projectiles = 2
+projectile_speed = 760.0
+base_pierce = 1
+base_range = 520.0
+base_radius = 16.0
+knockback = 20.0
+cuts_enemy_light_orbs = false

@@ -1,0 +1,1360 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/hud/battle_hud.gd" id="1_hud"]
+[ext_resource type="Theme" path="res://ui/theme/main_theme.tres" id="2_theme"]
+[ext_resource type="Texture2D" path="res://ui/theme/textures/ui_top_crest_96x24.png" id="3_crest"]
+[ext_resource type="Texture2D" path="res://ui/theme/textures/ui_hud_dock_twin_220x42.png" id="4_dock"]
+[ext_resource type="Texture2D" path="res://assets/portraits/portrait_yao_128x128.png" id="5_yao"]
+[ext_resource type="Shader" path="res://assets/shaders/ring_arc.gdshader" id="7_ring"]
+[ext_resource type="PackedScene" path="res://ui/hud/offscreen_pointer.tscn" id="8_ptr"]
+[ext_resource type="Texture2D" path="res://ui/theme/textures/ui_icon_kills_16x16.png" id="9_kills"]
+[ext_resource type="Texture2D" path="res://entities/pickups/assets/pickup_star_core_16x16.png" id="10_cores"]
+[ext_resource type="PackedScene" path="res://ui/common/pixel_tooltip.tscn" id="11_tooltip"]
+[ext_resource type="Texture2D" path="res://assets/icons/icon_w11_star_prism_64x64.png" id="12_preview_ic0"]
+[ext_resource type="Texture2D" path="res://ui/theme/textures/ui_rank_2_13x11.png" id="13_preview_r2"]
+[ext_resource type="PackedScene" path="res://ui/common/ui_highlight_frame.tscn" id="14_hi"]
+[ext_resource type="Shader" path="res://assets/shaders/hit_vignette.gdshader" id="15_vig"]
+[ext_resource type="ShaderMaterial" path="res://assets/shaders/mat_hud_slot_fx.tres" id="16_slotfx"]
+[ext_resource type="Texture2D" path="res://ui/theme/textures/ui_innate_octagon_20x20.png" id="17_inn_frame"]
+[ext_resource type="Texture2D" path="res://ui/theme/textures/ui_leap_circle_20x20.png" id="18_leap_ring"]
+[ext_resource type="Texture2D" path="res://ui/theme/textures/ui_icon_star_leap_24x24.png" id="19_ic_leap"]
+[ext_resource type="Texture2D" path="res://ui/theme/textures/ui_sun_lantern_dim_24x24.png" id="20_sun_dim"]
+[ext_resource type="Texture2D" path="res://assets/icons/icon_w01_firefly_bolt_64x64.png" id="21_innate_ic"]
+[ext_resource type="Texture2D" path="res://ui/theme/textures/ui_rank_1_13x11.png" id="22_rank1"]
+[ext_resource type="Texture2D" path="res://ui/theme/textures/ui_key_space_glyph_18x8.png" id="23_space_glyph"]
+[ext_resource type="ShaderMaterial" path="res://assets/shaders/mat_overload_burn_fx.tres" id="24_burnfx"]
+[ext_resource type="Texture2D" path="res://ui/theme/textures/ui_leap_circle_glow_20x20.png" id="25_leap_glow"]
+[ext_resource type="ShaderMaterial" path="res://assets/shaders/mat_star_leap_ready_fx.tres" id="26_leap_fx"]
+[ext_resource type="ShaderMaterial" path="res://assets/shaders/mat_energy_cell_splash_fx.tres" id="27_splash_fx"]
+[ext_resource type="ShaderMaterial" path="res://assets/shaders/mat_star_leap_unlock_fx.tres" id="28_unlock_fx"]
+[ext_resource type="Texture2D" path="res://ui/theme/textures/ui_innate_octagon_glow_20x20.png" id="29_inn_glow"]
+[ext_resource type="ShaderMaterial" path="res://assets/shaders/mat_star_leap_cd_mask.tres" id="30_leap_cd"]
+[ext_resource type="ShaderMaterial" path="res://assets/shaders/mat_overload_duration_mask.tres" id="31_overload_dur"]
+[ext_resource type="ShaderMaterial" path="res://assets/shaders/mat_hud_resonance_pending.tres" id="32_res_mat"]
+[ext_resource type="Shader" path="res://assets/shaders/boss_hp_bar.gdshader" id="33_boss_sh"]
+[ext_resource type="Texture2D" path="res://ui/theme/textures/ui_boss_gauge_414x54.png" id="34_boss_gauge"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/portraits/portrait_haishi_boss_48x48.png" id="36_boss_port"]
+[ext_resource type="PackedScene" path="res://ui/common/mod_badge.tscn" id="37_modbadge"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMat_boss_hp"]
+shader = ExtResource("33_boss_sh")
+shader_parameter/rect_size_px = Vector2(720, 48)
+shader_parameter/grid_size = Vector2(360, 24)
+shader_parameter/tube_fill = 1.0
+shader_parameter/trail_fill = 1.0
+shader_parameter/total_fill = 1.0
+shader_parameter/cur_color_idx = 4
+shader_parameter/next_color_idx = 3
+shader_parameter/show_phase_locks = true
+shader_parameter/phase_lock_flash = 0.0
+shader_parameter/break_flash = 0.0
+shader_parameter/flow_strength = 1.0
+shader_parameter/particle_density = 1.2
+shader_parameter/edge_amp = 1.2
+shader_parameter/edge_speed = 1.5
+shader_parameter/edge_rim = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMat_vig"]
+shader = ExtResource("15_vig")
+
+[sub_resource type="ShaderMaterial" id="ShaderMat_xp"]
+shader = ExtResource("7_ring")
+shader_parameter/fill_ratio = 0.42
+shader_parameter/inner_radius = 0.37
+shader_parameter/outer_radius = 0.465
+shader_parameter/active_color = Color(0.549, 0.878, 0.922, 1)
+shader_parameter/full_color = Color(1, 0.984, 0.902, 1)
+shader_parameter/bg_color = Color(0.08, 0.1, 0.18, 0.9)
+shader_parameter/three_notches = false
+shader_parameter/leave_2359_gap = true
+shader_parameter/bottom_gap_half = 0.1
+
+[sub_resource type="ShaderMaterial" id="ShaderMat_energy"]
+shader = ExtResource("7_ring")
+shader_parameter/fill_ratio = 0.333
+shader_parameter/inner_radius = 0.37
+shader_parameter/outer_radius = 0.465
+shader_parameter/active_color = Color(1, 0.835, 0.32, 1)
+shader_parameter/full_color = Color(1, 0.945, 0.58, 1)
+shader_parameter/bg_color = Color(0.08, 0.1, 0.18, 0.92)
+shader_parameter/three_notches = true
+shader_parameter/leave_2359_gap = false
+shader_parameter/bottom_gap_half = 0.1
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_lvl_plaque"]
+bg_color = Color(0.067, 0.075, 0.145, 0.98)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.847, 0.612, 0.243, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_keycap_spc"]
+bg_color = Color(0.106, 0.149, 0.235, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 3
+border_color = Color(0.34, 0.58, 0.68, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_keycap_q_dim"]
+bg_color = Color(0.118, 0.137, 0.208, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 3
+border_color = Color(0.32, 0.36, 0.49, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_keycap_q_ready"]
+bg_color = Color(0.961, 0.788, 0.29, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 3
+border_color = Color(0.72, 0.44, 0.12, 1)
+anti_aliasing = false
+
+[node name="BattleHud" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_hud")
+
+[node name="HitVignette" type="ColorRect" parent="."]
+visible = false
+material = SubResource("ShaderMat_vig")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.92, 0.14, 0.22, 0)
+
+[node name="TopCenter" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -414.0
+offset_top = 8.0
+offset_right = 414.0
+offset_bottom = 228.0
+grow_horizontal = 2
+mouse_filter = 2
+
+[node name="TopCrest" type="TextureRect" parent="TopCenter"]
+texture_filter = 1
+custom_minimum_size = Vector2(192, 48)
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -96.0
+offset_top = 0.0
+offset_right = 96.0
+offset_bottom = 48.0
+grow_horizontal = 2
+mouse_filter = 2
+texture = ExtResource("3_crest")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TimerLabel" type="Label" parent="TopCenter/TopCrest"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0.941, 0.659, 1)
+theme_override_font_sizes/font_size = 20
+text = "15:00"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TrialHudBox" type="PanelContainer" parent="TopCenter"]
+visible = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 0.0
+offset_top = 54.0
+offset_right = 0.0
+offset_bottom = 104.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_type_variation = &"SubPanel"
+
+[node name="TrialVBox" type="VBoxContainer" parent="TopCenter/TrialHudBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="TrialTitleLabel" type="Label" parent="TopCenter/TrialHudBox/TrialVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.68, 0.94, 1, 1)
+theme_override_font_sizes/font_size = 15
+text = "星忆试炼 · 15.0s"
+horizontal_alignment = 1
+
+[node name="TrialObjLabel" type="Label" parent="TopCenter/TrialHudBox/TrialVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.94, 0.9, 1)
+theme_override_font_sizes/font_size = 13
+text = "完成试炼以析出淬火星髓"
+horizontal_alignment = 1
+
+[node name="BossBarBox" type="Control" parent="TopCenter"]
+visible = false
+custom_minimum_size = Vector2(828, 108)
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -414.0
+offset_top = 42.0
+offset_right = 414.0
+offset_bottom = 150.0
+grow_horizontal = 2
+mouse_filter = 2
+
+[node name="BossPortrait" type="TextureRect" parent="TopCenter/BossBarBox"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 4.0
+offset_top = 6.0
+offset_right = 100.0
+offset_bottom = 102.0
+pivot_offset = Vector2(48, 48)
+mouse_filter = 2
+texture = ExtResource("36_boss_port")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="BossHpFill" type="ColorRect" parent="TopCenter/BossBarBox"]
+material = SubResource("ShaderMat_boss_hp")
+layout_mode = 0
+offset_left = 94.0
+offset_top = 30.0
+offset_right = 814.0
+offset_bottom = 78.0
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+
+[node name="BossGaugeFrame" type="TextureRect" parent="TopCenter/BossBarBox"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 828.0
+offset_bottom = 108.0
+mouse_filter = 2
+texture = ExtResource("34_boss_gauge")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="BossNameLabel" type="Label" parent="TopCenter/BossBarBox"]
+layout_mode = 0
+offset_left = 102.0
+offset_top = 2.0
+offset_right = 314.0
+offset_bottom = 26.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.984, 0.902, 1)
+theme_override_colors/font_outline_color = Color(0.031, 0.027, 0.063, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 16
+text = "深潮拟态·海市"
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="BossModBadge" parent="TopCenter/BossBarBox" instance=ExtResource("37_modbadge")]
+visible = false
+offset_left = 320.0
+offset_top = 4.0
+offset_right = 340.0
+offset_bottom = 24.0
+
+[node name="BossTubeLabel" type="Label" parent="TopCenter/BossBarBox"]
+layout_mode = 0
+offset_left = 706.0
+offset_top = 30.0
+offset_right = 800.0
+offset_bottom = 78.0
+pivot_offset = Vector2(94, 24)
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.984, 0.902, 1)
+theme_override_colors/font_outline_color = Color(0.031, 0.027, 0.063, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 24
+text = "×50"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="TubeDropLayer" type="Control" parent="TopCenter/BossBarBox"]
+layout_mode = 0
+offset_right = 828.0
+offset_bottom = 108.0
+mouse_filter = 2
+
+[node name="DropSpark0" type="ColorRect" parent="TopCenter/BossBarBox/TubeDropLayer"]
+visible = false
+layout_mode = 0
+offset_right = 4.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(1, 0.984, 0.902, 1)
+
+[node name="DropSpark1" type="ColorRect" parent="TopCenter/BossBarBox/TubeDropLayer"]
+visible = false
+layout_mode = 0
+offset_right = 4.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(1, 0.984, 0.902, 1)
+
+[node name="DropSpark2" type="ColorRect" parent="TopCenter/BossBarBox/TubeDropLayer"]
+visible = false
+layout_mode = 0
+offset_right = 4.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(1, 0.984, 0.902, 1)
+
+[node name="DropSpark3" type="ColorRect" parent="TopCenter/BossBarBox/TubeDropLayer"]
+visible = false
+layout_mode = 0
+offset_right = 4.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(1, 0.984, 0.902, 1)
+
+[node name="DropSpark4" type="ColorRect" parent="TopCenter/BossBarBox/TubeDropLayer"]
+visible = false
+layout_mode = 0
+offset_right = 4.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(1, 0.984, 0.902, 1)
+
+[node name="DropSpark5" type="ColorRect" parent="TopCenter/BossBarBox/TubeDropLayer"]
+visible = false
+layout_mode = 0
+offset_right = 4.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(1, 0.984, 0.902, 1)
+
+[node name="DropSpark6" type="ColorRect" parent="TopCenter/BossBarBox/TubeDropLayer"]
+visible = false
+layout_mode = 0
+offset_right = 4.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(1, 0.984, 0.902, 1)
+
+[node name="DropSpark7" type="ColorRect" parent="TopCenter/BossBarBox/TubeDropLayer"]
+visible = false
+layout_mode = 0
+offset_right = 4.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(1, 0.984, 0.902, 1)
+
+[node name="DropGhost0" type="Label" parent="TopCenter/BossBarBox/TubeDropLayer"]
+visible = false
+layout_mode = 0
+offset_left = 706.0
+offset_top = 30.0
+offset_right = 800.0
+offset_bottom = 78.0
+pivot_offset = Vector2(76, 24)
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.031, 0.027, 0.063, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 19
+text = "×50"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="DropGhost1" type="Label" parent="TopCenter/BossBarBox/TubeDropLayer"]
+visible = false
+layout_mode = 0
+offset_left = 706.0
+offset_top = 30.0
+offset_right = 800.0
+offset_bottom = 78.0
+pivot_offset = Vector2(76, 24)
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.031, 0.027, 0.063, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 19
+text = "×49"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="DropGhost2" type="Label" parent="TopCenter/BossBarBox/TubeDropLayer"]
+visible = false
+layout_mode = 0
+offset_left = 706.0
+offset_top = 30.0
+offset_right = 800.0
+offset_bottom = 78.0
+pivot_offset = Vector2(76, 24)
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.031, 0.027, 0.063, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 19
+text = "×48"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="DropGhost3" type="Label" parent="TopCenter/BossBarBox/TubeDropLayer"]
+visible = false
+layout_mode = 0
+offset_left = 706.0
+offset_top = 30.0
+offset_right = 800.0
+offset_bottom = 78.0
+pivot_offset = Vector2(76, 24)
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.031, 0.027, 0.063, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 19
+text = "×47"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="BossPortraitHit" type="Control" parent="TopCenter/BossBarBox"]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 8.0
+offset_right = 98.0
+offset_bottom = 100.0
+mouse_filter = 1
+
+[node name="AlertBanner" type="PanelContainer" parent="TopCenter"]
+visible = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 0.0
+offset_top = 136.0
+offset_right = 0.0
+offset_bottom = 168.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_type_variation = &"SubPanel"
+
+[node name="AlertLabel" type="Label" parent="TopCenter/AlertBanner"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "精英潮兽逼近"
+horizontal_alignment = 1
+
+[node name="TopRightCounters" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -206.0
+offset_top = 10.0
+offset_right = -16.0
+offset_bottom = 52.0
+grow_horizontal = 0
+mouse_filter = 2
+theme_type_variation = &"SubPanel"
+
+[node name="HBox" type="HBoxContainer" parent="TopRightCounters"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="KillsItem" type="HBoxContainer" parent="TopRightCounters/HBox"]
+layout_mode = 2
+mouse_filter = 0
+mouse_default_cursor_shape = 2
+theme_override_constants/separation = 6
+
+[node name="KillsIcon" type="TextureRect" parent="TopRightCounters/HBox/KillsItem"]
+texture_filter = 1
+custom_minimum_size = Vector2(22, 22)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("9_kills")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="KillsValue" type="Label" parent="TopRightCounters/HBox/KillsItem"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.95, 0.94, 0.90, 1)
+theme_override_font_sizes/font_size = 16
+text = "0"
+vertical_alignment = 1
+
+[node name="Sep" type="ColorRect" parent="TopRightCounters/HBox"]
+custom_minimum_size = Vector2(2, 18)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+color = Color(0.84, 0.64, 0.28, 0.55)
+
+[node name="CoresItem" type="HBoxContainer" parent="TopRightCounters/HBox"]
+layout_mode = 2
+mouse_filter = 0
+mouse_default_cursor_shape = 2
+theme_override_constants/separation = 6
+
+[node name="CoresIcon" type="TextureRect" parent="TopRightCounters/HBox/CoresItem"]
+texture_filter = 1
+custom_minimum_size = Vector2(22, 22)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("10_cores")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CoresValue" type="Label" parent="TopRightCounters/HBox/CoresItem"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.878, 0.42, 1)
+theme_override_font_sizes/font_size = 16
+text = "0"
+vertical_alignment = 1
+
+[node name="MarrowTray" type="PanelContainer" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -206.0
+offset_top = 56.0
+offset_right = -16.0
+offset_bottom = 92.0
+grow_horizontal = 0
+mouse_filter = 0
+mouse_default_cursor_shape = 2
+theme_type_variation = &"SubPanel"
+
+[node name="HBox" type="HBoxContainer" parent="MarrowTray"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="TrayLabel" type="Label" parent="MarrowTray/HBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.68, 0.94, 1, 1)
+theme_override_font_sizes/font_size = 13
+text = "待淬星髓"
+vertical_alignment = 1
+
+[node name="Marrow0" type="TextureRect" parent="MarrowTray/HBox"]
+visible = false
+texture_filter = 1
+custom_minimum_size = Vector2(22, 22)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Marrow1" type="TextureRect" parent="MarrowTray/HBox"]
+visible = false
+texture_filter = 1
+custom_minimum_size = Vector2(22, 22)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Marrow2" type="TextureRect" parent="MarrowTray/HBox"]
+visible = false
+texture_filter = 1
+custom_minimum_size = Vector2(22, 22)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="PointersLayer" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Ptr0" parent="PointersLayer" instance=ExtResource("8_ptr")]
+visible = false
+layout_mode = 0
+
+[node name="Ptr1" parent="PointersLayer" instance=ExtResource("8_ptr")]
+visible = false
+layout_mode = 0
+
+[node name="Ptr2" parent="PointersLayer" instance=ExtResource("8_ptr")]
+visible = false
+layout_mode = 0
+
+[node name="Ptr3" parent="PointersLayer" instance=ExtResource("8_ptr")]
+visible = false
+layout_mode = 0
+
+[node name="Ptr4" parent="PointersLayer" instance=ExtResource("8_ptr")]
+visible = false
+layout_mode = 0
+
+[node name="Ptr5" parent="PointersLayer" instance=ExtResource("8_ptr")]
+visible = false
+layout_mode = 0
+
+[node name="Ptr6" parent="PointersLayer" instance=ExtResource("8_ptr")]
+visible = false
+layout_mode = 0
+
+[node name="Ptr7" parent="PointersLayer" instance=ExtResource("8_ptr")]
+visible = false
+layout_mode = 0
+
+[node name="BottomDock" type="Control" parent="."]
+z_index = 5
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -220.0
+offset_top = -84.0
+offset_right = 220.0
+offset_bottom = 0.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="DockBg" type="TextureRect" parent="BottomDock"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("4_dock")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="XpRing" type="ColorRect" parent="BottomDock"]
+material = SubResource("ShaderMat_xp")
+layout_mode = 0
+offset_left = 15.0
+offset_top = 9.0
+offset_right = 77.0
+offset_bottom = 71.0
+mouse_filter = 2
+
+[node name="Portrait" type="TextureRect" parent="BottomDock"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 23.0
+offset_top = 17.0
+offset_right = 69.0
+offset_bottom = 63.0
+pivot_offset = Vector2(23, 23)
+mouse_filter = 2
+texture = ExtResource("5_yao")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="PortraitFx" type="ColorRect" parent="BottomDock"]
+visible = false
+material = ExtResource("16_slotfx")
+layout_mode = 0
+offset_left = 15.0
+offset_top = 9.0
+offset_right = 77.0
+offset_bottom = 71.0
+mouse_filter = 2
+
+[node name="PortraitHit" type="Control" parent="BottomDock"]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 8.0
+offset_right = 78.0
+offset_bottom = 70.0
+mouse_filter = 0
+mouse_default_cursor_shape = 2
+
+[node name="LevelPlaque" type="PanelContainer" parent="BottomDock"]
+z_index = 2
+layout_mode = 0
+offset_left = 24.0
+offset_top = 61.0
+offset_right = 68.0
+offset_bottom = 80.0
+mouse_filter = 0
+mouse_default_cursor_shape = 2
+theme_override_styles/panel = SubResource("StyleBox_lvl_plaque")
+
+[node name="HoverBg" type="ColorRect" parent="BottomDock/LevelPlaque"]
+visible = false
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.549, 0.878, 0.922, 0.2)
+
+[node name="LevelLabel" type="Label" parent="BottomDock/LevelPlaque"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.941, 0.659, 1)
+theme_override_colors/font_outline_color = Color(0.031, 0.027, 0.063, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 12
+text = "Lv.1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="InnateSlot" type="Control" parent="BottomDock"]
+z_index = 2
+layout_mode = 0
+offset_left = 66.0
+offset_top = -7.0
+offset_right = 106.0
+offset_bottom = 33.0
+mouse_filter = 0
+mouse_default_cursor_shape = 2
+
+[node name="Frame" type="TextureRect" parent="BottomDock/InnateSlot"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("17_inn_frame")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Icon" type="TextureRect" parent="BottomDock/InnateSlot"]
+texture_filter = 2
+layout_mode = 0
+offset_left = 7.0
+offset_top = 7.0
+offset_right = 33.0
+offset_bottom = 33.0
+pivot_offset = Vector2(13, 13)
+mouse_filter = 2
+texture = ExtResource("21_innate_ic")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="HoverGlow" type="TextureRect" parent="BottomDock/InnateSlot"]
+visible = false
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("29_inn_glow")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ResonancePending" type="TextureRect" parent="BottomDock/InnateSlot"]
+visible = false
+texture_filter = 1
+material = ExtResource("32_res_mat")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("29_inn_glow")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SlotFx" type="ColorRect" parent="BottomDock/InnateSlot"]
+visible = false
+material = ExtResource("16_slotfx")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="RankBadge" type="TextureRect" parent="BottomDock/InnateSlot"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 22.0
+offset_top = -4.0
+offset_right = 44.0
+offset_bottom = 14.0
+pivot_offset = Vector2(11, 9)
+mouse_filter = 2
+texture = ExtResource("22_rank1")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="TopCap" type="ColorRect" parent="BottomDock/InnateSlot/RankBadge"]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 2.0
+offset_right = 20.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(1, 0.843, 0.388, 1)
+
+[node name="RightCap" type="ColorRect" parent="BottomDock/InnateSlot/RankBadge"]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 2.0
+offset_right = 20.0
+offset_bottom = 16.0
+mouse_filter = 2
+color = Color(0.831, 0.49, 0.149, 1)
+
+[node name="BadgeFx" type="ColorRect" parent="BottomDock/InnateSlot"]
+visible = false
+z_index = 4
+material = ExtResource("16_slotfx")
+layout_mode = 0
+offset_left = 1.0
+offset_top = -27.0
+offset_right = 65.0
+offset_bottom = 37.0
+mouse_filter = 2
+
+[node name="WeaponSlots" type="HBoxContainer" parent="BottomDock"]
+layout_mode = 0
+offset_left = 102.0
+offset_top = 20.0
+offset_right = 350.0
+offset_bottom = 76.0
+mouse_filter = 2
+theme_override_constants/separation = 8
+alignment = 0
+
+[node name="Slot0" type="Control" parent="BottomDock/WeaponSlots"]
+custom_minimum_size = Vector2(56, 56)
+layout_mode = 2
+mouse_filter = 0
+mouse_default_cursor_shape = 2
+
+[node name="Icon" type="TextureRect" parent="BottomDock/WeaponSlots/Slot0"]
+texture_filter = 2
+layout_mode = 0
+offset_left = 9.0
+offset_top = 9.0
+offset_right = 47.0
+offset_bottom = 47.0
+pivot_offset = Vector2(19, 19)
+mouse_filter = 2
+texture = ExtResource("12_preview_ic0")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="HoverGlow" parent="BottomDock/WeaponSlots/Slot0" instance=ExtResource("14_hi")]
+visible = false
+layout_mode = 1
+
+[node name="ResonancePending" parent="BottomDock/WeaponSlots/Slot0" instance=ExtResource("14_hi")]
+visible = false
+material = ExtResource("32_res_mat")
+layout_mode = 1
+
+[node name="SlotFx" type="ColorRect" parent="BottomDock/WeaponSlots/Slot0"]
+visible = false
+material = ExtResource("16_slotfx")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="RankBadge" type="TextureRect" parent="BottomDock/WeaponSlots/Slot0"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 30.0
+offset_top = 0.0
+offset_right = 56.0
+offset_bottom = 22.0
+pivot_offset = Vector2(13, 11)
+mouse_filter = 2
+texture = ExtResource("13_preview_r2")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="BadgeFx" type="ColorRect" parent="BottomDock/WeaponSlots/Slot0"]
+visible = false
+z_index = 4
+material = ExtResource("16_slotfx")
+layout_mode = 0
+offset_left = 10.0
+offset_top = -20.0
+offset_right = 74.0
+offset_bottom = 44.0
+mouse_filter = 2
+
+[node name="Slot1" type="Control" parent="BottomDock/WeaponSlots"]
+custom_minimum_size = Vector2(56, 56)
+layout_mode = 2
+mouse_filter = 0
+mouse_default_cursor_shape = 2
+
+[node name="Icon" type="TextureRect" parent="BottomDock/WeaponSlots/Slot1"]
+visible = false
+texture_filter = 2
+layout_mode = 0
+offset_left = 9.0
+offset_top = 9.0
+offset_right = 47.0
+offset_bottom = 47.0
+pivot_offset = Vector2(19, 19)
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="HoverGlow" parent="BottomDock/WeaponSlots/Slot1" instance=ExtResource("14_hi")]
+visible = false
+layout_mode = 1
+
+[node name="ResonancePending" parent="BottomDock/WeaponSlots/Slot1" instance=ExtResource("14_hi")]
+visible = false
+material = ExtResource("32_res_mat")
+layout_mode = 1
+
+[node name="SlotFx" type="ColorRect" parent="BottomDock/WeaponSlots/Slot1"]
+visible = false
+material = ExtResource("16_slotfx")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="RankBadge" type="TextureRect" parent="BottomDock/WeaponSlots/Slot1"]
+visible = false
+texture_filter = 1
+layout_mode = 0
+offset_left = 30.0
+offset_top = 0.0
+offset_right = 56.0
+offset_bottom = 22.0
+pivot_offset = Vector2(13, 11)
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 0
+
+[node name="BadgeFx" type="ColorRect" parent="BottomDock/WeaponSlots/Slot1"]
+visible = false
+z_index = 4
+material = ExtResource("16_slotfx")
+layout_mode = 0
+offset_left = 10.0
+offset_top = -20.0
+offset_right = 74.0
+offset_bottom = 44.0
+mouse_filter = 2
+
+[node name="Slot2" type="Control" parent="BottomDock/WeaponSlots"]
+custom_minimum_size = Vector2(56, 56)
+layout_mode = 2
+mouse_filter = 0
+mouse_default_cursor_shape = 2
+
+[node name="Icon" type="TextureRect" parent="BottomDock/WeaponSlots/Slot2"]
+visible = false
+texture_filter = 2
+layout_mode = 0
+offset_left = 9.0
+offset_top = 9.0
+offset_right = 47.0
+offset_bottom = 47.0
+pivot_offset = Vector2(19, 19)
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="HoverGlow" parent="BottomDock/WeaponSlots/Slot2" instance=ExtResource("14_hi")]
+visible = false
+layout_mode = 1
+
+[node name="ResonancePending" parent="BottomDock/WeaponSlots/Slot2" instance=ExtResource("14_hi")]
+visible = false
+material = ExtResource("32_res_mat")
+layout_mode = 1
+
+[node name="SlotFx" type="ColorRect" parent="BottomDock/WeaponSlots/Slot2"]
+visible = false
+material = ExtResource("16_slotfx")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="RankBadge" type="TextureRect" parent="BottomDock/WeaponSlots/Slot2"]
+visible = false
+texture_filter = 1
+layout_mode = 0
+offset_left = 30.0
+offset_top = 0.0
+offset_right = 56.0
+offset_bottom = 22.0
+pivot_offset = Vector2(13, 11)
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 0
+
+[node name="BadgeFx" type="ColorRect" parent="BottomDock/WeaponSlots/Slot2"]
+visible = false
+z_index = 4
+material = ExtResource("16_slotfx")
+layout_mode = 0
+offset_left = 10.0
+offset_top = -20.0
+offset_right = 74.0
+offset_bottom = 44.0
+mouse_filter = 2
+
+[node name="Slot3" type="Control" parent="BottomDock/WeaponSlots"]
+custom_minimum_size = Vector2(56, 56)
+layout_mode = 2
+mouse_filter = 0
+mouse_default_cursor_shape = 2
+
+[node name="Icon" type="TextureRect" parent="BottomDock/WeaponSlots/Slot3"]
+visible = false
+texture_filter = 2
+layout_mode = 0
+offset_left = 9.0
+offset_top = 9.0
+offset_right = 47.0
+offset_bottom = 47.0
+pivot_offset = Vector2(19, 19)
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="HoverGlow" parent="BottomDock/WeaponSlots/Slot3" instance=ExtResource("14_hi")]
+visible = false
+layout_mode = 1
+
+[node name="ResonancePending" parent="BottomDock/WeaponSlots/Slot3" instance=ExtResource("14_hi")]
+visible = false
+material = ExtResource("32_res_mat")
+layout_mode = 1
+
+[node name="SlotFx" type="ColorRect" parent="BottomDock/WeaponSlots/Slot3"]
+visible = false
+material = ExtResource("16_slotfx")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="RankBadge" type="TextureRect" parent="BottomDock/WeaponSlots/Slot3"]
+visible = false
+texture_filter = 1
+layout_mode = 0
+offset_left = 30.0
+offset_top = 0.0
+offset_right = 56.0
+offset_bottom = 22.0
+pivot_offset = Vector2(13, 11)
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 0
+
+[node name="BadgeFx" type="ColorRect" parent="BottomDock/WeaponSlots/Slot3"]
+visible = false
+z_index = 4
+material = ExtResource("16_slotfx")
+layout_mode = 0
+offset_left = 10.0
+offset_top = -20.0
+offset_right = 74.0
+offset_bottom = 44.0
+mouse_filter = 2
+
+[node name="EnergyRing" type="ColorRect" parent="BottomDock"]
+material = SubResource("ShaderMat_energy")
+layout_mode = 0
+offset_left = 362.0
+offset_top = 10.0
+offset_right = 424.0
+offset_bottom = 72.0
+mouse_filter = 2
+
+[node name="OverloadIcon" type="TextureRect" parent="BottomDock"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 371.0
+offset_top = 19.0
+offset_right = 415.0
+offset_bottom = 63.0
+pivot_offset = Vector2(22, 22)
+mouse_filter = 2
+texture = ExtResource("20_sun_dim")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="OverloadDurationMask" type="ColorRect" parent="BottomDock"]
+visible = false
+z_index = 1
+material = ExtResource("31_overload_dur")
+layout_mode = 0
+offset_left = 370.0
+offset_top = 18.0
+offset_right = 416.0
+offset_bottom = 64.0
+mouse_filter = 2
+
+[node name="OverloadBurnFx" type="ColorRect" parent="BottomDock"]
+visible = false
+z_index = 2
+material = ExtResource("24_burnfx")
+layout_mode = 0
+offset_left = 349.0
+offset_top = -21.0
+offset_right = 437.0
+offset_bottom = 75.0
+mouse_filter = 2
+
+[node name="EnergySplashFx" type="ColorRect" parent="BottomDock"]
+visible = false
+z_index = 5
+material = ExtResource("27_splash_fx")
+layout_mode = 0
+offset_left = 333.0
+offset_top = -19.0
+offset_right = 453.0
+offset_bottom = 101.0
+mouse_filter = 2
+
+[node name="OverloadHit" type="Control" parent="BottomDock"]
+layout_mode = 0
+offset_left = 361.0
+offset_top = 9.0
+offset_right = 425.0
+offset_bottom = 71.0
+mouse_filter = 0
+mouse_default_cursor_shape = 2
+
+[node name="QKeycapDim" type="PanelContainer" parent="BottomDock"]
+z_index = 3
+layout_mode = 0
+offset_left = 378.0
+offset_top = 61.0
+offset_right = 408.0
+offset_bottom = 81.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_keycap_q_dim")
+
+[node name="KeyLabel" type="Label" parent="BottomDock/QKeycapDim"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.64, 0.68, 0.78, 0.95)
+theme_override_font_sizes/font_size = 12
+text = "Q"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="QKeycapReady" type="PanelContainer" parent="BottomDock"]
+visible = false
+z_index = 3
+layout_mode = 0
+offset_left = 378.0
+offset_top = 61.0
+offset_right = 408.0
+offset_bottom = 81.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_keycap_q_ready")
+
+[node name="KeyLabel" type="Label" parent="BottomDock/QKeycapReady"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.08, 0.06, 0.12, 1)
+theme_override_font_sizes/font_size = 12
+text = "Q"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="StarLeapBtn" type="Control" parent="BottomDock"]
+z_index = 4
+layout_mode = 0
+offset_left = 414.0
+offset_top = 32.0
+offset_right = 454.0
+offset_bottom = 72.0
+pivot_offset = Vector2(20, 20)
+mouse_filter = 0
+mouse_default_cursor_shape = 2
+
+[node name="Frame" type="TextureRect" parent="BottomDock/StarLeapBtn"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("18_leap_ring")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Icon" type="TextureRect" parent="BottomDock/StarLeapBtn"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 32.0
+offset_bottom = 32.0
+pivot_offset = Vector2(12, 12)
+mouse_filter = 2
+texture = ExtResource("19_ic_leap")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CooldownMask" type="ColorRect" parent="BottomDock/StarLeapBtn"]
+visible = false
+material = ExtResource("30_leap_cd")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="ReadyAuraFx" type="ColorRect" parent="BottomDock/StarLeapBtn"]
+visible = false
+material = ExtResource("26_leap_fx")
+layout_mode = 0
+offset_left = -8.0
+offset_top = -8.0
+offset_right = 48.0
+offset_bottom = 48.0
+mouse_filter = 2
+
+[node name="UnlockBurstFx" type="ColorRect" parent="BottomDock/StarLeapBtn"]
+visible = false
+z_index = 2
+material = ExtResource("28_unlock_fx")
+layout_mode = 0
+offset_left = -21.0
+offset_top = -21.0
+offset_right = 61.0
+offset_bottom = 61.0
+mouse_filter = 2
+
+[node name="HoverGlow" type="TextureRect" parent="BottomDock/StarLeapBtn"]
+visible = false
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("25_leap_glow")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SpaceKeycap" type="PanelContainer" parent="BottomDock/StarLeapBtn"]
+layout_mode = 0
+offset_left = 7.0
+offset_top = 33.0
+offset_right = 33.0
+offset_bottom = 49.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_keycap_spc")
+
+[node name="SpaceGlyph" type="TextureRect" parent="BottomDock/StarLeapBtn/SpaceKeycap"]
+texture_filter = 1
+custom_minimum_size = Vector2(18, 8)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("23_space_glyph")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="HudTooltip" parent="." instance=ExtResource("11_tooltip")]
+visible = false
+layout_mode = 0
+
+[connection signal="mouse_entered" from="TopCenter/BossBarBox/BossPortraitHit" to="." method="_on_boss_portrait_hover"]
+[connection signal="mouse_exited" from="TopCenter/BossBarBox/BossPortraitHit" to="." method="_on_boss_portrait_unhover"]
+[connection signal="mouse_entered" from="TopRightCounters/HBox/KillsItem" to="." method="_on_kills_hover"]
+[connection signal="mouse_exited" from="TopRightCounters/HBox/KillsItem" to="." method="_on_kills_unhover"]
+[connection signal="mouse_entered" from="TopRightCounters/HBox/CoresItem" to="." method="_on_cores_hover"]
+[connection signal="mouse_exited" from="TopRightCounters/HBox/CoresItem" to="." method="_on_cores_unhover"]
+[connection signal="mouse_entered" from="MarrowTray" to="." method="_on_marrow_tray_hover"]
+[connection signal="mouse_exited" from="MarrowTray" to="." method="_on_marrow_tray_unhover"]
+[connection signal="mouse_entered" from="BottomDock/PortraitHit" to="." method="_on_portrait_hover"]
+[connection signal="mouse_exited" from="BottomDock/PortraitHit" to="." method="_on_portrait_unhover"]
+[connection signal="mouse_entered" from="BottomDock/LevelPlaque" to="." method="_on_xp_hover"]
+[connection signal="mouse_exited" from="BottomDock/LevelPlaque" to="." method="_on_xp_unhover"]
+[connection signal="mouse_entered" from="BottomDock/InnateSlot" to="." method="_on_innate_hover"]
+[connection signal="mouse_exited" from="BottomDock/InnateSlot" to="." method="_on_innate_unhover"]
+[connection signal="mouse_entered" from="BottomDock/OverloadHit" to="." method="_on_overload_hover"]
+[connection signal="mouse_exited" from="BottomDock/OverloadHit" to="." method="_on_overload_unhover"]
+[connection signal="mouse_entered" from="BottomDock/StarLeapBtn" to="." method="_on_star_leap_hover"]
+[connection signal="mouse_exited" from="BottomDock/StarLeapBtn" to="." method="_on_star_leap_unhover"]
+[connection signal="mouse_entered" from="BottomDock/WeaponSlots/Slot0" to="." method="_on_slot_0_hover"]
+[connection signal="mouse_exited" from="BottomDock/WeaponSlots/Slot0" to="." method="_on_slot_0_unhover"]
+[connection signal="mouse_entered" from="BottomDock/WeaponSlots/Slot1" to="." method="_on_slot_1_hover"]
+[connection signal="mouse_exited" from="BottomDock/WeaponSlots/Slot1" to="." method="_on_slot_1_unhover"]
+[connection signal="mouse_entered" from="BottomDock/WeaponSlots/Slot2" to="." method="_on_slot_2_hover"]
+[connection signal="mouse_exited" from="BottomDock/WeaponSlots/Slot2" to="." method="_on_slot_2_unhover"]
+[connection signal="mouse_entered" from="BottomDock/WeaponSlots/Slot3" to="." method="_on_slot_3_hover"]
+[connection signal="mouse_exited" from="BottomDock/WeaponSlots/Slot3" to="." method="_on_slot_3_unhover"]

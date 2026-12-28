@@ -1,0 +1,1079 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://weapons/w05_thunder_spire/thunder_spire_field.gd" id="1_script"]
+[ext_resource type="SpriteFrames" path="res://weapons/w05_thunder_spire/thunder_spire_pixelfx_frames.tres" id="2_frames"]
+[ext_resource type="Texture2D" path="res://assets/vfx/contact_shadow_32x16.png" id="3_shadow"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasMat_unshaded"]
+light_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasMat_add"]
+blend_mode = 1
+light_mode = 1
+
+[node name="ThunderSpireField" type="Node2D"]
+y_sort_enabled = true
+script = ExtResource("1_script")
+
+[node name="SpirePool" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Spire0" type="Node2D" parent="SpirePool"]
+visible = false
+
+[node name="ZoneAnim" type="ColorRect" parent="SpirePool/Spire0"]
+visible = false
+z_index = -3
+texture_filter = 1
+offset_left = -96.0
+offset_top = -62.0
+offset_right = 96.0
+offset_bottom = 62.0
+mouse_filter = 2
+
+[node name="BurstBack" type="ColorRect" parent="SpirePool/Spire0"]
+visible = false
+z_index = -2
+texture_filter = 1
+offset_left = -96.0
+offset_top = -80.0
+offset_right = 96.0
+offset_bottom = 73.0
+mouse_filter = 2
+
+[node name="ShadowSprite" type="Sprite2D" parent="SpirePool/Spire0"]
+z_index = -1
+texture_filter = 1
+position = Vector2(0, 1)
+scale = Vector2(0.72, 0.72)
+texture = ExtResource("3_shadow")
+
+[node name="CoilAnim" type="AnimatedSprite2D" parent="SpirePool/Spire0"]
+texture_filter = 1
+material = SubResource("CanvasMat_unshaded")
+sprite_frames = ExtResource("2_frames")
+animation = &"coil"
+offset = Vector2(0, -29)
+
+[node name="BurstFront" type="ColorRect" parent="SpirePool/Spire0"]
+visible = false
+z_index = 4
+texture_filter = 1
+offset_left = -96.0
+offset_top = -80.0
+offset_right = 96.0
+offset_bottom = 73.0
+mouse_filter = 2
+
+[node name="StrikeRect" type="ColorRect" parent="SpirePool/Spire0"]
+visible = false
+z_index = 10
+texture_filter = 1
+offset_left = -64.0
+offset_top = -744.0
+offset_right = 64.0
+offset_bottom = 16.0
+mouse_filter = 2
+
+[node name="Spire1" type="Node2D" parent="SpirePool"]
+visible = false
+
+[node name="ZoneAnim" type="ColorRect" parent="SpirePool/Spire1"]
+visible = false
+z_index = -3
+texture_filter = 1
+offset_left = -96.0
+offset_top = -62.0
+offset_right = 96.0
+offset_bottom = 62.0
+mouse_filter = 2
+
+[node name="BurstBack" type="ColorRect" parent="SpirePool/Spire1"]
+visible = false
+z_index = -2
+texture_filter = 1
+offset_left = -96.0
+offset_top = -80.0
+offset_right = 96.0
+offset_bottom = 73.0
+mouse_filter = 2
+
+[node name="ShadowSprite" type="Sprite2D" parent="SpirePool/Spire1"]
+z_index = -1
+texture_filter = 1
+position = Vector2(0, 1)
+scale = Vector2(0.72, 0.72)
+texture = ExtResource("3_shadow")
+
+[node name="CoilAnim" type="AnimatedSprite2D" parent="SpirePool/Spire1"]
+texture_filter = 1
+material = SubResource("CanvasMat_unshaded")
+sprite_frames = ExtResource("2_frames")
+animation = &"coil"
+offset = Vector2(0, -29)
+
+[node name="BurstFront" type="ColorRect" parent="SpirePool/Spire1"]
+visible = false
+z_index = 4
+texture_filter = 1
+offset_left = -96.0
+offset_top = -80.0
+offset_right = 96.0
+offset_bottom = 73.0
+mouse_filter = 2
+
+[node name="StrikeRect" type="ColorRect" parent="SpirePool/Spire1"]
+visible = false
+z_index = 10
+texture_filter = 1
+offset_left = -64.0
+offset_top = -744.0
+offset_right = 64.0
+offset_bottom = 16.0
+mouse_filter = 2
+
+[node name="Spire2" type="Node2D" parent="SpirePool"]
+visible = false
+
+[node name="ZoneAnim" type="ColorRect" parent="SpirePool/Spire2"]
+visible = false
+z_index = -3
+texture_filter = 1
+offset_left = -96.0
+offset_top = -62.0
+offset_right = 96.0
+offset_bottom = 62.0
+mouse_filter = 2
+
+[node name="BurstBack" type="ColorRect" parent="SpirePool/Spire2"]
+visible = false
+z_index = -2
+texture_filter = 1
+offset_left = -96.0
+offset_top = -80.0
+offset_right = 96.0
+offset_bottom = 73.0
+mouse_filter = 2
+
+[node name="ShadowSprite" type="Sprite2D" parent="SpirePool/Spire2"]
+z_index = -1
+texture_filter = 1
+position = Vector2(0, 1)
+scale = Vector2(0.72, 0.72)
+texture = ExtResource("3_shadow")
+
+[node name="CoilAnim" type="AnimatedSprite2D" parent="SpirePool/Spire2"]
+texture_filter = 1
+material = SubResource("CanvasMat_unshaded")
+sprite_frames = ExtResource("2_frames")
+animation = &"coil"
+offset = Vector2(0, -29)
+
+[node name="BurstFront" type="ColorRect" parent="SpirePool/Spire2"]
+visible = false
+z_index = 4
+texture_filter = 1
+offset_left = -96.0
+offset_top = -80.0
+offset_right = 96.0
+offset_bottom = 73.0
+mouse_filter = 2
+
+[node name="StrikeRect" type="ColorRect" parent="SpirePool/Spire2"]
+visible = false
+z_index = 10
+texture_filter = 1
+offset_left = -64.0
+offset_top = -744.0
+offset_right = 64.0
+offset_bottom = 16.0
+mouse_filter = 2
+
+[node name="Spire3" type="Node2D" parent="SpirePool"]
+visible = false
+
+[node name="ZoneAnim" type="ColorRect" parent="SpirePool/Spire3"]
+visible = false
+z_index = -3
+texture_filter = 1
+offset_left = -96.0
+offset_top = -62.0
+offset_right = 96.0
+offset_bottom = 62.0
+mouse_filter = 2
+
+[node name="BurstBack" type="ColorRect" parent="SpirePool/Spire3"]
+visible = false
+z_index = -2
+texture_filter = 1
+offset_left = -96.0
+offset_top = -80.0
+offset_right = 96.0
+offset_bottom = 73.0
+mouse_filter = 2
+
+[node name="ShadowSprite" type="Sprite2D" parent="SpirePool/Spire3"]
+z_index = -1
+texture_filter = 1
+position = Vector2(0, 1)
+scale = Vector2(0.72, 0.72)
+texture = ExtResource("3_shadow")
+
+[node name="CoilAnim" type="AnimatedSprite2D" parent="SpirePool/Spire3"]
+texture_filter = 1
+material = SubResource("CanvasMat_unshaded")
+sprite_frames = ExtResource("2_frames")
+animation = &"coil"
+offset = Vector2(0, -29)
+
+[node name="BurstFront" type="ColorRect" parent="SpirePool/Spire3"]
+visible = false
+z_index = 4
+texture_filter = 1
+offset_left = -96.0
+offset_top = -80.0
+offset_right = 96.0
+offset_bottom = 73.0
+mouse_filter = 2
+
+[node name="StrikeRect" type="ColorRect" parent="SpirePool/Spire3"]
+visible = false
+z_index = 10
+texture_filter = 1
+offset_left = -64.0
+offset_top = -744.0
+offset_right = 64.0
+offset_bottom = 16.0
+mouse_filter = 2
+
+[node name="Spire4" type="Node2D" parent="SpirePool"]
+visible = false
+
+[node name="ZoneAnim" type="ColorRect" parent="SpirePool/Spire4"]
+visible = false
+z_index = -3
+texture_filter = 1
+offset_left = -96.0
+offset_top = -62.0
+offset_right = 96.0
+offset_bottom = 62.0
+mouse_filter = 2
+
+[node name="BurstBack" type="ColorRect" parent="SpirePool/Spire4"]
+visible = false
+z_index = -2
+texture_filter = 1
+offset_left = -96.0
+offset_top = -80.0
+offset_right = 96.0
+offset_bottom = 73.0
+mouse_filter = 2
+
+[node name="ShadowSprite" type="Sprite2D" parent="SpirePool/Spire4"]
+z_index = -1
+texture_filter = 1
+position = Vector2(0, 1)
+scale = Vector2(0.72, 0.72)
+texture = ExtResource("3_shadow")
+
+[node name="CoilAnim" type="AnimatedSprite2D" parent="SpirePool/Spire4"]
+texture_filter = 1
+material = SubResource("CanvasMat_unshaded")
+sprite_frames = ExtResource("2_frames")
+animation = &"coil"
+offset = Vector2(0, -29)
+
+[node name="BurstFront" type="ColorRect" parent="SpirePool/Spire4"]
+visible = false
+z_index = 4
+texture_filter = 1
+offset_left = -96.0
+offset_top = -80.0
+offset_right = 96.0
+offset_bottom = 73.0
+mouse_filter = 2
+
+[node name="StrikeRect" type="ColorRect" parent="SpirePool/Spire4"]
+visible = false
+z_index = 10
+texture_filter = 1
+offset_left = -64.0
+offset_top = -744.0
+offset_right = 64.0
+offset_bottom = 16.0
+mouse_filter = 2
+
+[node name="Spire5" type="Node2D" parent="SpirePool"]
+visible = false
+
+[node name="ZoneAnim" type="ColorRect" parent="SpirePool/Spire5"]
+visible = false
+z_index = -3
+texture_filter = 1
+offset_left = -96.0
+offset_top = -62.0
+offset_right = 96.0
+offset_bottom = 62.0
+mouse_filter = 2
+
+[node name="BurstBack" type="ColorRect" parent="SpirePool/Spire5"]
+visible = false
+z_index = -2
+texture_filter = 1
+offset_left = -96.0
+offset_top = -80.0
+offset_right = 96.0
+offset_bottom = 73.0
+mouse_filter = 2
+
+[node name="ShadowSprite" type="Sprite2D" parent="SpirePool/Spire5"]
+z_index = -1
+texture_filter = 1
+position = Vector2(0, 1)
+scale = Vector2(0.72, 0.72)
+texture = ExtResource("3_shadow")
+
+[node name="CoilAnim" type="AnimatedSprite2D" parent="SpirePool/Spire5"]
+texture_filter = 1
+material = SubResource("CanvasMat_unshaded")
+sprite_frames = ExtResource("2_frames")
+animation = &"coil"
+offset = Vector2(0, -29)
+
+[node name="BurstFront" type="ColorRect" parent="SpirePool/Spire5"]
+visible = false
+z_index = 4
+texture_filter = 1
+offset_left = -96.0
+offset_top = -80.0
+offset_right = 96.0
+offset_bottom = 73.0
+mouse_filter = 2
+
+[node name="StrikeRect" type="ColorRect" parent="SpirePool/Spire5"]
+visible = false
+z_index = 10
+texture_filter = 1
+offset_left = -64.0
+offset_top = -744.0
+offset_right = 64.0
+offset_bottom = 16.0
+mouse_filter = 2
+
+[node name="Spire6" type="Node2D" parent="SpirePool"]
+visible = false
+
+[node name="ZoneAnim" type="ColorRect" parent="SpirePool/Spire6"]
+visible = false
+z_index = -3
+texture_filter = 1
+offset_left = -96.0
+offset_top = -62.0
+offset_right = 96.0
+offset_bottom = 62.0
+mouse_filter = 2
+
+[node name="BurstBack" type="ColorRect" parent="SpirePool/Spire6"]
+visible = false
+z_index = -2
+texture_filter = 1
+offset_left = -96.0
+offset_top = -80.0
+offset_right = 96.0
+offset_bottom = 73.0
+mouse_filter = 2
+
+[node name="ShadowSprite" type="Sprite2D" parent="SpirePool/Spire6"]
+z_index = -1
+texture_filter = 1
+position = Vector2(0, 1)
+scale = Vector2(0.72, 0.72)
+texture = ExtResource("3_shadow")
+
+[node name="CoilAnim" type="AnimatedSprite2D" parent="SpirePool/Spire6"]
+texture_filter = 1
+material = SubResource("CanvasMat_unshaded")
+sprite_frames = ExtResource("2_frames")
+animation = &"coil"
+offset = Vector2(0, -29)
+
+[node name="BurstFront" type="ColorRect" parent="SpirePool/Spire6"]
+visible = false
+z_index = 4
+texture_filter = 1
+offset_left = -96.0
+offset_top = -80.0
+offset_right = 96.0
+offset_bottom = 73.0
+mouse_filter = 2
+
+[node name="StrikeRect" type="ColorRect" parent="SpirePool/Spire6"]
+visible = false
+z_index = 10
+texture_filter = 1
+offset_left = -64.0
+offset_top = -744.0
+offset_right = 64.0
+offset_bottom = 16.0
+mouse_filter = 2
+
+[node name="Spire7" type="Node2D" parent="SpirePool"]
+visible = false
+
+[node name="ZoneAnim" type="ColorRect" parent="SpirePool/Spire7"]
+visible = false
+z_index = -3
+texture_filter = 1
+offset_left = -96.0
+offset_top = -62.0
+offset_right = 96.0
+offset_bottom = 62.0
+mouse_filter = 2
+
+[node name="BurstBack" type="ColorRect" parent="SpirePool/Spire7"]
+visible = false
+z_index = -2
+texture_filter = 1
+offset_left = -96.0
+offset_top = -80.0
+offset_right = 96.0
+offset_bottom = 73.0
+mouse_filter = 2
+
+[node name="ShadowSprite" type="Sprite2D" parent="SpirePool/Spire7"]
+z_index = -1
+texture_filter = 1
+position = Vector2(0, 1)
+scale = Vector2(0.72, 0.72)
+texture = ExtResource("3_shadow")
+
+[node name="CoilAnim" type="AnimatedSprite2D" parent="SpirePool/Spire7"]
+texture_filter = 1
+material = SubResource("CanvasMat_unshaded")
+sprite_frames = ExtResource("2_frames")
+animation = &"coil"
+offset = Vector2(0, -29)
+
+[node name="BurstFront" type="ColorRect" parent="SpirePool/Spire7"]
+visible = false
+z_index = 4
+texture_filter = 1
+offset_left = -96.0
+offset_top = -80.0
+offset_right = 96.0
+offset_bottom = 73.0
+mouse_filter = 2
+
+[node name="StrikeRect" type="ColorRect" parent="SpirePool/Spire7"]
+visible = false
+z_index = 10
+texture_filter = 1
+offset_left = -64.0
+offset_top = -744.0
+offset_right = 64.0
+offset_bottom = 16.0
+mouse_filter = 2
+
+[node name="Spire8" type="Node2D" parent="SpirePool"]
+visible = false
+
+[node name="ZoneAnim" type="ColorRect" parent="SpirePool/Spire8"]
+visible = false
+z_index = -3
+texture_filter = 1
+offset_left = -96.0
+offset_top = -62.0
+offset_right = 96.0
+offset_bottom = 62.0
+mouse_filter = 2
+
+[node name="BurstBack" type="ColorRect" parent="SpirePool/Spire8"]
+visible = false
+z_index = -2
+texture_filter = 1
+offset_left = -96.0
+offset_top = -80.0
+offset_right = 96.0
+offset_bottom = 73.0
+mouse_filter = 2
+
+[node name="ShadowSprite" type="Sprite2D" parent="SpirePool/Spire8"]
+z_index = -1
+texture_filter = 1
+position = Vector2(0, 1)
+scale = Vector2(0.72, 0.72)
+texture = ExtResource("3_shadow")
+
+[node name="CoilAnim" type="AnimatedSprite2D" parent="SpirePool/Spire8"]
+texture_filter = 1
+material = SubResource("CanvasMat_unshaded")
+sprite_frames = ExtResource("2_frames")
+animation = &"coil"
+offset = Vector2(0, -29)
+
+[node name="BurstFront" type="ColorRect" parent="SpirePool/Spire8"]
+visible = false
+z_index = 4
+texture_filter = 1
+offset_left = -96.0
+offset_top = -80.0
+offset_right = 96.0
+offset_bottom = 73.0
+mouse_filter = 2
+
+[node name="StrikeRect" type="ColorRect" parent="SpirePool/Spire8"]
+visible = false
+z_index = 10
+texture_filter = 1
+offset_left = -64.0
+offset_top = -744.0
+offset_right = 64.0
+offset_bottom = 16.0
+mouse_filter = 2
+
+[node name="Spire9" type="Node2D" parent="SpirePool"]
+visible = false
+
+[node name="ZoneAnim" type="ColorRect" parent="SpirePool/Spire9"]
+visible = false
+z_index = -3
+texture_filter = 1
+offset_left = -96.0
+offset_top = -62.0
+offset_right = 96.0
+offset_bottom = 62.0
+mouse_filter = 2
+
+[node name="BurstBack" type="ColorRect" parent="SpirePool/Spire9"]
+visible = false
+z_index = -2
+texture_filter = 1
+offset_left = -96.0
+offset_top = -80.0
+offset_right = 96.0
+offset_bottom = 73.0
+mouse_filter = 2
+
+[node name="ShadowSprite" type="Sprite2D" parent="SpirePool/Spire9"]
+z_index = -1
+texture_filter = 1
+position = Vector2(0, 1)
+scale = Vector2(0.72, 0.72)
+texture = ExtResource("3_shadow")
+
+[node name="CoilAnim" type="AnimatedSprite2D" parent="SpirePool/Spire9"]
+texture_filter = 1
+material = SubResource("CanvasMat_unshaded")
+sprite_frames = ExtResource("2_frames")
+animation = &"coil"
+offset = Vector2(0, -29)
+
+[node name="BurstFront" type="ColorRect" parent="SpirePool/Spire9"]
+visible = false
+z_index = 4
+texture_filter = 1
+offset_left = -96.0
+offset_top = -80.0
+offset_right = 96.0
+offset_bottom = 73.0
+mouse_filter = 2
+
+[node name="StrikeRect" type="ColorRect" parent="SpirePool/Spire9"]
+visible = false
+z_index = 10
+texture_filter = 1
+offset_left = -64.0
+offset_top = -744.0
+offset_right = 64.0
+offset_bottom = 16.0
+mouse_filter = 2
+
+[node name="Spire10" type="Node2D" parent="SpirePool"]
+visible = false
+
+[node name="ZoneAnim" type="ColorRect" parent="SpirePool/Spire10"]
+visible = false
+z_index = -3
+texture_filter = 1
+offset_left = -96.0
+offset_top = -62.0
+offset_right = 96.0
+offset_bottom = 62.0
+mouse_filter = 2
+
+[node name="BurstBack" type="ColorRect" parent="SpirePool/Spire10"]
+visible = false
+z_index = -2
+texture_filter = 1
+offset_left = -96.0
+offset_top = -80.0
+offset_right = 96.0
+offset_bottom = 73.0
+mouse_filter = 2
+
+[node name="ShadowSprite" type="Sprite2D" parent="SpirePool/Spire10"]
+z_index = -1
+texture_filter = 1
+position = Vector2(0, 1)
+scale = Vector2(0.72, 0.72)
+texture = ExtResource("3_shadow")
+
+[node name="CoilAnim" type="AnimatedSprite2D" parent="SpirePool/Spire10"]
+texture_filter = 1
+material = SubResource("CanvasMat_unshaded")
+sprite_frames = ExtResource("2_frames")
+animation = &"coil"
+offset = Vector2(0, -29)
+
+[node name="BurstFront" type="ColorRect" parent="SpirePool/Spire10"]
+visible = false
+z_index = 4
+texture_filter = 1
+offset_left = -96.0
+offset_top = -80.0
+offset_right = 96.0
+offset_bottom = 73.0
+mouse_filter = 2
+
+[node name="StrikeRect" type="ColorRect" parent="SpirePool/Spire10"]
+visible = false
+z_index = 10
+texture_filter = 1
+offset_left = -64.0
+offset_top = -744.0
+offset_right = 64.0
+offset_bottom = 16.0
+mouse_filter = 2
+
+[node name="Spire11" type="Node2D" parent="SpirePool"]
+visible = false
+
+[node name="ZoneAnim" type="ColorRect" parent="SpirePool/Spire11"]
+visible = false
+z_index = -3
+texture_filter = 1
+offset_left = -96.0
+offset_top = -62.0
+offset_right = 96.0
+offset_bottom = 62.0
+mouse_filter = 2
+
+[node name="BurstBack" type="ColorRect" parent="SpirePool/Spire11"]
+visible = false
+z_index = -2
+texture_filter = 1
+offset_left = -96.0
+offset_top = -80.0
+offset_right = 96.0
+offset_bottom = 73.0
+mouse_filter = 2
+
+[node name="ShadowSprite" type="Sprite2D" parent="SpirePool/Spire11"]
+z_index = -1
+texture_filter = 1
+position = Vector2(0, 1)
+scale = Vector2(0.72, 0.72)
+texture = ExtResource("3_shadow")
+
+[node name="CoilAnim" type="AnimatedSprite2D" parent="SpirePool/Spire11"]
+texture_filter = 1
+material = SubResource("CanvasMat_unshaded")
+sprite_frames = ExtResource("2_frames")
+animation = &"coil"
+offset = Vector2(0, -29)
+
+[node name="BurstFront" type="ColorRect" parent="SpirePool/Spire11"]
+visible = false
+z_index = 4
+texture_filter = 1
+offset_left = -96.0
+offset_top = -80.0
+offset_right = 96.0
+offset_bottom = 73.0
+mouse_filter = 2
+
+[node name="StrikeRect" type="ColorRect" parent="SpirePool/Spire11"]
+visible = false
+z_index = 10
+texture_filter = 1
+offset_left = -64.0
+offset_top = -744.0
+offset_right = 64.0
+offset_bottom = 16.0
+mouse_filter = 2
+
+[node name="Spire12" type="Node2D" parent="SpirePool"]
+visible = false
+
+[node name="ZoneAnim" type="ColorRect" parent="SpirePool/Spire12"]
+visible = false
+z_index = -3
+texture_filter = 1
+offset_left = -96.0
+offset_top = -62.0
+offset_right = 96.0
+offset_bottom = 62.0
+mouse_filter = 2
+
+[node name="BurstBack" type="ColorRect" parent="SpirePool/Spire12"]
+visible = false
+z_index = -2
+texture_filter = 1
+offset_left = -96.0
+offset_top = -80.0
+offset_right = 96.0
+offset_bottom = 73.0
+mouse_filter = 2
+
+[node name="ShadowSprite" type="Sprite2D" parent="SpirePool/Spire12"]
+z_index = -1
+texture_filter = 1
+position = Vector2(0, 1)
+scale = Vector2(0.72, 0.72)
+texture = ExtResource("3_shadow")
+
+[node name="CoilAnim" type="AnimatedSprite2D" parent="SpirePool/Spire12"]
+texture_filter = 1
+material = SubResource("CanvasMat_unshaded")
+sprite_frames = ExtResource("2_frames")
+animation = &"coil"
+offset = Vector2(0, -29)
+
+[node name="BurstFront" type="ColorRect" parent="SpirePool/Spire12"]
+visible = false
+z_index = 4
+texture_filter = 1
+offset_left = -96.0
+offset_top = -80.0
+offset_right = 96.0
+offset_bottom = 73.0
+mouse_filter = 2
+
+[node name="StrikeRect" type="ColorRect" parent="SpirePool/Spire12"]
+visible = false
+z_index = 10
+texture_filter = 1
+offset_left = -64.0
+offset_top = -744.0
+offset_right = 64.0
+offset_bottom = 16.0
+mouse_filter = 2
+
+[node name="Spire13" type="Node2D" parent="SpirePool"]
+visible = false
+
+[node name="ZoneAnim" type="ColorRect" parent="SpirePool/Spire13"]
+visible = false
+z_index = -3
+texture_filter = 1
+offset_left = -96.0
+offset_top = -62.0
+offset_right = 96.0
+offset_bottom = 62.0
+mouse_filter = 2
+
+[node name="BurstBack" type="ColorRect" parent="SpirePool/Spire13"]
+visible = false
+z_index = -2
+texture_filter = 1
+offset_left = -96.0
+offset_top = -80.0
+offset_right = 96.0
+offset_bottom = 73.0
+mouse_filter = 2
+
+[node name="ShadowSprite" type="Sprite2D" parent="SpirePool/Spire13"]
+z_index = -1
+texture_filter = 1
+position = Vector2(0, 1)
+scale = Vector2(0.72, 0.72)
+texture = ExtResource("3_shadow")
+
+[node name="CoilAnim" type="AnimatedSprite2D" parent="SpirePool/Spire13"]
+texture_filter = 1
+material = SubResource("CanvasMat_unshaded")
+sprite_frames = ExtResource("2_frames")
+animation = &"coil"
+offset = Vector2(0, -29)
+
+[node name="BurstFront" type="ColorRect" parent="SpirePool/Spire13"]
+visible = false
+z_index = 4
+texture_filter = 1
+offset_left = -96.0
+offset_top = -80.0
+offset_right = 96.0
+offset_bottom = 73.0
+mouse_filter = 2
+
+[node name="StrikeRect" type="ColorRect" parent="SpirePool/Spire13"]
+visible = false
+z_index = 10
+texture_filter = 1
+offset_left = -64.0
+offset_top = -744.0
+offset_right = 64.0
+offset_bottom = 16.0
+mouse_filter = 2
+
+[node name="PullTetherPool" type="Node2D" parent="."]
+z_index = 5
+
+[node name="Tether0" type="Line2D" parent="PullTetherPool"]
+visible = false
+texture_filter = 1
+material = SubResource("CanvasMat_add")
+width = 2.0
+default_color = Color(1, 0.76, 0.14, 0.78)
+joint_mode = 1
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="Tether1" type="Line2D" parent="PullTetherPool"]
+visible = false
+texture_filter = 1
+material = SubResource("CanvasMat_add")
+width = 2.0
+default_color = Color(1, 0.76, 0.14, 0.78)
+joint_mode = 1
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="Tether2" type="Line2D" parent="PullTetherPool"]
+visible = false
+texture_filter = 1
+material = SubResource("CanvasMat_add")
+width = 2.0
+default_color = Color(1, 0.76, 0.14, 0.78)
+joint_mode = 1
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="Tether3" type="Line2D" parent="PullTetherPool"]
+visible = false
+texture_filter = 1
+material = SubResource("CanvasMat_add")
+width = 2.0
+default_color = Color(1, 0.76, 0.14, 0.78)
+joint_mode = 1
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="Tether4" type="Line2D" parent="PullTetherPool"]
+visible = false
+texture_filter = 1
+material = SubResource("CanvasMat_add")
+width = 2.0
+default_color = Color(1, 0.76, 0.14, 0.78)
+joint_mode = 1
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="Tether5" type="Line2D" parent="PullTetherPool"]
+visible = false
+texture_filter = 1
+material = SubResource("CanvasMat_add")
+width = 2.0
+default_color = Color(1, 0.76, 0.14, 0.78)
+joint_mode = 1
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="Tether6" type="Line2D" parent="PullTetherPool"]
+visible = false
+texture_filter = 1
+material = SubResource("CanvasMat_add")
+width = 2.0
+default_color = Color(1, 0.76, 0.14, 0.78)
+joint_mode = 1
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="Tether7" type="Line2D" parent="PullTetherPool"]
+visible = false
+texture_filter = 1
+material = SubResource("CanvasMat_add")
+width = 2.0
+default_color = Color(1, 0.76, 0.14, 0.78)
+joint_mode = 1
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="Tether8" type="Line2D" parent="PullTetherPool"]
+visible = false
+texture_filter = 1
+material = SubResource("CanvasMat_add")
+width = 2.0
+default_color = Color(1, 0.76, 0.14, 0.78)
+joint_mode = 1
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="Tether9" type="Line2D" parent="PullTetherPool"]
+visible = false
+texture_filter = 1
+material = SubResource("CanvasMat_add")
+width = 2.0
+default_color = Color(1, 0.76, 0.14, 0.78)
+joint_mode = 1
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="Tether10" type="Line2D" parent="PullTetherPool"]
+visible = false
+texture_filter = 1
+material = SubResource("CanvasMat_add")
+width = 2.0
+default_color = Color(1, 0.76, 0.14, 0.78)
+joint_mode = 1
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="Tether11" type="Line2D" parent="PullTetherPool"]
+visible = false
+texture_filter = 1
+material = SubResource("CanvasMat_add")
+width = 2.0
+default_color = Color(1, 0.76, 0.14, 0.78)
+joint_mode = 1
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="Tether12" type="Line2D" parent="PullTetherPool"]
+visible = false
+texture_filter = 1
+material = SubResource("CanvasMat_add")
+width = 2.0
+default_color = Color(1, 0.76, 0.14, 0.78)
+joint_mode = 1
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="Tether13" type="Line2D" parent="PullTetherPool"]
+visible = false
+texture_filter = 1
+material = SubResource("CanvasMat_add")
+width = 2.0
+default_color = Color(1, 0.76, 0.14, 0.78)
+joint_mode = 1
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="Tether14" type="Line2D" parent="PullTetherPool"]
+visible = false
+texture_filter = 1
+material = SubResource("CanvasMat_add")
+width = 2.0
+default_color = Color(1, 0.76, 0.14, 0.78)
+joint_mode = 1
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="Tether15" type="Line2D" parent="PullTetherPool"]
+visible = false
+texture_filter = 1
+material = SubResource("CanvasMat_add")
+width = 2.0
+default_color = Color(1, 0.76, 0.14, 0.78)
+joint_mode = 1
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="ZapPool" type="Node2D" parent="."]
+z_index = 10
+
+[node name="Zap0" type="AnimatedSprite2D" parent="ZapPool"]
+visible = false
+texture_filter = 1
+material = SubResource("CanvasMat_add")
+sprite_frames = ExtResource("2_frames")
+animation = &"zap"
+offset = Vector2(-10, 0)
+
+[node name="Zap1" type="AnimatedSprite2D" parent="ZapPool"]
+visible = false
+texture_filter = 1
+material = SubResource("CanvasMat_add")
+sprite_frames = ExtResource("2_frames")
+animation = &"zap"
+offset = Vector2(-10, 0)
+
+[node name="Zap2" type="AnimatedSprite2D" parent="ZapPool"]
+visible = false
+texture_filter = 1
+material = SubResource("CanvasMat_add")
+sprite_frames = ExtResource("2_frames")
+animation = &"zap"
+offset = Vector2(-10, 0)
+
+[node name="Zap3" type="AnimatedSprite2D" parent="ZapPool"]
+visible = false
+texture_filter = 1
+material = SubResource("CanvasMat_add")
+sprite_frames = ExtResource("2_frames")
+animation = &"zap"
+offset = Vector2(-10, 0)
+
+[node name="Zap4" type="AnimatedSprite2D" parent="ZapPool"]
+visible = false
+texture_filter = 1
+material = SubResource("CanvasMat_add")
+sprite_frames = ExtResource("2_frames")
+animation = &"zap"
+offset = Vector2(-10, 0)
+
+[node name="Zap5" type="AnimatedSprite2D" parent="ZapPool"]
+visible = false
+texture_filter = 1
+material = SubResource("CanvasMat_add")
+sprite_frames = ExtResource("2_frames")
+animation = &"zap"
+offset = Vector2(-10, 0)
+
+[node name="Zap6" type="AnimatedSprite2D" parent="ZapPool"]
+visible = false
+texture_filter = 1
+material = SubResource("CanvasMat_add")
+sprite_frames = ExtResource("2_frames")
+animation = &"zap"
+offset = Vector2(-10, 0)
+
+[node name="Zap7" type="AnimatedSprite2D" parent="ZapPool"]
+visible = false
+texture_filter = 1
+material = SubResource("CanvasMat_add")
+sprite_frames = ExtResource("2_frames")
+animation = &"zap"
+offset = Vector2(-10, 0)
+
+[node name="Zap8" type="AnimatedSprite2D" parent="ZapPool"]
+visible = false
+texture_filter = 1
+material = SubResource("CanvasMat_add")
+sprite_frames = ExtResource("2_frames")
+animation = &"zap"
+offset = Vector2(-10, 0)
+
+[node name="Zap9" type="AnimatedSprite2D" parent="ZapPool"]
+visible = false
+texture_filter = 1
+material = SubResource("CanvasMat_add")
+sprite_frames = ExtResource("2_frames")
+animation = &"zap"
+offset = Vector2(-10, 0)
+
+[node name="Zap10" type="AnimatedSprite2D" parent="ZapPool"]
+visible = false
+texture_filter = 1
+material = SubResource("CanvasMat_add")
+sprite_frames = ExtResource("2_frames")
+animation = &"zap"
+offset = Vector2(-10, 0)
+
+[node name="Zap11" type="AnimatedSprite2D" parent="ZapPool"]
+visible = false
+texture_filter = 1
+material = SubResource("CanvasMat_add")
+sprite_frames = ExtResource("2_frames")
+animation = &"zap"
+offset = Vector2(-10, 0)

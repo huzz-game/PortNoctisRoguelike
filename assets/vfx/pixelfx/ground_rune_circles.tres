@@ -1,0 +1,359 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://3rf88tc1wt04"]
+
+[ext_resource type="Texture2D" uid="uid://brt5se8wadjqf" path="res://assets/vfx/pixelfx/vfx_pfx_rune_ring_cyan.png" id="1_cyan"]
+[ext_resource type="Texture2D" uid="uid://bo8jlkwy67le3" path="res://assets/vfx/pixelfx/vfx_pfx_rune_ring_gold.png" id="2_gold"]
+[ext_resource type="Texture2D" uid="uid://cpyphlotj4o32" path="res://assets/vfx/pixelfx/vfx_pfx_rune_ring_crimson.png" id="3_crimson"]
+
+[sub_resource type="AtlasTexture" id="Atlas_crimson_0"]
+atlas = ExtResource("3_crimson")
+region = Rect2(0, 0, 160, 124)
+
+[sub_resource type="AtlasTexture" id="Atlas_crimson_1"]
+atlas = ExtResource("3_crimson")
+region = Rect2(160, 0, 160, 124)
+
+[sub_resource type="AtlasTexture" id="Atlas_crimson_2"]
+atlas = ExtResource("3_crimson")
+region = Rect2(320, 0, 160, 124)
+
+[sub_resource type="AtlasTexture" id="Atlas_crimson_3"]
+atlas = ExtResource("3_crimson")
+region = Rect2(480, 0, 160, 124)
+
+[sub_resource type="AtlasTexture" id="Atlas_crimson_4"]
+atlas = ExtResource("3_crimson")
+region = Rect2(640, 0, 160, 124)
+
+[sub_resource type="AtlasTexture" id="Atlas_crimson_5"]
+atlas = ExtResource("3_crimson")
+region = Rect2(800, 0, 160, 124)
+
+[sub_resource type="AtlasTexture" id="Atlas_crimson_6"]
+atlas = ExtResource("3_crimson")
+region = Rect2(960, 0, 160, 124)
+
+[sub_resource type="AtlasTexture" id="Atlas_crimson_7"]
+atlas = ExtResource("3_crimson")
+region = Rect2(1120, 0, 160, 124)
+
+[sub_resource type="AtlasTexture" id="Atlas_crimson_8"]
+atlas = ExtResource("3_crimson")
+region = Rect2(1280, 0, 160, 124)
+
+[sub_resource type="AtlasTexture" id="Atlas_crimson_9"]
+atlas = ExtResource("3_crimson")
+region = Rect2(1440, 0, 160, 124)
+
+[sub_resource type="AtlasTexture" id="Atlas_crimson_10"]
+atlas = ExtResource("3_crimson")
+region = Rect2(1600, 0, 160, 124)
+
+[sub_resource type="AtlasTexture" id="Atlas_crimson_11"]
+atlas = ExtResource("3_crimson")
+region = Rect2(1760, 0, 160, 124)
+
+[sub_resource type="AtlasTexture" id="Atlas_crimson_12"]
+atlas = ExtResource("3_crimson")
+region = Rect2(1920, 0, 160, 124)
+
+[sub_resource type="AtlasTexture" id="Atlas_crimson_13"]
+atlas = ExtResource("3_crimson")
+region = Rect2(2080, 0, 160, 124)
+
+[sub_resource type="AtlasTexture" id="Atlas_crimson_14"]
+atlas = ExtResource("3_crimson")
+region = Rect2(2240, 0, 160, 124)
+
+[sub_resource type="AtlasTexture" id="Atlas_crimson_15"]
+atlas = ExtResource("3_crimson")
+region = Rect2(2400, 0, 160, 124)
+
+[sub_resource type="AtlasTexture" id="Atlas_cyan_0"]
+atlas = ExtResource("1_cyan")
+region = Rect2(0, 0, 160, 124)
+
+[sub_resource type="AtlasTexture" id="Atlas_cyan_1"]
+atlas = ExtResource("1_cyan")
+region = Rect2(160, 0, 160, 124)
+
+[sub_resource type="AtlasTexture" id="Atlas_cyan_2"]
+atlas = ExtResource("1_cyan")
+region = Rect2(320, 0, 160, 124)
+
+[sub_resource type="AtlasTexture" id="Atlas_cyan_3"]
+atlas = ExtResource("1_cyan")
+region = Rect2(480, 0, 160, 124)
+
+[sub_resource type="AtlasTexture" id="Atlas_cyan_4"]
+atlas = ExtResource("1_cyan")
+region = Rect2(640, 0, 160, 124)
+
+[sub_resource type="AtlasTexture" id="Atlas_cyan_5"]
+atlas = ExtResource("1_cyan")
+region = Rect2(800, 0, 160, 124)
+
+[sub_resource type="AtlasTexture" id="Atlas_cyan_6"]
+atlas = ExtResource("1_cyan")
+region = Rect2(960, 0, 160, 124)
+
+[sub_resource type="AtlasTexture" id="Atlas_cyan_7"]
+atlas = ExtResource("1_cyan")
+region = Rect2(1120, 0, 160, 124)
+
+[sub_resource type="AtlasTexture" id="Atlas_cyan_8"]
+atlas = ExtResource("1_cyan")
+region = Rect2(1280, 0, 160, 124)
+
+[sub_resource type="AtlasTexture" id="Atlas_cyan_9"]
+atlas = ExtResource("1_cyan")
+region = Rect2(1440, 0, 160, 124)
+
+[sub_resource type="AtlasTexture" id="Atlas_cyan_10"]
+atlas = ExtResource("1_cyan")
+region = Rect2(1600, 0, 160, 124)
+
+[sub_resource type="AtlasTexture" id="Atlas_cyan_11"]
+atlas = ExtResource("1_cyan")
+region = Rect2(1760, 0, 160, 124)
+
+[sub_resource type="AtlasTexture" id="Atlas_cyan_12"]
+atlas = ExtResource("1_cyan")
+region = Rect2(1920, 0, 160, 124)
+
+[sub_resource type="AtlasTexture" id="Atlas_cyan_13"]
+atlas = ExtResource("1_cyan")
+region = Rect2(2080, 0, 160, 124)
+
+[sub_resource type="AtlasTexture" id="Atlas_cyan_14"]
+atlas = ExtResource("1_cyan")
+region = Rect2(2240, 0, 160, 124)
+
+[sub_resource type="AtlasTexture" id="Atlas_cyan_15"]
+atlas = ExtResource("1_cyan")
+region = Rect2(2400, 0, 160, 124)
+
+[sub_resource type="AtlasTexture" id="Atlas_gold_0"]
+atlas = ExtResource("2_gold")
+region = Rect2(0, 0, 160, 124)
+
+[sub_resource type="AtlasTexture" id="Atlas_gold_1"]
+atlas = ExtResource("2_gold")
+region = Rect2(160, 0, 160, 124)
+
+[sub_resource type="AtlasTexture" id="Atlas_gold_2"]
+atlas = ExtResource("2_gold")
+region = Rect2(320, 0, 160, 124)
+
+[sub_resource type="AtlasTexture" id="Atlas_gold_3"]
+atlas = ExtResource("2_gold")
+region = Rect2(480, 0, 160, 124)
+
+[sub_resource type="AtlasTexture" id="Atlas_gold_4"]
+atlas = ExtResource("2_gold")
+region = Rect2(640, 0, 160, 124)
+
+[sub_resource type="AtlasTexture" id="Atlas_gold_5"]
+atlas = ExtResource("2_gold")
+region = Rect2(800, 0, 160, 124)
+
+[sub_resource type="AtlasTexture" id="Atlas_gold_6"]
+atlas = ExtResource("2_gold")
+region = Rect2(960, 0, 160, 124)
+
+[sub_resource type="AtlasTexture" id="Atlas_gold_7"]
+atlas = ExtResource("2_gold")
+region = Rect2(1120, 0, 160, 124)
+
+[sub_resource type="AtlasTexture" id="Atlas_gold_8"]
+atlas = ExtResource("2_gold")
+region = Rect2(1280, 0, 160, 124)
+
+[sub_resource type="AtlasTexture" id="Atlas_gold_9"]
+atlas = ExtResource("2_gold")
+region = Rect2(1440, 0, 160, 124)
+
+[sub_resource type="AtlasTexture" id="Atlas_gold_10"]
+atlas = ExtResource("2_gold")
+region = Rect2(1600, 0, 160, 124)
+
+[sub_resource type="AtlasTexture" id="Atlas_gold_11"]
+atlas = ExtResource("2_gold")
+region = Rect2(1760, 0, 160, 124)
+
+[sub_resource type="AtlasTexture" id="Atlas_gold_12"]
+atlas = ExtResource("2_gold")
+region = Rect2(1920, 0, 160, 124)
+
+[sub_resource type="AtlasTexture" id="Atlas_gold_13"]
+atlas = ExtResource("2_gold")
+region = Rect2(2080, 0, 160, 124)
+
+[sub_resource type="AtlasTexture" id="Atlas_gold_14"]
+atlas = ExtResource("2_gold")
+region = Rect2(2240, 0, 160, 124)
+
+[sub_resource type="AtlasTexture" id="Atlas_gold_15"]
+atlas = ExtResource("2_gold")
+region = Rect2(2400, 0, 160, 124)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_crimson_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_crimson_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_crimson_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_crimson_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_crimson_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_crimson_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_crimson_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_crimson_7")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_crimson_8")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_crimson_9")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_crimson_10")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_crimson_11")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_crimson_12")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_crimson_13")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_crimson_14")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_crimson_15")
+}],
+"loop": 1,
+"name": &"crimson",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_cyan_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_cyan_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_cyan_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_cyan_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_cyan_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_cyan_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_cyan_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_cyan_7")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_cyan_8")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_cyan_9")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_cyan_10")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_cyan_11")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_cyan_12")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_cyan_13")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_cyan_14")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_cyan_15")
+}],
+"loop": 1,
+"name": &"cyan",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_gold_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_gold_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_gold_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_gold_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_gold_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_gold_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_gold_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_gold_7")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_gold_8")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_gold_9")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_gold_10")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_gold_11")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_gold_12")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_gold_13")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_gold_14")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_gold_15")
+}],
+"loop": 1,
+"name": &"gold",
+"speed": 10.0
+}]

@@ -1,0 +1,291 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/world_25d_modular_lit.gdshader" id="1_sh"]
+[ext_resource type="Script" path="res://components/world_terrain/stair_zone_25d.gd" id="2_stair"]
+[ext_resource type="Texture2D" path="res://stages/common/world/terrain_kits/harbor_cliff_wall/rock_st_b.png" id="3_t"]
+[ext_resource type="Texture2D" path="res://stages/common/world/terrain_kits/harbor_cliff_wall/rock_st_b_normal.png" id="4_t"]
+[ext_resource type="Texture2D" path="res://stages/common/world/terrain_kits/harbor_cliff_wall/rock_st_b_height.png" id="5_t"]
+[ext_resource type="Texture2D" path="res://stages/common/world/terrain_kits/harbor_cliff_wall/rock_st_c.png" id="6_t"]
+[ext_resource type="Texture2D" path="res://stages/common/world/terrain_kits/harbor_cliff_wall/rock_st_c_normal.png" id="7_t"]
+[ext_resource type="Texture2D" path="res://stages/common/world/terrain_kits/harbor_cliff_wall/rock_st_c_height.png" id="8_t"]
+[ext_resource type="Texture2D" path="res://stages/common/world/terrain_kits/harbor_cliff_wall/rock_to_wall.png" id="9_t"]
+[ext_resource type="Texture2D" path="res://stages/common/world/terrain_kits/harbor_cliff_wall/rock_to_wall_normal.png" id="10_t"]
+[ext_resource type="Texture2D" path="res://stages/common/world/terrain_kits/harbor_cliff_wall/rock_to_wall_height.png" id="11_t"]
+[ext_resource type="Texture2D" path="res://stages/common/world/terrain_kits/harbor_cliff_wall/wall_st_s.png" id="12_t"]
+[ext_resource type="Texture2D" path="res://stages/common/world/terrain_kits/harbor_cliff_wall/wall_st_s_normal.png" id="13_t"]
+[ext_resource type="Texture2D" path="res://stages/common/world/terrain_kits/harbor_cliff_wall/wall_st_s_height.png" id="14_t"]
+[ext_resource type="Texture2D" path="res://stages/common/world/terrain_kits/harbor_cliff_wall/wall_cheek_l.png" id="15_t"]
+[ext_resource type="Texture2D" path="res://stages/common/world/terrain_kits/harbor_cliff_wall/wall_cheek_l_normal.png" id="16_t"]
+[ext_resource type="Texture2D" path="res://stages/common/world/terrain_kits/harbor_cliff_wall/wall_cheek_l_height.png" id="17_t"]
+[ext_resource type="Texture2D" path="res://stages/common/world/terrain_kits/harbor_cliff_wall/wall_cheek_r.png" id="18_t"]
+[ext_resource type="Texture2D" path="res://stages/common/world/terrain_kits/harbor_cliff_wall/wall_cheek_r_normal.png" id="19_t"]
+[ext_resource type="Texture2D" path="res://stages/common/world/terrain_kits/harbor_cliff_wall/wall_cheek_r_height.png" id="20_t"]
+[ext_resource type="Texture2D" path="res://stages/common/world/terrain_kits/harbor_cliff_wall/wall_st_a.png" id="21_t"]
+[ext_resource type="Texture2D" path="res://stages/common/world/terrain_kits/harbor_cliff_wall/wall_st_a_normal.png" id="22_t"]
+[ext_resource type="Texture2D" path="res://stages/common/world/terrain_kits/harbor_cliff_wall/wall_st_a_height.png" id="23_t"]
+[ext_resource type="Texture2D" path="res://stages/common/world/terrain_kits/harbor_cliff_wall/stair_128.png" id="24_t"]
+[ext_resource type="Texture2D" path="res://stages/common/world/terrain_kits/harbor_cliff_wall/stair_128_normal.png" id="25_t"]
+[ext_resource type="Texture2D" path="res://stages/common/world/terrain_kits/harbor_cliff_wall/stair_128_height.png" id="26_t"]
+
+[sub_resource type="ShaderMaterial" id="Mat_rock_st_b"]
+shader = ExtResource("1_sh")
+shader_parameter/use_flat_ground = 0.0
+shader_parameter/base_z_px = 0.0
+shader_parameter/normal_tex = ExtResource("4_t")
+shader_parameter/height_tex = ExtResource("5_t")
+
+[sub_resource type="ShaderMaterial" id="Mat_rock_st_c"]
+shader = ExtResource("1_sh")
+shader_parameter/use_flat_ground = 0.0
+shader_parameter/base_z_px = 0.0
+shader_parameter/normal_tex = ExtResource("7_t")
+shader_parameter/height_tex = ExtResource("8_t")
+
+[sub_resource type="ShaderMaterial" id="Mat_rock_to_wall"]
+shader = ExtResource("1_sh")
+shader_parameter/use_flat_ground = 0.0
+shader_parameter/base_z_px = 0.0
+shader_parameter/normal_tex = ExtResource("10_t")
+shader_parameter/height_tex = ExtResource("11_t")
+
+[sub_resource type="ShaderMaterial" id="Mat_wall_st_s"]
+shader = ExtResource("1_sh")
+shader_parameter/use_flat_ground = 0.0
+shader_parameter/base_z_px = 0.0
+shader_parameter/normal_tex = ExtResource("13_t")
+shader_parameter/height_tex = ExtResource("14_t")
+
+[sub_resource type="ShaderMaterial" id="Mat_wall_cheek_l"]
+shader = ExtResource("1_sh")
+shader_parameter/use_flat_ground = 0.0
+shader_parameter/base_z_px = 0.0
+shader_parameter/normal_tex = ExtResource("16_t")
+shader_parameter/height_tex = ExtResource("17_t")
+
+[sub_resource type="ShaderMaterial" id="Mat_wall_cheek_r"]
+shader = ExtResource("1_sh")
+shader_parameter/use_flat_ground = 0.0
+shader_parameter/base_z_px = 0.0
+shader_parameter/normal_tex = ExtResource("19_t")
+shader_parameter/height_tex = ExtResource("20_t")
+
+[sub_resource type="ShaderMaterial" id="Mat_wall_st_a"]
+shader = ExtResource("1_sh")
+shader_parameter/use_flat_ground = 0.0
+shader_parameter/base_z_px = 0.0
+shader_parameter/normal_tex = ExtResource("22_t")
+shader_parameter/height_tex = ExtResource("23_t")
+
+[sub_resource type="ShaderMaterial" id="Mat_stair_128"]
+shader = ExtResource("1_sh")
+shader_parameter/use_flat_ground = 0.0
+shader_parameter/base_z_px = 0.0
+shader_parameter/normal_tex = ExtResource("25_t")
+shader_parameter/height_tex = ExtResource("26_t")
+
+[sub_resource type="RectangleShape2D" id="Rect_stair_0"]
+size = Vector2(128, 160)
+
+[node name="BakedTerrainLayer" type="Node2D"]
+texture_filter = 1
+
+[node name="TerrainArt" type="Node2D" parent="."]
+z_index = -4
+z_as_relative = false
+
+[node name="Piece_00_rock_st_b" type="Sprite2D" parent="TerrainArt"]
+texture_filter = 1
+material = SubResource("Mat_rock_st_b")
+position = Vector2(128, 560)
+texture = ExtResource("3_t")
+centered = false
+
+[node name="Piece_01_rock_st_c" type="Sprite2D" parent="TerrainArt"]
+texture_filter = 1
+material = SubResource("Mat_rock_st_c")
+position = Vector2(256, 560)
+texture = ExtResource("6_t")
+centered = false
+
+[node name="Piece_02_rock_st_b" type="Sprite2D" parent="TerrainArt"]
+texture_filter = 1
+material = SubResource("Mat_rock_st_b")
+position = Vector2(384, 560)
+texture = ExtResource("3_t")
+centered = false
+
+[node name="Piece_03_rock_to_wall" type="Sprite2D" parent="TerrainArt"]
+texture_filter = 1
+material = SubResource("Mat_rock_to_wall")
+position = Vector2(512, 560)
+texture = ExtResource("9_t")
+centered = false
+
+[node name="Piece_04_wall_st_s" type="Sprite2D" parent="TerrainArt"]
+texture_filter = 1
+material = SubResource("Mat_wall_st_s")
+position = Vector2(640, 560)
+texture = ExtResource("12_t")
+centered = false
+
+[node name="Piece_05_wall_cheek_l" type="Sprite2D" parent="TerrainArt"]
+texture_filter = 1
+material = SubResource("Mat_wall_cheek_l")
+position = Vector2(704, 560)
+texture = ExtResource("15_t")
+centered = false
+
+[node name="Piece_06_wall_cheek_r" type="Sprite2D" parent="TerrainArt"]
+texture_filter = 1
+material = SubResource("Mat_wall_cheek_r")
+position = Vector2(896, 560)
+texture = ExtResource("18_t")
+centered = false
+
+[node name="Piece_07_wall_st_a" type="Sprite2D" parent="TerrainArt"]
+texture_filter = 1
+material = SubResource("Mat_wall_st_a")
+position = Vector2(960, 560)
+texture = ExtResource("21_t")
+centered = false
+
+[node name="Piece_08_stair_128" type="Sprite2D" parent="TerrainArt"]
+texture_filter = 1
+material = SubResource("Mat_stair_128")
+position = Vector2(768, 560)
+texture = ExtResource("24_t")
+centered = false
+
+[node name="TerrainCollisionHigh" type="StaticBody2D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="ColHigh_0" type="CollisionPolygon2D" parent="TerrainCollisionHigh"]
+polygon = PackedVector2Array(512, 272, 512, 336, 640, 336, 640, 272)
+
+[node name="ColHigh_1" type="CollisionPolygon2D" parent="TerrainCollisionHigh"]
+polygon = PackedVector2Array(1248, 448, 1248, 510, 1376, 510, 1376, 448)
+
+[node name="ColHigh_2" type="CollisionPolygon2D" parent="TerrainCollisionHigh"]
+polygon = PackedVector2Array(1084, 432, 1084, 510, 1090, 510, 1090, 432)
+
+[node name="ColHigh_3" type="CollisionPolygon2D" parent="TerrainCollisionHigh"]
+polygon = PackedVector2Array(1536, 448, 1536, 510, 1664, 510, 1664, 448)
+
+[node name="ColHigh_4" type="CollisionPolygon2D" parent="TerrainCollisionHigh"]
+polygon = PackedVector2Array(480, 800, 480, 896, 510, 896, 510, 800)
+
+[node name="ColHigh_5" type="CollisionPolygon2D" parent="TerrainCollisionHigh"]
+polygon = PackedVector2Array(224, 800, 224, 896, 432, 896, 432, 800)
+
+[node name="ColHigh_6" type="CollisionPolygon2D" parent="TerrainCollisionHigh"]
+polygon = PackedVector2Array(128, 576, 128, 734, 510, 734, 510, 576)
+
+[node name="ColHigh_7" type="CollisionPolygon2D" parent="TerrainCollisionHigh"]
+polygon = PackedVector2Array(512, 800, 512, 896, 688, 896, 688, 800)
+
+[node name="ColHigh_8" type="CollisionPolygon2D" parent="TerrainCollisionHigh"]
+polygon = PackedVector2Array(960, 784, 960, 912, 1022, 912, 1022, 784)
+
+[node name="ColHigh_9" type="CollisionPolygon2D" parent="TerrainCollisionHigh"]
+polygon = PackedVector2Array(1024, 784, 1024, 912, 1296, 912, 1296, 800, 1122, 800, 1120, 798, 1120, 784)
+
+[node name="ColHigh_10" type="CollisionPolygon2D" parent="TerrainCollisionHigh"]
+polygon = PackedVector2Array(1248, 512, 1248, 544, 1376, 544, 1376, 512)
+
+[node name="ColHigh_11" type="CollisionPolygon2D" parent="TerrainCollisionHigh"]
+polygon = PackedVector2Array(1084, 512, 1084, 574, 1090, 574, 1090, 512)
+
+[node name="ColHigh_12" type="CollisionPolygon2D" parent="TerrainCollisionHigh"]
+polygon = PackedVector2Array(1856, 624, 1856, 720, 2046, 720, 2046, 624)
+
+[node name="ColHigh_13" type="CollisionPolygon2D" parent="TerrainCollisionHigh"]
+polygon = PackedVector2Array(1536, 512, 1536, 544, 1664, 544, 1664, 512)
+
+[node name="ColHigh_14" type="CollisionPolygon2D" parent="TerrainCollisionHigh"]
+polygon = PackedVector2Array(2160, 880, 2160, 976, 2368, 976, 2368, 880)
+
+[node name="ColHigh_15" type="CollisionPolygon2D" parent="TerrainCollisionHigh"]
+polygon = PackedVector2Array(2160, 624, 2160, 720, 2368, 720, 2368, 624)
+
+[node name="ColHigh_16" type="CollisionPolygon2D" parent="TerrainCollisionHigh"]
+polygon = PackedVector2Array(2048, 624, 2048, 720, 2112, 720, 2112, 624)
+
+[node name="ColHigh_17" type="CollisionPolygon2D" parent="TerrainCollisionHigh"]
+polygon = PackedVector2Array(2256, 1184, 2256, 1248, 2384, 1248, 2384, 1184)
+
+[node name="TerrainCollisionLow" type="StaticBody2D" parent="."]
+collision_layer = 256
+collision_mask = 0
+
+[node name="ColLow_0" type="CollisionPolygon2D" parent="TerrainCollisionLow"]
+polygon = PackedVector2Array(0, 510, 126, 510, 126, 160, 128, 158, 510, 158, 510, 0, 0, 0)
+
+[node name="ColLow_1" type="CollisionPolygon2D" parent="TerrainCollisionLow"]
+polygon = PackedVector2Array(512, 0, 512, 158, 1022, 158, 1022, 0)
+
+[node name="ColLow_2" type="CollisionPolygon2D" parent="TerrainCollisionLow"]
+polygon = PackedVector2Array(1024, 0, 1024, 158, 1086, 158, 1088, 160, 1088, 430, 1342, 430, 1342, 128, 1344, 126, 1534, 126, 1534, 0)
+
+[node name="ColLow_3" type="CollisionPolygon2D" parent="TerrainCollisionLow"]
+polygon = PackedVector2Array(1536, 0, 1536, 126, 1566, 126, 1568, 128, 1568, 430, 2046, 430, 2046, 0)
+
+[node name="ColLow_4" type="CollisionPolygon2D" parent="TerrainCollisionLow"]
+polygon = PackedVector2Array(2048, 0, 2048, 430, 2430, 430, 2432, 432, 2432, 510, 2558, 510, 2558, 0)
+
+[node name="ColLow_5" type="CollisionPolygon2D" parent="TerrainCollisionLow"]
+polygon = PackedVector2Array(0, 512, 0, 1022, 126, 1022, 126, 512)
+
+[node name="ColLow_6" type="CollisionPolygon2D" parent="TerrainCollisionLow"]
+polygon = PackedVector2Array(896, 576, 896, 734, 1022, 734, 1022, 576)
+
+[node name="ColLow_7" type="CollisionPolygon2D" parent="TerrainCollisionLow"]
+polygon = PackedVector2Array(512, 576, 512, 734, 766, 734, 766, 576)
+
+[node name="ColLow_8" type="CollisionPolygon2D" parent="TerrainCollisionLow"]
+polygon = PackedVector2Array(1024, 576, 1024, 734, 1086, 734, 1086, 576)
+
+[node name="ColLow_9" type="CollisionPolygon2D" parent="TerrainCollisionLow"]
+polygon = PackedVector2Array(2432, 512, 2432, 1022, 2558, 1022, 2558, 512)
+
+[node name="ColLow_10" type="CollisionPolygon2D" parent="TerrainCollisionLow"]
+polygon = PackedVector2Array(0, 1024, 0, 1534, 510, 1534, 510, 1424, 128, 1424, 126, 1422, 126, 1024)
+
+[node name="ColLow_11" type="CollisionPolygon2D" parent="TerrainCollisionLow"]
+polygon = PackedVector2Array(512, 1424, 512, 1534, 1022, 1534, 1022, 1424)
+
+[node name="ColLow_12" type="CollisionPolygon2D" parent="TerrainCollisionLow"]
+polygon = PackedVector2Array(1024, 1424, 1024, 1534, 1534, 1534, 1534, 1424, 1312, 1424, 1312, 1438, 1310, 1440, 1088, 1440, 1086, 1438, 1086, 1424)
+
+[node name="ColLow_13" type="CollisionPolygon2D" parent="TerrainCollisionLow"]
+polygon = PackedVector2Array(1536, 1424, 1536, 1534, 2046, 1534, 2046, 1424)
+
+[node name="ColLow_14" type="CollisionPolygon2D" parent="TerrainCollisionLow"]
+polygon = PackedVector2Array(2558, 1024, 2432, 1024, 2432, 1422, 2430, 1424, 2048, 1424, 2048, 1534, 2558, 1534)
+
+[node name="ColLow_15" type="CollisionPolygon2D" parent="TerrainCollisionLow"]
+polygon = PackedVector2Array(0, 1536, 0, 1662, 510, 1662, 510, 1536)
+
+[node name="ColLow_16" type="CollisionPolygon2D" parent="TerrainCollisionLow"]
+polygon = PackedVector2Array(512, 1536, 512, 1662, 1022, 1662, 1022, 1536)
+
+[node name="ColLow_17" type="CollisionPolygon2D" parent="TerrainCollisionLow"]
+polygon = PackedVector2Array(1024, 1536, 1024, 1662, 1534, 1662, 1534, 1536)
+
+[node name="ColLow_18" type="CollisionPolygon2D" parent="TerrainCollisionLow"]
+polygon = PackedVector2Array(1536, 1536, 1536, 1662, 2046, 1662, 2046, 1536)
+
+[node name="ColLow_19" type="CollisionPolygon2D" parent="TerrainCollisionLow"]
+polygon = PackedVector2Array(2048, 1536, 2048, 1662, 2558, 1662, 2558, 1536)
+
+[node name="StairZones" type="Node2D" parent="."]
+
+[node name="StairZone_grand_stair_z3" type="Area2D" parent="StairZones"]
+position = Vector2(832, 656)
+script = ExtResource("2_stair")
+stair_id = &"grand_stair_z3"
+up_direction = Vector2(0, -1)
+down_speed_mult = 1.06
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StairZones/StairZone_grand_stair_z3"]
+shape = SubResource("Rect_stair_0")

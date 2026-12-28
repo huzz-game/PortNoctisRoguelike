@@ -1,0 +1,4656 @@
+{
+  "schema": "port-noctis-world-atlas/4.0",
+  "topology_style": "multi_layer_tiled_splat_10240x10240_smooth_min_sdf_procedural_volumetric_fog",
+  "world_size_px": [
+    10240,
+    10240
+  ],
+  "tile_px": 256,
+  "default_open_zoom": 0.58,
+  "max_zoom": 1.5,
+  "disk_footprint_kb": 799.6,
+  "crest_silhouettes_count": 227,
+  "control_maps": {
+    "biome_weights_res": "res://stages/common/world_atlas/tiled_v4/control/biome_weights_a.png",
+    "elevation_coast_res": "res://stages/common/world_atlas/tiled_v4/control/elevation_coast_map.png",
+    "road_plaza_sdf_res": "res://stages/common/world_atlas/tiled_v4/control/road_plaza_sdf.png",
+    "landmark_crest_res": "res://stages/common/world_atlas/tiled_v4/control/landmark_crest_map.png"
+  },
+  "base_textures": {
+    "deep_ocean": "res://stages/common/world_atlas/tiled_v4/textures/tex_deep_ocean.png",
+    "shallow_reef": "res://stages/common/world_atlas/tiled_v4/textures/tex_shallow_reef.png",
+    "meadow": "res://stages/common/world_atlas/tiled_v4/textures/tex_meadow.png",
+    "redrock": "res://stages/common/world_atlas/tiled_v4/textures/tex_redrock.png",
+    "frost": "res://stages/common/world_atlas/tiled_v4/textures/tex_frost.png",
+    "basalt": "res://stages/common/world_atlas/tiled_v4/textures/tex_basalt.png",
+    "road_cobble": "res://stages/common/world_atlas/tiled_v4/textures/tex_road_cobble.png"
+  },
+  "stamp_textures": {
+    "port_town": "res://stages/common/world_atlas/tiled_v4/stamps/stamp_port_town.png",
+    "lighthouse_pier": "res://stages/common/world_atlas/tiled_v4/stamps/stamp_lighthouse_pier.png",
+    "ruin_citadel": "res://stages/common/world_atlas/tiled_v4/stamps/stamp_ruin_citadel.png",
+    "shipwreck_cove": "res://stages/common/world_atlas/tiled_v4/stamps/stamp_shipwreck_cove.png",
+    "pine_cluster": "res://stages/common/world_atlas/tiled_v4/stamps/stamp_pine_cluster.png",
+    "mountain_peak": "res://stages/common/world_atlas/tiled_v4/stamps/stamp_mountain_peak.png",
+    "outpost_camp": "res://stages/common/world_atlas/tiled_v4/stamps/stamp_outpost_camp.png",
+    "star_vault": "res://stages/common/world_atlas/tiled_v4/stamps/stamp_star_vault.png",
+    "reef_rocks": "res://stages/common/world_atlas/tiled_v4/stamps/stamp_reef_rocks.png",
+    "boats_mooring": "res://stages/common/world_atlas/tiled_v4/stamps/stamp_boats_mooring.png",
+    "coastal_cliffs": "res://stages/common/world_atlas/tiled_v4/stamps/stamp_coastal_cliffs.png"
+  },
+  "icon_textures": {
+    "ferry": "res://stages/common/world_atlas/tiled_v4/icons/icon_ferry.png",
+    "carriage": "res://stages/common/world_atlas/tiled_v4/icons/icon_carriage.png",
+    "sigil": "res://stages/common/world_atlas/tiled_v4/icons/icon_sigil.png",
+    "combat": "res://stages/common/world_atlas/tiled_v4/icons/icon_combat.png",
+    "vault": "res://stages/common/world_atlas/tiled_v4/icons/icon_vault.png",
+    "beacon": "res://stages/common/world_atlas/tiled_v4/icons/icon_beacon.png",
+    "boss": "res://stages/common/world_atlas/tiled_v4/icons/icon_boss.png",
+    "pin": "res://stages/common/world_atlas/tiled_v4/icons/icon_pin.png"
+  },
+  "regions": [
+    {
+      "id": "L6_port_noctis_headland",
+      "code": "L6",
+      "name_zh": "无日港",
+      "full_name_zh": "无日港主城（弯月海湾）",
+      "tier": "major",
+      "domain": "hub",
+      "chapter": 1,
+      "dnf_hub": "无日港主城（落星酒馆）",
+      "unlock_state": "playable_ch1",
+      "anchor_uv": [
+        0.53,
+        0.495
+      ],
+      "banner_uv": [
+        0.53,
+        0.615
+      ],
+      "world_rect_uv": [
+        0.41,
+        0.34,
+        0.64,
+        0.64
+      ],
+      "desc": "东海门户弯月港城，酒馆、工坊与出港栈桥皆汇于此。",
+      "exits": [
+        {
+          "target_region_id": "S1_wisteria_shallows",
+          "exit_side": "E",
+          "entry_side": "W",
+          "portal_id": "EastPierToShallows",
+          "spawn_tag": "from_port_noctis"
+        },
+        {
+          "target_region_id": "S2_wreckmist_strait",
+          "exit_side": "S",
+          "entry_side": "N",
+          "portal_id": "SouthFerryToWreckmist",
+          "spawn_tag": "from_port_south"
+        },
+        {
+          "target_region_id": "L4_salt_canyon_basin",
+          "exit_side": "W",
+          "entry_side": "E",
+          "portal_id": "WestLandwardGate",
+          "spawn_tag": "from_port_west"
+        },
+        {
+          "target_region_id": "L3_frostpine_fjords",
+          "exit_side": "N",
+          "entry_side": "S",
+          "portal_id": "NorthHighlandGate",
+          "spawn_tag": "from_port_north"
+        }
+      ],
+      "hero_center_uv": [
+        0.52,
+        0.456
+      ],
+      "banner_anchor_uv": [
+        0.51986,
+        0.46707
+      ],
+      "right_edge_uv": [
+        0.52853,
+        0.45803
+      ]
+    },
+    {
+      "id": "S1_wisteria_shallows",
+      "code": "S1",
+      "name_zh": "紫霜浅滩",
+      "full_name_zh": "紫霜浅滩群礁",
+      "tier": "major",
+      "domain": "sea",
+      "chapter": 1,
+      "dnf_hub": "无日港东栈桥 / 浅滩前哨",
+      "unlock_state": "playable_ch1",
+      "anchor_uv": [
+        0.68,
+        0.32
+      ],
+      "banner_uv": [
+        0.68,
+        0.395
+      ],
+      "world_rect_uv": [
+        0.58,
+        0.22,
+        0.77,
+        0.44
+      ],
+      "desc": "松石绿环礁与潮汐沙洲交错的近海航道，立有废灯塔。",
+      "exits": [
+        {
+          "target_region_id": "L6_port_noctis_headland",
+          "exit_side": "W",
+          "entry_side": "E",
+          "portal_id": "WestReturnToHarbor",
+          "spawn_tag": "from_shallows"
+        },
+        {
+          "target_region_id": "S2_wreckmist_strait",
+          "exit_side": "S",
+          "entry_side": "N",
+          "portal_id": "SouthChannelToWreckmist",
+          "spawn_tag": "from_s1_north"
+        },
+        {
+          "target_region_id": "S3_star_core_crater",
+          "exit_side": "E",
+          "entry_side": "W",
+          "portal_id": "EastDeepLaneToCrater",
+          "spawn_tag": "from_s1_west"
+        }
+      ],
+      "hero_center_uv": [
+        0.674,
+        0.336
+      ],
+      "banner_anchor_uv": [
+        0.67494,
+        0.34089
+      ],
+      "right_edge_uv": [
+        0.68251,
+        0.33682
+      ]
+    },
+    {
+      "id": "S2_wreckmist_strait",
+      "code": "S2",
+      "name_zh": "沉舟雾湾",
+      "full_name_zh": "沉舟雾湾海峡",
+      "tier": "major",
+      "domain": "sea",
+      "chapter": 2,
+      "dnf_hub": "封舱哨·海上浮船营",
+      "unlock_state": "playable_ch2",
+      "anchor_uv": [
+        0.655,
+        0.69
+      ],
+      "banner_uv": [
+        0.655,
+        0.765
+      ],
+      "world_rect_uv": [
+        0.56,
+        0.56,
+        0.77,
+        0.85
+      ],
+      "desc": "迷雾岩柱与半沉古船密布的险要海峡，封舱浮船营在此泊锚。",
+      "exits": [
+        {
+          "target_region_id": "S1_wisteria_shallows",
+          "exit_side": "N",
+          "entry_side": "S",
+          "portal_id": "NorthStraitToShallows",
+          "spawn_tag": "from_s2_south"
+        },
+        {
+          "target_region_id": "S3_star_core_crater",
+          "exit_side": "E",
+          "entry_side": "W",
+          "portal_id": "EastAbyssChannel",
+          "spawn_tag": "from_s2_west"
+        },
+        {
+          "target_region_id": "L7_obsidian_oil_ridge",
+          "exit_side": "S",
+          "entry_side": "N",
+          "portal_id": "SouthOilLanding",
+          "spawn_tag": "from_s2_north"
+        }
+      ],
+      "hero_center_uv": [
+        0.695,
+        0.675
+      ],
+      "banner_anchor_uv": [
+        0.69603,
+        0.6804
+      ],
+      "right_edge_uv": [
+        0.70438,
+        0.67591
+      ]
+    },
+    {
+      "id": "S3_star_core_crater",
+      "code": "S3",
+      "name_zh": "星核坠坑",
+      "full_name_zh": "星核坠坑与沉暮海渊",
+      "tier": "major",
+      "domain": "sea",
+      "chapter": 3,
+      "dnf_hub": "渊口前哨·黑曜崖营",
+      "unlock_state": "playable_ch3",
+      "anchor_uv": [
+        0.855,
+        0.535
+      ],
+      "banner_uv": [
+        0.855,
+        0.65
+      ],
+      "world_rect_uv": [
+        0.74,
+        0.38,
+        0.98,
+        0.69
+      ],
+      "desc": "东海最深处的环形玄武岩坠坑，渊心浮现古老星辉余烬。",
+      "exits": [
+        {
+          "target_region_id": "S2_wreckmist_strait",
+          "exit_side": "W",
+          "entry_side": "E",
+          "portal_id": "WestRimReturn",
+          "spawn_tag": "from_s3_east"
+        },
+        {
+          "target_region_id": "S4_mirror_frost_isles",
+          "exit_side": "N",
+          "entry_side": "S",
+          "portal_id": "NorthGlacialCurrent",
+          "spawn_tag": "from_s3_south"
+        },
+        {
+          "target_region_id": "S5_southern_storm_reefs",
+          "exit_side": "S",
+          "entry_side": "N",
+          "portal_id": "SouthOuterCurrent",
+          "spawn_tag": "from_s3_north"
+        }
+      ],
+      "hero_center_uv": [
+        0.855,
+        0.535
+      ],
+      "banner_anchor_uv": [
+        0.85494,
+        0.542
+      ],
+      "right_edge_uv": [
+        0.86344,
+        0.53617
+      ]
+    },
+    {
+      "id": "L2_observatory_peaks",
+      "code": "L2",
+      "name_zh": "观星雪脊",
+      "full_name_zh": "观星雪脊山脉",
+      "tier": "major",
+      "domain": "land",
+      "chapter": 5,
+      "dnf_hub": "冰湖山麓避风哨",
+      "unlock_state": "uncharted_expansion",
+      "anchor_uv": [
+        0.18,
+        0.085
+      ],
+      "banner_uv": [
+        0.18,
+        0.165
+      ],
+      "world_rect_uv": [
+        0.0,
+        0.0,
+        0.32,
+        0.26
+      ],
+      "desc": "高耸雪峰之巅的古老黄铜观星穹顶，俯瞰冰川镜湖。",
+      "exits": [
+        {
+          "target_region_id": "L3_frostpine_fjords",
+          "exit_side": "E",
+          "entry_side": "W",
+          "portal_id": "EastSnowPass",
+          "spawn_tag": "from_l2_west"
+        },
+        {
+          "target_region_id": "L1_royal_capital_ruins",
+          "exit_side": "S",
+          "entry_side": "N",
+          "portal_id": "SouthObservatoryTrail",
+          "spawn_tag": "from_l2_north"
+        }
+      ],
+      "hero_center_uv": [
+        0.178,
+        0.088
+      ],
+      "banner_anchor_uv": [
+        0.17794,
+        0.09476
+      ],
+      "right_edge_uv": [
+        0.18612,
+        0.08913
+      ]
+    },
+    {
+      "id": "L3_frostpine_fjords",
+      "code": "L3",
+      "name_zh": "霜松古林",
+      "full_name_zh": "霜松古林谷地",
+      "tier": "major",
+      "domain": "land",
+      "chapter": 6,
+      "dnf_hub": "寒松断桥驿",
+      "unlock_state": "uncharted_expansion",
+      "anchor_uv": [
+        0.39,
+        0.215
+      ],
+      "banner_uv": [
+        0.39,
+        0.285
+      ],
+      "world_rect_uv": [
+        0.28,
+        0.0,
+        0.64,
+        0.34
+      ],
+      "desc": "苍翠寒松林海与北海峡湾交界，木质断桥驿跨河而立。",
+      "exits": [
+        {
+          "target_region_id": "L2_observatory_peaks",
+          "exit_side": "W",
+          "entry_side": "E",
+          "portal_id": "WestPinePass",
+          "spawn_tag": "from_l3_east"
+        },
+        {
+          "target_region_id": "L6_port_noctis_headland",
+          "exit_side": "S",
+          "entry_side": "N",
+          "portal_id": "SouthTimberRoad",
+          "spawn_tag": "from_l3_north"
+        },
+        {
+          "target_region_id": "S4_mirror_frost_isles",
+          "exit_side": "E",
+          "entry_side": "W",
+          "portal_id": "EastFjordFerry",
+          "spawn_tag": "from_l3_west"
+        }
+      ],
+      "hero_center_uv": [
+        0.392,
+        0.215
+      ],
+      "banner_anchor_uv": [
+        0.39196,
+        0.22178
+      ],
+      "right_edge_uv": [
+        0.40015,
+        0.21625
+      ]
+    },
+    {
+      "id": "L1_royal_capital_ruins",
+      "code": "L1",
+      "name_zh": "王都残垣",
+      "full_name_zh": "王都残垣高原",
+      "tier": "major",
+      "domain": "land",
+      "chapter": 4,
+      "dnf_hub": "古引水渠商队营地",
+      "unlock_state": "uncharted_expansion",
+      "anchor_uv": [
+        0.185,
+        0.365
+      ],
+      "banner_uv": [
+        0.185,
+        0.46
+      ],
+      "world_rect_uv": [
+        0.0,
+        0.25,
+        0.38,
+        0.54
+      ],
+      "desc": "旧历王都的浅石灰岩高台遗址，断桥引水渠与钟楼犹存。",
+      "exits": [
+        {
+          "target_region_id": "L2_observatory_peaks",
+          "exit_side": "N",
+          "entry_side": "S",
+          "portal_id": "NorthAlpineGate",
+          "spawn_tag": "from_l1_south"
+        },
+        {
+          "target_region_id": "L4_salt_canyon_basin",
+          "exit_side": "S",
+          "entry_side": "N",
+          "portal_id": "SouthAqueductRoad",
+          "spawn_tag": "from_l1_north"
+        },
+        {
+          "target_region_id": "L6_port_noctis_headland",
+          "exit_side": "E",
+          "entry_side": "W",
+          "portal_id": "EastRoyalHighway",
+          "spawn_tag": "from_l1_west"
+        }
+      ],
+      "hero_center_uv": [
+        0.215,
+        0.372
+      ],
+      "banner_anchor_uv": [
+        0.21485,
+        0.38135
+      ],
+      "right_edge_uv": [
+        0.2253,
+        0.37354
+      ]
+    },
+    {
+      "id": "L4_salt_canyon_basin",
+      "code": "L4",
+      "name_zh": "枯盐裂谷",
+      "full_name_zh": "枯盐裂谷盆地",
+      "tier": "major",
+      "domain": "land",
+      "chapter": 6,
+      "dnf_hub": "赤岩古商驿",
+      "unlock_state": "uncharted_expansion",
+      "anchor_uv": [
+        0.365,
+        0.65
+      ],
+      "banner_uv": [
+        0.365,
+        0.725
+      ],
+      "world_rect_uv": [
+        0.16,
+        0.5,
+        0.48,
+        0.8
+      ],
+      "desc": "赤岩峡谷环抱的苍白干涸盐盆，古商道穿行商驿直通无日港。",
+      "exits": [
+        {
+          "target_region_id": "L1_royal_capital_ruins",
+          "exit_side": "N",
+          "entry_side": "S",
+          "portal_id": "NorthCanyonAscent",
+          "spawn_tag": "from_l4_south"
+        },
+        {
+          "target_region_id": "L5_bell_coast_marshes",
+          "exit_side": "W",
+          "entry_side": "E",
+          "portal_id": "WestDeltaCut",
+          "spawn_tag": "from_l4_east"
+        },
+        {
+          "target_region_id": "L6_port_noctis_headland",
+          "exit_side": "E",
+          "entry_side": "W",
+          "portal_id": "EastCaravanGate",
+          "spawn_tag": "from_l4_west"
+        },
+        {
+          "target_region_id": "L7_obsidian_oil_ridge",
+          "exit_side": "S",
+          "entry_side": "N",
+          "portal_id": "SouthBasaltPass",
+          "spawn_tag": "from_l4_north"
+        }
+      ],
+      "hero_center_uv": [
+        0.365,
+        0.65
+      ],
+      "banner_anchor_uv": [
+        0.36495,
+        0.65692
+      ],
+      "right_edge_uv": [
+        0.37333,
+        0.65128
+      ]
+    },
+    {
+      "id": "L5_bell_coast_marshes",
+      "code": "L5",
+      "name_zh": "司钟沉泽",
+      "full_name_zh": "司钟沉泽三角洲",
+      "tier": "major",
+      "domain": "land",
+      "chapter": 6,
+      "dnf_hub": "芦苇木桩渡口",
+      "unlock_state": "uncharted_expansion",
+      "anchor_uv": [
+        0.068,
+        0.88
+      ],
+      "banner_uv": [
+        0.125,
+        0.925
+      ],
+      "world_rect_uv": [
+        0.0,
+        0.66,
+        0.28,
+        1.0
+      ],
+      "desc": "水道纵横的芦苇湿地三角洲，半沉青铜古钟低鸣于潮间。",
+      "exits": [
+        {
+          "target_region_id": "L4_salt_canyon_basin",
+          "exit_side": "E",
+          "entry_side": "W",
+          "portal_id": "EastReedCauseway",
+          "spawn_tag": "from_l5_west"
+        },
+        {
+          "target_region_id": "L7_obsidian_oil_ridge",
+          "exit_side": "E",
+          "entry_side": "W",
+          "portal_id": "EastMarshRoad",
+          "spawn_tag": "from_l5_west_low"
+        }
+      ],
+      "hero_center_uv": [
+        0.078,
+        0.88
+      ],
+      "banner_anchor_uv": [
+        0.07644,
+        0.88849
+      ],
+      "right_edge_uv": [
+        0.08527,
+        0.8814
+      ]
+    },
+    {
+      "id": "L7_obsidian_oil_ridge",
+      "code": "L7",
+      "name_zh": "黑曜油岭",
+      "full_name_zh": "灰烬黑曜油岭",
+      "tier": "major",
+      "domain": "land",
+      "chapter": 6,
+      "dnf_hub": "黑曜矿脉哨",
+      "unlock_state": "uncharted_expansion",
+      "anchor_uv": [
+        0.545,
+        0.875
+      ],
+      "banner_uv": [
+        0.545,
+        0.945
+      ],
+      "world_rect_uv": [
+        0.28,
+        0.76,
+        0.66,
+        1.0
+      ],
+      "desc": "暗黑玄武岩山岭与哑光琥珀秘油矿池，铁木矿架错落林立。",
+      "exits": [
+        {
+          "target_region_id": "L4_salt_canyon_basin",
+          "exit_side": "N",
+          "entry_side": "S",
+          "portal_id": "NorthRidgeLift",
+          "spawn_tag": "from_l7_south"
+        },
+        {
+          "target_region_id": "L5_bell_coast_marshes",
+          "exit_side": "W",
+          "entry_side": "E",
+          "portal_id": "WestOilCanal",
+          "spawn_tag": "from_l7_east"
+        },
+        {
+          "target_region_id": "S2_wreckmist_strait",
+          "exit_side": "N",
+          "entry_side": "S",
+          "portal_id": "NorthOilDock",
+          "spawn_tag": "from_l7_south_sea"
+        }
+      ],
+      "hero_center_uv": [
+        0.54,
+        0.875
+      ],
+      "banner_anchor_uv": [
+        0.53996,
+        0.88178
+      ],
+      "right_edge_uv": [
+        0.54815,
+        0.87625
+      ]
+    },
+    {
+      "id": "S4_mirror_frost_isles",
+      "code": "S4",
+      "name_zh": "镜霜群岛",
+      "full_name_zh": "极北镜霜群岛",
+      "tier": "major",
+      "domain": "sea",
+      "chapter": 7,
+      "dnf_hub": "碎星冰堡哨",
+      "unlock_state": "uncharted_expansion",
+      "anchor_uv": [
+        0.89,
+        0.14
+      ],
+      "banner_uv": [
+        0.89,
+        0.22
+      ],
+      "world_rect_uv": [
+        0.72,
+        0.0,
+        1.0,
+        0.3
+      ],
+      "desc": "极北冰洋浮冰群岛，晶白碎星冰堡矗立寒潮深处。",
+      "exits": [
+        {
+          "target_region_id": "S3_star_core_crater",
+          "exit_side": "S",
+          "entry_side": "N",
+          "portal_id": "SouthIceBreak",
+          "spawn_tag": "from_s4_north"
+        },
+        {
+          "target_region_id": "L3_frostpine_fjords",
+          "exit_side": "W",
+          "entry_side": "E",
+          "portal_id": "WestFjordCrossing",
+          "spawn_tag": "from_s4_east"
+        }
+      ]
+    },
+    {
+      "id": "S5_southern_storm_reefs",
+      "code": "S5",
+      "name_zh": "风暴外礁",
+      "full_name_zh": "南穹苍茫外礁",
+      "tier": "major",
+      "domain": "sea",
+      "chapter": 7,
+      "dnf_hub": "南湾避风礁灯",
+      "unlock_state": "uncharted_expansion",
+      "anchor_uv": [
+        0.925,
+        0.84
+      ],
+      "banner_uv": [
+        0.91,
+        0.92
+      ],
+      "world_rect_uv": [
+        0.74,
+        0.72,
+        1.0,
+        1.0
+      ],
+      "desc": "怒涛白浪翻涌的南穹外海，孤立海石灯塔镇守尽头。",
+      "exits": [
+        {
+          "target_region_id": "S3_star_core_crater",
+          "exit_side": "N",
+          "entry_side": "S",
+          "portal_id": "NorthReefLane",
+          "spawn_tag": "from_s5_south"
+        },
+        {
+          "target_region_id": "S2_wreckmist_strait",
+          "exit_side": "W",
+          "entry_side": "E",
+          "portal_id": "WestStormReturn",
+          "spawn_tag": "from_s5_east"
+        }
+      ]
+    },
+    {
+      "id": "Z1_tavern_courtyard",
+      "name_zh": "Z1 落星酒馆外庭",
+      "tier": "mid",
+      "parent_id": "L6_port_noctis_headland",
+      "anchor_uv": [
+        0.515,
+        0.465
+      ],
+      "exits": []
+    },
+    {
+      "id": "Z2_east_bazaar_workshop",
+      "name_zh": "Z2 东城集市工坊",
+      "tier": "mid",
+      "parent_id": "L6_port_noctis_headland",
+      "anchor_uv": [
+        0.565,
+        0.455
+      ],
+      "exits": []
+    },
+    {
+      "id": "Z3_nw_cliff_sanctum",
+      "name_zh": "Z3 西北高崖圣台",
+      "tier": "mid",
+      "parent_id": "L6_port_noctis_headland",
+      "anchor_uv": [
+        0.49,
+        0.395
+      ],
+      "exits": []
+    },
+    {
+      "id": "Z4_north_gate_pier",
+      "name_zh": "Z4 外港栈桥门",
+      "tier": "mid",
+      "parent_id": "L6_port_noctis_headland",
+      "anchor_uv": [
+        0.598,
+        0.425
+      ],
+      "exits": []
+    },
+    {
+      "id": "Z5_south_seawall",
+      "name_zh": "Z5 南石堤长廊",
+      "tier": "mid",
+      "parent_id": "L6_port_noctis_headland",
+      "anchor_uv": [
+        0.51,
+        0.565
+      ],
+      "exits": []
+    },
+    {
+      "id": "Z6_east_culvert_mouth",
+      "name_zh": "Z6 东海堤暗渠口",
+      "tier": "mid",
+      "parent_id": "L6_port_noctis_headland",
+      "anchor_uv": [
+        0.578,
+        0.545
+      ],
+      "exits": []
+    },
+    {
+      "id": "R1_wisteria_shallows",
+      "name_zh": "R1 紫霜浅滩主礁",
+      "tier": "mid",
+      "parent_id": "S1_wisteria_shallows",
+      "anchor_uv": [
+        0.665,
+        0.34
+      ],
+      "exits": []
+    },
+    {
+      "id": "R1B_withered_saltmarsh",
+      "name_zh": "R1-B 枯藤盐沼",
+      "tier": "mid",
+      "parent_id": "S1_wisteria_shallows",
+      "anchor_uv": [
+        0.615,
+        0.31
+      ],
+      "exits": []
+    },
+    {
+      "id": "R1C_ruined_beacon_cliff",
+      "name_zh": "R1-C 旧港废灯崖",
+      "tier": "mid",
+      "parent_id": "S1_wisteria_shallows",
+      "anchor_uv": [
+        0.71,
+        0.285
+      ],
+      "exits": []
+    },
+    {
+      "id": "R2_wreckmist_bay",
+      "name_zh": "R2 沉舟雾湾主航道",
+      "tier": "mid",
+      "parent_id": "S2_wreckmist_strait",
+      "anchor_uv": [
+        0.695,
+        0.67
+      ],
+      "exits": []
+    },
+    {
+      "id": "R2B_whalebone_oilpool",
+      "name_zh": "R2-B 鲸骨暗油池",
+      "tier": "mid",
+      "parent_id": "S2_wreckmist_strait",
+      "anchor_uv": [
+        0.615,
+        0.72
+      ],
+      "exits": []
+    },
+    {
+      "id": "R2C_mute_bell_sunken_city",
+      "name_zh": "R2-C 哑钟沉城",
+      "tier": "mid",
+      "parent_id": "S2_wreckmist_strait",
+      "anchor_uv": [
+        0.655,
+        0.615
+      ],
+      "exits": []
+    },
+    {
+      "id": "R3_sol_crater",
+      "name_zh": "R3 星核坠坑主环",
+      "tier": "mid",
+      "parent_id": "S3_star_core_crater",
+      "anchor_uv": [
+        0.855,
+        0.535
+      ],
+      "exits": []
+    },
+    {
+      "id": "R3B_mirror_frost_gallery",
+      "name_zh": "R3-B 裂镜寒晶廊",
+      "tier": "mid",
+      "parent_id": "S3_star_core_crater",
+      "anchor_uv": [
+        0.835,
+        0.425
+      ],
+      "exits": []
+    },
+    {
+      "id": "R3C_council_siphon_ruins",
+      "name_zh": "R3-C 议会掘核废阵",
+      "tier": "mid",
+      "parent_id": "S3_star_core_crater",
+      "anchor_uv": [
+        0.895,
+        0.635
+      ],
+      "exits": []
+    },
+    {
+      "id": "M_royal_clocktower",
+      "name_zh": "皇城钟楼废墟",
+      "tier": "mid",
+      "parent_id": "L1_royal_capital_ruins",
+      "anchor_uv": [
+        0.175,
+        0.34
+      ],
+      "exits": []
+    },
+    {
+      "id": "M_royal_alchemy_ward",
+      "name_zh": "王都炼金工坊区",
+      "tier": "mid",
+      "parent_id": "L1_royal_capital_ruins",
+      "anchor_uv": [
+        0.275,
+        0.34
+      ],
+      "exits": []
+    },
+    {
+      "id": "M_broken_aqueduct",
+      "name_zh": "断裂高架引水渠",
+      "tier": "mid",
+      "parent_id": "L1_royal_capital_ruins",
+      "anchor_uv": [
+        0.115,
+        0.455
+      ],
+      "exits": []
+    },
+    {
+      "id": "M_observatory_summit",
+      "name_zh": "观星学院主峰",
+      "tier": "mid",
+      "parent_id": "L2_observatory_peaks",
+      "anchor_uv": [
+        0.18,
+        0.065
+      ],
+      "exits": []
+    },
+    {
+      "id": "M_mirror_lake_armillary",
+      "name_zh": "镜湖浑天台",
+      "tier": "mid",
+      "parent_id": "L2_observatory_peaks",
+      "anchor_uv": [
+        0.115,
+        0.175
+      ],
+      "exits": []
+    },
+    {
+      "id": "M_frostpine_bridge_post",
+      "name_zh": "寒松断桥驿",
+      "tier": "mid",
+      "parent_id": "L3_frostpine_fjords",
+      "anchor_uv": [
+        0.39,
+        0.215
+      ],
+      "exits": []
+    },
+    {
+      "id": "M_north_fjord_timber_port",
+      "name_zh": "北峡湾伐木港",
+      "tier": "mid",
+      "parent_id": "L3_frostpine_fjords",
+      "anchor_uv": [
+        0.555,
+        0.15
+      ],
+      "exits": []
+    },
+    {
+      "id": "M_redrock_caravan_road",
+      "name_zh": "赤岩古商道",
+      "tier": "mid",
+      "parent_id": "L4_salt_canyon_basin",
+      "anchor_uv": [
+        0.365,
+        0.65
+      ],
+      "exits": []
+    },
+    {
+      "id": "M_starsalt_dry_pit",
+      "name_zh": "星盐干涸矿盆",
+      "tier": "mid",
+      "parent_id": "L4_salt_canyon_basin",
+      "anchor_uv": [
+        0.295,
+        0.69
+      ],
+      "exits": []
+    },
+    {
+      "id": "M_sunken_bell_port",
+      "name_zh": "沉钟旧港湿地",
+      "tier": "mid",
+      "parent_id": "L5_bell_coast_marshes",
+      "anchor_uv": [
+        0.068,
+        0.88
+      ],
+      "exits": []
+    },
+    {
+      "id": "M_obsidian_oil_valley",
+      "name_zh": "黑曜秘油矿谷",
+      "tier": "mid",
+      "parent_id": "L7_obsidian_oil_ridge",
+      "anchor_uv": [
+        0.545,
+        0.875
+      ],
+      "exits": []
+    },
+    {
+      "id": "H1_starfall_tavern",
+      "name_zh": "H1 落星酒馆",
+      "tier": "micro",
+      "parent_id": "L6_port_noctis_headland",
+      "anchor_uv": [
+        0.525,
+        0.455
+      ],
+      "exits": []
+    },
+    {
+      "id": "H9_tavern_cellar",
+      "name_zh": "H9 地下密窖",
+      "tier": "micro",
+      "parent_id": "L6_port_noctis_headland",
+      "anchor_uv": [
+        0.54,
+        0.485
+      ],
+      "exits": []
+    },
+    {
+      "id": "H5_underchannel_market",
+      "name_zh": "H5 潮汐暗渠",
+      "tier": "micro",
+      "parent_id": "L6_port_noctis_headland",
+      "anchor_uv": [
+        0.58,
+        0.56
+      ],
+      "exits": []
+    },
+    {
+      "id": "H6_shallows_outpost",
+      "name_zh": "H6 浅滩前哨",
+      "tier": "micro",
+      "parent_id": "S1_wisteria_shallows",
+      "anchor_uv": [
+        0.635,
+        0.335
+      ],
+      "exits": []
+    },
+    {
+      "id": "H7_bulkhead_barge_camp",
+      "name_zh": "H7 封舱哨·浮船营",
+      "tier": "micro",
+      "parent_id": "S2_wreckmist_strait",
+      "anchor_uv": [
+        0.618,
+        0.71
+      ],
+      "exits": []
+    },
+    {
+      "id": "H8_abyss_rim_camp",
+      "name_zh": "H8 渊口前哨·崖营",
+      "tier": "micro",
+      "parent_id": "S3_star_core_crater",
+      "anchor_uv": [
+        0.765,
+        0.54
+      ],
+      "exits": []
+    },
+    {
+      "id": "V1_tidal_calibrator",
+      "name_zh": "V1 潮汐校准室",
+      "tier": "micro",
+      "parent_id": "S1_wisteria_shallows",
+      "anchor_uv": [
+        0.695,
+        0.365
+      ],
+      "exits": []
+    },
+    {
+      "id": "V5_core_shaft",
+      "name_zh": "V5 焦黑旧井",
+      "tier": "micro",
+      "parent_id": "S1_wisteria_shallows",
+      "anchor_uv": [
+        0.598,
+        0.365
+      ],
+      "exits": []
+    },
+    {
+      "id": "V2_oil_bilge",
+      "name_zh": "V2 秘油底舱",
+      "tier": "micro",
+      "parent_id": "S2_wreckmist_strait",
+      "anchor_uv": [
+        0.695,
+        0.715
+      ],
+      "exits": []
+    },
+    {
+      "id": "V3_expedition_hold",
+      "name_zh": "V3 远征货舱",
+      "tier": "micro",
+      "parent_id": "S2_wreckmist_strait",
+      "anchor_uv": [
+        0.68,
+        0.64
+      ],
+      "exits": []
+    },
+    {
+      "id": "V4_astrolabe_dome",
+      "name_zh": "V4 浑天镜穹",
+      "tier": "micro",
+      "parent_id": "S3_star_core_crater",
+      "anchor_uv": [
+        0.895,
+        0.475
+      ],
+      "exits": []
+    },
+    {
+      "id": "X1_first_alchemist_tomb",
+      "name_zh": "初代大炼金师墓室",
+      "tier": "micro",
+      "parent_id": "L1_royal_capital_ruins",
+      "anchor_uv": [
+        0.225,
+        0.395
+      ],
+      "exits": []
+    },
+    {
+      "id": "X2_twin_sundial_altar",
+      "name_zh": "观星双盘日晷坛",
+      "tier": "micro",
+      "parent_id": "L2_observatory_peaks",
+      "anchor_uv": [
+        0.155,
+        0.125
+      ],
+      "exits": []
+    },
+    {
+      "id": "X3_reed_ferry_crypt",
+      "name_zh": "芦苇渡口沉钟室",
+      "tier": "micro",
+      "parent_id": "L5_bell_coast_marshes",
+      "anchor_uv": [
+        0.145,
+        0.855
+      ],
+      "exits": []
+    },
+    {
+      "id": "X4_polar_star_beacon",
+      "name_zh": "极北碎星灯塔",
+      "tier": "micro",
+      "parent_id": "S4_mirror_frost_isles",
+      "anchor_uv": [
+        0.89,
+        0.14
+      ],
+      "exits": []
+    },
+    {
+      "id": "X5_south_reef_monolith",
+      "name_zh": "南礁星石祭坛",
+      "tier": "micro",
+      "parent_id": "S5_southern_storm_reefs",
+      "anchor_uv": [
+        0.925,
+        0.84
+      ],
+      "exits": []
+    }
+  ],
+  "paths": [
+    {
+      "id": "sea_port_shallows",
+      "kind": "sea_lane",
+      "points_uv": [
+        [
+          0.5974,
+          0.4364
+        ],
+        [
+          0.62,
+          0.392
+        ],
+        [
+          0.63,
+          0.362
+        ]
+      ]
+    },
+    {
+      "id": "sea_shallows_north",
+      "kind": "sea_lane",
+      "points_uv": [
+        [
+          0.664,
+          0.316
+        ],
+        [
+          0.684,
+          0.304
+        ],
+        [
+          0.698,
+          0.296
+        ]
+      ]
+    },
+    {
+      "id": "sea_port_wreckmist",
+      "kind": "sea_lane",
+      "points_uv": [
+        [
+          0.5351,
+          0.566
+        ],
+        [
+          0.58,
+          0.638
+        ],
+        [
+          0.608,
+          0.692
+        ]
+      ]
+    },
+    {
+      "id": "sea_wreckmist_loop",
+      "kind": "sea_lane",
+      "points_uv": [
+        [
+          0.636,
+          0.692
+        ],
+        [
+          0.655,
+          0.648
+        ],
+        [
+          0.678,
+          0.664
+        ]
+      ]
+    },
+    {
+      "id": "sea_shallows_crater",
+      "kind": "sea_lane",
+      "points_uv": [
+        [
+          0.71,
+          0.372
+        ],
+        [
+          0.742,
+          0.448
+        ],
+        [
+          0.76,
+          0.522
+        ]
+      ]
+    },
+    {
+      "id": "sea_wreckmist_crater",
+      "kind": "sea_lane",
+      "points_uv": [
+        [
+          0.714,
+          0.662
+        ],
+        [
+          0.745,
+          0.61
+        ],
+        [
+          0.76,
+          0.556
+        ]
+      ]
+    }
+  ],
+  "stamps": [
+    {
+      "stamp": "mountain_peak",
+      "uv": [
+        0.2561,
+        0.0332
+      ],
+      "size_px": [
+        163,
+        78
+      ]
+    },
+    {
+      "stamp": "mountain_peak",
+      "uv": [
+        0.2367,
+        0.0336
+      ],
+      "size_px": [
+        161,
+        77
+      ]
+    },
+    {
+      "stamp": "mountain_peak",
+      "uv": [
+        0.1862,
+        0.0439
+      ],
+      "size_px": [
+        171,
+        82
+      ]
+    },
+    {
+      "stamp": "mountain_peak",
+      "uv": [
+        0.241,
+        0.0594
+      ],
+      "size_px": [
+        177,
+        85
+      ]
+    },
+    {
+      "stamp": "mountain_peak",
+      "uv": [
+        0.3139,
+        0.0604
+      ],
+      "size_px": [
+        180,
+        86
+      ]
+    },
+    {
+      "stamp": "mountain_peak",
+      "uv": [
+        0.0734,
+        0.0618
+      ],
+      "size_px": [
+        164,
+        78
+      ]
+    },
+    {
+      "stamp": "mountain_peak",
+      "uv": [
+        0.1153,
+        0.0657
+      ],
+      "size_px": [
+        161,
+        77
+      ]
+    },
+    {
+      "stamp": "mountain_peak",
+      "uv": [
+        0.282,
+        0.0718
+      ],
+      "size_px": [
+        179,
+        86
+      ]
+    },
+    {
+      "stamp": "mountain_peak",
+      "uv": [
+        0.0994,
+        0.0772
+      ],
+      "size_px": [
+        177,
+        85
+      ]
+    },
+    {
+      "stamp": "mountain_peak",
+      "uv": [
+        0.3409,
+        0.078
+      ],
+      "size_px": [
+        192,
+        92
+      ]
+    },
+    {
+      "stamp": "mountain_peak",
+      "uv": [
+        0.3899,
+        0.0797
+      ],
+      "size_px": [
+        172,
+        82
+      ]
+    },
+    {
+      "stamp": "star_vault",
+      "uv": [
+        0.178,
+        0.088
+      ],
+      "size_px": [
+        177,
+        145
+      ]
+    },
+    {
+      "stamp": "mountain_peak",
+      "uv": [
+        0.1584,
+        0.0908
+      ],
+      "size_px": [
+        189,
+        90
+      ]
+    },
+    {
+      "stamp": "mountain_peak",
+      "uv": [
+        0.4777,
+        0.1012
+      ],
+      "size_px": [
+        163,
+        78
+      ]
+    },
+    {
+      "stamp": "mountain_peak",
+      "uv": [
+        0.3767,
+        0.1018
+      ],
+      "size_px": [
+        171,
+        81
+      ]
+    },
+    {
+      "stamp": "mountain_peak",
+      "uv": [
+        0.2447,
+        0.107
+      ],
+      "size_px": [
+        162,
+        77
+      ]
+    },
+    {
+      "stamp": "mountain_peak",
+      "uv": [
+        0.314,
+        0.1118
+      ],
+      "size_px": [
+        165,
+        79
+      ]
+    },
+    {
+      "stamp": "mountain_peak",
+      "uv": [
+        0.2925,
+        0.114
+      ],
+      "size_px": [
+        188,
+        90
+      ]
+    },
+    {
+      "stamp": "mountain_peak",
+      "uv": [
+        0.094,
+        0.1151
+      ],
+      "size_px": [
+        190,
+        91
+      ]
+    },
+    {
+      "stamp": "mountain_peak",
+      "uv": [
+        0.4344,
+        0.12
+      ],
+      "size_px": [
+        165,
+        79
+      ]
+    },
+    {
+      "stamp": "mountain_peak",
+      "uv": [
+        0.3653,
+        0.1249
+      ],
+      "size_px": [
+        161,
+        77
+      ]
+    },
+    {
+      "stamp": "mountain_peak",
+      "uv": [
+        0.3224,
+        0.1272
+      ],
+      "size_px": [
+        188,
+        90
+      ]
+    },
+    {
+      "stamp": "mountain_peak",
+      "uv": [
+        0.0499,
+        0.1273
+      ],
+      "size_px": [
+        175,
+        83
+      ]
+    },
+    {
+      "stamp": "mountain_peak",
+      "uv": [
+        0.8668,
+        0.1327
+      ],
+      "size_px": [
+        180,
+        86
+      ]
+    },
+    {
+      "stamp": "mountain_peak",
+      "uv": [
+        0.8932,
+        0.1439
+      ],
+      "size_px": [
+        167,
+        80
+      ]
+    },
+    {
+      "stamp": "ruin_citadel",
+      "uv": [
+        0.875,
+        0.145
+      ],
+      "size_px": [
+        214,
+        191
+      ]
+    },
+    {
+      "stamp": "pine_cluster",
+      "uv": [
+        0.3276,
+        0.1492
+      ],
+      "size_px": [
+        101,
+        105
+      ]
+    },
+    {
+      "stamp": "mountain_peak",
+      "uv": [
+        0.3713,
+        0.1504
+      ],
+      "size_px": [
+        174,
+        83
+      ]
+    },
+    {
+      "stamp": "mountain_peak",
+      "uv": [
+        0.8617,
+        0.1506
+      ],
+      "size_px": [
+        180,
+        86
+      ]
+    },
+    {
+      "stamp": "pine_cluster",
+      "uv": [
+        0.5267,
+        0.1515
+      ],
+      "size_px": [
+        97,
+        101
+      ]
+    },
+    {
+      "stamp": "pine_cluster",
+      "uv": [
+        0.5176,
+        0.1521
+      ],
+      "size_px": [
+        91,
+        95
+      ]
+    },
+    {
+      "stamp": "mountain_peak",
+      "uv": [
+        0.1489,
+        0.1545
+      ],
+      "size_px": [
+        186,
+        89
+      ]
+    },
+    {
+      "stamp": "lighthouse_pier",
+      "uv": [
+        0.54,
+        0.155
+      ],
+      "size_px": [
+        156,
+        176
+      ]
+    },
+    {
+      "stamp": "mountain_peak",
+      "uv": [
+        0.0488,
+        0.1589
+      ],
+      "size_px": [
+        188,
+        90
+      ]
+    },
+    {
+      "stamp": "mountain_peak",
+      "uv": [
+        0.0868,
+        0.1602
+      ],
+      "size_px": [
+        177,
+        84
+      ]
+    },
+    {
+      "stamp": "star_vault",
+      "uv": [
+        0.118,
+        0.175
+      ],
+      "size_px": [
+        157,
+        129
+      ]
+    },
+    {
+      "stamp": "mountain_peak",
+      "uv": [
+        0.1516,
+        0.1762
+      ],
+      "size_px": [
+        188,
+        90
+      ]
+    },
+    {
+      "stamp": "mountain_peak",
+      "uv": [
+        0.0786,
+        0.1765
+      ],
+      "size_px": [
+        164,
+        78
+      ]
+    },
+    {
+      "stamp": "mountain_peak",
+      "uv": [
+        0.2505,
+        0.1797
+      ],
+      "size_px": [
+        174,
+        83
+      ]
+    },
+    {
+      "stamp": "mountain_peak",
+      "uv": [
+        0.3086,
+        0.1863
+      ],
+      "size_px": [
+        182,
+        87
+      ]
+    },
+    {
+      "stamp": "mountain_peak",
+      "uv": [
+        0.3428,
+        0.1867
+      ],
+      "size_px": [
+        172,
+        82
+      ]
+    },
+    {
+      "stamp": "pine_cluster",
+      "uv": [
+        0.4918,
+        0.1879
+      ],
+      "size_px": [
+        96,
+        100
+      ]
+    },
+    {
+      "stamp": "pine_cluster",
+      "uv": [
+        0.479,
+        0.188
+      ],
+      "size_px": [
+        100,
+        104
+      ]
+    },
+    {
+      "stamp": "mountain_peak",
+      "uv": [
+        0.1941,
+        0.1951
+      ],
+      "size_px": [
+        179,
+        86
+      ]
+    },
+    {
+      "stamp": "pine_cluster",
+      "uv": [
+        0.3518,
+        0.1985
+      ],
+      "size_px": [
+        104,
+        108
+      ]
+    },
+    {
+      "stamp": "mountain_peak",
+      "uv": [
+        0.2674,
+        0.201
+      ],
+      "size_px": [
+        174,
+        83
+      ]
+    },
+    {
+      "stamp": "mountain_peak",
+      "uv": [
+        0.3877,
+        0.2023
+      ],
+      "size_px": [
+        164,
+        78
+      ]
+    },
+    {
+      "stamp": "mountain_peak",
+      "uv": [
+        0.0788,
+        0.2025
+      ],
+      "size_px": [
+        161,
+        77
+      ]
+    },
+    {
+      "stamp": "pine_cluster",
+      "uv": [
+        0.4519,
+        0.2031
+      ],
+      "size_px": [
+        100,
+        105
+      ]
+    },
+    {
+      "stamp": "mountain_peak",
+      "uv": [
+        0.4015,
+        0.2048
+      ],
+      "size_px": [
+        191,
+        91
+      ]
+    },
+    {
+      "stamp": "mountain_peak",
+      "uv": [
+        0.0374,
+        0.2134
+      ],
+      "size_px": [
+        185,
+        88
+      ]
+    },
+    {
+      "stamp": "outpost_camp",
+      "uv": [
+        0.392,
+        0.215
+      ],
+      "size_px": [
+        177,
+        145
+      ]
+    },
+    {
+      "stamp": "mountain_peak",
+      "uv": [
+        0.4681,
+        0.2162
+      ],
+      "size_px": [
+        184,
+        88
+      ]
+    },
+    {
+      "stamp": "pine_cluster",
+      "uv": [
+        0.4337,
+        0.2182
+      ],
+      "size_px": [
+        91,
+        94
+      ]
+    },
+    {
+      "stamp": "pine_cluster",
+      "uv": [
+        0.3095,
+        0.2273
+      ],
+      "size_px": [
+        99,
+        104
+      ]
+    },
+    {
+      "stamp": "mountain_peak",
+      "uv": [
+        0.3382,
+        0.2352
+      ],
+      "size_px": [
+        168,
+        80
+      ]
+    },
+    {
+      "stamp": "mountain_peak",
+      "uv": [
+        0.3511,
+        0.2374
+      ],
+      "size_px": [
+        171,
+        82
+      ]
+    },
+    {
+      "stamp": "pine_cluster",
+      "uv": [
+        0.3085,
+        0.2386
+      ],
+      "size_px": [
+        89,
+        92
+      ]
+    },
+    {
+      "stamp": "pine_cluster",
+      "uv": [
+        0.4527,
+        0.2391
+      ],
+      "size_px": [
+        92,
+        96
+      ]
+    },
+    {
+      "stamp": "pine_cluster",
+      "uv": [
+        0.3276,
+        0.2416
+      ],
+      "size_px": [
+        103,
+        107
+      ]
+    },
+    {
+      "stamp": "pine_cluster",
+      "uv": [
+        0.3774,
+        0.2457
+      ],
+      "size_px": [
+        103,
+        107
+      ]
+    },
+    {
+      "stamp": "pine_cluster",
+      "uv": [
+        0.4328,
+        0.2481
+      ],
+      "size_px": [
+        90,
+        93
+      ]
+    },
+    {
+      "stamp": "pine_cluster",
+      "uv": [
+        0.2983,
+        0.2511
+      ],
+      "size_px": [
+        99,
+        103
+      ]
+    },
+    {
+      "stamp": "pine_cluster",
+      "uv": [
+        0.3595,
+        0.2529
+      ],
+      "size_px": [
+        89,
+        93
+      ]
+    },
+    {
+      "stamp": "pine_cluster",
+      "uv": [
+        0.4082,
+        0.266
+      ],
+      "size_px": [
+        93,
+        97
+      ]
+    },
+    {
+      "stamp": "pine_cluster",
+      "uv": [
+        0.2682,
+        0.2667
+      ],
+      "size_px": [
+        94,
+        97
+      ]
+    },
+    {
+      "stamp": "reef_rocks",
+      "uv": [
+        0.7086,
+        0.2672
+      ],
+      "size_px": [
+        52,
+        24
+      ]
+    },
+    {
+      "stamp": "pine_cluster",
+      "uv": [
+        0.243,
+        0.2675
+      ],
+      "size_px": [
+        103,
+        107
+      ]
+    },
+    {
+      "stamp": "reef_rocks",
+      "uv": [
+        0.6906,
+        0.2761
+      ],
+      "size_px": [
+        52,
+        24
+      ]
+    },
+    {
+      "stamp": "pine_cluster",
+      "uv": [
+        0.3724,
+        0.2821
+      ],
+      "size_px": [
+        98,
+        102
+      ]
+    },
+    {
+      "stamp": "coastal_cliffs",
+      "uv": [
+        0.7287,
+        0.2842
+      ],
+      "size_px": [
+        52,
+        22
+      ]
+    },
+    {
+      "stamp": "reef_rocks",
+      "uv": [
+        0.6899,
+        0.2845
+      ],
+      "size_px": [
+        52,
+        24
+      ]
+    },
+    {
+      "stamp": "lighthouse_pier",
+      "uv": [
+        0.712,
+        0.285
+      ],
+      "size_px": [
+        162,
+        183
+      ]
+    },
+    {
+      "stamp": "reef_rocks",
+      "uv": [
+        0.6084,
+        0.2894
+      ],
+      "size_px": [
+        52,
+        24
+      ]
+    },
+    {
+      "stamp": "pine_cluster",
+      "uv": [
+        0.2841,
+        0.2902
+      ],
+      "size_px": [
+        93,
+        97
+      ]
+    },
+    {
+      "stamp": "pine_cluster",
+      "uv": [
+        0.7196,
+        0.2909
+      ],
+      "size_px": [
+        90,
+        93
+      ]
+    },
+    {
+      "stamp": "pine_cluster",
+      "uv": [
+        0.3186,
+        0.2911
+      ],
+      "size_px": [
+        103,
+        108
+      ]
+    },
+    {
+      "stamp": "reef_rocks",
+      "uv": [
+        0.636,
+        0.2937
+      ],
+      "size_px": [
+        52,
+        24
+      ]
+    },
+    {
+      "stamp": "pine_cluster",
+      "uv": [
+        0.1953,
+        0.2956
+      ],
+      "size_px": [
+        90,
+        94
+      ]
+    },
+    {
+      "stamp": "pine_cluster",
+      "uv": [
+        0.3071,
+        0.2967
+      ],
+      "size_px": [
+        88,
+        92
+      ]
+    },
+    {
+      "stamp": "pine_cluster",
+      "uv": [
+        0.6252,
+        0.3003
+      ],
+      "size_px": [
+        96,
+        100
+      ]
+    },
+    {
+      "stamp": "coastal_cliffs",
+      "uv": [
+        0.7201,
+        0.3003
+      ],
+      "size_px": [
+        52,
+        22
+      ]
+    },
+    {
+      "stamp": "pine_cluster",
+      "uv": [
+        0.1001,
+        0.3015
+      ],
+      "size_px": [
+        96,
+        100
+      ]
+    },
+    {
+      "stamp": "boats_mooring",
+      "uv": [
+        0.684,
+        0.302
+      ],
+      "size_px": [
+        48,
+        24
+      ]
+    },
+    {
+      "stamp": "pine_cluster",
+      "uv": [
+        0.6334,
+        0.3025
+      ],
+      "size_px": [
+        100,
+        104
+      ]
+    },
+    {
+      "stamp": "reef_rocks",
+      "uv": [
+        0.6992,
+        0.3048
+      ],
+      "size_px": [
+        52,
+        24
+      ]
+    },
+    {
+      "stamp": "reef_rocks",
+      "uv": [
+        0.6524,
+        0.3053
+      ],
+      "size_px": [
+        52,
+        24
+      ]
+    },
+    {
+      "stamp": "pine_cluster",
+      "uv": [
+        0.3504,
+        0.3107
+      ],
+      "size_px": [
+        100,
+        105
+      ]
+    },
+    {
+      "stamp": "pine_cluster",
+      "uv": [
+        0.3208,
+        0.311
+      ],
+      "size_px": [
+        94,
+        97
+      ]
+    },
+    {
+      "stamp": "reef_rocks",
+      "uv": [
+        0.616,
+        0.312
+      ],
+      "size_px": [
+        52,
+        24
+      ]
+    },
+    {
+      "stamp": "pine_cluster",
+      "uv": [
+        0.6386,
+        0.3135
+      ],
+      "size_px": [
+        88,
+        92
+      ]
+    },
+    {
+      "stamp": "reef_rocks",
+      "uv": [
+        0.694,
+        0.314
+      ],
+      "size_px": [
+        52,
+        24
+      ]
+    },
+    {
+      "stamp": "pine_cluster",
+      "uv": [
+        0.3848,
+        0.3163
+      ],
+      "size_px": [
+        98,
+        102
+      ]
+    },
+    {
+      "stamp": "pine_cluster",
+      "uv": [
+        0.4222,
+        0.3172
+      ],
+      "size_px": [
+        97,
+        101
+      ]
+    },
+    {
+      "stamp": "pine_cluster",
+      "uv": [
+        0.3471,
+        0.32
+      ],
+      "size_px": [
+        93,
+        97
+      ]
+    },
+    {
+      "stamp": "pine_cluster",
+      "uv": [
+        0.3007,
+        0.3219
+      ],
+      "size_px": [
+        93,
+        97
+      ]
+    },
+    {
+      "stamp": "pine_cluster",
+      "uv": [
+        0.6131,
+        0.3227
+      ],
+      "size_px": [
+        103,
+        108
+      ]
+    },
+    {
+      "stamp": "pine_cluster",
+      "uv": [
+        0.6686,
+        0.3231
+      ],
+      "size_px": [
+        98,
+        102
+      ]
+    },
+    {
+      "stamp": "pine_cluster",
+      "uv": [
+        0.395,
+        0.331
+      ],
+      "size_px": [
+        90,
+        93
+      ]
+    },
+    {
+      "stamp": "pine_cluster",
+      "uv": [
+        0.6562,
+        0.3312
+      ],
+      "size_px": [
+        101,
+        105
+      ]
+    },
+    {
+      "stamp": "pine_cluster",
+      "uv": [
+        0.1439,
+        0.333
+      ],
+      "size_px": [
+        95,
+        99
+      ]
+    },
+    {
+      "stamp": "outpost_camp",
+      "uv": [
+        0.64,
+        0.335
+      ],
+      "size_px": [
+        174,
+        142
+      ]
+    },
+    {
+      "stamp": "shipwreck_cove",
+      "uv": [
+        0.674,
+        0.336
+      ],
+      "size_px": [
+        184,
+        106
+      ]
+    },
+    {
+      "stamp": "pine_cluster",
+      "uv": [
+        0.3414,
+        0.3367
+      ],
+      "size_px": [
+        91,
+        94
+      ]
+    },
+    {
+      "stamp": "pine_cluster",
+      "uv": [
+        0.307,
+        0.3383
+      ],
+      "size_px": [
+        95,
+        99
+      ]
+    },
+    {
+      "stamp": "ruin_citadel",
+      "uv": [
+        0.175,
+        0.34
+      ],
+      "size_px": [
+        194,
+        173
+      ]
+    },
+    {
+      "stamp": "reef_rocks",
+      "uv": [
+        0.7127,
+        0.3434
+      ],
+      "size_px": [
+        52,
+        24
+      ]
+    },
+    {
+      "stamp": "outpost_camp",
+      "uv": [
+        0.275,
+        0.345
+      ],
+      "size_px": [
+        167,
+        136
+      ]
+    },
+    {
+      "stamp": "boats_mooring",
+      "uv": [
+        0.63,
+        0.354
+      ],
+      "size_px": [
+        48,
+        24
+      ]
+    },
+    {
+      "stamp": "mountain_peak",
+      "uv": [
+        0.3762,
+        0.3544
+      ],
+      "size_px": [
+        187,
+        89
+      ]
+    },
+    {
+      "stamp": "mountain_peak",
+      "uv": [
+        0.4093,
+        0.3547
+      ],
+      "size_px": [
+        169,
+        81
+      ]
+    },
+    {
+      "stamp": "reef_rocks",
+      "uv": [
+        0.5934,
+        0.3596
+      ],
+      "size_px": [
+        52,
+        24
+      ]
+    },
+    {
+      "stamp": "star_vault",
+      "uv": [
+        0.692,
+        0.36
+      ],
+      "size_px": [
+        154,
+        126
+      ]
+    },
+    {
+      "stamp": "pine_cluster",
+      "uv": [
+        0.6833,
+        0.3608
+      ],
+      "size_px": [
+        90,
+        93
+      ]
+    },
+    {
+      "stamp": "reef_rocks",
+      "uv": [
+        0.6334,
+        0.3618
+      ],
+      "size_px": [
+        52,
+        24
+      ]
+    },
+    {
+      "stamp": "reef_rocks",
+      "uv": [
+        0.66,
+        0.366
+      ],
+      "size_px": [
+        52,
+        24
+      ]
+    },
+    {
+      "stamp": "star_vault",
+      "uv": [
+        0.604,
+        0.368
+      ],
+      "size_px": [
+        144,
+        118
+      ]
+    },
+    {
+      "stamp": "pine_cluster",
+      "uv": [
+        0.152,
+        0.3693
+      ],
+      "size_px": [
+        94,
+        98
+      ]
+    },
+    {
+      "stamp": "ruin_citadel",
+      "uv": [
+        0.215,
+        0.372
+      ],
+      "size_px": [
+        222,
+        198
+      ]
+    },
+    {
+      "stamp": "reef_rocks",
+      "uv": [
+        0.498,
+        0.3735
+      ],
+      "size_px": [
+        52,
+        24
+      ]
+    },
+    {
+      "stamp": "coastal_cliffs",
+      "uv": [
+        0.4302,
+        0.3741
+      ],
+      "size_px": [
+        52,
+        22
+      ]
+    },
+    {
+      "stamp": "pine_cluster",
+      "uv": [
+        0.464,
+        0.3755
+      ],
+      "size_px": [
+        101,
+        105
+      ]
+    },
+    {
+      "stamp": "reef_rocks",
+      "uv": [
+        0.6988,
+        0.3762
+      ],
+      "size_px": [
+        52,
+        24
+      ]
+    },
+    {
+      "stamp": "coastal_cliffs",
+      "uv": [
+        0.6041,
+        0.3769
+      ],
+      "size_px": [
+        52,
+        22
+      ]
+    },
+    {
+      "stamp": "reef_rocks",
+      "uv": [
+        0.6102,
+        0.3806
+      ],
+      "size_px": [
+        52,
+        24
+      ]
+    },
+    {
+      "stamp": "pine_cluster",
+      "uv": [
+        0.3613,
+        0.3808
+      ],
+      "size_px": [
+        93,
+        97
+      ]
+    },
+    {
+      "stamp": "coastal_cliffs",
+      "uv": [
+        0.4991,
+        0.382
+      ],
+      "size_px": [
+        52,
+        22
+      ]
+    },
+    {
+      "stamp": "reef_rocks",
+      "uv": [
+        0.5138,
+        0.3822
+      ],
+      "size_px": [
+        52,
+        24
+      ]
+    },
+    {
+      "stamp": "pine_cluster",
+      "uv": [
+        0.4485,
+        0.3824
+      ],
+      "size_px": [
+        97,
+        101
+      ]
+    },
+    {
+      "stamp": "mountain_peak",
+      "uv": [
+        0.3999,
+        0.3827
+      ],
+      "size_px": [
+        171,
+        82
+      ]
+    },
+    {
+      "stamp": "coastal_cliffs",
+      "uv": [
+        0.44,
+        0.3856
+      ],
+      "size_px": [
+        52,
+        22
+      ]
+    },
+    {
+      "stamp": "pine_cluster",
+      "uv": [
+        0.2885,
+        0.389
+      ],
+      "size_px": [
+        98,
+        102
+      ]
+    },
+    {
+      "stamp": "mountain_peak",
+      "uv": [
+        0.3474,
+        0.3911
+      ],
+      "size_px": [
+        187,
+        89
+      ]
+    },
+    {
+      "stamp": "mountain_peak",
+      "uv": [
+        0.419,
+        0.3914
+      ],
+      "size_px": [
+        173,
+        83
+      ]
+    },
+    {
+      "stamp": "reef_rocks",
+      "uv": [
+        0.625,
+        0.392
+      ],
+      "size_px": [
+        52,
+        24
+      ]
+    },
+    {
+      "stamp": "pine_cluster",
+      "uv": [
+        0.4535,
+        0.3921
+      ],
+      "size_px": [
+        95,
+        99
+      ]
+    },
+    {
+      "stamp": "star_vault",
+      "uv": [
+        0.488,
+        0.398
+      ],
+      "size_px": [
+        157,
+        129
+      ]
+    },
+    {
+      "stamp": "reef_rocks",
+      "uv": [
+        0.5235,
+        0.4004
+      ],
+      "size_px": [
+        52,
+        24
+      ]
+    },
+    {
+      "stamp": "pine_cluster",
+      "uv": [
+        0.1606,
+        0.4019
+      ],
+      "size_px": [
+        92,
+        96
+      ]
+    },
+    {
+      "stamp": "mountain_peak",
+      "uv": [
+        0.4335,
+        0.4025
+      ],
+      "size_px": [
+        190,
+        91
+      ]
+    },
+    {
+      "stamp": "pine_cluster",
+      "uv": [
+        0.3576,
+        0.4026
+      ],
+      "size_px": [
+        93,
+        96
+      ]
+    },
+    {
+      "stamp": "pine_cluster",
+      "uv": [
+        0.3029,
+        0.4032
+      ],
+      "size_px": [
+        91,
+        95
+      ]
+    },
+    {
+      "stamp": "pine_cluster",
+      "uv": [
+        0.4966,
+        0.4034
+      ],
+      "size_px": [
+        89,
+        93
+      ]
+    },
+    {
+      "stamp": "mountain_peak",
+      "uv": [
+        0.4523,
+        0.4079
+      ],
+      "size_px": [
+        172,
+        82
+      ]
+    },
+    {
+      "stamp": "pine_cluster",
+      "uv": [
+        0.4003,
+        0.4104
+      ],
+      "size_px": [
+        98,
+        102
+      ]
+    },
+    {
+      "stamp": "mountain_peak",
+      "uv": [
+        0.3793,
+        0.4143
+      ],
+      "size_px": [
+        170,
+        81
+      ]
+    },
+    {
+      "stamp": "reef_rocks",
+      "uv": [
+        0.5409,
+        0.4162
+      ],
+      "size_px": [
+        52,
+        24
+      ]
+    },
+    {
+      "stamp": "pine_cluster",
+      "uv": [
+        0.4354,
+        0.4181
+      ],
+      "size_px": [
+        98,
+        102
+      ]
+    },
+    {
+      "stamp": "mountain_peak",
+      "uv": [
+        0.4113,
+        0.4215
+      ],
+      "size_px": [
+        170,
+        81
+      ]
+    },
+    {
+      "stamp": "reef_rocks",
+      "uv": [
+        0.6021,
+        0.4218
+      ],
+      "size_px": [
+        52,
+        24
+      ]
+    },
+    {
+      "stamp": "pine_cluster",
+      "uv": [
+        0.5808,
+        0.4239
+      ],
+      "size_px": [
+        88,
+        92
+      ]
+    },
+    {
+      "stamp": "star_vault",
+      "uv": [
+        0.835,
+        0.428
+      ],
+      "size_px": [
+        154,
+        126
+      ]
+    },
+    {
+      "stamp": "pine_cluster",
+      "uv": [
+        0.5619,
+        0.4287
+      ],
+      "size_px": [
+        94,
+        98
+      ]
+    },
+    {
+      "stamp": "pine_cluster",
+      "uv": [
+        0.5329,
+        0.4295
+      ],
+      "size_px": [
+        101,
+        105
+      ]
+    },
+    {
+      "stamp": "lighthouse_pier",
+      "uv": [
+        0.592,
+        0.43
+      ],
+      "size_px": [
+        162,
+        183
+      ]
+    },
+    {
+      "stamp": "pine_cluster",
+      "uv": [
+        0.4273,
+        0.4301
+      ],
+      "size_px": [
+        97,
+        101
+      ]
+    },
+    {
+      "stamp": "pine_cluster",
+      "uv": [
+        0.4443,
+        0.4337
+      ],
+      "size_px": [
+        92,
+        96
+      ]
+    },
+    {
+      "stamp": "mountain_peak",
+      "uv": [
+        0.3903,
+        0.4351
+      ],
+      "size_px": [
+        185,
+        88
+      ]
+    },
+    {
+      "stamp": "pine_cluster",
+      "uv": [
+        0.5433,
+        0.4354
+      ],
+      "size_px": [
+        95,
+        99
+      ]
+    },
+    {
+      "stamp": "pine_cluster",
+      "uv": [
+        0.5265,
+        0.4372
+      ],
+      "size_px": [
+        89,
+        93
+      ]
+    },
+    {
+      "stamp": "pine_cluster",
+      "uv": [
+        0.2251,
+        0.4381
+      ],
+      "size_px": [
+        89,
+        92
+      ]
+    },
+    {
+      "stamp": "pine_cluster",
+      "uv": [
+        0.5774,
+        0.4424
+      ],
+      "size_px": [
+        100,
+        104
+      ]
+    },
+    {
+      "stamp": "reef_rocks",
+      "uv": [
+        0.5887,
+        0.4517
+      ],
+      "size_px": [
+        52,
+        24
+      ]
+    },
+    {
+      "stamp": "port_town",
+      "uv": [
+        0.52,
+        0.456
+      ],
+      "size_px": [
+        185,
+        233
+      ]
+    },
+    {
+      "stamp": "pine_cluster",
+      "uv": [
+        0.299,
+        0.4568
+      ],
+      "size_px": [
+        92,
+        96
+      ]
+    },
+    {
+      "stamp": "pine_cluster",
+      "uv": [
+        0.1617,
+        0.4571
+      ],
+      "size_px": [
+        95,
+        99
+      ]
+    },
+    {
+      "stamp": "pine_cluster",
+      "uv": [
+        0.5599,
+        0.4652
+      ],
+      "size_px": [
+        90,
+        94
+      ]
+    },
+    {
+      "stamp": "pine_cluster",
+      "uv": [
+        0.3793,
+        0.469
+      ],
+      "size_px": [
+        101,
+        105
+      ]
+    },
+    {
+      "stamp": "pine_cluster",
+      "uv": [
+        0.5686,
+        0.4705
+      ],
+      "size_px": [
+        100,
+        104
+      ]
+    },
+    {
+      "stamp": "pine_cluster",
+      "uv": [
+        0.5415,
+        0.4755
+      ],
+      "size_px": [
+        91,
+        95
+      ]
+    },
+    {
+      "stamp": "reef_rocks",
+      "uv": [
+        0.612,
+        0.478
+      ],
+      "size_px": [
+        52,
+        24
+      ]
+    },
+    {
+      "stamp": "pine_cluster",
+      "uv": [
+        0.2842,
+        0.4783
+      ],
+      "size_px": [
+        99,
+        103
+      ]
+    },
+    {
+      "stamp": "outpost_camp",
+      "uv": [
+        0.456,
+        0.482
+      ],
+      "size_px": [
+        171,
+        139
+      ]
+    },
+    {
+      "stamp": "pine_cluster",
+      "uv": [
+        0.5564,
+        0.4828
+      ],
+      "size_px": [
+        103,
+        107
+      ]
+    },
+    {
+      "stamp": "pine_cluster",
+      "uv": [
+        0.3508,
+        0.4828
+      ],
+      "size_px": [
+        103,
+        107
+      ]
+    },
+    {
+      "stamp": "boats_mooring",
+      "uv": [
+        0.578,
+        0.486
+      ],
+      "size_px": [
+        48,
+        24
+      ]
+    },
+    {
+      "stamp": "pine_cluster",
+      "uv": [
+        0.5093,
+        0.49
+      ],
+      "size_px": [
+        100,
+        104
+      ]
+    },
+    {
+      "stamp": "pine_cluster",
+      "uv": [
+        0.3696,
+        0.4912
+      ],
+      "size_px": [
+        104,
+        108
+      ]
+    },
+    {
+      "stamp": "pine_cluster",
+      "uv": [
+        0.3288,
+        0.4919
+      ],
+      "size_px": [
+        97,
+        101
+      ]
+    },
+    {
+      "stamp": "pine_cluster",
+      "uv": [
+        0.2415,
+        0.4983
+      ],
+      "size_px": [
+        93,
+        97
+      ]
+    },
+    {
+      "stamp": "pine_cluster",
+      "uv": [
+        0.4028,
+        0.5054
+      ],
+      "size_px": [
+        99,
+        104
+      ]
+    },
+    {
+      "stamp": "pine_cluster",
+      "uv": [
+        0.4722,
+        0.5073
+      ],
+      "size_px": [
+        99,
+        103
+      ]
+    },
+    {
+      "stamp": "pine_cluster",
+      "uv": [
+        0.224,
+        0.5087
+      ],
+      "size_px": [
+        98,
+        102
+      ]
+    },
+    {
+      "stamp": "pine_cluster",
+      "uv": [
+        0.4624,
+        0.5116
+      ],
+      "size_px": [
+        95,
+        98
+      ]
+    },
+    {
+      "stamp": "boats_mooring",
+      "uv": [
+        0.566,
+        0.514
+      ],
+      "size_px": [
+        48,
+        24
+      ]
+    },
+    {
+      "stamp": "pine_cluster",
+      "uv": [
+        0.3556,
+        0.5152
+      ],
+      "size_px": [
+        99,
+        103
+      ]
+    },
+    {
+      "stamp": "pine_cluster",
+      "uv": [
+        0.4797,
+        0.5164
+      ],
+      "size_px": [
+        94,
+        97
+      ]
+    },
+    {
+      "stamp": "coastal_cliffs",
+      "uv": [
+        0.5062,
+        0.5183
+      ],
+      "size_px": [
+        52,
+        22
+      ]
+    },
+    {
+      "stamp": "reef_rocks",
+      "uv": [
+        0.5414,
+        0.519
+      ],
+      "size_px": [
+        52,
+        24
+      ]
+    },
+    {
+      "stamp": "mountain_peak",
+      "uv": [
+        0.8616,
+        0.5245
+      ],
+      "size_px": [
+        179,
+        86
+      ]
+    },
+    {
+      "stamp": "coastal_cliffs",
+      "uv": [
+        0.5214,
+        0.5265
+      ],
+      "size_px": [
+        52,
+        22
+      ]
+    },
+    {
+      "stamp": "reef_rocks",
+      "uv": [
+        0.592,
+        0.532
+      ],
+      "size_px": [
+        52,
+        24
+      ]
+    },
+    {
+      "stamp": "pine_cluster",
+      "uv": [
+        0.5492,
+        0.5347
+      ],
+      "size_px": [
+        101,
+        105
+      ]
+    },
+    {
+      "stamp": "star_vault",
+      "uv": [
+        0.855,
+        0.535
+      ],
+      "size_px": [
+        184,
+        150
+      ]
+    },
+    {
+      "stamp": "mountain_peak",
+      "uv": [
+        0.7805,
+        0.5368
+      ],
+      "size_px": [
+        162,
+        77
+      ]
+    },
+    {
+      "stamp": "reef_rocks",
+      "uv": [
+        0.5696,
+        0.5388
+      ],
+      "size_px": [
+        52,
+        24
+      ]
+    },
+    {
+      "stamp": "outpost_camp",
+      "uv": [
+        0.768,
+        0.54
+      ],
+      "size_px": [
+        171,
+        139
+      ]
+    },
+    {
+      "stamp": "mountain_peak",
+      "uv": [
+        0.797,
+        0.54
+      ],
+      "size_px": [
+        175,
+        83
+      ]
+    },
+    {
+      "stamp": "pine_cluster",
+      "uv": [
+        0.5031,
+        0.5408
+      ],
+      "size_px": [
+        89,
+        92
+      ]
+    },
+    {
+      "stamp": "mountain_peak",
+      "uv": [
+        0.2588,
+        0.5418
+      ],
+      "size_px": [
+        163,
+        78
+      ]
+    },
+    {
+      "stamp": "pine_cluster",
+      "uv": [
+        0.4047,
+        0.5422
+      ],
+      "size_px": [
+        97,
+        101
+      ]
+    },
+    {
+      "stamp": "pine_cluster",
+      "uv": [
+        0.2853,
+        0.544
+      ],
+      "size_px": [
+        93,
+        96
+      ]
+    },
+    {
+      "stamp": "ruin_citadel",
+      "uv": [
+        0.562,
+        0.548
+      ],
+      "size_px": [
+        174,
+        155
+      ]
+    },
+    {
+      "stamp": "pine_cluster",
+      "uv": [
+        0.477,
+        0.5482
+      ],
+      "size_px": [
+        95,
+        99
+      ]
+    },
+    {
+      "stamp": "mountain_peak",
+      "uv": [
+        0.3737,
+        0.5488
+      ],
+      "size_px": [
+        165,
+        79
+      ]
+    },
+    {
+      "stamp": "pine_cluster",
+      "uv": [
+        0.3326,
+        0.5492
+      ],
+      "size_px": [
+        91,
+        95
+      ]
+    },
+    {
+      "stamp": "pine_cluster",
+      "uv": [
+        0.4427,
+        0.5494
+      ],
+      "size_px": [
+        98,
+        101
+      ]
+    },
+    {
+      "stamp": "mountain_peak",
+      "uv": [
+        0.7876,
+        0.5548
+      ],
+      "size_px": [
+        169,
+        81
+      ]
+    },
+    {
+      "stamp": "pine_cluster",
+      "uv": [
+        0.5189,
+        0.5554
+      ],
+      "size_px": [
+        102,
+        107
+      ]
+    },
+    {
+      "stamp": "pine_cluster",
+      "uv": [
+        0.4273,
+        0.5568
+      ],
+      "size_px": [
+        94,
+        97
+      ]
+    },
+    {
+      "stamp": "pine_cluster",
+      "uv": [
+        0.3514,
+        0.5572
+      ],
+      "size_px": [
+        88,
+        92
+      ]
+    },
+    {
+      "stamp": "mountain_peak",
+      "uv": [
+        0.3654,
+        0.5585
+      ],
+      "size_px": [
+        182,
+        87
+      ]
+    },
+    {
+      "stamp": "lighthouse_pier",
+      "uv": [
+        0.53,
+        0.56
+      ],
+      "size_px": [
+        153,
+        172
+      ]
+    },
+    {
+      "stamp": "pine_cluster",
+      "uv": [
+        0.4452,
+        0.56
+      ],
+      "size_px": [
+        99,
+        103
+      ]
+    },
+    {
+      "stamp": "mountain_peak",
+      "uv": [
+        0.3041,
+        0.5614
+      ],
+      "size_px": [
+        185,
+        88
+      ]
+    },
+    {
+      "stamp": "coastal_cliffs",
+      "uv": [
+        0.4742,
+        0.5657
+      ],
+      "size_px": [
+        52,
+        22
+      ]
+    },
+    {
+      "stamp": "mountain_peak",
+      "uv": [
+        0.2582,
+        0.5668
+      ],
+      "size_px": [
+        177,
+        84
+      ]
+    },
+    {
+      "stamp": "pine_cluster",
+      "uv": [
+        0.4884,
+        0.5701
+      ],
+      "size_px": [
+        100,
+        104
+      ]
+    },
+    {
+      "stamp": "mountain_peak",
+      "uv": [
+        0.4191,
+        0.572
+      ],
+      "size_px": [
+        180,
+        86
+      ]
+    },
+    {
+      "stamp": "pine_cluster",
+      "uv": [
+        0.3831,
+        0.5739
+      ],
+      "size_px": [
+        93,
+        96
+      ]
+    },
+    {
+      "stamp": "pine_cluster",
+      "uv": [
+        0.3981,
+        0.5746
+      ],
+      "size_px": [
+        94,
+        98
+      ]
+    },
+    {
+      "stamp": "pine_cluster",
+      "uv": [
+        0.331,
+        0.5756
+      ],
+      "size_px": [
+        102,
+        106
+      ]
+    },
+    {
+      "stamp": "mountain_peak",
+      "uv": [
+        0.2726,
+        0.577
+      ],
+      "size_px": [
+        176,
+        84
+      ]
+    },
+    {
+      "stamp": "reef_rocks",
+      "uv": [
+        0.497,
+        0.5773
+      ],
+      "size_px": [
+        52,
+        24
+      ]
+    },
+    {
+      "stamp": "pine_cluster",
+      "uv": [
+        0.43,
+        0.5782
+      ],
+      "size_px": [
+        91,
+        94
+      ]
+    },
+    {
+      "stamp": "pine_cluster",
+      "uv": [
+        0.2895,
+        0.5791
+      ],
+      "size_px": [
+        91,
+        94
+      ]
+    },
+    {
+      "stamp": "reef_rocks",
+      "uv": [
+        0.4765,
+        0.5837
+      ],
+      "size_px": [
+        52,
+        24
+      ]
+    },
+    {
+      "stamp": "pine_cluster",
+      "uv": [
+        0.4103,
+        0.5877
+      ],
+      "size_px": [
+        94,
+        98
+      ]
+    },
+    {
+      "stamp": "coastal_cliffs",
+      "uv": [
+        0.4456,
+        0.5877
+      ],
+      "size_px": [
+        52,
+        22
+      ]
+    },
+    {
+      "stamp": "pine_cluster",
+      "uv": [
+        0.2614,
+        0.6017
+      ],
+      "size_px": [
+        101,
+        105
+      ]
+    },
+    {
+      "stamp": "ruin_citadel",
+      "uv": [
+        0.655,
+        0.618
+      ],
+      "size_px": [
+        190,
+        169
+      ]
+    },
+    {
+      "stamp": "ruin_citadel",
+      "uv": [
+        0.895,
+        0.635
+      ],
+      "size_px": [
+        202,
+        180
+      ]
+    },
+    {
+      "stamp": "mountain_peak",
+      "uv": [
+        0.423,
+        0.6402
+      ],
+      "size_px": [
+        161,
+        77
+      ]
+    },
+    {
+      "stamp": "outpost_camp",
+      "uv": [
+        0.365,
+        0.65
+      ],
+      "size_px": [
+        181,
+        148
+      ]
+    },
+    {
+      "stamp": "reef_rocks",
+      "uv": [
+        0.728,
+        0.655
+      ],
+      "size_px": [
+        52,
+        24
+      ]
+    },
+    {
+      "stamp": "mountain_peak",
+      "uv": [
+        0.2347,
+        0.6564
+      ],
+      "size_px": [
+        171,
+        82
+      ]
+    },
+    {
+      "stamp": "mountain_peak",
+      "uv": [
+        0.4362,
+        0.6665
+      ],
+      "size_px": [
+        172,
+        82
+      ]
+    },
+    {
+      "stamp": "shipwreck_cove",
+      "uv": [
+        0.695,
+        0.675
+      ],
+      "size_px": [
+        203,
+        117
+      ]
+    },
+    {
+      "stamp": "ruin_citadel",
+      "uv": [
+        0.295,
+        0.69
+      ],
+      "size_px": [
+        190,
+        169
+      ]
+    },
+    {
+      "stamp": "pine_cluster",
+      "uv": [
+        0.2457,
+        0.6912
+      ],
+      "size_px": [
+        96,
+        99
+      ]
+    },
+    {
+      "stamp": "reef_rocks",
+      "uv": [
+        0.658,
+        0.698
+      ],
+      "size_px": [
+        52,
+        24
+      ]
+    },
+    {
+      "stamp": "mountain_peak",
+      "uv": [
+        0.3342,
+        0.7011
+      ],
+      "size_px": [
+        173,
+        83
+      ]
+    },
+    {
+      "stamp": "mountain_peak",
+      "uv": [
+        0.3607,
+        0.7038
+      ],
+      "size_px": [
+        166,
+        79
+      ]
+    },
+    {
+      "stamp": "mountain_peak",
+      "uv": [
+        0.2834,
+        0.7041
+      ],
+      "size_px": [
+        166,
+        79
+      ]
+    },
+    {
+      "stamp": "pine_cluster",
+      "uv": [
+        0.128,
+        0.7062
+      ],
+      "size_px": [
+        91,
+        94
+      ]
+    },
+    {
+      "stamp": "pine_cluster",
+      "uv": [
+        0.0391,
+        0.7064
+      ],
+      "size_px": [
+        93,
+        97
+      ]
+    },
+    {
+      "stamp": "outpost_camp",
+      "uv": [
+        0.62,
+        0.71
+      ],
+      "size_px": [
+        174,
+        142
+      ]
+    },
+    {
+      "stamp": "pine_cluster",
+      "uv": [
+        0.1012,
+        0.715
+      ],
+      "size_px": [
+        94,
+        98
+      ]
+    },
+    {
+      "stamp": "mountain_peak",
+      "uv": [
+        0.4051,
+        0.7217
+      ],
+      "size_px": [
+        164,
+        78
+      ]
+    },
+    {
+      "stamp": "mountain_peak",
+      "uv": [
+        0.4316,
+        0.7253
+      ],
+      "size_px": [
+        192,
+        92
+      ]
+    },
+    {
+      "stamp": "shipwreck_cove",
+      "uv": [
+        0.702,
+        0.735
+      ],
+      "size_px": [
+        177,
+        102
+      ]
+    },
+    {
+      "stamp": "pine_cluster",
+      "uv": [
+        0.1748,
+        0.7355
+      ],
+      "size_px": [
+        98,
+        102
+      ]
+    },
+    {
+      "stamp": "mountain_peak",
+      "uv": [
+        0.218,
+        0.7368
+      ],
+      "size_px": [
+        164,
+        78
+      ]
+    },
+    {
+      "stamp": "pine_cluster",
+      "uv": [
+        0.0525,
+        0.7537
+      ],
+      "size_px": [
+        93,
+        97
+      ]
+    },
+    {
+      "stamp": "pine_cluster",
+      "uv": [
+        0.0991,
+        0.7847
+      ],
+      "size_px": [
+        92,
+        96
+      ]
+    },
+    {
+      "stamp": "pine_cluster",
+      "uv": [
+        0.1742,
+        0.7926
+      ],
+      "size_px": [
+        102,
+        106
+      ]
+    },
+    {
+      "stamp": "mountain_peak",
+      "uv": [
+        0.4431,
+        0.7939
+      ],
+      "size_px": [
+        179,
+        85
+      ]
+    },
+    {
+      "stamp": "pine_cluster",
+      "uv": [
+        0.1579,
+        0.8031
+      ],
+      "size_px": [
+        93,
+        97
+      ]
+    },
+    {
+      "stamp": "pine_cluster",
+      "uv": [
+        0.1776,
+        0.8063
+      ],
+      "size_px": [
+        100,
+        104
+      ]
+    },
+    {
+      "stamp": "pine_cluster",
+      "uv": [
+        0.0774,
+        0.8177
+      ],
+      "size_px": [
+        92,
+        95
+      ]
+    },
+    {
+      "stamp": "mountain_peak",
+      "uv": [
+        0.4487,
+        0.8302
+      ],
+      "size_px": [
+        188,
+        90
+      ]
+    },
+    {
+      "stamp": "mountain_peak",
+      "uv": [
+        0.4902,
+        0.8432
+      ],
+      "size_px": [
+        173,
+        83
+      ]
+    },
+    {
+      "stamp": "mountain_peak",
+      "uv": [
+        0.5336,
+        0.8434
+      ],
+      "size_px": [
+        161,
+        77
+      ]
+    },
+    {
+      "stamp": "lighthouse_pier",
+      "uv": [
+        0.918,
+        0.845
+      ],
+      "size_px": [
+        162,
+        183
+      ]
+    },
+    {
+      "stamp": "pine_cluster",
+      "uv": [
+        0.1087,
+        0.8461
+      ],
+      "size_px": [
+        90,
+        94
+      ]
+    },
+    {
+      "stamp": "mountain_peak",
+      "uv": [
+        0.4677,
+        0.8649
+      ],
+      "size_px": [
+        189,
+        90
+      ]
+    },
+    {
+      "stamp": "mountain_peak",
+      "uv": [
+        0.4502,
+        0.8652
+      ],
+      "size_px": [
+        162,
+        77
+      ]
+    },
+    {
+      "stamp": "pine_cluster",
+      "uv": [
+        0.0717,
+        0.866
+      ],
+      "size_px": [
+        94,
+        98
+      ]
+    },
+    {
+      "stamp": "mountain_peak",
+      "uv": [
+        0.4857,
+        0.8663
+      ],
+      "size_px": [
+        164,
+        78
+      ]
+    },
+    {
+      "stamp": "outpost_camp",
+      "uv": [
+        0.54,
+        0.875
+      ],
+      "size_px": [
+        177,
+        145
+      ]
+    },
+    {
+      "stamp": "lighthouse_pier",
+      "uv": [
+        0.078,
+        0.88
+      ],
+      "size_px": [
+        159,
+        180
+      ]
+    },
+    {
+      "stamp": "mountain_peak",
+      "uv": [
+        0.5221,
+        0.8834
+      ],
+      "size_px": [
+        166,
+        79
+      ]
+    },
+    {
+      "stamp": "mountain_peak",
+      "uv": [
+        0.4869,
+        0.8958
+      ],
+      "size_px": [
+        173,
+        83
+      ]
+    },
+    {
+      "stamp": "pine_cluster",
+      "uv": [
+        0.1656,
+        0.8981
+      ],
+      "size_px": [
+        88,
+        92
+      ]
+    },
+    {
+      "stamp": "mountain_peak",
+      "uv": [
+        0.4588,
+        0.9001
+      ],
+      "size_px": [
+        181,
+        87
+      ]
+    },
+    {
+      "stamp": "mountain_peak",
+      "uv": [
+        0.4737,
+        0.9011
+      ],
+      "size_px": [
+        164,
+        78
+      ]
+    },
+    {
+      "stamp": "mountain_peak",
+      "uv": [
+        0.5175,
+        0.9037
+      ],
+      "size_px": [
+        186,
+        89
+      ]
+    },
+    {
+      "stamp": "mountain_peak",
+      "uv": [
+        0.4961,
+        0.9153
+      ],
+      "size_px": [
+        174,
+        83
+      ]
+    },
+    {
+      "stamp": "mountain_peak",
+      "uv": [
+        0.5095,
+        0.9232
+      ],
+      "size_px": [
+        161,
+        77
+      ]
+    }
+  ],
+  "facilities": [
+    {
+      "id": "fac_tavern_sigil",
+      "kind": "sigil",
+      "name_zh": "落星酒馆旧星盘",
+      "parent_id": "L6_port_noctis_headland",
+      "uv": [
+        0.51995,
+        0.44554
+      ],
+      "min_zoom": 0.44
+    },
+    {
+      "id": "fac_east_ferry",
+      "kind": "ferry",
+      "name_zh": "东港栈桥渡口",
+      "parent_id": "L6_port_noctis_headland",
+      "uv": [
+        0.58937,
+        0.42147
+      ],
+      "min_zoom": 0.36
+    },
+    {
+      "id": "fac_south_ferry",
+      "kind": "ferry",
+      "name_zh": "南石堤渡口",
+      "parent_id": "L6_port_noctis_headland",
+      "uv": [
+        0.52751,
+        0.55198
+      ],
+      "min_zoom": 0.38
+    },
+    {
+      "id": "fac_west_carriage",
+      "kind": "carriage",
+      "name_zh": "西门商道马车驿",
+      "parent_id": "L6_port_noctis_headland",
+      "uv": [
+        0.45452,
+        0.47588
+      ],
+      "min_zoom": 0.38
+    },
+    {
+      "id": "fac_nw_sanctum",
+      "kind": "beacon",
+      "name_zh": "高崖圣台",
+      "parent_id": "L6_port_noctis_headland",
+      "uv": [
+        0.48795,
+        0.39208
+      ],
+      "min_zoom": 0.44
+    },
+    {
+      "id": "fac_culvert_gate",
+      "kind": "combat",
+      "name_zh": "东海堤暗渠口",
+      "parent_id": "L6_port_noctis_headland",
+      "uv": [
+        0.56195,
+        0.54077
+      ],
+      "min_zoom": 0.44
+    },
+    {
+      "id": "fac_s1_ferry",
+      "kind": "ferry",
+      "name_zh": "浅滩前哨渡口",
+      "parent_id": "S1_wisteria_shallows",
+      "uv": [
+        0.63849,
+        0.32875
+      ],
+      "min_zoom": 0.38
+    },
+    {
+      "id": "fac_s1_combat",
+      "kind": "combat",
+      "name_zh": "紫霜礁群战区",
+      "parent_id": "S1_wisteria_shallows",
+      "uv": [
+        0.6764,
+        0.33121
+      ],
+      "min_zoom": 0.45
+    },
+    {
+      "id": "fac_s1_boss",
+      "kind": "boss",
+      "name_zh": "旧港废灯崖首领",
+      "parent_id": "S1_wisteria_shallows",
+      "uv": [
+        0.70937,
+        0.27647
+      ],
+      "min_zoom": 0.45
+    },
+    {
+      "id": "fac_s1_v1",
+      "kind": "vault",
+      "name_zh": "潮汐校准室",
+      "parent_id": "S1_wisteria_shallows",
+      "uv": [
+        0.69195,
+        0.35422
+      ],
+      "min_zoom": 0.52
+    },
+    {
+      "id": "fac_s1_v5",
+      "kind": "vault",
+      "name_zh": "焦黑旧井",
+      "parent_id": "S1_wisteria_shallows",
+      "uv": [
+        0.60396,
+        0.36258
+      ],
+      "min_zoom": 0.52
+    },
+    {
+      "id": "fac_s2_ferry",
+      "kind": "ferry",
+      "name_zh": "封舱哨浮船渡口",
+      "parent_id": "S2_wreckmist_strait",
+      "uv": [
+        0.61849,
+        0.70375
+      ],
+      "min_zoom": 0.38
+    },
+    {
+      "id": "fac_s2_boss",
+      "kind": "boss",
+      "name_zh": "沉舟主航道首领",
+      "parent_id": "S2_wreckmist_strait",
+      "uv": [
+        0.69765,
+        0.66971
+      ],
+      "min_zoom": 0.45
+    },
+    {
+      "id": "fac_s2_v2",
+      "kind": "vault",
+      "name_zh": "秘油底舱",
+      "parent_id": "S2_wreckmist_strait",
+      "uv": [
+        0.70431,
+        0.73039
+      ],
+      "min_zoom": 0.52
+    },
+    {
+      "id": "fac_s2_combat",
+      "kind": "combat",
+      "name_zh": "哑钟沉城战区",
+      "parent_id": "S2_wreckmist_strait",
+      "uv": [
+        0.65494,
+        0.61011
+      ],
+      "min_zoom": 0.48
+    },
+    {
+      "id": "fac_s3_sigil",
+      "kind": "sigil",
+      "name_zh": "渊口崖营星盘",
+      "parent_id": "S3_star_core_crater",
+      "uv": [
+        0.76652,
+        0.53388
+      ],
+      "min_zoom": 0.38
+    },
+    {
+      "id": "fac_s3_boss",
+      "kind": "boss",
+      "name_zh": "星核坠坑主环",
+      "parent_id": "S3_star_core_crater",
+      "uv": [
+        0.85495,
+        0.52811
+      ],
+      "min_zoom": 0.42
+    },
+    {
+      "id": "fac_s3_v4",
+      "kind": "vault",
+      "name_zh": "浑天镜穹",
+      "parent_id": "S3_star_core_crater",
+      "uv": [
+        0.83495,
+        0.42222
+      ],
+      "min_zoom": 0.52
+    },
+    {
+      "id": "fac_l4_carriage",
+      "kind": "carriage",
+      "name_zh": "赤岩古商驿",
+      "parent_id": "L4_salt_canyon_basin",
+      "uv": [
+        0.36343,
+        0.64349
+      ],
+      "min_zoom": 0.38
+    },
+    {
+      "id": "fac_l1_carriage",
+      "kind": "carriage",
+      "name_zh": "王都古驿",
+      "parent_id": "L1_royal_capital_ruins",
+      "uv": [
+        0.21493,
+        0.36276
+      ],
+      "min_zoom": 0.38
+    },
+    {
+      "id": "fac_l3_carriage",
+      "kind": "carriage",
+      "name_zh": "寒松断桥驿",
+      "parent_id": "L3_frostpine_fjords",
+      "uv": [
+        0.39046,
+        0.20862
+      ],
+      "min_zoom": 0.38
+    },
+    {
+      "id": "fac_l2_sigil",
+      "kind": "sigil",
+      "name_zh": "镜湖浑天台",
+      "parent_id": "L2_observatory_peaks",
+      "uv": [
+        0.11795,
+        0.16908
+      ],
+      "min_zoom": 0.38
+    },
+    {
+      "id": "fac_l5_ferry",
+      "kind": "ferry",
+      "name_zh": "芦苇渡口",
+      "parent_id": "L5_bell_coast_marshes",
+      "uv": [
+        0.07542,
+        0.87161
+      ],
+      "min_zoom": 0.38
+    },
+    {
+      "id": "fac_l7_carriage",
+      "kind": "carriage",
+      "name_zh": "黑曜矿哨驿",
+      "parent_id": "L7_obsidian_oil_ridge",
+      "uv": [
+        0.53846,
+        0.86862
+      ],
+      "min_zoom": 0.38
+    }
+  ]
+}

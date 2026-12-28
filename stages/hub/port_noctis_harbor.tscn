@@ -1,0 +1,103 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://stages/hub/port_noctis_harbor.gd" id="1_script"]
+[ext_resource type="Shader" path="res://assets/shaders/sharp_bilinear.gdshader" id="2_sharp"]
+[ext_resource type="PackedScene" path="res://stages/hub/port_noctis_harbor_world.tscn" id="3_world"]
+[ext_resource type="PackedScene" path="res://ui/hub/hub_profile_hud.tscn" id="32_profilehud"]
+[ext_resource type="PackedScene" path="res://ui/hub/hub_guide_hud.tscn" id="33_guidehud"]
+[ext_resource type="Theme" path="res://ui/theme/main_theme.tres" id="34_theme"]
+[ext_resource type="PackedScene" path="res://ui/common/pixel_tooltip.tscn" id="35_tooltip"]
+[ext_resource type="PackedScene" path="res://ui/common/area_arrival_banner.tscn" id="36_banner"]
+[ext_resource type="PackedScene" path="res://ui/hub/belt_satchel_overlay.tscn" id="37_satchel"]
+[ext_resource type="PackedScene" path="res://ui/hub/dialogue_overlay.tscn" id="38_dialogue"]
+[ext_resource type="PackedScene" path="res://ui/hub/bounty_overlay.tscn" id="39_bounty"]
+[ext_resource type="PackedScene" path="res://ui/hub/gate_overlay.tscn" id="40_gate"]
+[ext_resource type="PackedScene" path="res://ui/world_map/world_map_overlay.tscn" id="41_worldmap"]
+[ext_resource type="PackedScene" path="res://ui/hub/faction_bounty_overlay.tscn" id="42_faction"]
+[ext_resource type="PackedScene" path="res://ui/hub/pact_ban_drawer.tscn" id="43_pact"]
+[ext_resource type="Material" path="res://assets/shaders/mat_screen_transition.tres" id="44_trans"]
+[ext_resource type="Script" path="res://ui/common/world_crisp_text_layer.gd" id="45_crisptext"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_sharp"]
+shader = ExtResource("2_sharp")
+shader_parameter/sharpness = 1.0
+
+[node name="PortNoctisHarborScene" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="WorldViewportContainer" type="SubViewportContainer" parent="."]
+texture_filter = 2
+material = SubResource("ShaderMaterial_sharp")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch = true
+
+[node name="WorldSubViewport" type="SubViewport" parent="WorldViewportContainer"]
+handle_input_locally = false
+canvas_item_default_texture_filter = 0
+size = Vector2i(1280, 720)
+render_target_update_mode = 4
+
+[node name="PortNoctisHarbor" parent="WorldViewportContainer/WorldSubViewport" instance=ExtResource("3_world")]
+
+[node name="CrispUILayer" type="CanvasLayer" parent="."]
+layer = 10
+[node name="WorldCrispTextLayer" type="Control" parent="CrispUILayer"]
+texture_filter = 2
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("45_crisptext")
+viewport_container_path = NodePath("../../WorldViewportContainer")
+sub_viewport_path = NodePath("../../WorldViewportContainer/WorldSubViewport")
+[node name="HubProfileHud" parent="CrispUILayer" instance=ExtResource("32_profilehud")]
+[node name="HubGuideHud" parent="CrispUILayer" instance=ExtResource("33_guidehud")]
+hub_id = "port_noctis_harbor"
+[node name="BackMenuBtn" type="Button" parent="CrispUILayer"]
+texture_filter = 2
+offset_left = 1172.0
+offset_top = 14.0
+offset_right = 1264.0
+offset_bottom = 48.0
+theme = ExtResource("34_theme")
+theme_type_variation = &"BrassMenuButton"
+text = "菜单"
+[node name="PixelTooltip" parent="CrispUILayer" instance=ExtResource("35_tooltip")]
+visible = false
+[node name="AreaArrivalBanner" parent="CrispUILayer" instance=ExtResource("36_banner")]
+visible = false
+[node name="BeltSatchelOverlay" parent="CrispUILayer" instance=ExtResource("37_satchel")]
+[node name="DialogueOverlay" parent="CrispUILayer" instance=ExtResource("38_dialogue")]
+visible = false
+[node name="BountyOverlay" parent="CrispUILayer" instance=ExtResource("39_bounty")]
+visible = false
+[node name="GateOverlay" parent="CrispUILayer" instance=ExtResource("40_gate")]
+visible = false
+[node name="WorldMapOverlay" parent="CrispUILayer" instance=ExtResource("41_worldmap")]
+visible = false
+[node name="FactionBountyOverlay" parent="CrispUILayer" instance=ExtResource("42_faction")]
+visible = false
+[node name="PactBanDrawer" parent="CrispUILayer" instance=ExtResource("43_pact")]
+visible = false
+[node name="TransitionFade" type="ColorRect" parent="CrispUILayer"]
+visible = false
+material = ExtResource("44_trans")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.031, 0.027, 0.063, 1)

@@ -1,0 +1,597 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://entities/npcs/shuoxing/idle_south_0.png" id="1_is0"]
+[ext_resource type="Texture2D" path="res://entities/npcs/shuoxing/idle_south_1.png" id="2_is1"]
+[ext_resource type="Texture2D" path="res://entities/npcs/shuoxing/idle_south_2.png" id="3_is2"]
+[ext_resource type="Texture2D" path="res://entities/npcs/shuoxing/idle_south_3.png" id="4_is3"]
+[ext_resource type="Texture2D" path="res://entities/npcs/shuoxing/idle_south_4.png" id="5_is4"]
+[ext_resource type="Texture2D" path="res://entities/npcs/shuoxing/idle_south_5.png" id="6_is5"]
+[ext_resource type="Texture2D" path="res://entities/npcs/shuoxing/idle_south_6.png" id="7_is6"]
+[ext_resource type="Texture2D" path="res://entities/npcs/shuoxing/idle_south_7.png" id="8_is7"]
+[ext_resource type="Texture2D" path="res://entities/npcs/shuoxing/idle_east_0.png" id="9_ie0"]
+[ext_resource type="Texture2D" path="res://entities/npcs/shuoxing/idle_east_1.png" id="10_ie1"]
+[ext_resource type="Texture2D" path="res://entities/npcs/shuoxing/idle_east_2.png" id="11_ie2"]
+[ext_resource type="Texture2D" path="res://entities/npcs/shuoxing/idle_east_3.png" id="12_ie3"]
+[ext_resource type="Texture2D" path="res://entities/npcs/shuoxing/idle_east_4.png" id="13_ie4"]
+[ext_resource type="Texture2D" path="res://entities/npcs/shuoxing/idle_east_5.png" id="14_ie5"]
+[ext_resource type="Texture2D" path="res://entities/npcs/shuoxing/idle_east_6.png" id="15_ie6"]
+[ext_resource type="Texture2D" path="res://entities/npcs/shuoxing/idle_east_7.png" id="16_ie7"]
+[ext_resource type="Texture2D" path="res://entities/npcs/shuoxing/idle_north_0.png" id="17_in0"]
+[ext_resource type="Texture2D" path="res://entities/npcs/shuoxing/idle_north_1.png" id="18_in1"]
+[ext_resource type="Texture2D" path="res://entities/npcs/shuoxing/idle_north_2.png" id="19_in2"]
+[ext_resource type="Texture2D" path="res://entities/npcs/shuoxing/idle_north_3.png" id="20_in3"]
+[ext_resource type="Texture2D" path="res://entities/npcs/shuoxing/idle_north_4.png" id="21_in4"]
+[ext_resource type="Texture2D" path="res://entities/npcs/shuoxing/idle_north_5.png" id="22_in5"]
+[ext_resource type="Texture2D" path="res://entities/npcs/shuoxing/idle_north_6.png" id="23_in6"]
+[ext_resource type="Texture2D" path="res://entities/npcs/shuoxing/idle_north_7.png" id="24_in7"]
+[ext_resource type="Texture2D" path="res://entities/npcs/shuoxing/idle_west_0.png" id="25_iw0"]
+[ext_resource type="Texture2D" path="res://entities/npcs/shuoxing/idle_west_1.png" id="26_iw1"]
+[ext_resource type="Texture2D" path="res://entities/npcs/shuoxing/idle_west_2.png" id="27_iw2"]
+[ext_resource type="Texture2D" path="res://entities/npcs/shuoxing/idle_west_3.png" id="28_iw3"]
+[ext_resource type="Texture2D" path="res://entities/npcs/shuoxing/idle_west_4.png" id="29_iw4"]
+[ext_resource type="Texture2D" path="res://entities/npcs/shuoxing/idle_west_5.png" id="30_iw5"]
+[ext_resource type="Texture2D" path="res://entities/npcs/shuoxing/idle_west_6.png" id="31_iw6"]
+[ext_resource type="Texture2D" path="res://entities/npcs/shuoxing/idle_west_7.png" id="32_iw7"]
+[ext_resource type="Texture2D" path="res://entities/npcs/shuoxing/walk_south_0.png" id="33_ws0"]
+[ext_resource type="Texture2D" path="res://entities/npcs/shuoxing/walk_south_1.png" id="34_ws1"]
+[ext_resource type="Texture2D" path="res://entities/npcs/shuoxing/walk_south_2.png" id="35_ws2"]
+[ext_resource type="Texture2D" path="res://entities/npcs/shuoxing/walk_south_3.png" id="36_ws3"]
+[ext_resource type="Texture2D" path="res://entities/npcs/shuoxing/walk_south_4.png" id="37_ws4"]
+[ext_resource type="Texture2D" path="res://entities/npcs/shuoxing/walk_south_5.png" id="38_ws5"]
+[ext_resource type="Texture2D" path="res://entities/npcs/shuoxing/walk_south_6.png" id="39_ws6"]
+[ext_resource type="Texture2D" path="res://entities/npcs/shuoxing/walk_south_7.png" id="40_ws7"]
+[ext_resource type="Texture2D" path="res://entities/npcs/shuoxing/walk_east_0.png" id="41_we0"]
+[ext_resource type="Texture2D" path="res://entities/npcs/shuoxing/walk_east_1.png" id="42_we1"]
+[ext_resource type="Texture2D" path="res://entities/npcs/shuoxing/walk_east_2.png" id="43_we2"]
+[ext_resource type="Texture2D" path="res://entities/npcs/shuoxing/walk_east_3.png" id="44_we3"]
+[ext_resource type="Texture2D" path="res://entities/npcs/shuoxing/walk_east_4.png" id="45_we4"]
+[ext_resource type="Texture2D" path="res://entities/npcs/shuoxing/walk_east_5.png" id="46_we5"]
+[ext_resource type="Texture2D" path="res://entities/npcs/shuoxing/walk_east_6.png" id="47_we6"]
+[ext_resource type="Texture2D" path="res://entities/npcs/shuoxing/walk_east_7.png" id="48_we7"]
+[ext_resource type="Texture2D" path="res://entities/npcs/shuoxing/walk_north_0.png" id="49_wn0"]
+[ext_resource type="Texture2D" path="res://entities/npcs/shuoxing/walk_north_1.png" id="50_wn1"]
+[ext_resource type="Texture2D" path="res://entities/npcs/shuoxing/walk_north_2.png" id="51_wn2"]
+[ext_resource type="Texture2D" path="res://entities/npcs/shuoxing/walk_north_3.png" id="52_wn3"]
+[ext_resource type="Texture2D" path="res://entities/npcs/shuoxing/walk_north_4.png" id="53_wn4"]
+[ext_resource type="Texture2D" path="res://entities/npcs/shuoxing/walk_north_5.png" id="54_wn5"]
+[ext_resource type="Texture2D" path="res://entities/npcs/shuoxing/walk_north_6.png" id="55_wn6"]
+[ext_resource type="Texture2D" path="res://entities/npcs/shuoxing/walk_north_7.png" id="56_wn7"]
+[ext_resource type="Texture2D" path="res://entities/npcs/shuoxing/walk_west_0.png" id="57_ww0"]
+[ext_resource type="Texture2D" path="res://entities/npcs/shuoxing/walk_west_1.png" id="58_ww1"]
+[ext_resource type="Texture2D" path="res://entities/npcs/shuoxing/walk_west_2.png" id="59_ww2"]
+[ext_resource type="Texture2D" path="res://entities/npcs/shuoxing/walk_west_3.png" id="60_ww3"]
+[ext_resource type="Texture2D" path="res://entities/npcs/shuoxing/walk_west_4.png" id="61_ww4"]
+[ext_resource type="Texture2D" path="res://entities/npcs/shuoxing/walk_west_5.png" id="62_ww5"]
+[ext_resource type="Texture2D" path="res://entities/npcs/shuoxing/walk_west_6.png" id="63_ww6"]
+[ext_resource type="Texture2D" path="res://entities/npcs/shuoxing/walk_west_7.png" id="64_ww7"]
+[ext_resource type="Texture2D" path="res://entities/npcs/shuoxing/cast_south_0.png" id="65_cs0"]
+[ext_resource type="Texture2D" path="res://entities/npcs/shuoxing/cast_south_1.png" id="66_cs1"]
+[ext_resource type="Texture2D" path="res://entities/npcs/shuoxing/cast_south_2.png" id="67_cs2"]
+[ext_resource type="Texture2D" path="res://entities/npcs/shuoxing/cast_south_3.png" id="68_cs3"]
+[ext_resource type="Texture2D" path="res://entities/npcs/shuoxing/cast_south_4.png" id="69_cs4"]
+[ext_resource type="Texture2D" path="res://entities/npcs/shuoxing/cast_south_5.png" id="70_cs5"]
+[ext_resource type="Texture2D" path="res://entities/npcs/shuoxing/cast_south_6.png" id="71_cs6"]
+[ext_resource type="Texture2D" path="res://entities/npcs/shuoxing/cast_south_7.png" id="72_cs7"]
+[ext_resource type="Texture2D" path="res://entities/npcs/shuoxing/cast_east_0.png" id="73_ce0"]
+[ext_resource type="Texture2D" path="res://entities/npcs/shuoxing/cast_east_1.png" id="74_ce1"]
+[ext_resource type="Texture2D" path="res://entities/npcs/shuoxing/cast_east_2.png" id="75_ce2"]
+[ext_resource type="Texture2D" path="res://entities/npcs/shuoxing/cast_east_3.png" id="76_ce3"]
+[ext_resource type="Texture2D" path="res://entities/npcs/shuoxing/cast_east_4.png" id="77_ce4"]
+[ext_resource type="Texture2D" path="res://entities/npcs/shuoxing/cast_east_5.png" id="78_ce5"]
+[ext_resource type="Texture2D" path="res://entities/npcs/shuoxing/cast_east_6.png" id="79_ce6"]
+[ext_resource type="Texture2D" path="res://entities/npcs/shuoxing/cast_east_7.png" id="80_ce7"]
+[ext_resource type="Texture2D" path="res://entities/npcs/shuoxing/cast_north_0.png" id="81_cn0"]
+[ext_resource type="Texture2D" path="res://entities/npcs/shuoxing/cast_north_1.png" id="82_cn1"]
+[ext_resource type="Texture2D" path="res://entities/npcs/shuoxing/cast_north_2.png" id="83_cn2"]
+[ext_resource type="Texture2D" path="res://entities/npcs/shuoxing/cast_north_3.png" id="84_cn3"]
+[ext_resource type="Texture2D" path="res://entities/npcs/shuoxing/cast_north_4.png" id="85_cn4"]
+[ext_resource type="Texture2D" path="res://entities/npcs/shuoxing/cast_north_5.png" id="86_cn5"]
+[ext_resource type="Texture2D" path="res://entities/npcs/shuoxing/cast_north_6.png" id="87_cn6"]
+[ext_resource type="Texture2D" path="res://entities/npcs/shuoxing/cast_north_7.png" id="88_cn7"]
+[ext_resource type="Texture2D" path="res://entities/npcs/shuoxing/cast_west_0.png" id="89_cw0"]
+[ext_resource type="Texture2D" path="res://entities/npcs/shuoxing/cast_west_1.png" id="90_cw1"]
+[ext_resource type="Texture2D" path="res://entities/npcs/shuoxing/cast_west_2.png" id="91_cw2"]
+[ext_resource type="Texture2D" path="res://entities/npcs/shuoxing/cast_west_3.png" id="92_cw3"]
+[ext_resource type="Texture2D" path="res://entities/npcs/shuoxing/cast_west_4.png" id="93_cw4"]
+[ext_resource type="Texture2D" path="res://entities/npcs/shuoxing/cast_west_5.png" id="94_cw5"]
+[ext_resource type="Texture2D" path="res://entities/npcs/shuoxing/cast_west_6.png" id="95_cw6"]
+[ext_resource type="Texture2D" path="res://entities/npcs/shuoxing/cast_west_7.png" id="96_cw7"]
+[ext_resource type="Texture2D" path="res://entities/npcs/shuoxing/skill_south_0.png" id="97_ss0"]
+[ext_resource type="Texture2D" path="res://entities/npcs/shuoxing/skill_south_1.png" id="98_ss1"]
+[ext_resource type="Texture2D" path="res://entities/npcs/shuoxing/skill_south_2.png" id="99_ss2"]
+[ext_resource type="Texture2D" path="res://entities/npcs/shuoxing/skill_south_3.png" id="100_ss3"]
+[ext_resource type="Texture2D" path="res://entities/npcs/shuoxing/skill_south_4.png" id="101_ss4"]
+[ext_resource type="Texture2D" path="res://entities/npcs/shuoxing/skill_south_5.png" id="102_ss5"]
+[ext_resource type="Texture2D" path="res://entities/npcs/shuoxing/skill_south_6.png" id="103_ss6"]
+[ext_resource type="Texture2D" path="res://entities/npcs/shuoxing/skill_south_7.png" id="104_ss7"]
+[ext_resource type="Texture2D" path="res://entities/npcs/shuoxing/skill_east_0.png" id="105_se0"]
+[ext_resource type="Texture2D" path="res://entities/npcs/shuoxing/skill_east_1.png" id="106_se1"]
+[ext_resource type="Texture2D" path="res://entities/npcs/shuoxing/skill_east_2.png" id="107_se2"]
+[ext_resource type="Texture2D" path="res://entities/npcs/shuoxing/skill_east_3.png" id="108_se3"]
+[ext_resource type="Texture2D" path="res://entities/npcs/shuoxing/skill_east_4.png" id="109_se4"]
+[ext_resource type="Texture2D" path="res://entities/npcs/shuoxing/skill_east_5.png" id="110_se5"]
+[ext_resource type="Texture2D" path="res://entities/npcs/shuoxing/skill_east_6.png" id="111_se6"]
+[ext_resource type="Texture2D" path="res://entities/npcs/shuoxing/skill_east_7.png" id="112_se7"]
+[ext_resource type="Texture2D" path="res://entities/npcs/shuoxing/skill_north_0.png" id="113_sn0"]
+[ext_resource type="Texture2D" path="res://entities/npcs/shuoxing/skill_north_1.png" id="114_sn1"]
+[ext_resource type="Texture2D" path="res://entities/npcs/shuoxing/skill_north_2.png" id="115_sn2"]
+[ext_resource type="Texture2D" path="res://entities/npcs/shuoxing/skill_north_3.png" id="116_sn3"]
+[ext_resource type="Texture2D" path="res://entities/npcs/shuoxing/skill_north_4.png" id="117_sn4"]
+[ext_resource type="Texture2D" path="res://entities/npcs/shuoxing/skill_north_5.png" id="118_sn5"]
+[ext_resource type="Texture2D" path="res://entities/npcs/shuoxing/skill_north_6.png" id="119_sn6"]
+[ext_resource type="Texture2D" path="res://entities/npcs/shuoxing/skill_north_7.png" id="120_sn7"]
+[ext_resource type="Texture2D" path="res://entities/npcs/shuoxing/skill_west_0.png" id="121_sw0"]
+[ext_resource type="Texture2D" path="res://entities/npcs/shuoxing/skill_west_1.png" id="122_sw1"]
+[ext_resource type="Texture2D" path="res://entities/npcs/shuoxing/skill_west_2.png" id="123_sw2"]
+[ext_resource type="Texture2D" path="res://entities/npcs/shuoxing/skill_west_3.png" id="124_sw3"]
+[ext_resource type="Texture2D" path="res://entities/npcs/shuoxing/skill_west_4.png" id="125_sw4"]
+[ext_resource type="Texture2D" path="res://entities/npcs/shuoxing/skill_west_5.png" id="126_sw5"]
+[ext_resource type="Texture2D" path="res://entities/npcs/shuoxing/skill_west_6.png" id="127_sw6"]
+[ext_resource type="Texture2D" path="res://entities/npcs/shuoxing/skill_west_7.png" id="128_sw7"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_is0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_is1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_is2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_is3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_is4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_is5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_is6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_is7")
+}],
+"loop": true,
+"name": &"idle_south",
+"speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9_ie0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_ie1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_ie2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_ie3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_ie4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_ie5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_ie6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_ie7")
+}],
+"loop": true,
+"name": &"idle_east",
+"speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("17_in0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_in1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_in2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_in3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_in4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_in5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_in6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_in7")
+}],
+"loop": true,
+"name": &"idle_north",
+"speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("25_iw0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26_iw1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("27_iw2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("28_iw3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("29_iw4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("30_iw5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("31_iw6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("32_iw7")
+}],
+"loop": true,
+"name": &"idle_west",
+"speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("33_ws0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("34_ws1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("35_ws2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("36_ws3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("37_ws4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("38_ws5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("39_ws6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("40_ws7")
+}],
+"loop": true,
+"name": &"walk_south",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("41_we0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("42_we1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("43_we2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("44_we3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("45_we4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("46_we5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("47_we6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("48_we7")
+}],
+"loop": true,
+"name": &"walk_east",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("49_wn0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("50_wn1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("51_wn2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("52_wn3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("53_wn4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("54_wn5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("55_wn6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("56_wn7")
+}],
+"loop": true,
+"name": &"walk_north",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("57_ww0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("58_ww1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("59_ww2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("60_ww3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("61_ww4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("62_ww5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("63_ww6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("64_ww7")
+}],
+"loop": true,
+"name": &"walk_west",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("65_cs0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("66_cs1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("67_cs2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("68_cs3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("69_cs4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("70_cs5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("71_cs6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("72_cs7")
+}],
+"loop": false,
+"name": &"cast_south",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("73_ce0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("74_ce1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("75_ce2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("76_ce3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("77_ce4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("78_ce5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("79_ce6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("80_ce7")
+}],
+"loop": false,
+"name": &"cast_east",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("81_cn0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("82_cn1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("83_cn2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("84_cn3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("85_cn4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("86_cn5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("87_cn6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("88_cn7")
+}],
+"loop": false,
+"name": &"cast_north",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("89_cw0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("90_cw1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("91_cw2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("92_cw3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("93_cw4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("94_cw5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("95_cw6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("96_cw7")
+}],
+"loop": false,
+"name": &"cast_west",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("97_ss0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("98_ss1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("99_ss2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("100_ss3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("101_ss4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("102_ss5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("103_ss6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("104_ss7")
+}],
+"loop": false,
+"name": &"skill_south",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("105_se0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("106_se1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("107_se2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("108_se3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("109_se4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("110_se5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("111_se6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("112_se7")
+}],
+"loop": false,
+"name": &"skill_east",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("113_sn0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("114_sn1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("115_sn2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("116_sn3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("117_sn4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("118_sn5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("119_sn6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("120_sn7")
+}],
+"loop": false,
+"name": &"skill_north",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("121_sw0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("122_sw1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("123_sw2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("124_sw3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("125_sw4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("126_sw5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("127_sw6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("128_sw7")
+}],
+"loop": false,
+"name": &"skill_west",
+"speed": 12.0
+}]

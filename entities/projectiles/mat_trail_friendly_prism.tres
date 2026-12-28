@@ -1,0 +1,15 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/proj_trail_flame.gdshader" id="1_sh"]
+
+[resource]
+shader = ExtResource("1_sh")
+shader_parameter/scroll_speed = 4.6
+shader_parameter/tile_x = 1.4
+shader_parameter/wobble_amp = 0.05
+shader_parameter/wobble_speed = 24.0
+shader_parameter/outer_color = Color(0.1, 0.48, 0.94, 1)
+shader_parameter/mid_color = Color(0.36, 0.86, 1, 1)
+shader_parameter/core_hot_color = Color(0.92, 0.99, 1, 1)
+shader_parameter/head_fade_span = 0.22
+shader_parameter/tex_res = Vector2(64, 16)

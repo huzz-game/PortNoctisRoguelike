@@ -1,0 +1,14 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/recall_beacon_sector.gdshader" id="1_shader"]
+[ext_resource type="Texture2D" path="res://assets/vfx/vfx_recall_vine_path_192x192.png" id="2_path"]
+
+[resource]
+shader = ExtResource("1_shader")
+shader_parameter/path_tex = ExtResource("2_path")
+shader_parameter/etched_stone_rgb = Color(0.35, 0.43, 0.58, 1)
+shader_parameter/vine_cyan = Color(0.52, 0.93, 0.99, 1)
+shader_parameter/vine_moon = Color(0.88, 0.98, 1, 1)
+shader_parameter/urgent_amber = Color(1, 0.56, 0.2, 1)
+shader_parameter/cast_gold = Color(1, 0.84, 0.34, 1)
+shader_parameter/bud_white = Color(1, 0.98, 0.86, 1)

@@ -1,0 +1,1173 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/world_map/world_map_overlay.gd" id="1_script"]
+[ext_resource type="Theme" path="res://ui/theme/main_theme.tres" id="2_theme"]
+[ext_resource type="Shader" path="res://ui/world_map/circle_avatar_medallion.gdshader" id="3_avatar_shader"]
+[ext_resource type="Texture2D" path="res://assets/portraits/portrait_yao_128x128.png" id="4_yao_portrait"]
+[ext_resource type="Shader" path="res://ui/world_map/world_terrain_splat.gdshader" id="5_terrain_shader"]
+[ext_resource type="Shader" path="res://ui/world_map/world_fog_of_war.gdshader" id="6_fog_shader"]
+[ext_resource type="Script" path="res://ui/world_map/world_details_canvas.gd" id="7_details_script"]
+[ext_resource type="Texture2D" path="res://stages/common/world_atlas/tiled_v4/icons/icon_pin.png" id="8_icon_pin"]
+[ext_resource type="Texture2D" path="res://stages/common/world_atlas/tiled_v4/icons/icon_beacon.png" id="9_icon_beacon"]
+[ext_resource type="Texture2D" path="res://stages/common/world_atlas/tiled_v4/icons/icon_vault.png" id="10_icon_vault"]
+[ext_resource type="Texture2D" path="res://stages/common/world_atlas/tiled_v4/icons/icon_boss.png" id="11_icon_boss"]
+
+[sub_resource type="ShaderMaterial" id="Mat_terrain_splat"]
+shader = ExtResource("5_terrain_shader")
+shader_parameter/world_size_px = Vector2(10240, 10240)
+shader_parameter/tile_px = 256.0
+
+[sub_resource type="ShaderMaterial" id="Mat_world_fog"]
+shader = ExtResource("6_fog_shader")
+shader_parameter/world_size_px = Vector2(10240, 10240)
+
+[sub_resource type="ShaderMaterial" id="Mat_avatar_medallion"]
+shader = ExtResource("3_avatar_shader")
+shader_parameter/ring_color_light = Color(1.0, 0.90, 0.52, 1.0)
+shader_parameter/ring_color_dark = Color(0.68, 0.48, 0.18, 1.0)
+shader_parameter/shadow_color = Color(0.04, 0.06, 0.12, 0.88)
+shader_parameter/bg_color = Color(0.08, 0.12, 0.22, 1.0)
+shader_parameter/pulse_strength = 0.45
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_banner_normal"]
+content_margin_left = 10.0
+content_margin_top = 3.0
+content_margin_right = 10.0
+content_margin_bottom = 3.0
+bg_color = Color(0.055, 0.082, 0.155, 0.90)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.90, 0.76, 0.42, 0.95)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+shadow_color = Color(0.0, 0.0, 0.0, 0.55)
+shadow_size = 3
+shadow_offset = Vector2(0, 2)
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_banner_hover"]
+content_margin_left = 10.0
+content_margin_top = 3.0
+content_margin_right = 10.0
+content_margin_bottom = 3.0
+bg_color = Color(0.155, 0.130, 0.072, 0.96)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1.0, 0.93, 0.58, 1.0)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+shadow_color = Color(0.0, 0.0, 0.0, 0.65)
+shadow_size = 5
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_facility_normal"]
+content_margin_left = 3.0
+content_margin_top = 3.0
+content_margin_right = 3.0
+content_margin_bottom = 3.0
+bg_color = Color(0.048, 0.082, 0.145, 0.92)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.76, 0.84, 0.88, 0.88)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+shadow_color = Color(0.0, 0.0, 0.0, 0.55)
+shadow_size = 3
+shadow_offset = Vector2(0, 2)
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_facility_hover"]
+content_margin_left = 3.0
+content_margin_top = 3.0
+content_margin_right = 3.0
+content_margin_bottom = 3.0
+bg_color = Color(0.165, 0.135, 0.068, 0.98)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1.0, 0.92, 0.52, 1.0)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+shadow_color = Color(0.0, 0.0, 0.0, 0.68)
+shadow_size = 4
+shadow_offset = Vector2(0, 2)
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_pin_badge"]
+content_margin_left = 7.0
+content_margin_top = 2.0
+content_margin_right = 7.0
+content_margin_bottom = 2.0
+bg_color = Color(0.14, 0.11, 0.04, 0.94)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1.0, 0.90, 0.48, 1.0)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+shadow_color = Color(0.0, 0.0, 0.0, 0.55)
+shadow_size = 3
+shadow_offset = Vector2(0, 2)
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_esc_pill"]
+content_margin_left = 12.0
+content_margin_top = 5.0
+content_margin_right = 12.0
+content_margin_bottom = 5.0
+bg_color = Color(0.045, 0.068, 0.128, 0.86)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.82, 0.70, 0.40, 0.82)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_esc_pill_hover"]
+content_margin_left = 12.0
+content_margin_top = 5.0
+content_margin_right = 12.0
+content_margin_bottom = 5.0
+bg_color = Color(0.11, 0.11, 0.14, 0.95)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1.0, 0.90, 0.56, 1.0)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_hover_card"]
+content_margin_left = 12.0
+content_margin_top = 9.0
+content_margin_right = 12.0
+content_margin_bottom = 9.0
+bg_color = Color(0.048, 0.072, 0.138, 0.95)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.92, 0.78, 0.44, 0.95)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+shadow_color = Color(0.0, 0.0, 0.0, 0.62)
+shadow_size = 8
+shadow_offset = Vector2(0, 4)
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_action_btn_normal"]
+content_margin_left = 10.0
+content_margin_top = 5.0
+content_margin_right = 10.0
+content_margin_bottom = 5.0
+bg_color = Color(0.22, 0.17, 0.06, 0.96)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1.0, 0.88, 0.48, 1.0)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_action_btn_hover"]
+content_margin_left = 10.0
+content_margin_top = 5.0
+content_margin_right = 10.0
+content_margin_bottom = 5.0
+bg_color = Color(0.34, 0.26, 0.09, 1.0)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1.0, 0.96, 0.68, 1.0)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="WorldMapOverlay" type="Control"]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_script")
+
+[node name="MapClip" type="Control" parent="."]
+clip_contents = true
+focus_mode = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="OceanVoidBg" type="ColorRect" parent="MapClip"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.043, 0.078, 0.141, 1.0)
+
+[node name="MapCanvas" type="Control" parent="MapClip"]
+layout_mode = 0
+offset_right = 10240.0
+offset_bottom = 10240.0
+mouse_filter = 2
+
+[node name="TerrainSplatLayer" type="ColorRect" parent="MapClip/MapCanvas"]
+material = SubResource("Mat_terrain_splat")
+layout_mode = 0
+offset_right = 10240.0
+offset_bottom = 10240.0
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+
+[node name="WorldDetailsCanvas" type="Control" parent="MapClip/MapCanvas"]
+texture_filter = 1
+layout_mode = 0
+offset_right = 10240.0
+offset_bottom = 10240.0
+mouse_filter = 2
+script = ExtResource("7_details_script")
+
+[node name="FootprintLine" type="Line2D" parent="MapClip/MapCanvas"]
+width = 8.0
+default_color = Color(1.0, 0.88, 0.48, 0.60)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="FogLayer" type="TextureRect" parent="MapClip/MapCanvas"]
+texture_filter = 2
+material = SubResource("Mat_world_fog")
+layout_mode = 0
+offset_right = 10240.0
+offset_bottom = 10240.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 0
+
+[node name="ScreenMarkersLayer" type="Control" parent="MapClip"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="FacilitiesLayer" type="Control" parent="MapClip/ScreenMarkersLayer"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Facility0" type="Button" parent="MapClip/ScreenMarkersLayer/FacilitiesLayer"]
+visible = false
+texture_filter = 1
+layout_mode = 0
+offset_right = 30.0
+offset_bottom = 30.0
+focus_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBox_facility_normal")
+theme_override_styles/hover = SubResource("StyleBox_facility_hover")
+theme_override_styles/pressed = SubResource("StyleBox_facility_hover")
+theme_override_styles/focus = SubResource("StyleBox_facility_hover")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Facility1" type="Button" parent="MapClip/ScreenMarkersLayer/FacilitiesLayer"]
+visible = false
+texture_filter = 1
+layout_mode = 0
+offset_right = 30.0
+offset_bottom = 30.0
+focus_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBox_facility_normal")
+theme_override_styles/hover = SubResource("StyleBox_facility_hover")
+theme_override_styles/pressed = SubResource("StyleBox_facility_hover")
+theme_override_styles/focus = SubResource("StyleBox_facility_hover")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Facility2" type="Button" parent="MapClip/ScreenMarkersLayer/FacilitiesLayer"]
+visible = false
+texture_filter = 1
+layout_mode = 0
+offset_right = 30.0
+offset_bottom = 30.0
+focus_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBox_facility_normal")
+theme_override_styles/hover = SubResource("StyleBox_facility_hover")
+theme_override_styles/pressed = SubResource("StyleBox_facility_hover")
+theme_override_styles/focus = SubResource("StyleBox_facility_hover")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Facility3" type="Button" parent="MapClip/ScreenMarkersLayer/FacilitiesLayer"]
+visible = false
+texture_filter = 1
+layout_mode = 0
+offset_right = 30.0
+offset_bottom = 30.0
+focus_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBox_facility_normal")
+theme_override_styles/hover = SubResource("StyleBox_facility_hover")
+theme_override_styles/pressed = SubResource("StyleBox_facility_hover")
+theme_override_styles/focus = SubResource("StyleBox_facility_hover")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Facility4" type="Button" parent="MapClip/ScreenMarkersLayer/FacilitiesLayer"]
+visible = false
+texture_filter = 1
+layout_mode = 0
+offset_right = 30.0
+offset_bottom = 30.0
+focus_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBox_facility_normal")
+theme_override_styles/hover = SubResource("StyleBox_facility_hover")
+theme_override_styles/pressed = SubResource("StyleBox_facility_hover")
+theme_override_styles/focus = SubResource("StyleBox_facility_hover")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Facility5" type="Button" parent="MapClip/ScreenMarkersLayer/FacilitiesLayer"]
+visible = false
+texture_filter = 1
+layout_mode = 0
+offset_right = 30.0
+offset_bottom = 30.0
+focus_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBox_facility_normal")
+theme_override_styles/hover = SubResource("StyleBox_facility_hover")
+theme_override_styles/pressed = SubResource("StyleBox_facility_hover")
+theme_override_styles/focus = SubResource("StyleBox_facility_hover")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Facility6" type="Button" parent="MapClip/ScreenMarkersLayer/FacilitiesLayer"]
+visible = false
+texture_filter = 1
+layout_mode = 0
+offset_right = 30.0
+offset_bottom = 30.0
+focus_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBox_facility_normal")
+theme_override_styles/hover = SubResource("StyleBox_facility_hover")
+theme_override_styles/pressed = SubResource("StyleBox_facility_hover")
+theme_override_styles/focus = SubResource("StyleBox_facility_hover")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Facility7" type="Button" parent="MapClip/ScreenMarkersLayer/FacilitiesLayer"]
+visible = false
+texture_filter = 1
+layout_mode = 0
+offset_right = 30.0
+offset_bottom = 30.0
+focus_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBox_facility_normal")
+theme_override_styles/hover = SubResource("StyleBox_facility_hover")
+theme_override_styles/pressed = SubResource("StyleBox_facility_hover")
+theme_override_styles/focus = SubResource("StyleBox_facility_hover")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Facility8" type="Button" parent="MapClip/ScreenMarkersLayer/FacilitiesLayer"]
+visible = false
+texture_filter = 1
+layout_mode = 0
+offset_right = 30.0
+offset_bottom = 30.0
+focus_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBox_facility_normal")
+theme_override_styles/hover = SubResource("StyleBox_facility_hover")
+theme_override_styles/pressed = SubResource("StyleBox_facility_hover")
+theme_override_styles/focus = SubResource("StyleBox_facility_hover")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Facility9" type="Button" parent="MapClip/ScreenMarkersLayer/FacilitiesLayer"]
+visible = false
+texture_filter = 1
+layout_mode = 0
+offset_right = 30.0
+offset_bottom = 30.0
+focus_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBox_facility_normal")
+theme_override_styles/hover = SubResource("StyleBox_facility_hover")
+theme_override_styles/pressed = SubResource("StyleBox_facility_hover")
+theme_override_styles/focus = SubResource("StyleBox_facility_hover")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Facility10" type="Button" parent="MapClip/ScreenMarkersLayer/FacilitiesLayer"]
+visible = false
+texture_filter = 1
+layout_mode = 0
+offset_right = 30.0
+offset_bottom = 30.0
+focus_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBox_facility_normal")
+theme_override_styles/hover = SubResource("StyleBox_facility_hover")
+theme_override_styles/pressed = SubResource("StyleBox_facility_hover")
+theme_override_styles/focus = SubResource("StyleBox_facility_hover")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Facility11" type="Button" parent="MapClip/ScreenMarkersLayer/FacilitiesLayer"]
+visible = false
+texture_filter = 1
+layout_mode = 0
+offset_right = 30.0
+offset_bottom = 30.0
+focus_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBox_facility_normal")
+theme_override_styles/hover = SubResource("StyleBox_facility_hover")
+theme_override_styles/pressed = SubResource("StyleBox_facility_hover")
+theme_override_styles/focus = SubResource("StyleBox_facility_hover")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Facility12" type="Button" parent="MapClip/ScreenMarkersLayer/FacilitiesLayer"]
+visible = false
+texture_filter = 1
+layout_mode = 0
+offset_right = 30.0
+offset_bottom = 30.0
+focus_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBox_facility_normal")
+theme_override_styles/hover = SubResource("StyleBox_facility_hover")
+theme_override_styles/pressed = SubResource("StyleBox_facility_hover")
+theme_override_styles/focus = SubResource("StyleBox_facility_hover")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Facility13" type="Button" parent="MapClip/ScreenMarkersLayer/FacilitiesLayer"]
+visible = false
+texture_filter = 1
+layout_mode = 0
+offset_right = 30.0
+offset_bottom = 30.0
+focus_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBox_facility_normal")
+theme_override_styles/hover = SubResource("StyleBox_facility_hover")
+theme_override_styles/pressed = SubResource("StyleBox_facility_hover")
+theme_override_styles/focus = SubResource("StyleBox_facility_hover")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Facility14" type="Button" parent="MapClip/ScreenMarkersLayer/FacilitiesLayer"]
+visible = false
+texture_filter = 1
+layout_mode = 0
+offset_right = 30.0
+offset_bottom = 30.0
+focus_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBox_facility_normal")
+theme_override_styles/hover = SubResource("StyleBox_facility_hover")
+theme_override_styles/pressed = SubResource("StyleBox_facility_hover")
+theme_override_styles/focus = SubResource("StyleBox_facility_hover")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Facility15" type="Button" parent="MapClip/ScreenMarkersLayer/FacilitiesLayer"]
+visible = false
+texture_filter = 1
+layout_mode = 0
+offset_right = 30.0
+offset_bottom = 30.0
+focus_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBox_facility_normal")
+theme_override_styles/hover = SubResource("StyleBox_facility_hover")
+theme_override_styles/pressed = SubResource("StyleBox_facility_hover")
+theme_override_styles/focus = SubResource("StyleBox_facility_hover")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Facility16" type="Button" parent="MapClip/ScreenMarkersLayer/FacilitiesLayer"]
+visible = false
+texture_filter = 1
+layout_mode = 0
+offset_right = 30.0
+offset_bottom = 30.0
+focus_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBox_facility_normal")
+theme_override_styles/hover = SubResource("StyleBox_facility_hover")
+theme_override_styles/pressed = SubResource("StyleBox_facility_hover")
+theme_override_styles/focus = SubResource("StyleBox_facility_hover")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Facility17" type="Button" parent="MapClip/ScreenMarkersLayer/FacilitiesLayer"]
+visible = false
+texture_filter = 1
+layout_mode = 0
+offset_right = 30.0
+offset_bottom = 30.0
+focus_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBox_facility_normal")
+theme_override_styles/hover = SubResource("StyleBox_facility_hover")
+theme_override_styles/pressed = SubResource("StyleBox_facility_hover")
+theme_override_styles/focus = SubResource("StyleBox_facility_hover")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Facility18" type="Button" parent="MapClip/ScreenMarkersLayer/FacilitiesLayer"]
+visible = false
+texture_filter = 1
+layout_mode = 0
+offset_right = 30.0
+offset_bottom = 30.0
+focus_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBox_facility_normal")
+theme_override_styles/hover = SubResource("StyleBox_facility_hover")
+theme_override_styles/pressed = SubResource("StyleBox_facility_hover")
+theme_override_styles/focus = SubResource("StyleBox_facility_hover")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Facility19" type="Button" parent="MapClip/ScreenMarkersLayer/FacilitiesLayer"]
+visible = false
+texture_filter = 1
+layout_mode = 0
+offset_right = 30.0
+offset_bottom = 30.0
+focus_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBox_facility_normal")
+theme_override_styles/hover = SubResource("StyleBox_facility_hover")
+theme_override_styles/pressed = SubResource("StyleBox_facility_hover")
+theme_override_styles/focus = SubResource("StyleBox_facility_hover")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Facility20" type="Button" parent="MapClip/ScreenMarkersLayer/FacilitiesLayer"]
+visible = false
+texture_filter = 1
+layout_mode = 0
+offset_right = 30.0
+offset_bottom = 30.0
+focus_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBox_facility_normal")
+theme_override_styles/hover = SubResource("StyleBox_facility_hover")
+theme_override_styles/pressed = SubResource("StyleBox_facility_hover")
+theme_override_styles/focus = SubResource("StyleBox_facility_hover")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Facility21" type="Button" parent="MapClip/ScreenMarkersLayer/FacilitiesLayer"]
+visible = false
+texture_filter = 1
+layout_mode = 0
+offset_right = 30.0
+offset_bottom = 30.0
+focus_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBox_facility_normal")
+theme_override_styles/hover = SubResource("StyleBox_facility_hover")
+theme_override_styles/pressed = SubResource("StyleBox_facility_hover")
+theme_override_styles/focus = SubResource("StyleBox_facility_hover")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Facility22" type="Button" parent="MapClip/ScreenMarkersLayer/FacilitiesLayer"]
+visible = false
+texture_filter = 1
+layout_mode = 0
+offset_right = 30.0
+offset_bottom = 30.0
+focus_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBox_facility_normal")
+theme_override_styles/hover = SubResource("StyleBox_facility_hover")
+theme_override_styles/pressed = SubResource("StyleBox_facility_hover")
+theme_override_styles/focus = SubResource("StyleBox_facility_hover")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Facility23" type="Button" parent="MapClip/ScreenMarkersLayer/FacilitiesLayer"]
+visible = false
+texture_filter = 1
+layout_mode = 0
+offset_right = 30.0
+offset_bottom = 30.0
+focus_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBox_facility_normal")
+theme_override_styles/hover = SubResource("StyleBox_facility_hover")
+theme_override_styles/pressed = SubResource("StyleBox_facility_hover")
+theme_override_styles/focus = SubResource("StyleBox_facility_hover")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Facility24" type="Button" parent="MapClip/ScreenMarkersLayer/FacilitiesLayer"]
+visible = false
+texture_filter = 1
+layout_mode = 0
+offset_right = 30.0
+offset_bottom = 30.0
+focus_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBox_facility_normal")
+theme_override_styles/hover = SubResource("StyleBox_facility_hover")
+theme_override_styles/pressed = SubResource("StyleBox_facility_hover")
+theme_override_styles/focus = SubResource("StyleBox_facility_hover")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Facility25" type="Button" parent="MapClip/ScreenMarkersLayer/FacilitiesLayer"]
+visible = false
+texture_filter = 1
+layout_mode = 0
+offset_right = 30.0
+offset_bottom = 30.0
+focus_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBox_facility_normal")
+theme_override_styles/hover = SubResource("StyleBox_facility_hover")
+theme_override_styles/pressed = SubResource("StyleBox_facility_hover")
+theme_override_styles/focus = SubResource("StyleBox_facility_hover")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Facility26" type="Button" parent="MapClip/ScreenMarkersLayer/FacilitiesLayer"]
+visible = false
+texture_filter = 1
+layout_mode = 0
+offset_right = 30.0
+offset_bottom = 30.0
+focus_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBox_facility_normal")
+theme_override_styles/hover = SubResource("StyleBox_facility_hover")
+theme_override_styles/pressed = SubResource("StyleBox_facility_hover")
+theme_override_styles/focus = SubResource("StyleBox_facility_hover")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Facility27" type="Button" parent="MapClip/ScreenMarkersLayer/FacilitiesLayer"]
+visible = false
+texture_filter = 1
+layout_mode = 0
+offset_right = 30.0
+offset_bottom = 30.0
+focus_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBox_facility_normal")
+theme_override_styles/hover = SubResource("StyleBox_facility_hover")
+theme_override_styles/pressed = SubResource("StyleBox_facility_hover")
+theme_override_styles/focus = SubResource("StyleBox_facility_hover")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Facility28" type="Button" parent="MapClip/ScreenMarkersLayer/FacilitiesLayer"]
+visible = false
+texture_filter = 1
+layout_mode = 0
+offset_right = 30.0
+offset_bottom = 30.0
+focus_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBox_facility_normal")
+theme_override_styles/hover = SubResource("StyleBox_facility_hover")
+theme_override_styles/pressed = SubResource("StyleBox_facility_hover")
+theme_override_styles/focus = SubResource("StyleBox_facility_hover")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Facility29" type="Button" parent="MapClip/ScreenMarkersLayer/FacilitiesLayer"]
+visible = false
+texture_filter = 1
+layout_mode = 0
+offset_right = 30.0
+offset_bottom = 30.0
+focus_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBox_facility_normal")
+theme_override_styles/hover = SubResource("StyleBox_facility_hover")
+theme_override_styles/pressed = SubResource("StyleBox_facility_hover")
+theme_override_styles/focus = SubResource("StyleBox_facility_hover")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Facility30" type="Button" parent="MapClip/ScreenMarkersLayer/FacilitiesLayer"]
+visible = false
+texture_filter = 1
+layout_mode = 0
+offset_right = 30.0
+offset_bottom = 30.0
+focus_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBox_facility_normal")
+theme_override_styles/hover = SubResource("StyleBox_facility_hover")
+theme_override_styles/pressed = SubResource("StyleBox_facility_hover")
+theme_override_styles/focus = SubResource("StyleBox_facility_hover")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Facility31" type="Button" parent="MapClip/ScreenMarkersLayer/FacilitiesLayer"]
+visible = false
+texture_filter = 1
+layout_mode = 0
+offset_right = 30.0
+offset_bottom = 30.0
+focus_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBox_facility_normal")
+theme_override_styles/hover = SubResource("StyleBox_facility_hover")
+theme_override_styles/pressed = SubResource("StyleBox_facility_hover")
+theme_override_styles/focus = SubResource("StyleBox_facility_hover")
+icon_alignment = 1
+expand_icon = true
+
+[node name="BannersLayer" type="Control" parent="MapClip/ScreenMarkersLayer"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Banner0" type="Button" parent="MapClip/ScreenMarkersLayer/BannersLayer"]
+visible = false
+layout_mode = 0
+focus_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1.0, 0.95, 0.76, 1.0)
+theme_override_colors/font_hover_color = Color(1.0, 0.98, 0.85, 1.0)
+theme_override_font_sizes/font_size = 13
+theme_override_styles/normal = SubResource("StyleBox_banner_normal")
+theme_override_styles/hover = SubResource("StyleBox_banner_hover")
+theme_override_styles/pressed = SubResource("StyleBox_banner_hover")
+theme_override_styles/focus = SubResource("StyleBox_banner_hover")
+text = ""
+
+[node name="Banner1" type="Button" parent="MapClip/ScreenMarkersLayer/BannersLayer"]
+visible = false
+layout_mode = 0
+focus_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1.0, 0.95, 0.76, 1.0)
+theme_override_colors/font_hover_color = Color(1.0, 0.98, 0.85, 1.0)
+theme_override_font_sizes/font_size = 13
+theme_override_styles/normal = SubResource("StyleBox_banner_normal")
+theme_override_styles/hover = SubResource("StyleBox_banner_hover")
+theme_override_styles/pressed = SubResource("StyleBox_banner_hover")
+theme_override_styles/focus = SubResource("StyleBox_banner_hover")
+text = ""
+
+[node name="Banner2" type="Button" parent="MapClip/ScreenMarkersLayer/BannersLayer"]
+visible = false
+layout_mode = 0
+focus_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1.0, 0.95, 0.76, 1.0)
+theme_override_colors/font_hover_color = Color(1.0, 0.98, 0.85, 1.0)
+theme_override_font_sizes/font_size = 13
+theme_override_styles/normal = SubResource("StyleBox_banner_normal")
+theme_override_styles/hover = SubResource("StyleBox_banner_hover")
+theme_override_styles/pressed = SubResource("StyleBox_banner_hover")
+theme_override_styles/focus = SubResource("StyleBox_banner_hover")
+text = ""
+
+[node name="Banner3" type="Button" parent="MapClip/ScreenMarkersLayer/BannersLayer"]
+visible = false
+layout_mode = 0
+focus_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1.0, 0.95, 0.76, 1.0)
+theme_override_colors/font_hover_color = Color(1.0, 0.98, 0.85, 1.0)
+theme_override_font_sizes/font_size = 13
+theme_override_styles/normal = SubResource("StyleBox_banner_normal")
+theme_override_styles/hover = SubResource("StyleBox_banner_hover")
+theme_override_styles/pressed = SubResource("StyleBox_banner_hover")
+theme_override_styles/focus = SubResource("StyleBox_banner_hover")
+text = ""
+
+[node name="Banner4" type="Button" parent="MapClip/ScreenMarkersLayer/BannersLayer"]
+visible = false
+layout_mode = 0
+focus_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1.0, 0.95, 0.76, 1.0)
+theme_override_colors/font_hover_color = Color(1.0, 0.98, 0.85, 1.0)
+theme_override_font_sizes/font_size = 13
+theme_override_styles/normal = SubResource("StyleBox_banner_normal")
+theme_override_styles/hover = SubResource("StyleBox_banner_hover")
+theme_override_styles/pressed = SubResource("StyleBox_banner_hover")
+theme_override_styles/focus = SubResource("StyleBox_banner_hover")
+text = ""
+
+[node name="Banner5" type="Button" parent="MapClip/ScreenMarkersLayer/BannersLayer"]
+visible = false
+layout_mode = 0
+focus_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1.0, 0.95, 0.76, 1.0)
+theme_override_colors/font_hover_color = Color(1.0, 0.98, 0.85, 1.0)
+theme_override_font_sizes/font_size = 13
+theme_override_styles/normal = SubResource("StyleBox_banner_normal")
+theme_override_styles/hover = SubResource("StyleBox_banner_hover")
+theme_override_styles/pressed = SubResource("StyleBox_banner_hover")
+theme_override_styles/focus = SubResource("StyleBox_banner_hover")
+text = ""
+
+[node name="Banner6" type="Button" parent="MapClip/ScreenMarkersLayer/BannersLayer"]
+visible = false
+layout_mode = 0
+focus_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1.0, 0.95, 0.76, 1.0)
+theme_override_colors/font_hover_color = Color(1.0, 0.98, 0.85, 1.0)
+theme_override_font_sizes/font_size = 13
+theme_override_styles/normal = SubResource("StyleBox_banner_normal")
+theme_override_styles/hover = SubResource("StyleBox_banner_hover")
+theme_override_styles/pressed = SubResource("StyleBox_banner_hover")
+theme_override_styles/focus = SubResource("StyleBox_banner_hover")
+text = ""
+
+[node name="Banner7" type="Button" parent="MapClip/ScreenMarkersLayer/BannersLayer"]
+visible = false
+layout_mode = 0
+focus_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1.0, 0.95, 0.76, 1.0)
+theme_override_colors/font_hover_color = Color(1.0, 0.98, 0.85, 1.0)
+theme_override_font_sizes/font_size = 13
+theme_override_styles/normal = SubResource("StyleBox_banner_normal")
+theme_override_styles/hover = SubResource("StyleBox_banner_hover")
+theme_override_styles/pressed = SubResource("StyleBox_banner_hover")
+theme_override_styles/focus = SubResource("StyleBox_banner_hover")
+text = ""
+
+[node name="Banner8" type="Button" parent="MapClip/ScreenMarkersLayer/BannersLayer"]
+visible = false
+layout_mode = 0
+focus_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1.0, 0.95, 0.76, 1.0)
+theme_override_colors/font_hover_color = Color(1.0, 0.98, 0.85, 1.0)
+theme_override_font_sizes/font_size = 13
+theme_override_styles/normal = SubResource("StyleBox_banner_normal")
+theme_override_styles/hover = SubResource("StyleBox_banner_hover")
+theme_override_styles/pressed = SubResource("StyleBox_banner_hover")
+theme_override_styles/focus = SubResource("StyleBox_banner_hover")
+text = ""
+
+[node name="Banner9" type="Button" parent="MapClip/ScreenMarkersLayer/BannersLayer"]
+visible = false
+layout_mode = 0
+focus_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1.0, 0.95, 0.76, 1.0)
+theme_override_colors/font_hover_color = Color(1.0, 0.98, 0.85, 1.0)
+theme_override_font_sizes/font_size = 13
+theme_override_styles/normal = SubResource("StyleBox_banner_normal")
+theme_override_styles/hover = SubResource("StyleBox_banner_hover")
+theme_override_styles/pressed = SubResource("StyleBox_banner_hover")
+theme_override_styles/focus = SubResource("StyleBox_banner_hover")
+text = ""
+
+[node name="Banner10" type="Button" parent="MapClip/ScreenMarkersLayer/BannersLayer"]
+visible = false
+layout_mode = 0
+focus_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1.0, 0.95, 0.76, 1.0)
+theme_override_colors/font_hover_color = Color(1.0, 0.98, 0.85, 1.0)
+theme_override_font_sizes/font_size = 13
+theme_override_styles/normal = SubResource("StyleBox_banner_normal")
+theme_override_styles/hover = SubResource("StyleBox_banner_hover")
+theme_override_styles/pressed = SubResource("StyleBox_banner_hover")
+theme_override_styles/focus = SubResource("StyleBox_banner_hover")
+text = ""
+
+[node name="Banner11" type="Button" parent="MapClip/ScreenMarkersLayer/BannersLayer"]
+visible = false
+layout_mode = 0
+focus_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1.0, 0.95, 0.76, 1.0)
+theme_override_colors/font_hover_color = Color(1.0, 0.98, 0.85, 1.0)
+theme_override_font_sizes/font_size = 13
+theme_override_styles/normal = SubResource("StyleBox_banner_normal")
+theme_override_styles/hover = SubResource("StyleBox_banner_hover")
+theme_override_styles/pressed = SubResource("StyleBox_banner_hover")
+theme_override_styles/focus = SubResource("StyleBox_banner_hover")
+text = ""
+
+[node name="PlayerAvatar" type="TextureRect" parent="MapClip/ScreenMarkersLayer"]
+texture_filter = 1
+material = SubResource("Mat_avatar_medallion")
+layout_mode = 0
+offset_right = 56.0
+offset_bottom = 56.0
+mouse_filter = 2
+texture = ExtResource("4_yao_portrait")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="PinMarker" type="Control" parent="MapClip/ScreenMarkersLayer"]
+visible = false
+z_index = 25
+layout_mode = 0
+offset_right = 136.0
+offset_bottom = 30.0
+mouse_filter = 2
+
+[node name="PinIcon" type="TextureRect" parent="MapClip/ScreenMarkersLayer/PinMarker"]
+texture_filter = 1
+layout_mode = 0
+offset_right = 26.0
+offset_bottom = 26.0
+mouse_filter = 2
+texture = ExtResource("8_icon_pin")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="PinBadge" type="PanelContainer" parent="MapClip/ScreenMarkersLayer/PinMarker"]
+layout_mode = 0
+offset_left = 28.0
+offset_top = 2.0
+offset_right = 128.0
+offset_bottom = 24.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_pin_badge")
+
+[node name="PinText" type="Label" parent="MapClip/ScreenMarkersLayer/PinMarker/PinBadge"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1.0, 0.95, 0.72, 1.0)
+theme_override_font_sizes/font_size = 11
+text = "★ 追踪点"
+
+[node name="EscHintBtn" type="Button" parent="."]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 14.0
+offset_right = 142.0
+offset_bottom = 44.0
+focus_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.95, 0.90, 0.74, 0.95)
+theme_override_colors/font_hover_color = Color(1.0, 0.97, 0.84, 1.0)
+theme_override_font_sizes/font_size = 13
+theme_override_styles/normal = SubResource("StyleBox_esc_pill")
+theme_override_styles/hover = SubResource("StyleBox_esc_pill_hover")
+theme_override_styles/pressed = SubResource("StyleBox_esc_pill_hover")
+theme_override_styles/focus = SubResource("StyleBox_esc_pill_hover")
+text = "[ESC] 关闭地图"
+
+[node name="TransportModePill" type="PanelContainer" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 156.0
+offset_top = 14.0
+offset_right = 390.0
+offset_bottom = 44.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_esc_pill")
+
+[node name="TransportModeLabel" type="Label" parent="TransportModePill"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1.0, 0.93, 0.62, 1.0)
+theme_override_font_sizes/font_size = 13
+text = "渡口船夫 · 选择停靠码头"
+
+[node name="HoverCard" type="PanelContainer" parent="."]
+visible = false
+z_index = 40
+layout_mode = 0
+offset_right = 232.0
+offset_bottom = 96.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_hover_card")
+
+[node name="CardVBox" type="VBoxContainer" parent="HoverCard"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 7
+
+[node name="HeaderRow" type="HBoxContainer" parent="HoverCard/CardVBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="CardTitle" type="Label" parent="HoverCard/CardVBox/HeaderRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_colors/font_color = Color(1.0, 0.93, 0.60, 1.0)
+theme_override_font_sizes/font_size = 15
+text = "无日港"
+
+[node name="CardBadge" type="Label" parent="HoverCard/CardVBox/HeaderRow"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.68, 0.92, 0.96, 1.0)
+theme_override_font_sizes/font_size = 12
+text = "探索 33%"
+
+[node name="StatsRow" type="HBoxContainer" parent="HoverCard/CardVBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 14
+
+[node name="BeaconStat" type="HBoxContainer" parent="HoverCard/CardVBox/StatsRow"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="BeaconIcon" type="TextureRect" parent="HoverCard/CardVBox/StatsRow/BeaconStat"]
+texture_filter = 1
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("9_icon_beacon")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="BeaconVal" type="Label" parent="HoverCard/CardVBox/StatsRow/BeaconStat"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.95, 0.93, 0.85, 1.0)
+theme_override_font_sizes/font_size = 12
+text = "1/3"
+
+[node name="VaultStat" type="HBoxContainer" parent="HoverCard/CardVBox/StatsRow"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="VaultIcon" type="TextureRect" parent="HoverCard/CardVBox/StatsRow/VaultStat"]
+texture_filter = 1
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("10_icon_vault")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="VaultVal" type="Label" parent="HoverCard/CardVBox/StatsRow/VaultStat"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.95, 0.93, 0.85, 1.0)
+theme_override_font_sizes/font_size = 12
+text = "0/2"
+
+[node name="BossStat" type="HBoxContainer" parent="HoverCard/CardVBox/StatsRow"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="BossIcon" type="TextureRect" parent="HoverCard/CardVBox/StatsRow/BossStat"]
+texture_filter = 1
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("11_icon_boss")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="BossVal" type="Label" parent="HoverCard/CardVBox/StatsRow/BossStat"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.98, 0.72, 0.62, 1.0)
+theme_override_font_sizes/font_size = 12
+text = "未讨伐"
+
+[node name="ObjectiveLabel" type="Label" parent="HoverCard/CardVBox"]
+visible = false
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1.0, 0.90, 0.54, 1.0)
+theme_override_font_sizes/font_size = 12
+text = "● 当前所在"
+
+[node name="PinActionBtn" type="Button" parent="HoverCard/CardVBox"]
+visible = false
+layout_mode = 2
+focus_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1.0, 0.96, 0.78, 1.0)
+theme_override_colors/font_hover_color = Color(1.0, 1.0, 0.90, 1.0)
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBox_action_btn_normal")
+theme_override_styles/hover = SubResource("StyleBox_action_btn_hover")
+theme_override_styles/pressed = SubResource("StyleBox_action_btn_hover")
+theme_override_styles/focus = SubResource("StyleBox_action_btn_hover")
+text = "★ 设为追踪标"
+
+[node name="ConfirmTravelBtn" type="Button" parent="HoverCard/CardVBox"]
+visible = false
+layout_mode = 2
+focus_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1.0, 0.96, 0.78, 1.0)
+theme_override_colors/font_hover_color = Color(1.0, 1.0, 0.90, 1.0)
+theme_override_font_sizes/font_size = 13
+theme_override_styles/normal = SubResource("StyleBox_action_btn_normal")
+theme_override_styles/hover = SubResource("StyleBox_action_btn_hover")
+theme_override_styles/pressed = SubResource("StyleBox_action_btn_hover")
+theme_override_styles/focus = SubResource("StyleBox_action_btn_hover")
+text = "登船启程"
+
+[connection signal="gui_input" from="MapClip" to="." method="_on_map_clip_gui_input"]
+[connection signal="pressed" from="EscHintBtn" to="." method="_on_close_pressed"]

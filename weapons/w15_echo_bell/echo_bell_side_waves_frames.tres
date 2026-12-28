@@ -1,0 +1,129 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://c7s5fewqnj2p7"]
+
+[ext_resource type="Texture2D" uid="uid://c7k6wwervckx1" path="res://weapons/w15_echo_bell/vfx_bell_side_waves_normal_336x18.png" id="1_norm"]
+[ext_resource type="Texture2D" uid="uid://fhpbnjh3obhk" path="res://weapons/w15_echo_bell/vfx_bell_side_waves_awakened_336x18.png" id="2_awk"]
+
+[sub_resource type="AtlasTexture" id="Atlas_awk_0"]
+atlas = ExtResource("2_awk")
+region = Rect2(0, 0, 42, 18)
+
+[sub_resource type="AtlasTexture" id="Atlas_awk_1"]
+atlas = ExtResource("2_awk")
+region = Rect2(42, 0, 42, 18)
+
+[sub_resource type="AtlasTexture" id="Atlas_awk_2"]
+atlas = ExtResource("2_awk")
+region = Rect2(84, 0, 42, 18)
+
+[sub_resource type="AtlasTexture" id="Atlas_awk_3"]
+atlas = ExtResource("2_awk")
+region = Rect2(126, 0, 42, 18)
+
+[sub_resource type="AtlasTexture" id="Atlas_awk_4"]
+atlas = ExtResource("2_awk")
+region = Rect2(168, 0, 42, 18)
+
+[sub_resource type="AtlasTexture" id="Atlas_awk_5"]
+atlas = ExtResource("2_awk")
+region = Rect2(210, 0, 42, 18)
+
+[sub_resource type="AtlasTexture" id="Atlas_awk_6"]
+atlas = ExtResource("2_awk")
+region = Rect2(252, 0, 42, 18)
+
+[sub_resource type="AtlasTexture" id="Atlas_awk_7"]
+atlas = ExtResource("2_awk")
+region = Rect2(294, 0, 42, 18)
+
+[sub_resource type="AtlasTexture" id="Atlas_norm_0"]
+atlas = ExtResource("1_norm")
+region = Rect2(0, 0, 42, 18)
+
+[sub_resource type="AtlasTexture" id="Atlas_norm_1"]
+atlas = ExtResource("1_norm")
+region = Rect2(42, 0, 42, 18)
+
+[sub_resource type="AtlasTexture" id="Atlas_norm_2"]
+atlas = ExtResource("1_norm")
+region = Rect2(84, 0, 42, 18)
+
+[sub_resource type="AtlasTexture" id="Atlas_norm_3"]
+atlas = ExtResource("1_norm")
+region = Rect2(126, 0, 42, 18)
+
+[sub_resource type="AtlasTexture" id="Atlas_norm_4"]
+atlas = ExtResource("1_norm")
+region = Rect2(168, 0, 42, 18)
+
+[sub_resource type="AtlasTexture" id="Atlas_norm_5"]
+atlas = ExtResource("1_norm")
+region = Rect2(210, 0, 42, 18)
+
+[sub_resource type="AtlasTexture" id="Atlas_norm_6"]
+atlas = ExtResource("1_norm")
+region = Rect2(252, 0, 42, 18)
+
+[sub_resource type="AtlasTexture" id="Atlas_norm_7"]
+atlas = ExtResource("1_norm")
+region = Rect2(294, 0, 42, 18)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_awk_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_awk_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_awk_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_awk_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_awk_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_awk_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_awk_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_awk_7")
+}],
+"loop": 0,
+"name": &"awakened",
+"speed": 18.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_norm_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_norm_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_norm_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_norm_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_norm_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_norm_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_norm_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_norm_7")
+}],
+"loop": 0,
+"name": &"normal",
+"speed": 18.0
+}]

@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3 uid="uid://dewnbi68x5g25"]
+
+[ext_resource type="Script" uid="uid://dg6meoi32n358" path="res://core/data/character_data.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://bqmmxety1xd7x" path="res://assets/portraits/portrait_yao_128x128.png" id="2_portrait"]
+[ext_resource type="SpriteFrames" path="res://entities/player/yao_frames.tres" id="3_frames"]
+
+[resource]
+script = ExtResource("1_script")
+is_playable = true
+role_label = "ADC · 持续射手"
+bio_quote = "不管城里人怎么骂，师父教我的是引光破暗，不是向恶低头。我一定会亲手找到他，问清楚那一夜到底发生了什么。"
+portrait_texture = ExtResource("2_portrait")
+custom_sprite_frames = ExtResource("3_frames")
+base_attack = 20.0
+base_light_radius = 250.0
+dash_distance = 144.0
+starting_stat_modifiers = [{"stat_id": "pickup_radius", "op": "add_pct", "value": 0.15}]
+passive_name = "寻星校准"
+passive_desc = "每命中12次普攻或拾取8颗星屑叠1层校准（+2%攻速/+1.5%移速，上限10层，停手3s后缓慢衰减）；每升1级永久+1.5%攻击与+1%暴击。"
+space_is_dash = true
+space_name = "星轨闪烁"
+space_desc = "无敌闪烁位移，落地瞬间磁吸周边280px星屑并立刻获得+2层寻星校准。"
+overload_name = "耀阳星雨"
+overload_desc = "立刻叠满10层校准并炸出12枚360°耀阳穿刺星弹，6s内攻速飙升并持续倾泻大号追踪星雨。"

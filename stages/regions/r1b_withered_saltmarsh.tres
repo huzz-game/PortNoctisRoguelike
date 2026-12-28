@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="RegionData" format=3]
+
+[ext_resource type="Script" path="res://core/data/region_data.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://ui/theme/textures/ui_region_wisteria_192x96.png" id="2_vista"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/bgm_branch_r1_salt_cliff.mp3" id="3_bgm"]
+
+[resource]
+script = ExtResource("1_script")
+region_id = &"withered_saltmarsh"
+roman_numeral = "Ⅰ-B"
+display_name = "枯藤盐沼"
+subtitle = "动态潮汐盐晶道与紫藤礁石"
+required_bounty_rank = 8
+prerequisite_region_id = &"wisteria_shallows"
+unlock_hint = "击败《海市》并升至 8 阶或 H6 达 Lv.1 解锁"
+stage_scene_path = "res://stages/branch_regions/r1b_withered_saltmarsh.tscn"
+vista_texture = ExtResource("2_vista")
+preview_bgm = ExtResource("3_bgm")
+boss_icon_id = &"salt_rot_matron"
+boss_name = "腐藤盐母"
+boss_hint = "倒计时 02:00 降临 · 60%/30% 双阶段锁血转阶段"
+trait_icon_id = &"lantern"
+trait_title = "动态潮汐盐沼"
+trait_desc = "每 90s 切换退潮盐晶与涨潮浅洼，退潮期击碎盐晶矿脉可获星核与残材。"
+ambient_night_color = Color(0.052, 0.082, 0.145, 0)

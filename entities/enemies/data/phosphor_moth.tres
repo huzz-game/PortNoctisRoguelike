@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3 uid="uid://quh6745dpj4r"]
+
+[ext_resource type="Script" uid="uid://d0tnvwc4wwnoh" path="res://core/data/enemy_data.gd" id="1_s"]
+[ext_resource type="Texture2D" uid="uid://b7ef4rocwv3da" path="res://entities/enemies/assets/wisteria_normal_mobs_atlas.png" id="2_atlas"]
+
+[sub_resource type="AtlasTexture" id="Atlas_m0"]
+atlas = ExtResource("2_atlas")
+region = Rect2(4, 100, 88, 88)
+
+[sub_resource type="AtlasTexture" id="Atlas_m1"]
+atlas = ExtResource("2_atlas")
+region = Rect2(100, 100, 88, 88)
+
+[sub_resource type="AtlasTexture" id="Atlas_m2"]
+atlas = ExtResource("2_atlas")
+region = Rect2(196, 100, 88, 88)
+
+[sub_resource type="AtlasTexture" id="Atlas_m3"]
+atlas = ExtResource("2_atlas")
+region = Rect2(292, 100, 88, 88)
+
+[resource]
+script = ExtResource("1_s")
+enemy_id = &"phosphor_moth"
+display_name = "磷爆潮蛾"
+sprite_texture = SubResource("Atlas_m0")
+anim_frames = Array[Texture2D]([SubResource("Atlas_m0"), SubResource("Atlas_m1"), SubResource("Atlas_m2"), SubResource("Atlas_m3")])
+anim_fps = 9.0
+sprite_offset_y = -26.0
+foot_radius = 12.0
+hurtbox_radius = 18.0
+hurtbox_height = 40.0
+hurtbox_offset_y = -24.0
+max_hp = 32.0
+move_speed = 86.0
+trait_explosive = true
+trait_flying = true
+explosion_radius = 96.0
+explosion_damage = 24.0
+phase_locks = null

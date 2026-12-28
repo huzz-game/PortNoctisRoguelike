@@ -1,0 +1,77 @@
+keys,zh,en,ja
+STUDIO_NAME,Port Noctis Studio,Port Noctis Studio,Port Noctis Studio
+GAME_TITLE,无日港,Port Noctis,無日港
+UI_MENU_PLAY,进入港湾,Enter Harbor,港へ入る
+UI_MENU_CONTINUE,继续守夜,Continue Watch,守夜を続ける
+UI_MENU_SETTINGS,系统设置,Settings,設定
+UI_MENU_MODS,模组工坊,Mod Workshop,Mod工房
+UI_MENU_QUIT,离开港湾,Quit Game,ゲーム終了
+UI_COMMON_CLOSE,关闭,Close,閉じる
+UI_COMMON_CONFIRM,确认,Confirm,決定
+UI_COMMON_CANCEL,取消,Cancel,キャンセル
+UI_COMMON_BACK,返回,Back,戻る
+UI_DIFF_GLIMMER,微光,Glimmer,微光
+UI_DIFF_TIDE,暗潮,Dark Tide,暗潮
+UI_DIFF_ECLIPSE,永夜,Eternal Night,永夜
+UI_HUD_ASSIST,副手助战,Partner Assist,副手助戦
+UI_HUD_DASH,星跃,Star Dash,星躍
+UI_HUD_ULTIMATE,燃夜超载,Nightburn Overload,燃夜過負荷
+UI_HUD_INTERACT,交互,Interact,調べる
+UI_HUD_SALVAGE_CAST,抛钩打捞,Cast Salvage Hook,磁鉤を投げる
+UI_HUD_SALVAGE_PERFECT,完美起钩,Perfect Catch!,完璧な引き上げ
+UI_HUD_SALVAGE_GOOD,稳妥打捞,Good Catch,良好な引き上げ
+UI_HUB_H1,落星酒馆,Starfall Tavern,落星酒場
+UI_HUB_H2,下城星油集市,Lower Star-Oil Market,下町星油市場
+UI_HUB_H3,北门出港码头,North Harbor Dock,北門出港埠頭
+UI_HUB_H4,中央圣台外阶,Central Sanctum Terrace,中央聖台外階
+UI_HUB_H5,港底暗渠旧货场,Underchannel Salvage Market,港底暗渠の古物市
+UI_HUB_H6,紫藤古灯塔封舱哨,Wisteria Lighthouse Outpost,紫藤古灯台封艙哨
+UI_HUB_H7,雾湾抗潮铁驳哨,Wreckmist Iron-Barge Outpost,霧湾抗潮鉄艀哨
+UI_HUB_H8,观星崖残塔校准哨,Starwatch Spire Outpost,観星崖残塔較正哨
+UI_HUB_H9,酒馆地下密窖,Tavern Underground Cellar,酒場地下密室
+UI_REGION_R1,紫霜浅滩,Wisteria Shallows,紫霜の浅瀬
+UI_REGION_R2,沉舟雾湾,Wreckmist Bay,沈舟霧湾
+UI_REGION_R3,星核坠坑,Sol-Crater,星核墜坑
+UI_FACTION_STARFALL,落星同盟,Starfall Pact,落星同盟
+UI_FACTION_GUILD,星油行会,Star-Oil Guild,星油ギルド
+UI_FACTION_COUNCIL,上城议会,High Council,上城議会
+UI_FACTION_EXPEDITION,远征军遗属,Expedition Kin,遠征軍遺族
+UI_FACTION_OLDSCHOOL,守夜旧学派,Old Watch School,守夜旧学派
+UI_FACTION_BLACKMARKET,暗渠黑市,Underchannel Market,暗渠闇市
+UI_CHAR_YAO,阿曜,Yao,耀
+UI_CHAR_WUZHONG,雾钟,Wuzhong,霧鐘
+UI_CHAR_SHUOXING,烁星,Shuoxing,閃星
+UI_CHAR_ALAND,阿兰德,Aland,アランド
+UI_CHAR_KLO,克洛,Klo,クロ
+UI_CHAR_BERYL,琉璃,Beryl,ベリル
+UI_PANEL_CLUE_WEB,真相星图,Star-Chart Clues,真相星図
+UI_PANEL_FACTION_BOUNTY,声望与悬赏,Factions & Bounties,勢力と懸賞
+UI_PANEL_PACT_BAN,夜行契约与星禁,Night Pacts & Star-Bans,夜行契約と星禁
+UI_PANEL_DAILY_SEED,每日定种航线,Daily Seed Expedition,日替わり定種航路
+UI_SETTINGS_LANG,界面语言,Language,言語設定
+UI_SETTINGS_UNLOCK_DIFF,解锁全部难度,Unlock All Difficulties,全難易度解放
+UI_OUTPOST_UPGRADE,升级前沿封舱哨,Upgrade Coastal Outpost,前哨封艙を強化
+UI_PACT_HEAT_TOTAL,总热度,Total Heat,総熱度
+UI_STAR_BAN_SLOTS,星禁槽位,Star-Ban Slots,星禁スロット
+UI_BOND_LEVEL,羁绊等级,Bond Level,絆レベル
+UI_FORECAST_TONIGHT,今夜潮汐夜况,Tonight's Night Forecast,今夜の潮汐夜況
+UI_FORECAST_NEXT,明夜预报,Next Night Forecast,明夜の予報
+UI_MENU_DEPART,入潮出发,Embark,出航する
+UI_MENU_ENCHANT,星核附魔,Star-Core Forge,星核付与
+UI_MENU_OPT_SHORT,设置,Settings,設定
+UI_MENU_QUIT_SHORT,退出,Quit,終了
+UI_PAUSE_RESUME,继续战斗,Resume Battle,戦闘再開
+UI_PAUSE_RETURN_TAVERN,返回酒馆,Return to Tavern,酒場へ戻る
+UI_OUTPOST_TAB,前沿封舱哨建设 (H6–H8),Coastal Outposts (H6–H8),前哨封艙建設 (H6–H8)
+UI_OUTPOST_BUILD_BTN,施工升级,Upgrade Outpost,強化施工
+UI_HUB_FAST_TRAVEL,港内步行直达,Port Fast Travel,港内移動
+UI_SETTINGS_MASTER_VOL,主音量,Master Volume,主音量
+UI_SETTINGS_MUSIC_VOL,音乐音量,Music Volume,音楽音量
+UI_SETTINGS_SFX_VOL,音效音量,SFX Volume,効果音音量
+UI_SETTINGS_FULLSCREEN,全屏显示,Fullscreen Display,フルスクリーン
+UI_SETTINGS_SHAKE,画面震动,Screen Shake,画面揺れ
+UI_SETTINGS_TOUCH,强制显示触屏摇杆,Force Touch Controls,仮想スティック表示
+UI_SETTINGS_MOD_BADGE,显示模组来源标记,Show Mod Origin Badges,Modタグ表示
+UI_SETTINGS_MOD_ENABLE,启用外部模组加载,Enable External Mods,外部Modを有効化
+UI_SETTINGS_MOD_VANILLA,当前运行：原版模式（原版存档）,Active: Vanilla Mode (Vanilla Save),現在：バニラモード（通常セーブ）
+UI_SETTINGS_MOD_LOADED,已加载 %d 个模组 · 模组隔离存档生效,%d Mod(s) Active · Isolated Mod Save,%d 個のMod適用中 · 隔離セーブ有効

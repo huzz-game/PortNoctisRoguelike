@@ -1,0 +1,267 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://bb4k75ps82ppg"]
+
+[ext_resource type="Texture2D" uid="uid://chevr35r3783y" path="res://assets/vfx/pixelfx/boomerang_chakram_strip.png" id="1_boom"]
+[ext_resource type="Texture2D" uid="uid://dkgjldf5ds28r" path="res://assets/vfx/pixelfx/orbit_flame_strip.png" id="2_flame"]
+[ext_resource type="Texture2D" uid="uid://ba1kbx1s6ed2" path="res://assets/vfx/pixelfx/w13_timesand_saw.png" id="3_saw"]
+[ext_resource type="Texture2D" uid="uid://cix6ueojo6ap2" path="res://assets/vfx/pixelfx/w14_star_sword.png" id="4_sword"]
+
+[sub_resource type="AtlasTexture" id="Atlas_boom_0"]
+atlas = ExtResource("1_boom")
+region = Rect2(0, 0, 64, 44)
+
+[sub_resource type="AtlasTexture" id="Atlas_boom_1"]
+atlas = ExtResource("1_boom")
+region = Rect2(64, 0, 64, 44)
+
+[sub_resource type="AtlasTexture" id="Atlas_boom_2"]
+atlas = ExtResource("1_boom")
+region = Rect2(128, 0, 64, 44)
+
+[sub_resource type="AtlasTexture" id="Atlas_boom_3"]
+atlas = ExtResource("1_boom")
+region = Rect2(192, 0, 64, 44)
+
+[sub_resource type="AtlasTexture" id="Atlas_boom_4"]
+atlas = ExtResource("1_boom")
+region = Rect2(256, 0, 64, 44)
+
+[sub_resource type="AtlasTexture" id="Atlas_boom_5"]
+atlas = ExtResource("1_boom")
+region = Rect2(320, 0, 64, 44)
+
+[sub_resource type="AtlasTexture" id="Atlas_boom_6"]
+atlas = ExtResource("1_boom")
+region = Rect2(384, 0, 64, 44)
+
+[sub_resource type="AtlasTexture" id="Atlas_boom_7"]
+atlas = ExtResource("1_boom")
+region = Rect2(448, 0, 64, 44)
+
+[sub_resource type="AtlasTexture" id="Atlas_boom_8"]
+atlas = ExtResource("1_boom")
+region = Rect2(512, 0, 64, 44)
+
+[sub_resource type="AtlasTexture" id="Atlas_boom_9"]
+atlas = ExtResource("1_boom")
+region = Rect2(576, 0, 64, 44)
+
+[sub_resource type="AtlasTexture" id="Atlas_boom_10"]
+atlas = ExtResource("1_boom")
+region = Rect2(640, 0, 64, 44)
+
+[sub_resource type="AtlasTexture" id="Atlas_boom_11"]
+atlas = ExtResource("1_boom")
+region = Rect2(704, 0, 64, 44)
+
+[sub_resource type="AtlasTexture" id="Atlas_flame_0"]
+atlas = ExtResource("2_flame")
+region = Rect2(0, 0, 44, 48)
+
+[sub_resource type="AtlasTexture" id="Atlas_flame_1"]
+atlas = ExtResource("2_flame")
+region = Rect2(44, 0, 44, 48)
+
+[sub_resource type="AtlasTexture" id="Atlas_flame_2"]
+atlas = ExtResource("2_flame")
+region = Rect2(88, 0, 44, 48)
+
+[sub_resource type="AtlasTexture" id="Atlas_flame_3"]
+atlas = ExtResource("2_flame")
+region = Rect2(132, 0, 44, 48)
+
+[sub_resource type="AtlasTexture" id="Atlas_flame_4"]
+atlas = ExtResource("2_flame")
+region = Rect2(176, 0, 44, 48)
+
+[sub_resource type="AtlasTexture" id="Atlas_flame_5"]
+atlas = ExtResource("2_flame")
+region = Rect2(220, 0, 44, 48)
+
+[sub_resource type="AtlasTexture" id="Atlas_flame_6"]
+atlas = ExtResource("2_flame")
+region = Rect2(264, 0, 44, 48)
+
+[sub_resource type="AtlasTexture" id="Atlas_flame_7"]
+atlas = ExtResource("2_flame")
+region = Rect2(308, 0, 44, 48)
+
+[sub_resource type="AtlasTexture" id="Atlas_flame_8"]
+atlas = ExtResource("2_flame")
+region = Rect2(352, 0, 44, 48)
+
+[sub_resource type="AtlasTexture" id="Atlas_flame_9"]
+atlas = ExtResource("2_flame")
+region = Rect2(396, 0, 44, 48)
+
+[sub_resource type="AtlasTexture" id="Atlas_sword_0"]
+atlas = ExtResource("4_sword")
+region = Rect2(0, 0, 48, 24)
+
+[sub_resource type="AtlasTexture" id="Atlas_sword_1"]
+atlas = ExtResource("4_sword")
+region = Rect2(48, 0, 48, 24)
+
+[sub_resource type="AtlasTexture" id="Atlas_sword_2"]
+atlas = ExtResource("4_sword")
+region = Rect2(96, 0, 48, 24)
+
+[sub_resource type="AtlasTexture" id="Atlas_sword_3"]
+atlas = ExtResource("4_sword")
+region = Rect2(144, 0, 48, 24)
+
+[sub_resource type="AtlasTexture" id="Atlas_saw_0"]
+atlas = ExtResource("3_saw")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="Atlas_saw_1"]
+atlas = ExtResource("3_saw")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="Atlas_saw_2"]
+atlas = ExtResource("3_saw")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="Atlas_saw_3"]
+atlas = ExtResource("3_saw")
+region = Rect2(144, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="Atlas_saw_4"]
+atlas = ExtResource("3_saw")
+region = Rect2(192, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="Atlas_saw_5"]
+atlas = ExtResource("3_saw")
+region = Rect2(240, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="Atlas_saw_6"]
+atlas = ExtResource("3_saw")
+region = Rect2(288, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="Atlas_saw_7"]
+atlas = ExtResource("3_saw")
+region = Rect2(336, 0, 48, 48)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_boom_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_boom_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_boom_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_boom_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_boom_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_boom_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_boom_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_boom_7")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_boom_8")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_boom_9")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_boom_10")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_boom_11")
+}],
+"loop": 1,
+"name": &"boomerang_chakram",
+"speed": 108.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_flame_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_flame_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_flame_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_flame_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_flame_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_flame_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_flame_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_flame_7")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_flame_8")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_flame_9")
+}],
+"loop": 1,
+"name": &"orbit_flame",
+"speed": 15.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_sword_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_sword_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_sword_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_sword_3")
+}],
+"loop": 1,
+"name": &"star_sword",
+"speed": 14.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_saw_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_saw_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_saw_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_saw_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_saw_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_saw_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_saw_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_saw_7")
+}],
+"loop": 1,
+"name": &"timesand_saw",
+"speed": 22.0
+}]

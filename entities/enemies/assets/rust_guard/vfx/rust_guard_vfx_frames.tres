@@ -1,0 +1,421 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://dcs5n8pulgl5m"]
+
+[ext_resource type="Texture2D" uid="uid://cd2labkt8o4aj" path="res://entities/enemies/assets/rust_guard/vfx/vfx_pl_rust_shield_slam.png" id="1_shield_slam"]
+[ext_resource type="Texture2D" uid="uid://ci5rlixlm8gm4" path="res://entities/enemies/assets/rust_guard/vfx/vfx_pl_rust_charge_breaker.png" id="2_charge_breaker"]
+[ext_resource type="Texture2D" uid="uid://cdntkwe8emy8e" path="res://entities/enemies/assets/rust_guard/vfx/vfx_pl_rust_guard_break.png" id="3_guard_break"]
+[ext_resource type="Texture2D" uid="uid://b40e6idefctsf" path="res://entities/enemies/assets/rust_guard/vfx/vfx_pl_rust_pressure_aura.png" id="4_pressure_aura"]
+
+[sub_resource type="AtlasTexture" id="Atlas_charge_breaker_0"]
+atlas = ExtResource("2_charge_breaker")
+region = Rect2(0, 0, 193, 71)
+
+[sub_resource type="AtlasTexture" id="Atlas_charge_breaker_1"]
+atlas = ExtResource("2_charge_breaker")
+region = Rect2(193, 0, 193, 71)
+
+[sub_resource type="AtlasTexture" id="Atlas_charge_breaker_2"]
+atlas = ExtResource("2_charge_breaker")
+region = Rect2(386, 0, 193, 71)
+
+[sub_resource type="AtlasTexture" id="Atlas_charge_breaker_3"]
+atlas = ExtResource("2_charge_breaker")
+region = Rect2(0, 71, 193, 71)
+
+[sub_resource type="AtlasTexture" id="Atlas_charge_breaker_4"]
+atlas = ExtResource("2_charge_breaker")
+region = Rect2(193, 71, 193, 71)
+
+[sub_resource type="AtlasTexture" id="Atlas_charge_breaker_5"]
+atlas = ExtResource("2_charge_breaker")
+region = Rect2(386, 71, 193, 71)
+
+[sub_resource type="AtlasTexture" id="Atlas_charge_breaker_6"]
+atlas = ExtResource("2_charge_breaker")
+region = Rect2(0, 142, 193, 71)
+
+[sub_resource type="AtlasTexture" id="Atlas_charge_breaker_7"]
+atlas = ExtResource("2_charge_breaker")
+region = Rect2(193, 142, 193, 71)
+
+[sub_resource type="AtlasTexture" id="Atlas_guard_break_0"]
+atlas = ExtResource("3_guard_break")
+region = Rect2(0, 0, 84, 65)
+
+[sub_resource type="AtlasTexture" id="Atlas_guard_break_1"]
+atlas = ExtResource("3_guard_break")
+region = Rect2(84, 0, 84, 65)
+
+[sub_resource type="AtlasTexture" id="Atlas_guard_break_2"]
+atlas = ExtResource("3_guard_break")
+region = Rect2(168, 0, 84, 65)
+
+[sub_resource type="AtlasTexture" id="Atlas_guard_break_3"]
+atlas = ExtResource("3_guard_break")
+region = Rect2(252, 0, 84, 65)
+
+[sub_resource type="AtlasTexture" id="Atlas_guard_break_4"]
+atlas = ExtResource("3_guard_break")
+region = Rect2(0, 65, 84, 65)
+
+[sub_resource type="AtlasTexture" id="Atlas_guard_break_5"]
+atlas = ExtResource("3_guard_break")
+region = Rect2(84, 65, 84, 65)
+
+[sub_resource type="AtlasTexture" id="Atlas_guard_break_6"]
+atlas = ExtResource("3_guard_break")
+region = Rect2(168, 65, 84, 65)
+
+[sub_resource type="AtlasTexture" id="Atlas_guard_break_7"]
+atlas = ExtResource("3_guard_break")
+region = Rect2(252, 65, 84, 65)
+
+[sub_resource type="AtlasTexture" id="Atlas_guard_break_8"]
+atlas = ExtResource("3_guard_break")
+region = Rect2(0, 130, 84, 65)
+
+[sub_resource type="AtlasTexture" id="Atlas_guard_break_9"]
+atlas = ExtResource("3_guard_break")
+region = Rect2(84, 130, 84, 65)
+
+[sub_resource type="AtlasTexture" id="Atlas_guard_break_10"]
+atlas = ExtResource("3_guard_break")
+region = Rect2(168, 130, 84, 65)
+
+[sub_resource type="AtlasTexture" id="Atlas_guard_break_11"]
+atlas = ExtResource("3_guard_break")
+region = Rect2(252, 130, 84, 65)
+
+[sub_resource type="AtlasTexture" id="Atlas_pressure_aura_0"]
+atlas = ExtResource("4_pressure_aura")
+region = Rect2(0, 0, 89, 142)
+
+[sub_resource type="AtlasTexture" id="Atlas_pressure_aura_1"]
+atlas = ExtResource("4_pressure_aura")
+region = Rect2(89, 0, 89, 142)
+
+[sub_resource type="AtlasTexture" id="Atlas_pressure_aura_2"]
+atlas = ExtResource("4_pressure_aura")
+region = Rect2(178, 0, 89, 142)
+
+[sub_resource type="AtlasTexture" id="Atlas_pressure_aura_3"]
+atlas = ExtResource("4_pressure_aura")
+region = Rect2(267, 0, 89, 142)
+
+[sub_resource type="AtlasTexture" id="Atlas_pressure_aura_4"]
+atlas = ExtResource("4_pressure_aura")
+region = Rect2(356, 0, 89, 142)
+
+[sub_resource type="AtlasTexture" id="Atlas_pressure_aura_5"]
+atlas = ExtResource("4_pressure_aura")
+region = Rect2(0, 142, 89, 142)
+
+[sub_resource type="AtlasTexture" id="Atlas_pressure_aura_6"]
+atlas = ExtResource("4_pressure_aura")
+region = Rect2(89, 142, 89, 142)
+
+[sub_resource type="AtlasTexture" id="Atlas_pressure_aura_7"]
+atlas = ExtResource("4_pressure_aura")
+region = Rect2(178, 142, 89, 142)
+
+[sub_resource type="AtlasTexture" id="Atlas_pressure_aura_8"]
+atlas = ExtResource("4_pressure_aura")
+region = Rect2(267, 142, 89, 142)
+
+[sub_resource type="AtlasTexture" id="Atlas_pressure_aura_9"]
+atlas = ExtResource("4_pressure_aura")
+region = Rect2(356, 142, 89, 142)
+
+[sub_resource type="AtlasTexture" id="Atlas_pressure_aura_10"]
+atlas = ExtResource("4_pressure_aura")
+region = Rect2(0, 284, 89, 142)
+
+[sub_resource type="AtlasTexture" id="Atlas_pressure_aura_11"]
+atlas = ExtResource("4_pressure_aura")
+region = Rect2(89, 284, 89, 142)
+
+[sub_resource type="AtlasTexture" id="Atlas_pressure_aura_12"]
+atlas = ExtResource("4_pressure_aura")
+region = Rect2(178, 284, 89, 142)
+
+[sub_resource type="AtlasTexture" id="Atlas_pressure_aura_13"]
+atlas = ExtResource("4_pressure_aura")
+region = Rect2(267, 284, 89, 142)
+
+[sub_resource type="AtlasTexture" id="Atlas_pressure_aura_14"]
+atlas = ExtResource("4_pressure_aura")
+region = Rect2(356, 284, 89, 142)
+
+[sub_resource type="AtlasTexture" id="Atlas_pressure_aura_15"]
+atlas = ExtResource("4_pressure_aura")
+region = Rect2(0, 426, 89, 142)
+
+[sub_resource type="AtlasTexture" id="Atlas_pressure_aura_16"]
+atlas = ExtResource("4_pressure_aura")
+region = Rect2(89, 426, 89, 142)
+
+[sub_resource type="AtlasTexture" id="Atlas_pressure_aura_17"]
+atlas = ExtResource("4_pressure_aura")
+region = Rect2(178, 426, 89, 142)
+
+[sub_resource type="AtlasTexture" id="Atlas_pressure_aura_18"]
+atlas = ExtResource("4_pressure_aura")
+region = Rect2(267, 426, 89, 142)
+
+[sub_resource type="AtlasTexture" id="Atlas_pressure_aura_19"]
+atlas = ExtResource("4_pressure_aura")
+region = Rect2(356, 426, 89, 142)
+
+[sub_resource type="AtlasTexture" id="Atlas_pressure_aura_20"]
+atlas = ExtResource("4_pressure_aura")
+region = Rect2(0, 568, 89, 142)
+
+[sub_resource type="AtlasTexture" id="Atlas_pressure_aura_21"]
+atlas = ExtResource("4_pressure_aura")
+region = Rect2(89, 568, 89, 142)
+
+[sub_resource type="AtlasTexture" id="Atlas_pressure_aura_22"]
+atlas = ExtResource("4_pressure_aura")
+region = Rect2(178, 568, 89, 142)
+
+[sub_resource type="AtlasTexture" id="Atlas_pressure_aura_23"]
+atlas = ExtResource("4_pressure_aura")
+region = Rect2(267, 568, 89, 142)
+
+[sub_resource type="AtlasTexture" id="Atlas_shield_slam_0"]
+atlas = ExtResource("1_shield_slam")
+region = Rect2(0, 0, 164, 68)
+
+[sub_resource type="AtlasTexture" id="Atlas_shield_slam_1"]
+atlas = ExtResource("1_shield_slam")
+region = Rect2(164, 0, 164, 68)
+
+[sub_resource type="AtlasTexture" id="Atlas_shield_slam_2"]
+atlas = ExtResource("1_shield_slam")
+region = Rect2(328, 0, 164, 68)
+
+[sub_resource type="AtlasTexture" id="Atlas_shield_slam_3"]
+atlas = ExtResource("1_shield_slam")
+region = Rect2(492, 0, 164, 68)
+
+[sub_resource type="AtlasTexture" id="Atlas_shield_slam_4"]
+atlas = ExtResource("1_shield_slam")
+region = Rect2(0, 68, 164, 68)
+
+[sub_resource type="AtlasTexture" id="Atlas_shield_slam_5"]
+atlas = ExtResource("1_shield_slam")
+region = Rect2(164, 68, 164, 68)
+
+[sub_resource type="AtlasTexture" id="Atlas_shield_slam_6"]
+atlas = ExtResource("1_shield_slam")
+region = Rect2(328, 68, 164, 68)
+
+[sub_resource type="AtlasTexture" id="Atlas_shield_slam_7"]
+atlas = ExtResource("1_shield_slam")
+region = Rect2(492, 68, 164, 68)
+
+[sub_resource type="AtlasTexture" id="Atlas_shield_slam_8"]
+atlas = ExtResource("1_shield_slam")
+region = Rect2(0, 136, 164, 68)
+
+[sub_resource type="AtlasTexture" id="Atlas_shield_slam_9"]
+atlas = ExtResource("1_shield_slam")
+region = Rect2(164, 136, 164, 68)
+
+[sub_resource type="AtlasTexture" id="Atlas_shield_slam_10"]
+atlas = ExtResource("1_shield_slam")
+region = Rect2(328, 136, 164, 68)
+
+[sub_resource type="AtlasTexture" id="Atlas_shield_slam_11"]
+atlas = ExtResource("1_shield_slam")
+region = Rect2(492, 136, 164, 68)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_charge_breaker_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_charge_breaker_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_charge_breaker_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_charge_breaker_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_charge_breaker_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_charge_breaker_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_charge_breaker_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_charge_breaker_7")
+}],
+"loop": 0,
+"name": &"charge_breaker",
+"speed": 16.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_guard_break_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_guard_break_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_guard_break_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_guard_break_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_guard_break_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_guard_break_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_guard_break_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_guard_break_7")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_guard_break_8")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_guard_break_9")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_guard_break_10")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_guard_break_11")
+}],
+"loop": 0,
+"name": &"guard_break",
+"speed": 18.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_pressure_aura_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_pressure_aura_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_pressure_aura_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_pressure_aura_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_pressure_aura_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_pressure_aura_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_pressure_aura_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_pressure_aura_7")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_pressure_aura_8")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_pressure_aura_9")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_pressure_aura_10")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_pressure_aura_11")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_pressure_aura_12")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_pressure_aura_13")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_pressure_aura_14")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_pressure_aura_15")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_pressure_aura_16")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_pressure_aura_17")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_pressure_aura_18")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_pressure_aura_19")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_pressure_aura_20")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_pressure_aura_21")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_pressure_aura_22")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_pressure_aura_23")
+}],
+"loop": 0,
+"name": &"pressure_aura",
+"speed": 14.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_shield_slam_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_shield_slam_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_shield_slam_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_shield_slam_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_shield_slam_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_shield_slam_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_shield_slam_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_shield_slam_7")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_shield_slam_8")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_shield_slam_9")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_shield_slam_10")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_shield_slam_11")
+}],
+"loop": 0,
+"name": &"shield_slam",
+"speed": 14.0
+}]

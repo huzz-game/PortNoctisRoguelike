@@ -1,0 +1,137 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://weapons/w04_soul_butterfly/move_f0.png" id="1_m0"]
+[ext_resource type="Texture2D" path="res://weapons/w04_soul_butterfly/move_f1.png" id="2_m1"]
+[ext_resource type="Texture2D" path="res://weapons/w04_soul_butterfly/move_f2.png" id="3_m2"]
+[ext_resource type="Texture2D" path="res://weapons/w04_soul_butterfly/move_f3.png" id="4_m3"]
+[ext_resource type="Texture2D" path="res://weapons/w04_soul_butterfly/move_f4.png" id="5_m4"]
+[ext_resource type="Texture2D" path="res://weapons/w04_soul_butterfly/move_f5.png" id="6_m5"]
+[ext_resource type="Texture2D" path="res://weapons/w04_soul_butterfly/move_f6.png" id="7_m6"]
+[ext_resource type="Texture2D" path="res://weapons/w04_soul_butterfly/pop_f0.png" id="8_p0"]
+[ext_resource type="Texture2D" path="res://weapons/w04_soul_butterfly/pop_f1.png" id="9_p1"]
+[ext_resource type="Texture2D" path="res://weapons/w04_soul_butterfly/pop_f2.png" id="10_p2"]
+[ext_resource type="Texture2D" path="res://weapons/w04_soul_butterfly/pop_f3.png" id="11_p3"]
+[ext_resource type="Texture2D" path="res://weapons/w04_soul_butterfly/pop_f4.png" id="12_p4"]
+[ext_resource type="Texture2D" path="res://weapons/w04_soul_butterfly/pop_f5.png" id="13_p5"]
+[ext_resource type="Texture2D" path="res://weapons/w04_soul_butterfly/pop_f6.png" id="14_p6"]
+[ext_resource type="Texture2D" path="res://weapons/w04_soul_butterfly/vfx_butterfly_burst_f0.png" id="15_b0"]
+[ext_resource type="Texture2D" path="res://weapons/w04_soul_butterfly/vfx_butterfly_burst_f1.png" id="16_b1"]
+[ext_resource type="Texture2D" path="res://weapons/w04_soul_butterfly/vfx_butterfly_burst_f2.png" id="17_b2"]
+[ext_resource type="Texture2D" path="res://weapons/w04_soul_butterfly/vfx_butterfly_burst_f3.png" id="18_b3"]
+[ext_resource type="Texture2D" path="res://weapons/w04_soul_butterfly/vfx_butterfly_burst_f4.png" id="19_b4"]
+[ext_resource type="Texture2D" path="res://weapons/w04_soul_butterfly/vfx_butterfly_burst_f5.png" id="20_b5"]
+[ext_resource type="Texture2D" path="res://weapons/w04_soul_butterfly/vfx_butterfly_burst_f6.png" id="21_b6"]
+[ext_resource type="Texture2D" path="res://weapons/w04_soul_butterfly/vfx_soul_wisp_f0.png" id="22_w0"]
+[ext_resource type="Texture2D" path="res://weapons/w04_soul_butterfly/vfx_soul_wisp_f1.png" id="23_w1"]
+[ext_resource type="Texture2D" path="res://weapons/w04_soul_butterfly/vfx_soul_wisp_f2.png" id="24_w2"]
+[ext_resource type="Texture2D" path="res://weapons/w04_soul_butterfly/vfx_soul_wisp_f3.png" id="25_w3"]
+[ext_resource type="Texture2D" path="res://weapons/w04_soul_butterfly/vfx_soul_wisp_f4.png" id="26_w4"]
+[ext_resource type="Texture2D" path="res://weapons/w04_soul_butterfly/vfx_soul_wisp_f5.png" id="27_w5"]
+[ext_resource type="Texture2D" path="res://weapons/w04_soul_butterfly/vfx_soul_wisp_f6.png" id="28_w6"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("15_b0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_b1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_b2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_b3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_b4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_b5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_b6")
+}],
+"loop": false,
+"name": &"burst",
+"speed": 18.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_m0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_m1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_m2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_m3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_m4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_m5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_m6")
+}],
+"loop": true,
+"name": &"flutter",
+"speed": 18.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_p0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_p1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_p2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_p3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_p4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_p5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_p6")
+}],
+"loop": false,
+"name": &"pop",
+"speed": 20.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("22_w0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_w1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_w2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25_w3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26_w4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("27_w5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("28_w6")
+}],
+"loop": true,
+"name": &"wisp",
+"speed": 16.0
+}]

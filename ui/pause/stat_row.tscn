@@ -1,0 +1,37 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/icons/stats/icon_stat_max_hp_24x24.png" id="1_icon"]
+
+[node name="StatRow" type="PanelContainer"]
+custom_minimum_size = Vector2(0, 32)
+size_flags_horizontal = 3
+theme_type_variation = &"ListCard"
+
+[node name="HBox" type="HBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 7
+
+[node name="Icon" type="TextureRect" parent="HBox"]
+texture_filter = 1
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("1_icon")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="NameLabel" type="Label" parent="HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.76, 0.82, 0.92, 1)
+theme_override_font_sizes/font_size = 13
+text = "最大生命"
+vertical_alignment = 1
+
+[node name="ValueLabel" type="Label" parent="HBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.941, 0.659, 1)
+theme_override_font_sizes/font_size = 13
+text = "100"
+horizontal_alignment = 2
+vertical_alignment = 1

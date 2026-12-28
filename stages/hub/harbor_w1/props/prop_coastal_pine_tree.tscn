@@ -1,0 +1,46 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://stages/hub/harbor_w1/props/sprites/prop_coastal_pine_tree.png" id="1_tex"]
+[ext_resource type="Texture2D" path="res://stages/hub/harbor_w1/props/sprites/prop_coastal_pine_tree_normal.png" id="10_nrm"]
+[ext_resource type="Texture2D" path="res://stages/hub/harbor_w1/props/sprites/prop_coastal_pine_tree_height.png" id="11_hgt"]
+[ext_resource type="Shader" path="res://assets/shaders/world_25d_modular_lit.gdshader" id="12_lit"]
+
+
+[sub_resource type="ShaderMaterial" id="Mat_lit"]
+shader = ExtResource("12_lit")
+shader_parameter/use_flat_ground = 0.0
+shader_parameter/base_z_px = 0.0
+shader_parameter/normal_tex = ExtResource("10_nrm")
+shader_parameter/height_tex = ExtResource("11_hgt")
+
+[node name="CoastalPineTree" type="Node2D"]
+metadata/softtop_spec = "{\"archetype\": \"cylinder\", \"prop_id\": \"coastal_pine_tree\", \"sheet_id\": \"v6_sheet_props_2x2\", \"world_move_polys\": [[[15.0, 0.0], [12.99, 9.5], [7.5, 16.45], [0.0, 19.0], [-7.5, 16.45], [-12.99, 9.5], [-15.0, 0.0], [-12.99, -9.5], [-7.5, -16.45], [-0.0, -19.0], [7.5, -16.45], [12.99, -9.5]]]}"
+
+[node name="Sprite" type="Sprite2D" parent="."]
+material = SubResource("Mat_lit")
+texture_filter = 1
+texture = ExtResource("1_tex")
+centered = false
+offset = Vector2(-54, -109)
+
+[node name="Move_L0" type="StaticBody2D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape_0" type="CollisionPolygon2D" parent="Move_L0"]
+build_mode = 0
+polygon = PackedVector2Array(15.00, 0.19, 12.99, 4.24, 7.50, 7.20, 0.00, 8.28, -7.50, 7.20, -12.99, 4.24, -15.00, 0.19, -12.99, -3.86, -7.50, -6.82, 0.00, -7.90, 7.50, -6.82, 12.99, -3.86)
+
+[node name="Projectile" type="StaticBody2D" parent="."]
+collision_layer = 512
+collision_mask = 0
+
+[node name="Shape_0" type="CollisionPolygon2D" parent="Projectile"]
+polygon = PackedVector2Array(15.00, 0.19, 12.99, 4.24, 7.50, 7.20, 0.00, 8.28, -7.50, 7.20, -12.99, 4.24, -15.00, 0.19, -12.99, -3.86, -7.50, -6.82, 0.00, -7.90, 7.50, -6.82, 12.99, -3.86)
+
+[node name="Sight" type="StaticBody2D" parent="."]
+collision_layer = 2048
+collision_mask = 0
+
+[node name="Shape_0" type="CollisionPolygon2D" parent="Sight"]
+polygon = PackedVector2Array(15.00, 0.19, 12.99, 4.24, 7.50, 7.20, 0.00, 8.28, -7.50, 7.20, -12.99, 4.24, -15.00, 0.19, -12.99, -3.86, -7.50, -6.82, 0.00, -7.90, 7.50, -6.82, 12.99, -3.86)

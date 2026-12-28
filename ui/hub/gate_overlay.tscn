@@ -1,0 +1,1044 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/hub/gate_overlay.gd" id="1_script"]
+[ext_resource type="Theme" path="res://ui/theme/main_theme.tres" id="2_theme"]
+[ext_resource type="Resource" path="res://stages/regions/r01_wisteria_shallows.tres" id="3_r1"]
+[ext_resource type="Resource" path="res://stages/regions/r02_wreckmist_bay.tres" id="4_r2"]
+[ext_resource type="Resource" path="res://stages/regions/r03_sol_crater.tres" id="5_r3"]
+[ext_resource type="Shader" path="res://ui/hub/scroll_vista_wipe.gdshader" id="6_wipe_shader"]
+[ext_resource type="Texture2D" path="res://ui/theme/textures/ui_region_wisteria_192x96.png" id="7_default_vista"]
+[ext_resource type="Texture2D" path="res://ui/theme/textures/gate_scroll/ui_scroll_roller_76x572.png" id="8_roller"]
+[ext_resource type="Texture2D" path="res://ui/theme/textures/gate_scroll/ui_scroll_filigree_9slice_120x120.png" id="9_filigree"]
+[ext_resource type="Texture2D" path="res://ui/theme/textures/gate_scroll/ui_scroll_arrow_left_52x52.png" id="10_arrow_l"]
+[ext_resource type="Texture2D" path="res://ui/theme/textures/gate_scroll/ui_scroll_arrow_right_52x52.png" id="11_arrow_r"]
+[ext_resource type="Texture2D" path="res://ui/theme/textures/gate_scroll/ui_diff_glimmer_64x64.png" id="12_diff_glimmer"]
+[ext_resource type="Texture2D" path="res://ui/theme/textures/gate_scroll/ui_diff_tide_64x64.png" id="13_diff_tide"]
+[ext_resource type="Texture2D" path="res://ui/theme/textures/gate_scroll/ui_diff_eternal_64x64.png" id="14_diff_eternal"]
+[ext_resource type="Texture2D" path="res://ui/theme/textures/gate_scroll/ui_diff_ring_selected_78x78.png" id="15_diff_ring"]
+[ext_resource type="Texture2D" path="res://ui/theme/textures/ui_icon_close_24x24.png" id="16_ic_close"]
+[ext_resource type="Texture2D" path="res://ui/theme/textures/gate_scroll/ui_gate_badge_frame_44x44.png" id="17_bdg_bg"]
+[ext_resource type="Texture2D" path="res://ui/theme/textures/gate_scroll/ui_gate_boss_haishi_36x36.png" id="18_ic_boss"]
+[ext_resource type="Texture2D" path="res://ui/theme/textures/gate_scroll/ui_gate_trait_lantern_36x36.png" id="19_ic_trait"]
+[ext_resource type="Texture2D" path="res://ui/theme/textures/gate_scroll/ui_gate_icon_clear_36x36.png" id="20_ic_clear"]
+[ext_resource type="Texture2D" path="res://ui/theme/textures/gate_scroll/ui_scroll_cta_btn_186x52.png" id="21_cta_btn"]
+[ext_resource type="Texture2D" path="res://ui/theme/textures/gate_scroll/ui_scroll_cta_star_28x28.png" id="22_cta_star"]
+[ext_resource type="Texture2D" path="res://ui/theme/textures/gate_scroll/ui_gate_icon_lock_44x44.png" id="23_ic_lock"]
+[ext_resource type="Texture2D" path="res://ui/theme/textures/gate_scroll/ui_gate_icon_skull_22x22.png" id="24_ic_skull"]
+[ext_resource type="Texture2D" path="res://ui/theme/textures/gate_scroll/ui_gate_icon_crown_22x22.png" id="25_ic_crown"]
+[ext_resource type="Texture2D" path="res://ui/theme/textures/gate_scroll/ui_gate_icon_hourglass_22x22.png" id="26_ic_hour"]
+[ext_resource type="Texture2D" path="res://ui/theme/textures/gate_scroll/ui_gate_dot_active_20x20.png" id="27_dot_on"]
+[ext_resource type="Texture2D" path="res://ui/theme/textures/gate_scroll/ui_gate_dot_idle_20x20.png" id="28_dot_off"]
+[ext_resource type="PackedScene" path="res://ui/common/pixel_tooltip.tscn" id="29_tooltip"]
+[ext_resource type="PackedScene" path="res://ui/common/mod_badge.tscn" id="30_mod_badge"]
+[ext_resource type="Texture2D" path="res://ui/theme/textures/diegetic/ui_wax_seal_locked_24x24.png" id="31_wax_locked"]
+[ext_resource type="Texture2D" path="res://ui/theme/textures/diegetic/ui_vial_slot_32x32.png" id="32_vial"]
+[ext_resource type="Texture2D" path="res://ui/theme/textures/diegetic/ui_red_tag_24x16.png" id="33_red_tag"]
+[ext_resource type="Texture2D" path="res://ui/theme/textures/diegetic/panel_oak_desk_9slice_64x64.png" id="34_oak"]
+
+[sub_resource type="StyleBoxTexture" id="SB_chart_intel"]
+content_margin_left = 10.0
+content_margin_top = 5.0
+content_margin_right = 10.0
+content_margin_bottom = 5.0
+texture = ExtResource("34_oak")
+texture_margin_left = 14.0
+texture_margin_top = 14.0
+texture_margin_right = 14.0
+texture_margin_bottom = 14.0
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[sub_resource type="StyleBoxFlat" id="SB_char_pill"]
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 8.0
+content_margin_bottom = 4.0
+bg_color = Color(0.045, 0.055, 0.125, 0.86)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.84, 0.68, 0.34, 0.82)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="SB_parchment_body"]
+bg_color = Color(0.055, 0.071, 0.141, 0.98)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="SB_vista_inset"]
+content_margin_left = 1.0
+content_margin_top = 1.0
+content_margin_right = 1.0
+content_margin_bottom = 1.0
+bg_color = Color(0.024, 0.024, 0.055, 1)
+anti_aliasing = false
+
+[sub_resource type="ShaderMaterial" id="Mat_vista_wipe"]
+shader = ExtResource("6_wipe_shader")
+shader_parameter/wipe_progress = 1.0
+shader_parameter/wipe_dir = 1.0
+shader_parameter/locked_amount = 0.0
+shader_parameter/u_time = 0.0
+shader_parameter/vista_anim_mode = 0
+shader_parameter/pixel_grid = Vector2(192, 96)
+
+[sub_resource type="StyleBoxFlat" id="SB_lock_pill"]
+content_margin_left = 10.0
+content_margin_top = 8.0
+content_margin_right = 10.0
+content_margin_bottom = 8.0
+bg_color = Color(0.045, 0.055, 0.125, 0.78)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="SB_chip_crimson"]
+content_margin_left = 8.0
+content_margin_top = 5.0
+content_margin_right = 8.0
+content_margin_bottom = 5.0
+bg_color = Color(0.22, 0.075, 0.14, 0.76)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="SB_chip_gold"]
+content_margin_left = 8.0
+content_margin_top = 5.0
+content_margin_right = 8.0
+content_margin_bottom = 5.0
+bg_color = Color(0.18, 0.14, 0.085, 0.76)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="SB_chip_cyan"]
+content_margin_left = 8.0
+content_margin_top = 5.0
+content_margin_right = 8.0
+content_margin_bottom = 5.0
+bg_color = Color(0.08, 0.165, 0.24, 0.76)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+anti_aliasing = false
+
+[sub_resource type="StyleBoxTexture" id="SB_cta_normal"]
+texture = ExtResource("21_cta_btn")
+texture_margin_left = 26.0
+texture_margin_top = 12.0
+texture_margin_right = 26.0
+texture_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxTexture" id="SB_cta_hover"]
+texture = ExtResource("21_cta_btn")
+texture_margin_left = 26.0
+texture_margin_top = 12.0
+texture_margin_right = 26.0
+texture_margin_bottom = 12.0
+modulate_color = Color(1.18, 1.14, 1.04, 1)
+
+[sub_resource type="StyleBoxTexture" id="SB_cta_pressed"]
+texture = ExtResource("21_cta_btn")
+texture_margin_left = 26.0
+texture_margin_top = 12.0
+texture_margin_right = 26.0
+texture_margin_bottom = 12.0
+modulate_color = Color(0.84, 0.80, 0.76, 1)
+
+[sub_resource type="StyleBoxFlat" id="SB_cta_locked"]
+bg_color = Color(0.095, 0.11, 0.185, 0.90)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+anti_aliasing = false
+
+[node name="GateOverlay" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_script")
+region_catalog = Array[Resource]([ExtResource("3_r1"), ExtResource("4_r2"), ExtResource("5_r3")])
+
+[node name="DimBackdrop" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.025, 0.032, 0.072, 0.42)
+
+[node name="ScrollCenter" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="ScrollStage" type="Control" parent="ScrollCenter"]
+custom_minimum_size = Vector2(868, 572)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="ParchmentPanel" type="Panel" parent="ScrollCenter/ScrollStage"]
+layout_mode = 0
+offset_left = 54.0
+offset_top = 66.0
+offset_right = 814.0
+offset_bottom = 548.0
+theme_override_styles/panel = SubResource("SB_parchment_body")
+
+[node name="RollerShadowLeft" type="ColorRect" parent="ScrollCenter/ScrollStage/ParchmentPanel"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 18.0
+offset_bottom = 482.0
+mouse_filter = 2
+color = Color(0.015, 0.016, 0.04, 0.58)
+
+[node name="RollerShadowRight" type="ColorRect" parent="ScrollCenter/ScrollStage/ParchmentPanel"]
+layout_mode = 0
+offset_left = 742.0
+offset_top = 0.0
+offset_right = 760.0
+offset_bottom = 482.0
+mouse_filter = 2
+color = Color(0.015, 0.016, 0.04, 0.58)
+
+[node name="FiligreeNinePatch" type="NinePatchRect" parent="ScrollCenter/ScrollStage/ParchmentPanel"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 20.0
+offset_top = 10.0
+offset_right = 740.0
+offset_bottom = 394.0
+mouse_filter = 2
+texture = ExtResource("9_filigree")
+draw_center = false
+patch_margin_left = 36
+patch_margin_top = 36
+patch_margin_right = 36
+patch_margin_bottom = 36
+
+[node name="FiligreeFrame" type="MarginContainer" parent="ScrollCenter/ScrollStage/ParchmentPanel"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 20.0
+offset_top = 10.0
+offset_right = 740.0
+offset_bottom = 394.0
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 15
+
+[node name="FiligreeVBox" type="VBoxContainer" parent="ScrollCenter/ScrollStage/ParchmentPanel/FiligreeFrame"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="HeaderRow" type="HBoxContainer" parent="ScrollCenter/ScrollStage/ParchmentPanel/FiligreeFrame/FiligreeVBox"]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+
+[node name="TitleCluster" type="HBoxContainer" parent="ScrollCenter/ScrollStage/ParchmentPanel/FiligreeFrame/FiligreeVBox/HeaderRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="RegionTitle" type="Label" parent="ScrollCenter/ScrollStage/ParchmentPanel/FiligreeFrame/FiligreeVBox/HeaderRow/TitleCluster"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.941, 0.659, 1)
+theme_override_font_sizes/font_size = 21
+text = "Ⅰ · 紫霜浅滩"
+vertical_alignment = 1
+
+[node name="ClearVoucher" type="TextureRect" parent="ScrollCenter/ScrollStage/ParchmentPanel/FiligreeFrame/FiligreeVBox/HeaderRow/TitleCluster"]
+visible = false
+texture_filter = 1
+custom_minimum_size = Vector2(26, 26)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 0
+texture = ExtResource("20_ic_clear")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="RegionModBadge" parent="ScrollCenter/ScrollStage/ParchmentPanel/FiligreeFrame/FiligreeVBox/HeaderRow/TitleCluster" instance=ExtResource("30_mod_badge")]
+visible = false
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="PageDotsBox" type="HBoxContainer" parent="ScrollCenter/ScrollStage/ParchmentPanel/FiligreeFrame/FiligreeVBox/HeaderRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="Dot0" type="TextureButton" parent="ScrollCenter/ScrollStage/ParchmentPanel/FiligreeFrame/FiligreeVBox/HeaderRow/PageDotsBox"]
+texture_filter = 1
+custom_minimum_size = Vector2(18, 18)
+layout_mode = 2
+size_flags_vertical = 4
+focus_mode = 0
+texture_normal = ExtResource("27_dot_on")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Dot1" type="TextureButton" parent="ScrollCenter/ScrollStage/ParchmentPanel/FiligreeFrame/FiligreeVBox/HeaderRow/PageDotsBox"]
+texture_filter = 1
+custom_minimum_size = Vector2(18, 18)
+layout_mode = 2
+size_flags_vertical = 4
+focus_mode = 0
+texture_normal = ExtResource("28_dot_off")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Dot2" type="TextureButton" parent="ScrollCenter/ScrollStage/ParchmentPanel/FiligreeFrame/FiligreeVBox/HeaderRow/PageDotsBox"]
+texture_filter = 1
+custom_minimum_size = Vector2(18, 18)
+layout_mode = 2
+size_flags_vertical = 4
+focus_mode = 0
+texture_normal = ExtResource("28_dot_off")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Dot3" type="TextureButton" parent="ScrollCenter/ScrollStage/ParchmentPanel/FiligreeFrame/FiligreeVBox/HeaderRow/PageDotsBox"]
+visible = false
+texture_filter = 1
+custom_minimum_size = Vector2(18, 18)
+layout_mode = 2
+size_flags_vertical = 4
+focus_mode = 0
+texture_normal = ExtResource("28_dot_off")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Dot4" type="TextureButton" parent="ScrollCenter/ScrollStage/ParchmentPanel/FiligreeFrame/FiligreeVBox/HeaderRow/PageDotsBox"]
+visible = false
+texture_filter = 1
+custom_minimum_size = Vector2(18, 18)
+layout_mode = 2
+size_flags_vertical = 4
+focus_mode = 0
+texture_normal = ExtResource("28_dot_off")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Dot5" type="TextureButton" parent="ScrollCenter/ScrollStage/ParchmentPanel/FiligreeFrame/FiligreeVBox/HeaderRow/PageDotsBox"]
+visible = false
+texture_filter = 1
+custom_minimum_size = Vector2(18, 18)
+layout_mode = 2
+size_flags_vertical = 4
+focus_mode = 0
+texture_normal = ExtResource("28_dot_off")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Dot6" type="TextureButton" parent="ScrollCenter/ScrollStage/ParchmentPanel/FiligreeFrame/FiligreeVBox/HeaderRow/PageDotsBox"]
+visible = false
+texture_filter = 1
+custom_minimum_size = Vector2(18, 18)
+layout_mode = 2
+size_flags_vertical = 4
+focus_mode = 0
+texture_normal = ExtResource("28_dot_off")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="PageCounterLabel" type="Label" parent="ScrollCenter/ScrollStage/ParchmentPanel/FiligreeFrame/FiligreeVBox/HeaderRow/PageDotsBox"]
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.941, 0.659, 0.94)
+theme_override_font_sizes/font_size = 13
+text = "01 / 08"
+
+[node name="RightHeaderBox" type="HBoxContainer" parent="ScrollCenter/ScrollStage/ParchmentPanel/FiligreeFrame/FiligreeVBox/HeaderRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+alignment = 2
+
+[node name="NightLabel" type="Label" parent="ScrollCenter/ScrollStage/ParchmentPanel/FiligreeFrame/FiligreeVBox/HeaderRow/RightHeaderBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.76, 0.80, 0.88, 0.92)
+theme_override_font_sizes/font_size = 14
+text = "第 1 夜"
+vertical_alignment = 1
+
+[node name="CloseBtn" type="Button" parent="ScrollCenter/ScrollStage/ParchmentPanel/FiligreeFrame/FiligreeVBox/HeaderRow/RightHeaderBox"]
+texture_filter = 1
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 2
+size_flags_vertical = 4
+focus_mode = 0
+theme_type_variation = &"CloseIconButton"
+icon = ExtResource("16_ic_close")
+icon_alignment = 1
+
+[node name="VistaFrame" type="PanelContainer" parent="ScrollCenter/ScrollStage/ParchmentPanel/FiligreeFrame/FiligreeVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("SB_vista_inset")
+
+[node name="VistaStage" type="Control" parent="ScrollCenter/ScrollStage/ParchmentPanel/FiligreeFrame/FiligreeVBox/VistaFrame"]
+layout_mode = 2
+clip_contents = true
+
+[node name="VistaImage" type="TextureRect" parent="ScrollCenter/ScrollStage/ParchmentPanel/FiligreeFrame/FiligreeVBox/VistaFrame/VistaStage"]
+texture_filter = 1
+material = SubResource("Mat_vista_wipe")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("7_default_vista")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="TopRightTags" type="HBoxContainer" parent="ScrollCenter/ScrollStage/ParchmentPanel/FiligreeFrame/FiligreeVBox/VistaFrame/VistaStage"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -106.0
+offset_top = 10.0
+offset_right = -10.0
+offset_bottom = 54.0
+grow_horizontal = 0
+theme_override_constants/separation = 6
+alignment = 2
+
+[node name="BossTag" type="TextureRect" parent="ScrollCenter/ScrollStage/ParchmentPanel/FiligreeFrame/FiligreeVBox/VistaFrame/VistaStage/TopRightTags"]
+texture_filter = 1
+custom_minimum_size = Vector2(44, 44)
+layout_mode = 2
+mouse_filter = 0
+texture = ExtResource("17_bdg_bg")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Icon" type="TextureRect" parent="ScrollCenter/ScrollStage/ParchmentPanel/FiligreeFrame/FiligreeVBox/VistaFrame/VistaStage/TopRightTags/BossTag"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 5.0
+offset_top = 5.0
+offset_right = 39.0
+offset_bottom = 39.0
+mouse_filter = 2
+texture = ExtResource("18_ic_boss")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TraitTag" type="TextureRect" parent="ScrollCenter/ScrollStage/ParchmentPanel/FiligreeFrame/FiligreeVBox/VistaFrame/VistaStage/TopRightTags"]
+texture_filter = 1
+custom_minimum_size = Vector2(44, 44)
+layout_mode = 2
+mouse_filter = 0
+texture = ExtResource("17_bdg_bg")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Icon" type="TextureRect" parent="ScrollCenter/ScrollStage/ParchmentPanel/FiligreeFrame/FiligreeVBox/VistaFrame/VistaStage/TopRightTags/TraitTag"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 5.0
+offset_top = 5.0
+offset_right = 39.0
+offset_bottom = 39.0
+mouse_filter = 2
+texture = ExtResource("19_ic_trait")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CharSwitchPill" type="PanelContainer" parent="ScrollCenter/ScrollStage/ParchmentPanel/FiligreeFrame/FiligreeVBox/VistaFrame/VistaStage"]
+visible = false
+layout_mode = 0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 166.0
+offset_bottom = 42.0
+mouse_filter = 0
+theme_override_styles/panel = SubResource("SB_char_pill")
+
+[node name="HBox" type="HBoxContainer" parent="ScrollCenter/ScrollStage/ParchmentPanel/FiligreeFrame/FiligreeVBox/VistaFrame/VistaStage/CharSwitchPill"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="CharPrevBtn" type="TextureButton" parent="ScrollCenter/ScrollStage/ParchmentPanel/FiligreeFrame/FiligreeVBox/VistaFrame/VistaStage/CharSwitchPill/HBox"]
+texture_filter = 1
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+size_flags_vertical = 4
+focus_mode = 0
+texture_normal = ExtResource("10_arrow_l")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="CharLabel" type="Label" parent="ScrollCenter/ScrollStage/ParchmentPanel/FiligreeFrame/FiligreeVBox/VistaFrame/VistaStage/CharSwitchPill/HBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.941, 0.72, 1)
+theme_override_font_sizes/font_size = 13
+text = "出战：阿曜"
+vertical_alignment = 1
+
+[node name="CharModBadge" parent="ScrollCenter/ScrollStage/ParchmentPanel/FiligreeFrame/FiligreeVBox/VistaFrame/VistaStage/CharSwitchPill/HBox" instance=ExtResource("30_mod_badge")]
+visible = false
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="CharNextBtn" type="TextureButton" parent="ScrollCenter/ScrollStage/ParchmentPanel/FiligreeFrame/FiligreeVBox/VistaFrame/VistaStage/CharSwitchPill/HBox"]
+texture_filter = 1
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+size_flags_vertical = 4
+focus_mode = 0
+texture_normal = ExtResource("11_arrow_r")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="LockedOverlay" type="CenterContainer" parent="ScrollCenter/ScrollStage/ParchmentPanel/FiligreeFrame/FiligreeVBox/VistaFrame/VistaStage"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="LockBadge" type="PanelContainer" parent="ScrollCenter/ScrollStage/ParchmentPanel/FiligreeFrame/FiligreeVBox/VistaFrame/VistaStage/LockedOverlay"]
+layout_mode = 2
+mouse_filter = 0
+theme_override_styles/panel = SubResource("SB_lock_pill")
+
+[node name="LockIcon" type="TextureRect" parent="ScrollCenter/ScrollStage/ParchmentPanel/FiligreeFrame/FiligreeVBox/VistaFrame/VistaStage/LockedOverlay/LockBadge"]
+texture_filter = 1
+custom_minimum_size = Vector2(44, 44)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("23_ic_lock")
+
+[node name="ChartIntelBar" type="PanelContainer" parent="ScrollCenter/ScrollStage/ParchmentPanel/FiligreeFrame/FiligreeVBox/VistaFrame/VistaStage"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = -62.0
+offset_right = -8.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("SB_chart_intel")
+
+[node name="IntelHBox" type="HBoxContainer" parent="ScrollCenter/ScrollStage/ParchmentPanel/FiligreeFrame/FiligreeVBox/VistaFrame/VistaStage/ChartIntelBar"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="WantedCol" type="VBoxContainer" parent="ScrollCenter/ScrollStage/ParchmentPanel/FiligreeFrame/FiligreeVBox/VistaFrame/VistaStage/ChartIntelBar/IntelHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 2
+
+[node name="BossWantedLabel" type="Label" parent="ScrollCenter/ScrollStage/ParchmentPanel/FiligreeFrame/FiligreeVBox/VistaFrame/VistaStage/ChartIntelBar/IntelHBox/WantedCol"]
+layout_mode = 2
+mouse_filter = 0
+theme_override_colors/font_color = Color(1, 0.90, 0.56, 1)
+theme_override_font_sizes/font_size = 13
+text = "通缉首领：海蚀主母"
+
+[node name="TidebeastsLabel" type="Label" parent="ScrollCenter/ScrollStage/ParchmentPanel/FiligreeFrame/FiligreeVBox/VistaFrame/VistaStage/ChartIntelBar/IntelHBox/WantedCol"]
+layout_mode = 2
+mouse_filter = 0
+theme_override_colors/font_color = Color(0.84, 0.87, 0.94, 0.94)
+theme_override_font_sizes/font_size = 11
+text = "潮兽：紫霜蝠 · 寄居蟹 · 钟鸣怪"
+
+[node name="MechanismCol" type="VBoxContainer" parent="ScrollCenter/ScrollStage/ParchmentPanel/FiligreeFrame/FiligreeVBox/VistaFrame/VistaStage/ChartIntelBar/IntelHBox"]
+custom_minimum_size = Vector2(156, 0)
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="SealRow" type="HBoxContainer" parent="ScrollCenter/ScrollStage/ParchmentPanel/FiligreeFrame/FiligreeVBox/VistaFrame/VistaStage/ChartIntelBar/IntelHBox/MechanismCol"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="MechSeal0" type="TextureRect" parent="ScrollCenter/ScrollStage/ParchmentPanel/FiligreeFrame/FiligreeVBox/VistaFrame/VistaStage/ChartIntelBar/IntelHBox/MechanismCol/SealRow"]
+texture_filter = 1
+custom_minimum_size = Vector2(22, 22)
+layout_mode = 2
+mouse_filter = 0
+texture = ExtResource("31_wax_locked")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="MechSeal1" type="TextureRect" parent="ScrollCenter/ScrollStage/ParchmentPanel/FiligreeFrame/FiligreeVBox/VistaFrame/VistaStage/ChartIntelBar/IntelHBox/MechanismCol/SealRow"]
+texture_filter = 1
+custom_minimum_size = Vector2(22, 22)
+layout_mode = 2
+mouse_filter = 0
+texture = ExtResource("31_wax_locked")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="MechSeal2" type="TextureRect" parent="ScrollCenter/ScrollStage/ParchmentPanel/FiligreeFrame/FiligreeVBox/VistaFrame/VistaStage/ChartIntelBar/IntelHBox/MechanismCol/SealRow"]
+texture_filter = 1
+custom_minimum_size = Vector2(22, 22)
+layout_mode = 2
+mouse_filter = 0
+texture = ExtResource("31_wax_locked")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="VaultOutpostLabel" type="Label" parent="ScrollCenter/ScrollStage/ParchmentPanel/FiligreeFrame/FiligreeVBox/VistaFrame/VistaStage/ChartIntelBar/IntelHBox/MechanismCol"]
+layout_mode = 2
+mouse_filter = 0
+theme_override_colors/font_color = Color(0.62, 0.88, 0.94, 0.96)
+theme_override_font_sizes/font_size = 11
+text = "密室 0/2 · 前哨 Lv.0"
+
+[node name="VialsRow" type="HBoxContainer" parent="ScrollCenter/ScrollStage/ParchmentPanel/FiligreeFrame/FiligreeVBox/VistaFrame/VistaStage/ChartIntelBar/IntelHBox"]
+layout_mode = 2
+theme_override_constants/separation = 6
+alignment = 2
+
+[node name="Vial0" type="Control" parent="ScrollCenter/ScrollStage/ParchmentPanel/FiligreeFrame/FiligreeVBox/VistaFrame/VistaStage/ChartIntelBar/IntelHBox/VialsRow"]
+custom_minimum_size = Vector2(36, 40)
+layout_mode = 2
+mouse_filter = 0
+
+[node name="VialTex" type="TextureRect" parent="ScrollCenter/ScrollStage/ParchmentPanel/FiligreeFrame/FiligreeVBox/VistaFrame/VistaStage/ChartIntelBar/IntelHBox/VialsRow/Vial0"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 2.0
+offset_top = 4.0
+offset_right = 34.0
+offset_bottom = 36.0
+mouse_filter = 2
+texture = ExtResource("32_vial")
+stretch_mode = 5
+
+[node name="RedTag" type="TextureRect" parent="ScrollCenter/ScrollStage/ParchmentPanel/FiligreeFrame/FiligreeVBox/VistaFrame/VistaStage/ChartIntelBar/IntelHBox/VialsRow/Vial0"]
+visible = false
+texture_filter = 1
+layout_mode = 0
+offset_left = 12.0
+offset_right = 36.0
+offset_bottom = 16.0
+mouse_filter = 2
+texture = ExtResource("33_red_tag")
+stretch_mode = 5
+
+[node name="Vial1" type="Control" parent="ScrollCenter/ScrollStage/ParchmentPanel/FiligreeFrame/FiligreeVBox/VistaFrame/VistaStage/ChartIntelBar/IntelHBox/VialsRow"]
+custom_minimum_size = Vector2(36, 40)
+layout_mode = 2
+mouse_filter = 0
+
+[node name="VialTex" type="TextureRect" parent="ScrollCenter/ScrollStage/ParchmentPanel/FiligreeFrame/FiligreeVBox/VistaFrame/VistaStage/ChartIntelBar/IntelHBox/VialsRow/Vial1"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 2.0
+offset_top = 4.0
+offset_right = 34.0
+offset_bottom = 36.0
+mouse_filter = 2
+texture = ExtResource("32_vial")
+stretch_mode = 5
+
+[node name="RedTag" type="TextureRect" parent="ScrollCenter/ScrollStage/ParchmentPanel/FiligreeFrame/FiligreeVBox/VistaFrame/VistaStage/ChartIntelBar/IntelHBox/VialsRow/Vial1"]
+visible = false
+texture_filter = 1
+layout_mode = 0
+offset_left = 12.0
+offset_right = 36.0
+offset_bottom = 16.0
+mouse_filter = 2
+texture = ExtResource("33_red_tag")
+stretch_mode = 5
+
+[node name="Vial2" type="Control" parent="ScrollCenter/ScrollStage/ParchmentPanel/FiligreeFrame/FiligreeVBox/VistaFrame/VistaStage/ChartIntelBar/IntelHBox/VialsRow"]
+custom_minimum_size = Vector2(36, 40)
+layout_mode = 2
+mouse_filter = 0
+
+[node name="VialTex" type="TextureRect" parent="ScrollCenter/ScrollStage/ParchmentPanel/FiligreeFrame/FiligreeVBox/VistaFrame/VistaStage/ChartIntelBar/IntelHBox/VialsRow/Vial2"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 2.0
+offset_top = 4.0
+offset_right = 34.0
+offset_bottom = 36.0
+mouse_filter = 2
+texture = ExtResource("32_vial")
+stretch_mode = 5
+
+[node name="RedTag" type="TextureRect" parent="ScrollCenter/ScrollStage/ParchmentPanel/FiligreeFrame/FiligreeVBox/VistaFrame/VistaStage/ChartIntelBar/IntelHBox/VialsRow/Vial2"]
+visible = false
+texture_filter = 1
+layout_mode = 0
+offset_left = 12.0
+offset_right = 36.0
+offset_bottom = 16.0
+mouse_filter = 2
+texture = ExtResource("33_red_tag")
+stretch_mode = 5
+
+[node name="Vial3" type="Control" parent="ScrollCenter/ScrollStage/ParchmentPanel/FiligreeFrame/FiligreeVBox/VistaFrame/VistaStage/ChartIntelBar/IntelHBox/VialsRow"]
+custom_minimum_size = Vector2(36, 40)
+layout_mode = 2
+mouse_filter = 0
+
+[node name="VialTex" type="TextureRect" parent="ScrollCenter/ScrollStage/ParchmentPanel/FiligreeFrame/FiligreeVBox/VistaFrame/VistaStage/ChartIntelBar/IntelHBox/VialsRow/Vial3"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 2.0
+offset_top = 4.0
+offset_right = 34.0
+offset_bottom = 36.0
+mouse_filter = 2
+texture = ExtResource("32_vial")
+stretch_mode = 5
+
+[node name="RedTag" type="TextureRect" parent="ScrollCenter/ScrollStage/ParchmentPanel/FiligreeFrame/FiligreeVBox/VistaFrame/VistaStage/ChartIntelBar/IntelHBox/VialsRow/Vial3"]
+visible = false
+texture_filter = 1
+layout_mode = 0
+offset_left = 12.0
+offset_right = 36.0
+offset_bottom = 16.0
+mouse_filter = 2
+texture = ExtResource("33_red_tag")
+stretch_mode = 5
+expand_mode = 1
+stretch_mode = 5
+
+[node name="BottomDock" type="HBoxContainer" parent="ScrollCenter/ScrollStage/ParchmentPanel"]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 400.0
+offset_right = 736.0
+offset_bottom = 476.0
+theme_override_constants/separation = 10
+
+[node name="DiffMedallions" type="HBoxContainer" parent="ScrollCenter/ScrollStage/ParchmentPanel/BottomDock"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 2
+
+[node name="GlimmerSlot" type="Control" parent="ScrollCenter/ScrollStage/ParchmentPanel/BottomDock/DiffMedallions"]
+custom_minimum_size = Vector2(74, 74)
+layout_mode = 2
+
+[node name="SelectRing" type="TextureRect" parent="ScrollCenter/ScrollStage/ParchmentPanel/BottomDock/DiffMedallions/GlimmerSlot"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("15_diff_ring")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Btn" type="TextureButton" parent="ScrollCenter/ScrollStage/ParchmentPanel/BottomDock/DiffMedallions/GlimmerSlot"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 6.0
+offset_top = 6.0
+offset_right = 68.0
+offset_bottom = 68.0
+focus_mode = 0
+texture_normal = ExtResource("12_diff_glimmer")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="TideSlot" type="Control" parent="ScrollCenter/ScrollStage/ParchmentPanel/BottomDock/DiffMedallions"]
+custom_minimum_size = Vector2(74, 74)
+layout_mode = 2
+
+[node name="SelectRing" type="TextureRect" parent="ScrollCenter/ScrollStage/ParchmentPanel/BottomDock/DiffMedallions/TideSlot"]
+visible = false
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("15_diff_ring")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Btn" type="TextureButton" parent="ScrollCenter/ScrollStage/ParchmentPanel/BottomDock/DiffMedallions/TideSlot"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 6.0
+offset_top = 6.0
+offset_right = 68.0
+offset_bottom = 68.0
+focus_mode = 0
+texture_normal = ExtResource("13_diff_tide")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="EternalSlot" type="Control" parent="ScrollCenter/ScrollStage/ParchmentPanel/BottomDock/DiffMedallions"]
+custom_minimum_size = Vector2(74, 74)
+layout_mode = 2
+
+[node name="SelectRing" type="TextureRect" parent="ScrollCenter/ScrollStage/ParchmentPanel/BottomDock/DiffMedallions/EternalSlot"]
+visible = false
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("15_diff_ring")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Btn" type="TextureButton" parent="ScrollCenter/ScrollStage/ParchmentPanel/BottomDock/DiffMedallions/EternalSlot"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 6.0
+offset_top = 6.0
+offset_right = 68.0
+offset_bottom = 68.0
+focus_mode = 0
+texture_normal = ExtResource("14_diff_eternal")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="MicroTagsRow" type="HBoxContainer" parent="ScrollCenter/ScrollStage/ParchmentPanel/BottomDock"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="ScaleTag" type="PanelContainer" parent="ScrollCenter/ScrollStage/ParchmentPanel/BottomDock/MicroTagsRow"]
+custom_minimum_size = Vector2(92, 32)
+layout_mode = 2
+mouse_filter = 0
+theme_override_styles/panel = SubResource("SB_chip_crimson")
+
+[node name="HBox" type="HBoxContainer" parent="ScrollCenter/ScrollStage/ParchmentPanel/BottomDock/MicroTagsRow/ScaleTag"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 5
+alignment = 1
+
+[node name="Icon" type="TextureRect" parent="ScrollCenter/ScrollStage/ParchmentPanel/BottomDock/MicroTagsRow/ScaleTag/HBox"]
+texture_filter = 1
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("24_ic_skull")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Value" type="Label" parent="ScrollCenter/ScrollStage/ParchmentPanel/BottomDock/MicroTagsRow/ScaleTag/HBox"]
+custom_minimum_size = Vector2(46, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.72, 0.76, 1)
+theme_override_font_sizes/font_size = 14
+text = "×1.00"
+horizontal_alignment = 1
+
+[node name="ProgressTag" type="PanelContainer" parent="ScrollCenter/ScrollStage/ParchmentPanel/BottomDock/MicroTagsRow"]
+custom_minimum_size = Vector2(74, 32)
+layout_mode = 2
+mouse_filter = 0
+theme_override_styles/panel = SubResource("SB_chip_gold")
+
+[node name="HBox" type="HBoxContainer" parent="ScrollCenter/ScrollStage/ParchmentPanel/BottomDock/MicroTagsRow/ProgressTag"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 5
+alignment = 1
+
+[node name="Icon" type="TextureRect" parent="ScrollCenter/ScrollStage/ParchmentPanel/BottomDock/MicroTagsRow/ProgressTag/HBox"]
+texture_filter = 1
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("25_ic_crown")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Value" type="Label" parent="ScrollCenter/ScrollStage/ParchmentPanel/BottomDock/MicroTagsRow/ProgressTag/HBox"]
+custom_minimum_size = Vector2(28, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.90, 0.56, 1)
+theme_override_font_sizes/font_size = 14
+text = "0/3"
+horizontal_alignment = 1
+
+[node name="TimeTag" type="PanelContainer" parent="ScrollCenter/ScrollStage/ParchmentPanel/BottomDock/MicroTagsRow"]
+custom_minimum_size = Vector2(86, 32)
+layout_mode = 2
+mouse_filter = 0
+theme_override_styles/panel = SubResource("SB_chip_cyan")
+
+[node name="HBox" type="HBoxContainer" parent="ScrollCenter/ScrollStage/ParchmentPanel/BottomDock/MicroTagsRow/TimeTag"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 5
+alignment = 1
+
+[node name="Icon" type="TextureRect" parent="ScrollCenter/ScrollStage/ParchmentPanel/BottomDock/MicroTagsRow/TimeTag/HBox"]
+texture_filter = 1
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("26_ic_hour")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Value" type="Label" parent="ScrollCenter/ScrollStage/ParchmentPanel/BottomDock/MicroTagsRow/TimeTag/HBox"]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.549, 0.878, 0.922, 1)
+theme_override_font_sizes/font_size = 14
+text = "15:00"
+horizontal_alignment = 1
+
+[node name="DepartNightBtn" type="Button" parent="ScrollCenter/ScrollStage/ParchmentPanel/BottomDock"]
+texture_filter = 1
+custom_minimum_size = Vector2(186, 52)
+layout_mode = 2
+size_flags_vertical = 4
+focus_mode = 0
+theme_override_styles/normal = SubResource("SB_cta_normal")
+theme_override_styles/hover = SubResource("SB_cta_hover")
+theme_override_styles/pressed = SubResource("SB_cta_pressed")
+theme_override_styles/disabled = SubResource("SB_cta_locked")
+text = ""
+
+[node name="ContentHBox" type="HBoxContainer" parent="ScrollCenter/ScrollStage/ParchmentPanel/BottomDock/DepartNightBtn"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="StarIcon" type="TextureRect" parent="ScrollCenter/ScrollStage/ParchmentPanel/BottomDock/DepartNightBtn/ContentHBox"]
+texture_filter = 1
+custom_minimum_size = Vector2(26, 26)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("22_cta_star")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TextLabel" type="Label" parent="ScrollCenter/ScrollStage/ParchmentPanel/BottomDock/DepartNightBtn/ContentHBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.941, 0.72, 1)
+theme_override_font_sizes/font_size = 19
+text = "入潮"
+vertical_alignment = 1
+
+[node name="LeftRoller" type="TextureRect" parent="ScrollCenter/ScrollStage"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 76.0
+offset_bottom = 572.0
+mouse_filter = 2
+texture = ExtResource("8_roller")
+stretch_mode = 5
+
+[node name="RightRoller" type="TextureRect" parent="ScrollCenter/ScrollStage"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 792.0
+offset_top = 0.0
+offset_right = 868.0
+offset_bottom = 572.0
+mouse_filter = 2
+texture = ExtResource("8_roller")
+flip_h = true
+stretch_mode = 5
+
+[node name="PrevBtn" type="TextureButton" parent="ScrollCenter/ScrollStage"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 12.0
+offset_top = 260.0
+offset_right = 64.0
+offset_bottom = 312.0
+focus_mode = 0
+texture_normal = ExtResource("10_arrow_l")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="NextBtn" type="TextureButton" parent="ScrollCenter/ScrollStage"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 804.0
+offset_top = 260.0
+offset_right = 856.0
+offset_bottom = 312.0
+focus_mode = 0
+texture_normal = ExtResource("11_arrow_r")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Tooltip" parent="." instance=ExtResource("29_tooltip")]
+visible = false
+z_index = 20
+
+[connection signal="pressed" from="ScrollCenter/ScrollStage/ParchmentPanel/FiligreeFrame/FiligreeVBox/HeaderRow/RightHeaderBox/CloseBtn" to="." method="_on_close_pressed"]
+[connection signal="pressed" from="ScrollCenter/ScrollStage/ParchmentPanel/BottomDock/DiffMedallions/GlimmerSlot/Btn" to="." method="_on_glimmer_pressed"]
+[connection signal="pressed" from="ScrollCenter/ScrollStage/ParchmentPanel/BottomDock/DiffMedallions/TideSlot/Btn" to="." method="_on_tide_pressed"]
+[connection signal="pressed" from="ScrollCenter/ScrollStage/ParchmentPanel/BottomDock/DiffMedallions/EternalSlot/Btn" to="." method="_on_eternal_pressed"]
+[connection signal="pressed" from="ScrollCenter/ScrollStage/ParchmentPanel/BottomDock/DepartNightBtn" to="." method="_on_depart_pressed"]
+[connection signal="pressed" from="ScrollCenter/ScrollStage/PrevBtn" to="." method="_on_prev_region_pressed"]
+[connection signal="pressed" from="ScrollCenter/ScrollStage/NextBtn" to="." method="_on_next_region_pressed"]
+[connection signal="pressed" from="ScrollCenter/ScrollStage/ParchmentPanel/FiligreeFrame/FiligreeVBox/VistaFrame/VistaStage/CharSwitchPill/HBox/CharPrevBtn" to="." method="_on_prev_char_pressed"]
+[connection signal="pressed" from="ScrollCenter/ScrollStage/ParchmentPanel/FiligreeFrame/FiligreeVBox/VistaFrame/VistaStage/CharSwitchPill/HBox/CharNextBtn" to="." method="_on_next_char_pressed"]

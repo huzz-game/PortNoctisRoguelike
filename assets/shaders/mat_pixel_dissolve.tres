@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/pixel_dissolve.gdshader" id="1_sh"]
+
+[resource]
+shader = ExtResource("1_sh")
+shader_parameter/burn_edge_color = Color(1, 0.86, 0.42, 1)
+shader_parameter/flash_color = Color(1, 0.97, 0.84, 1)
+shader_parameter/pixel_grid = 24.0

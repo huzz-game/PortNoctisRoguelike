@@ -1,0 +1,10 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/star_leap_cd_mask.gdshader" id="1_shader"]
+
+[resource]
+shader = ExtResource("1_shader")
+shader_parameter/recovered_ratio = 0.0
+shader_parameter/grid_cells = 23.0
+shader_parameter/clip_radius = 0.48
+shader_parameter/invert_active_countdown = true

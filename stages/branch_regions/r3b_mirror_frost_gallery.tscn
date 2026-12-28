@@ -1,0 +1,319 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://stages/branch_regions/branch_region_base.gd" id="1_script"]
+[ext_resource type="Resource" path="res://stages/regions/r3b_mirror_frost_gallery.tres" id="2_region"]
+[ext_resource type="Texture2D" path="res://stages/branch_regions/assets/arenas/arena_r3b_mirror_frost_gallery.png" id="3_tile"]
+[ext_resource type="Texture2D" path="res://stages/branch_regions/assets/prop_r3b_prism_mirror_96x80.png" id="4_prop"]
+[ext_resource type="PackedScene" path="res://stages/common/outpost_structure.tscn" id="5_outpost"]
+
+[ext_resource type="Texture2D" path="res://stages/branch_regions/assets/vfx_light_pool_white_320x240.png" id="w5_pool_lg"]
+[ext_resource type="Texture2D" path="res://stages/branch_regions/assets/vfx_light_pool_white_224x168.png" id="w5_pool_sm"]
+[ext_resource type="Texture2D" path="res://stages/branch_regions/assets/prop_r3b_prism_mirror_96x80_shadow.png" id="w5_sh_mir"]
+[ext_resource type="Texture2D" path="res://stages/branch_regions/assets/prop_r3b_prism_mirror_right_96x80.png" id="w5_mir_r"]
+[ext_resource type="Texture2D" path="res://stages/branch_regions/assets/prop_r3b_prism_mirror_right_96x80_shadow.png" id="w5_sh_mir_r"]
+[ext_resource type="Texture2D" path="res://stages/branch_regions/assets/prop_r3b_prism_mirror_left_96x80.png" id="w5_mir_l"]
+[ext_resource type="Texture2D" path="res://stages/branch_regions/assets/prop_r3b_prism_mirror_left_96x80_shadow.png" id="w5_sh_mir_l"]
+[ext_resource type="Texture2D" path="res://stages/branch_regions/assets/prop_r3b_frost_spire_96x128.png" id="w5_prop_1"]
+[ext_resource type="Texture2D" path="res://stages/branch_regions/assets/prop_r3b_frost_spire_96x128_shadow.png" id="w5_sh_1"]
+
+[sub_resource type="CanvasItemMaterial" id="CIM_w5_add"]
+blend_mode = 1
+light_mode = 1
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h"]
+size = Vector2(2880, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v"]
+size = Vector2(32, 2112)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mirror"]
+size = Vector2(104, 28)
+
+[node name="MirrorFrostGallery" type="Node2D"]
+y_sort_enabled = true
+script = ExtResource("1_script")
+region_data = ExtResource("2_region")
+branch_mechanic_id = &"r3b_mirror_gallery"
+
+[node name="GroundFloor" type="TextureRect" parent="."]
+z_index = -10
+texture_filter = 1
+offset_right = 2880.0
+offset_bottom = 2112.0
+texture = ExtResource("3_tile")
+stretch_mode = 2
+
+[node name="BoundaryWalls" type="StaticBody2D" parent="."]
+
+[node name="NorthWall" type="CollisionShape2D" parent="BoundaryWalls"]
+position = Vector2(1440, 144)
+shape = SubResource("RectangleShape2D_h")
+
+[node name="SouthWall" type="CollisionShape2D" parent="BoundaryWalls"]
+position = Vector2(1440, 1968)
+shape = SubResource("RectangleShape2D_h")
+
+[node name="WestWall" type="CollisionShape2D" parent="BoundaryWalls"]
+position = Vector2(144, 1056)
+shape = SubResource("RectangleShape2D_v")
+
+[node name="EastWall" type="CollisionShape2D" parent="BoundaryWalls"]
+position = Vector2(2736, 1056)
+shape = SubResource("RectangleShape2D_v")
+
+[node name="PlayerSpawn" type="Marker2D" parent="."]
+position = Vector2(1440, 1056)
+
+[node name="Streetlamps" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Props" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="DynamicProps" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="MechanicLayer" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="MirrorWalls" type="Node2D" parent="MechanicLayer"]
+
+[node name="Mirror0" type="StaticBody2D" parent="MechanicLayer/MirrorWalls"]
+position = Vector2(1076, 848)
+rotation = 0.0
+metadata/is_mirror_wall = true
+
+[node name="Shadow" type="Sprite2D" parent="MechanicLayer/MirrorWalls/Mirror0"]
+z_index = -1
+modulate = Color(1, 1, 1, 0.90)
+texture_filter = 1
+texture = ExtResource("w5_sh_mir_r")
+
+[node name="Sprite2D" type="Sprite2D" parent="MechanicLayer/MirrorWalls/Mirror0"]
+texture_filter = 1
+texture = ExtResource("w5_mir_r")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MechanicLayer/MirrorWalls/Mirror0"]
+shape = SubResource("RectangleShape2D_mirror")
+
+[node name="Mirror1" type="StaticBody2D" parent="MechanicLayer/MirrorWalls"]
+position = Vector2(1804, 848)
+rotation = 0.0
+metadata/is_mirror_wall = true
+
+[node name="Shadow" type="Sprite2D" parent="MechanicLayer/MirrorWalls/Mirror1"]
+z_index = -1
+modulate = Color(1, 1, 1, 0.90)
+texture_filter = 1
+texture = ExtResource("w5_sh_mir_l")
+
+[node name="Sprite2D" type="Sprite2D" parent="MechanicLayer/MirrorWalls/Mirror1"]
+texture_filter = 1
+texture = ExtResource("w5_mir_l")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MechanicLayer/MirrorWalls/Mirror1"]
+shape = SubResource("RectangleShape2D_mirror")
+
+[node name="Mirror2" type="StaticBody2D" parent="MechanicLayer/MirrorWalls"]
+position = Vector2(1076, 1252)
+rotation = 0.0
+metadata/is_mirror_wall = true
+
+[node name="Shadow" type="Sprite2D" parent="MechanicLayer/MirrorWalls/Mirror2"]
+z_index = -1
+modulate = Color(1, 1, 1, 0.90)
+texture_filter = 1
+texture = ExtResource("w5_sh_mir_l")
+
+[node name="Sprite2D" type="Sprite2D" parent="MechanicLayer/MirrorWalls/Mirror2"]
+texture_filter = 1
+texture = ExtResource("w5_mir_l")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MechanicLayer/MirrorWalls/Mirror2"]
+shape = SubResource("RectangleShape2D_mirror")
+
+[node name="Mirror3" type="StaticBody2D" parent="MechanicLayer/MirrorWalls"]
+position = Vector2(1804, 1252)
+rotation = 0.0
+metadata/is_mirror_wall = true
+
+[node name="Shadow" type="Sprite2D" parent="MechanicLayer/MirrorWalls/Mirror3"]
+z_index = -1
+modulate = Color(1, 1, 1, 0.90)
+texture_filter = 1
+texture = ExtResource("w5_sh_mir_r")
+
+[node name="Sprite2D" type="Sprite2D" parent="MechanicLayer/MirrorWalls/Mirror3"]
+texture_filter = 1
+texture = ExtResource("w5_mir_r")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MechanicLayer/MirrorWalls/Mirror3"]
+shape = SubResource("RectangleShape2D_mirror")
+
+[node name="Mirror4" type="StaticBody2D" parent="MechanicLayer/MirrorWalls"]
+position = Vector2(1440, 780)
+rotation = 0.0
+metadata/is_mirror_wall = true
+
+[node name="Shadow" type="Sprite2D" parent="MechanicLayer/MirrorWalls/Mirror4"]
+z_index = -1
+modulate = Color(1, 1, 1, 0.90)
+texture_filter = 1
+texture = ExtResource("w5_sh_mir")
+
+[node name="Sprite2D" type="Sprite2D" parent="MechanicLayer/MirrorWalls/Mirror4"]
+texture_filter = 1
+texture = ExtResource("4_prop")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MechanicLayer/MirrorWalls/Mirror4"]
+shape = SubResource("RectangleShape2D_mirror")
+
+[node name="Mirror5" type="StaticBody2D" parent="MechanicLayer/MirrorWalls"]
+position = Vector2(1440, 1316)
+rotation = 0.0
+metadata/is_mirror_wall = true
+
+[node name="Shadow" type="Sprite2D" parent="MechanicLayer/MirrorWalls/Mirror5"]
+z_index = -1
+modulate = Color(1, 1, 1, 0.90)
+texture_filter = 1
+flip_h = true
+texture = ExtResource("w5_sh_mir")
+
+[node name="Sprite2D" type="Sprite2D" parent="MechanicLayer/MirrorWalls/Mirror5"]
+texture_filter = 1
+flip_h = true
+texture = ExtResource("4_prop")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MechanicLayer/MirrorWalls/Mirror5"]
+shape = SubResource("RectangleShape2D_mirror")
+
+[node name="CoastalOutpost" parent="." instance=ExtResource("5_outpost")]
+position = Vector2(1216, 1228)
+outpost_id = &"h8_starwatch_spire"
+
+[node name="W5WarmPools" type="Node2D" parent="."]
+z_index = -4
+
+[node name="Pool_Mir0" type="Sprite2D" parent="W5WarmPools"]
+modulate = Color(0.36, 0.86, 1.0, 0.48)
+material = SubResource("CIM_w5_add")
+position = Vector2(1076, 868)
+texture = ExtResource("w5_pool_sm")
+
+[node name="Pool_Mir1" type="Sprite2D" parent="W5WarmPools"]
+modulate = Color(0.36, 0.86, 1.0, 0.48)
+material = SubResource("CIM_w5_add")
+position = Vector2(1804, 868)
+texture = ExtResource("w5_pool_sm")
+
+[node name="Pool_Mir2" type="Sprite2D" parent="W5WarmPools"]
+modulate = Color(0.36, 0.86, 1.0, 0.48)
+material = SubResource("CIM_w5_add")
+position = Vector2(1076, 1272)
+texture = ExtResource("w5_pool_sm")
+
+[node name="Pool_Mir3" type="Sprite2D" parent="W5WarmPools"]
+modulate = Color(0.36, 0.86, 1.0, 0.48)
+material = SubResource("CIM_w5_add")
+position = Vector2(1804, 1272)
+texture = ExtResource("w5_pool_sm")
+
+[node name="Pool_Mir4" type="Sprite2D" parent="W5WarmPools"]
+modulate = Color(0.42, 0.88, 1.0, 0.46)
+material = SubResource("CIM_w5_add")
+position = Vector2(1440, 796)
+texture = ExtResource("w5_pool_lg")
+
+[node name="Pool_Mir5" type="Sprite2D" parent="W5WarmPools"]
+modulate = Color(0.42, 0.88, 1.0, 0.46)
+material = SubResource("CIM_w5_add")
+position = Vector2(1440, 1328)
+texture = ExtResource("w5_pool_lg")
+
+[node name="Pool_Spire0" type="Sprite2D" parent="W5WarmPools"]
+modulate = Color(0.32, 0.78, 1.0, 0.36)
+material = SubResource("CIM_w5_add")
+position = Vector2(1240, 920)
+texture = ExtResource("w5_pool_sm")
+
+[node name="Pool_Spire1" type="Sprite2D" parent="W5WarmPools"]
+modulate = Color(0.32, 0.78, 1.0, 0.36)
+material = SubResource("CIM_w5_add")
+position = Vector2(1640, 920)
+texture = ExtResource("w5_pool_sm")
+
+[node name="Pool_Player" type="Sprite2D" parent="W5WarmPools"]
+modulate = Color(1.0, 0.78, 0.38, 0.56)
+material = SubResource("CIM_w5_add")
+position = Vector2(1440, 1084)
+texture = ExtResource("w5_pool_lg")
+
+[node name="W5BiomeProps" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="FrostSpire_0" type="Node2D" parent="W5BiomeProps"]
+position = Vector2(1240, 920)
+
+[node name="Shadow" type="Sprite2D" parent="W5BiomeProps/FrostSpire_0"]
+z_index = -1
+modulate = Color(1, 1, 1, 0.90)
+texture_filter = 1
+position = Vector2(0, -48)
+texture = ExtResource("w5_sh_1")
+
+[node name="Sprite" type="Sprite2D" parent="W5BiomeProps/FrostSpire_0"]
+texture_filter = 1
+position = Vector2(0, -48)
+texture = ExtResource("w5_prop_1")
+
+[node name="FrostSpire_1" type="Node2D" parent="W5BiomeProps"]
+position = Vector2(1640, 920)
+
+[node name="Shadow" type="Sprite2D" parent="W5BiomeProps/FrostSpire_1"]
+z_index = -1
+modulate = Color(1, 1, 1, 0.90)
+texture_filter = 1
+position = Vector2(0, -48)
+flip_h = true
+texture = ExtResource("w5_sh_1")
+
+[node name="Sprite" type="Sprite2D" parent="W5BiomeProps/FrostSpire_1"]
+texture_filter = 1
+position = Vector2(0, -48)
+flip_h = true
+texture = ExtResource("w5_prop_1")
+
+[node name="FrostSpire_2" type="Node2D" parent="W5BiomeProps"]
+position = Vector2(1232, 1212)
+
+[node name="Shadow" type="Sprite2D" parent="W5BiomeProps/FrostSpire_2"]
+z_index = -1
+modulate = Color(1, 1, 1, 0.90)
+texture_filter = 1
+position = Vector2(0, -48)
+flip_h = true
+texture = ExtResource("w5_sh_1")
+
+[node name="Sprite" type="Sprite2D" parent="W5BiomeProps/FrostSpire_2"]
+texture_filter = 1
+position = Vector2(0, -48)
+flip_h = true
+texture = ExtResource("w5_prop_1")
+
+[node name="FrostSpire_3" type="Node2D" parent="W5BiomeProps"]
+position = Vector2(1648, 1212)
+
+[node name="Shadow" type="Sprite2D" parent="W5BiomeProps/FrostSpire_3"]
+z_index = -1
+modulate = Color(1, 1, 1, 0.90)
+texture_filter = 1
+position = Vector2(0, -48)
+texture = ExtResource("w5_sh_1")
+
+[node name="Sprite" type="Sprite2D" parent="W5BiomeProps/FrostSpire_3"]
+texture_filter = 1
+position = Vector2(0, -48)
+texture = ExtResource("w5_prop_1")
+
+[node name="W5TwilightModulate" type="CanvasModulate" parent="."]
+color = Color(0.76, 0.82, 0.94, 1)

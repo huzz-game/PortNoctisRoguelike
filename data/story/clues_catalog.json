@@ -1,0 +1,405 @@
+{
+  "schema_version": 3,
+  "total_count": 40,
+  "clues": [
+    {
+      "id": "c01_north_whistle",
+      "title": "折断的巡岸哨",
+      "category": "shallows",
+      "spoiler_tier": "pre_a",
+      "links_to": [
+        "c02_reseal_curse"
+      ],
+      "summary": "十年前失踪巡岸兵掉在礁石上的铜哨，哨口刻着北门古灯塔编号。"
+    },
+    {
+      "id": "c02_reseal_curse",
+      "title": "隔夜生锈的总灯闸",
+      "category": "shallows",
+      "spoiler_tier": "pre_a",
+      "links_to": [
+        "c03_bell_ash_sample"
+      ],
+      "summary": "昨晚刚亮的灯闸隔夜便被摇铃客锈死。有人——或者有什么——不想灯亮着。"
+    },
+    {
+      "id": "c03_bell_ash_sample",
+      "title": "共振铁灰样本",
+      "category": "shallows",
+      "spoiler_tier": "pre_a",
+      "links_to": [
+        "c15_ash_homology"
+      ],
+      "summary": "摇铃客溃散后落下的铁灰，靠近旧罗盘时会跟着细微发颤。"
+    },
+    {
+      "id": "c04_hydrology_map",
+      "title": "旧港暗渠水文图",
+      "category": "shallows",
+      "spoiler_tier": "pre_a",
+      "links_to": [
+        "c05_v5_shaft_origin"
+      ],
+      "summary": "议会抹去的近岸暗渠水文图，标着一座七年前被封毁的地下竖井。"
+    },
+    {
+      "id": "c05_v5_shaft_origin",
+      "title": "焦黑铜版账页",
+      "category": "vault",
+      "spoiler_tier": "pre_a",
+      "links_to": [
+        "c28_312_loss_ledger"
+      ],
+      "summary": "焦黑旧井里抢出的铜版账页，记着一次强行开采曾令主核猛烈震颤。"
+    },
+    {
+      "id": "c06_star_disk_anchor",
+      "title": "撬不动的青石旧星盘",
+      "category": "harbor",
+      "spoiler_tier": "pre_a",
+      "links_to": [
+        "c07_fifteen_min_window"
+      ],
+      "summary": "议会拿重械撬了七年仍纹丝不动，只有踏过它出北门的旅人在一刻钟内能化光保命。"
+    },
+    {
+      "id": "c07_fifteen_min_window",
+      "title": "准停九百秒的退潮窗",
+      "category": "harbor",
+      "spoiler_tier": "pre_a",
+      "links_to": [
+        "c24_halted_clocks"
+      ],
+      "summary": "23:45 到 00:00，星印护盾准停在九百秒，连一拍误差都没有。"
+    },
+    {
+      "id": "c08_scratched_zero",
+      "title": "悬赏碑 #0 刮痕",
+      "category": "harbor",
+      "spoiler_tier": "pre_a",
+      "links_to": [
+        "c39_zero_microtext"
+      ],
+      "summary": "榜首 #0 栏位被利器刮花，厚锈底下藏着几行磨不净的旧刻痕。"
+    },
+    {
+      "id": "c09_cover_cliff_emblem",
+      "title": "悬崖风铃划痕徽记",
+      "category": "relic",
+      "spoiler_tier": "pre_a",
+      "links_to": [
+        "c48_zero_ring_puzzle"
+      ],
+      "summary": "在紫霜浅滩东北悬崖风铃下拾得的缺角铜徽，背面刻着残缺星轨。"
+    },
+    {
+      "id": "c10_haishi_gaze",
+      "title": "转动的海市晶瞳",
+      "category": "shallows",
+      "spoiler_tier": "pre_a",
+      "links_to": [
+        "c11_mist_route"
+      ],
+      "summary": "摆上酒馆壁架的晶瞳会随人转动，像在辨认谁手里握着旧罗盘。"
+    },
+    {
+      "id": "c11_mist_route",
+      "title": "沉舟雾湾退潮道",
+      "category": "bay",
+      "spoiler_tier": "pre_a",
+      "links_to": [
+        "c13_council_bridge_lock"
+      ],
+      "summary": "海市散后雾海让出一条退潮栈道，直通十五年前远征舰队的沉船浅海。"
+    },
+    {
+      "id": "c13_council_bridge_lock",
+      "title": "议会暗锁的浮桥",
+      "category": "bay",
+      "spoiler_tier": "pre_a",
+      "links_to": [
+        "c14_flagship_seal_log"
+      ],
+      "summary": "议会暗哨趁夜给雾湾浮桥加了锁，偏偏锁口正对着沉船旗舰底舱。"
+    },
+    {
+      "id": "c14_flagship_seal_log",
+      "title": "远征军封舱遗录",
+      "category": "vault",
+      "spoiler_tier": "pre_a",
+      "links_to": [
+        "c15_ash_homology"
+      ],
+      "summary": "底舱工坊的残录写得很急：舰队是从里面自己焊死舱门的，只留一句「别再往下走」。"
+    },
+    {
+      "id": "c15_ash_homology",
+      "title": "铁灰与主核同源",
+      "category": "companion",
+      "spoiler_tier": "pre_a",
+      "links_to": [
+        "c41_post_a_letter"
+      ],
+      "summary": "琉璃连烧三炉摇铃客铁灰，析出的星辉结晶竟与城内主核一模一样。"
+    },
+    {
+      "id": "c16_bell_rubbing",
+      "title": "镇海钟腔残铭拓片",
+      "category": "vault",
+      "spoiler_tier": "pre_a",
+      "links_to": [
+        "c24_halted_clocks"
+      ],
+      "summary": "沉海钟井内壁刻着斑驳古铭『非为驱雾，乃止海鸣』，旧钟镇的似乎不是海雾。"
+    },
+    {
+      "id": "c18_ticket_zero",
+      "title": "未寄出的 0 号船票",
+      "category": "relic",
+      "spoiler_tier": "pre_a",
+      "links_to": [
+        "c48_zero_ring_puzzle"
+      ],
+      "summary": "自沉舟雾湾远征旗舰漂流密匣找到的缺角船票，抬头写着 #0，缺口正好对上划痕徽记。"
+    },
+    {
+      "id": "c19_chixiao_orders",
+      "title": "赤枭的督猎密令",
+      "category": "faction",
+      "spoiler_tier": "pre_a",
+      "links_to": [
+        "c28_312_loss_ledger"
+      ],
+      "summary": "二阶准首席赤枭奉掘核派元老苍戟之命，专拦试图深查坠坑异常的北门猎手。"
+    },
+    {
+      "id": "c20_black_cat_pact",
+      "title": "黑猫与暗渠密账",
+      "category": "faction",
+      "spoiler_tier": "pre_a",
+      "links_to": [
+        "c28_312_loss_ledger"
+      ],
+      "summary": "五阶后现身的暗渠黑猫引出墨鸦账册，记着议会暗中把大批星核运向坠坑。"
+    },
+    {
+      "id": "c23_star_tablet",
+      "title": "白昼星暗斑石板",
+      "category": "vault",
+      "spoiler_tier": "pre_a",
+      "links_to": [
+        "c41_post_a_letter"
+      ],
+      "summary": "旧石板记着，白昼星碎前数百年星芯就长出了暗斑——它不是自己燃尽的。"
+    },
+    {
+      "id": "c24_halted_clocks",
+      "title": "停摆黄铜校时日志",
+      "category": "vault",
+      "spoiler_tier": "pre_a",
+      "links_to": [
+        "c41_post_a_letter"
+      ],
+      "summary": "潮汐校准室十二座黄铜钟齐刷刷停在同一刻，齿轮毫无磨损，克洛听出了诡异空拍。"
+    },
+    {
+      "id": "c28_312_loss_ledger",
+      "title": "主核 312% 损耗旧账",
+      "category": "faction",
+      "spoiler_tier": "pre_a",
+      "links_to": [
+        "c41_post_a_letter"
+      ],
+      "summary": "老锚暗中复核七年的账簿：每次强掘坠坑，主核纯度损耗就会飙到 312%。"
+    },
+    {
+      "id": "c31_salvage_bottle",
+      "title": "磁钩捞起的旧船志",
+      "category": "bay",
+      "spoiler_tier": "pre_a",
+      "links_to": [
+        "c14_flagship_seal_log"
+      ],
+      "summary": "暖灯边用磁钩捞起的封蜡残页，记着旧学派曾以星焰净化而非敲碎残核。"
+    },
+    {
+      "id": "c33_anchor_monocle_crack",
+      "title": "老锚大衣里的金属响",
+      "category": "companion",
+      "spoiler_tier": "pre_a",
+      "links_to": [
+        "c42_anchor_death_oath"
+      ],
+      "summary": "一提停采星核，老锚就呛咳着按住左胸，大衣里偶有细微的金属摩擦声。"
+    },
+    {
+      "id": "c39_zero_microtext",
+      "title": "「莫取其锁，方见真昼」",
+      "category": "relic",
+      "spoiler_tier": "pre_a",
+      "links_to": [
+        "c49_zero_pass_formed"
+      ],
+      "summary": "二阶星印落成时悬赏碑 #0 厚锈震裂，显出七年前刻下的八个字。"
+    },
+    {
+      "id": "c41_post_a_letter",
+      "title": "旧罗盘亲笔遗书",
+      "category": "truth",
+      "spoiler_tier": "post_a",
+      "links_to": [
+        "c42_anchor_death_oath",
+        "c45_three_embers_map"
+      ],
+      "summary": "主核裂变夜弹开的遗书：白昼星是压住古骸《玄溟》的囚星，潮兽则是当年守狱旧部。"
+    },
+    {
+      "id": "c42_anchor_death_oath",
+      "title": "老锚胸口的炼金死誓",
+      "category": "truth",
+      "spoiler_tier": "post_a",
+      "links_to": [
+        "c54_anchor_shatter_oath"
+      ],
+      "summary": "三百年暗潮裂伤了老锚胸口铭文，锁死成『绝不让港口熄灯』的物理铁律，七年前才被迫与林栖反目。"
+    },
+    {
+      "id": "c43_prison_star_fall",
+      "title": "囚星黑蚀与无路可退",
+      "category": "truth",
+      "spoiler_tier": "post_a",
+      "links_to": [
+        "c45_three_embers_map"
+      ],
+      "summary": "《玄溟》数千年缓慢渗出晦渊腐穿锁链；三百年残锁已到尽头，纵使人类停手亦撑不过几年。"
+    },
+    {
+      "id": "c45_three_embers_map",
+      "title": "三枚原初火种坐标",
+      "category": "ending_b",
+      "spoiler_tier": "post_a",
+      "links_to": [
+        "c46_ember_shallows",
+        "c47_ember_bay",
+        "c51_ember_crater"
+      ],
+      "summary": "三枚未染黑的远古点火原核分沉三域深底，唯有过 00:00 后的大潮会把祭坛冲出水面。"
+    },
+    {
+      "id": "c46_ember_shallows",
+      "title": "原初火种·浅滩之芒",
+      "category": "ending_b",
+      "spoiler_tier": "post_a",
+      "links_to": [
+        "c53_reverse_kindle"
+      ],
+      "summary": "跨过 00:00 从紫霜浅滩狂潮中夺回的第一枚原初火种，尚无晦渊染蚀。"
+    },
+    {
+      "id": "c47_ember_bay",
+      "title": "原初火种·雾湾之钟",
+      "category": "ending_b",
+      "spoiler_tier": "post_a",
+      "links_to": [
+        "c53_reverse_kindle"
+      ],
+      "summary": "跨过 00:00 自沉舟雾湾深处带回的第二枚原初火种，触手微鸣如钟。"
+    },
+    {
+      "id": "c48_zero_ring_puzzle",
+      "title": "三件旧物拼成的星环",
+      "category": "ending_c",
+      "spoiler_tier": "post_a",
+      "links_to": [
+        "c49_zero_pass_formed"
+      ],
+      "summary": "划痕徽记、0 号船票与折断的 23:45 指针四角相扣，拼出执钥者星环。"
+    },
+    {
+      "id": "c49_zero_pass_formed",
+      "title": "《第零号通行证》合鸣",
+      "category": "ending_c",
+      "spoiler_tier": "post_a",
+      "links_to": [
+        "c56_close_compass_ritual"
+      ],
+      "summary": "在旧星盘上合鸣而成的信物，渊口最后清醒的副官一眼便能认出 #0 传承。"
+    },
+    {
+      "id": "c50_returner_vow",
+      "title": "《归还者》三域证言",
+      "category": "ending_c",
+      "spoiler_tier": "post_a",
+      "links_to": [
+        "c56_close_compass_ritual"
+      ],
+      "summary": "已在三大地域潮汐天平碑各归还一次星核，证明旅人放下了掠夺之心。"
+    },
+    {
+      "id": "c51_ember_crater",
+      "title": "原初火种·坠坑之针",
+      "category": "ending_b",
+      "spoiler_tier": "post_a",
+      "links_to": [
+        "c53_reverse_kindle"
+      ],
+      "summary": "跨过 00:00 从星核坠坑带出的最后一枚原初火种，细芒如针。"
+    },
+    {
+      "id": "c52_companions_united",
+      "title": "落星小队未熄誓约",
+      "category": "ending_b",
+      "spoiler_tier": "post_a",
+      "links_to": [
+        "c53_reverse_kindle"
+      ],
+      "summary": "流亡同伴已解开心结，立誓随阿曜同下渊口，不再各自避世。"
+    },
+    {
+      "id": "c53_reverse_kindle",
+      "title": "渊口逆向注火",
+      "category": "ending_b",
+      "spoiler_tier": "post_a",
+      "links_to": [
+        "c54_anchor_shatter_oath"
+      ],
+      "summary": "以三枚原初火种净化《残日狱卒》，副官恢复清明让开渊口，共战沉暮海渊。"
+    },
+    {
+      "id": "c54_anchor_shatter_oath",
+      "title": "破誓连光与紫金晨曦",
+      "category": "ending_b",
+      "spoiler_tier": "post_a",
+      "links_to": [],
+      "summary": "老锚砸碎胸口死誓铭文，六人连光烧穿黑潮，#0 林栖托火种化星再封《玄溟》数百年。"
+    },
+    {
+      "id": "c55_2359_time_seam",
+      "title": "停在 23:59 的崖边",
+      "category": "ending_c",
+      "spoiler_tier": "post_a",
+      "links_to": [
+        "c59_true_sunrise"
+      ],
+      "summary": "星辉栈道尽头停在 23:59。林栖独自守在这里七年，如今把选择交到了阿曜手里。"
+    },
+    {
+      "id": "c56_close_compass_ritual",
+      "title": "渊口收鞘 · 合盖熄光",
+      "category": "ending_c",
+      "spoiler_tier": "post_a",
+      "links_to": [
+        "c55_2359_time_seam"
+      ],
+      "summary": "携通行证面对《残日狱卒》不拔武器，在静默时散尽星核合上旧罗盘铜盖。"
+    },
+    {
+      "id": "c59_true_sunrise",
+      "title": "第零号契约",
+      "category": "ending_c",
+      "spoiler_tier": "post_a",
+      "links_to": [],
+      "summary": "停滞结束了。悬赏碑 #0 栏位永久刻回『林栖 & 落星小队』，港口终于有了明天。"
+    }
+  ]
+}

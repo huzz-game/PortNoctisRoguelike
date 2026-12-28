@@ -1,0 +1,301 @@
+{
+  "schema_version": 3,
+  "pack_id": "vaults_relics_and_world",
+  "rules": [
+    {
+      "rule_id": "sr_vault_v5_core_shaft",
+      "category": "vault_archive",
+      "trigger_event": "vault_cleared",
+      "priority": 86,
+      "once": true,
+      "when": [
+        {
+          "fact": "flag.vault.v5_core_shaft",
+          "op": "==",
+          "value": true
+        }
+      ],
+      "then": [
+        {
+          "action": "discover_clue",
+          "clue_id": "c05_v5_shaft_origin"
+        },
+        {
+          "action": "add_rep",
+          "faction": "starfall",
+          "delta": 10
+        }
+      ]
+    },
+    {
+      "rule_id": "sr_vault_v2_bell_well",
+      "category": "vault_archive",
+      "trigger_event": "vault_cleared",
+      "priority": 86,
+      "once": true,
+      "when": [
+        {
+          "fact": "flag.vault.v2_bell_well",
+          "op": "==",
+          "value": true
+        }
+      ],
+      "then": [
+        {
+          "action": "discover_clue",
+          "clue_id": "c16_bell_rubbing"
+        },
+        {
+          "action": "add_rep",
+          "faction": "old_schools",
+          "delta": 12
+        }
+      ]
+    },
+    {
+      "rule_id": "sr_vault_v3_oil_atelier",
+      "category": "vault_archive",
+      "trigger_event": "vault_cleared",
+      "priority": 86,
+      "once": true,
+      "when": [
+        {
+          "fact": "flag.vault.v3_oil_atelier",
+          "op": "==",
+          "value": true
+        }
+      ],
+      "then": [
+        {
+          "action": "discover_clue",
+          "clue_id": "c14_flagship_seal_log"
+        },
+        {
+          "action": "add_rep",
+          "faction": "expedition_kin",
+          "delta": 12
+        }
+      ]
+    },
+    {
+      "rule_id": "sr_vault_v1_tidal_calibrator",
+      "category": "vault_archive",
+      "trigger_event": "vault_cleared",
+      "priority": 86,
+      "once": true,
+      "when": [
+        {
+          "fact": "flag.vault.v1_tidal_calibrator",
+          "op": "==",
+          "value": true
+        }
+      ],
+      "then": [
+        {
+          "action": "discover_clue",
+          "clue_id": "c24_halted_clocks"
+        },
+        {
+          "action": "add_rep",
+          "faction": "old_schools",
+          "delta": 12
+        }
+      ]
+    },
+    {
+      "rule_id": "sr_vault_v4_armillary_dome",
+      "category": "vault_archive",
+      "trigger_event": "vault_cleared",
+      "priority": 86,
+      "once": true,
+      "when": [
+        {
+          "fact": "flag.vault.v4_armillary_dome",
+          "op": "==",
+          "value": true
+        }
+      ],
+      "then": [
+        {
+          "action": "discover_clue",
+          "clue_id": "c23_star_tablet"
+        },
+        {
+          "action": "add_rep",
+          "faction": "old_schools",
+          "delta": 15
+        }
+      ]
+    },
+    {
+      "rule_id": "sr_relic_scratched_emblem_found",
+      "category": "relic",
+      "trigger_event": "relic_found",
+      "priority": 88,
+      "once": true,
+      "when": [
+        {
+          "fact": "flag.relic.relic_scratched_emblem",
+          "op": "==",
+          "value": true
+        }
+      ],
+      "then": [
+        {
+          "action": "discover_clue",
+          "clue_id": "c09_cover_cliff_emblem"
+        }
+      ]
+    },
+    {
+      "rule_id": "sr_relic_ticket_zero_found",
+      "category": "relic",
+      "trigger_event": "relic_found",
+      "priority": 88,
+      "once": true,
+      "when": [
+        {
+          "fact": "flag.relic.relic_ticket_zero",
+          "op": "==",
+          "value": true
+        }
+      ],
+      "then": [
+        {
+          "action": "discover_clue",
+          "clue_id": "c18_ticket_zero"
+        }
+      ]
+    },
+    {
+      "rule_id": "sr_relic_all_three_star_ring",
+      "category": "relic",
+      "trigger_event": "relic_found",
+      "priority": 90,
+      "once": true,
+      "when": [
+        {
+          "fact": "flag.post_ending_a",
+          "op": "==",
+          "value": true
+        },
+        {
+          "fact": "stat.hidden_relics",
+          "op": ">=",
+          "value": 3
+        }
+      ],
+      "then": [
+        {
+          "action": "discover_clue",
+          "clue_id": "c48_zero_ring_puzzle"
+        }
+      ]
+    },
+    {
+      "rule_id": "sr_ember_shallows_secured",
+      "category": "ending_b",
+      "trigger_event": "ember_secured",
+      "priority": 90,
+      "once": true,
+      "when": [
+        {
+          "fact": "flag.ember.ember_shallows",
+          "op": "==",
+          "value": true
+        }
+      ],
+      "then": [
+        {
+          "action": "discover_clue",
+          "clue_id": "c46_ember_shallows"
+        }
+      ]
+    },
+    {
+      "rule_id": "sr_ember_bay_secured",
+      "category": "ending_b",
+      "trigger_event": "ember_secured",
+      "priority": 90,
+      "once": true,
+      "when": [
+        {
+          "fact": "flag.ember.ember_bay",
+          "op": "==",
+          "value": true
+        }
+      ],
+      "then": [
+        {
+          "action": "discover_clue",
+          "clue_id": "c47_ember_bay"
+        }
+      ]
+    },
+    {
+      "rule_id": "sr_ember_crater_secured",
+      "category": "ending_b",
+      "trigger_event": "ember_secured",
+      "priority": 90,
+      "once": true,
+      "when": [
+        {
+          "fact": "flag.ember.ember_crater",
+          "op": "==",
+          "value": true
+        }
+      ],
+      "then": [
+        {
+          "action": "discover_clue",
+          "clue_id": "c51_ember_crater"
+        }
+      ]
+    },
+    {
+      "rule_id": "sr_tide_returns_all_three",
+      "category": "ending_c",
+      "trigger_event": "tide_returned",
+      "priority": 92,
+      "once": true,
+      "when": [
+        {
+          "fact": "stat.tide_returns",
+          "op": ">=",
+          "value": 3
+        }
+      ],
+      "then": [
+        {
+          "action": "discover_clue",
+          "clue_id": "c50_returner_vow"
+        }
+      ]
+    },
+    {
+      "rule_id": "sr_salvage_bottle_clue",
+      "category": "exploration_side",
+      "trigger_event": "salvage_caught",
+      "priority": 74,
+      "once": true,
+      "when": [
+        {
+          "fact": "stat.salvage_caught",
+          "op": ">=",
+          "value": 1
+        }
+      ],
+      "then": [
+        {
+          "action": "discover_clue",
+          "clue_id": "c31_salvage_bottle"
+        },
+        {
+          "action": "add_rep",
+          "faction": "harbor_guild",
+          "delta": 10
+        }
+      ]
+    }
+  ]
+}

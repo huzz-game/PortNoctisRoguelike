@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="RegionData" format=3]
+
+[ext_resource type="Script" path="res://core/data/region_data.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://ui/theme/textures/ui_region_wreckmist_192x96.png" id="2_vista"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/bgm_branch_r2_oil_bell.mp3" id="3_bgm"]
+
+[resource]
+script = ExtResource("1_script")
+region_id = &"mute_bell_sunken_city"
+roman_numeral = "Ⅱ-C"
+display_name = "哑钟沉城"
+subtitle = "海底古钟广场与青铜共鸣石柱"
+required_bounty_rank = 6
+prerequisite_region_id = &"wreckmist_bay"
+unlock_hint = "击败《黄金船骸·贪婪号》并取得沉钟井档案解锁"
+stage_scene_path = "res://stages/branch_regions/r2c_mute_bell_sunken_city.tscn"
+vista_texture = ExtResource("2_vista")
+preview_bgm = ExtResource("3_bgm")
+boss_icon_id = &"silent_archbell"
+boss_name = "无声大司钟"
+boss_hint = "倒计时 02:00 降临 · 60%/30% 双阶段锁血转阶段"
+trait_icon_id = &"lantern"
+trait_title = "压渊钟浪与共鸣柱"
+trait_desc = "每 45s 压渊钟浪横扫全场；3 击敲响青铜共鸣柱可清空敌弹并眩晕 2s。"
+ambient_night_color = Color(0.046, 0.068, 0.148, 0)

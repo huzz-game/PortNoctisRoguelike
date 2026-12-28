@@ -1,0 +1,37 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://components/interactable/seamless_portal.gd" id="1_portal"]
+[ext_resource type="PackedScene" path="res://components/interactable/interactable.tscn" id="2_interact"]
+[ext_resource type="Shader" path="res://assets/shaders/portal_arrow_wave.gdshader" id="4_wave_sh"]
+
+[sub_resource type="ShaderMaterial" id="SM_portal_arrow"]
+shader = ExtResource("4_wave_sh")
+shader_parameter/idle_fps = 14.0
+shader_parameter/master_alpha = 0.96
+
+[sub_resource type="Gradient" id="Grad_arrow_white"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GT_arrow_canvas"]
+gradient = SubResource("Grad_arrow_white")
+width = 38
+height = 38
+
+[node name="SeamlessPortal" type="Node2D"]
+script = ExtResource("1_portal")
+
+[node name="DirectionArrow" type="Sprite2D" parent="."]
+visibility_layer = 8
+self_modulate = Color(0, 0, 1, 1)
+z_index = -1
+z_as_relative = false
+texture_filter = 1
+material = SubResource("SM_portal_arrow")
+texture = SubResource("GT_arrow_canvas")
+
+[node name="InteractZone" parent="." instance=ExtResource("2_interact")]
+zone_id = &"portal"
+prompt_text = "[E] 进入"
+prompt_offset_y = -76.0
+interaction_radius = 48.0
+suppress_text_beacon = true

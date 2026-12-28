@@ -1,0 +1,471 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/hub/forge_overlay.gd" id="1_script"]
+[ext_resource type="Theme" path="res://ui/theme/main_theme.tres" id="2_theme"]
+[ext_resource type="Texture2D" path="res://assets/icons/stats/icon_stat_max_hp_24x24.png" id="3_hp"]
+[ext_resource type="PackedScene" path="res://ui/hub/forge_slot.tscn" id="4_slot"]
+[ext_resource type="Texture2D" path="res://ui/theme/textures/ui_hud_slot_56x56.png" id="5_slotframe"]
+[ext_resource type="Texture2D" path="res://ui/theme/textures/ui_icon_close_24x24.png" id="6_close"]
+
+[node name="ForgeOverlay" type="CenterContainer"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_script")
+
+[node name="ForgePanel" type="PanelContainer" parent="."]
+custom_minimum_size = Vector2(736, 404)
+layout_mode = 2
+
+[node name="RootVBox" type="VBoxContainer" parent="ForgePanel"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="HeaderRow" type="HBoxContainer" parent="ForgePanel/RootVBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="ForgePanel/RootVBox/HeaderRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.941, 0.659, 1)
+theme_override_font_sizes/font_size = 22
+text = "老锚 · 星核附魔台"
+
+[node name="CoresLabel" type="Label" parent="ForgePanel/RootVBox/HeaderRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.549, 0.878, 0.922, 1)
+theme_override_font_sizes/font_size = 18
+text = "◆ 60"
+
+[node name="CloseBtn" type="Button" parent="ForgePanel/RootVBox/HeaderRow"]
+texture_filter = 1
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 2
+size_flags_vertical = 4
+focus_mode = 0
+theme_type_variation = &"CloseIconButton"
+icon = ExtResource("6_close")
+icon_alignment = 1
+
+[node name="BodyRow" type="HBoxContainer" parent="ForgePanel/RootVBox"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="LeftCol" type="VBoxContainer" parent="ForgePanel/RootVBox/BodyRow"]
+custom_minimum_size = Vector2(356, 328)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 0
+
+[node name="DetailFrame" type="PanelContainer" parent="ForgePanel/RootVBox/BodyRow/LeftCol"]
+custom_minimum_size = Vector2(356, 328)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_type_variation = &"SubPanel"
+
+[node name="DetailVBox" type="VBoxContainer" parent="ForgePanel/RootVBox/BodyRow/LeftCol/DetailFrame"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="TopRow" type="HBoxContainer" parent="ForgePanel/RootVBox/BodyRow/LeftCol/DetailFrame/DetailVBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="DetailIconFrame" type="Control" parent="ForgePanel/RootVBox/BodyRow/LeftCol/DetailFrame/DetailVBox/TopRow"]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="Frame" type="NinePatchRect" parent="ForgePanel/RootVBox/BodyRow/LeftCol/DetailFrame/DetailVBox/TopRow/DetailIconFrame"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("5_slotframe")
+patch_margin_left = 12
+patch_margin_top = 12
+patch_margin_right = 12
+patch_margin_bottom = 12
+
+[node name="InnerBg" type="ColorRect" parent="ForgePanel/RootVBox/BodyRow/LeftCol/DetailFrame/DetailVBox/TopRow/DetailIconFrame"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.065, 0.07, 0.155, 0.95)
+
+[node name="DetailIcon" type="TextureRect" parent="ForgePanel/RootVBox/BodyRow/LeftCol/DetailFrame/DetailVBox/TopRow/DetailIconFrame"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_hp")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TitleCol" type="VBoxContainer" parent="ForgePanel/RootVBox/BodyRow/LeftCol/DetailFrame/DetailVBox/TopRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_constants/separation = 5
+
+[node name="DetailTitle" type="Label" parent="ForgePanel/RootVBox/BodyRow/LeftCol/DetailFrame/DetailVBox/TopRow/TitleCol"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.941, 0.659, 1)
+theme_override_font_sizes/font_size = 19
+text = "星护铭刻"
+
+[node name="DetailLvl" type="Label" parent="ForgePanel/RootVBox/BodyRow/LeftCol/DetailFrame/DetailVBox/TopRow/TitleCol"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.58, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 13
+text = "10阶·基础护身 · Lv.0 / 20"
+
+[node name="DetailPipsRow" type="HBoxContainer" parent="ForgePanel/RootVBox/BodyRow/LeftCol/DetailFrame/DetailVBox"]
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="DPip0" type="ColorRect" parent="ForgePanel/RootVBox/BodyRow/LeftCol/DetailFrame/DetailVBox/DetailPipsRow"]
+custom_minimum_size = Vector2(6, 8)
+layout_mode = 2
+size_flags_horizontal = 3
+color = Color(0.22, 0.26, 0.4, 0.92)
+
+[node name="DPip1" type="ColorRect" parent="ForgePanel/RootVBox/BodyRow/LeftCol/DetailFrame/DetailVBox/DetailPipsRow"]
+custom_minimum_size = Vector2(6, 8)
+layout_mode = 2
+size_flags_horizontal = 3
+color = Color(0.22, 0.26, 0.4, 0.92)
+
+[node name="DPip2" type="ColorRect" parent="ForgePanel/RootVBox/BodyRow/LeftCol/DetailFrame/DetailVBox/DetailPipsRow"]
+custom_minimum_size = Vector2(6, 8)
+layout_mode = 2
+size_flags_horizontal = 3
+color = Color(0.22, 0.26, 0.4, 0.92)
+
+[node name="DPip3" type="ColorRect" parent="ForgePanel/RootVBox/BodyRow/LeftCol/DetailFrame/DetailVBox/DetailPipsRow"]
+custom_minimum_size = Vector2(6, 8)
+layout_mode = 2
+size_flags_horizontal = 3
+color = Color(0.22, 0.26, 0.4, 0.92)
+
+[node name="DPip4" type="ColorRect" parent="ForgePanel/RootVBox/BodyRow/LeftCol/DetailFrame/DetailVBox/DetailPipsRow"]
+custom_minimum_size = Vector2(6, 8)
+layout_mode = 2
+size_flags_horizontal = 3
+color = Color(0.22, 0.26, 0.4, 0.92)
+
+[node name="DPip5" type="ColorRect" parent="ForgePanel/RootVBox/BodyRow/LeftCol/DetailFrame/DetailVBox/DetailPipsRow"]
+custom_minimum_size = Vector2(6, 8)
+layout_mode = 2
+size_flags_horizontal = 3
+color = Color(0.22, 0.26, 0.4, 0.92)
+
+[node name="DPip6" type="ColorRect" parent="ForgePanel/RootVBox/BodyRow/LeftCol/DetailFrame/DetailVBox/DetailPipsRow"]
+custom_minimum_size = Vector2(6, 8)
+layout_mode = 2
+size_flags_horizontal = 3
+color = Color(0.22, 0.26, 0.4, 0.92)
+
+[node name="DPip7" type="ColorRect" parent="ForgePanel/RootVBox/BodyRow/LeftCol/DetailFrame/DetailVBox/DetailPipsRow"]
+custom_minimum_size = Vector2(6, 8)
+layout_mode = 2
+size_flags_horizontal = 3
+color = Color(0.22, 0.26, 0.4, 0.92)
+
+[node name="DPip8" type="ColorRect" parent="ForgePanel/RootVBox/BodyRow/LeftCol/DetailFrame/DetailVBox/DetailPipsRow"]
+custom_minimum_size = Vector2(6, 8)
+layout_mode = 2
+size_flags_horizontal = 3
+color = Color(0.22, 0.26, 0.4, 0.92)
+
+[node name="DPip9" type="ColorRect" parent="ForgePanel/RootVBox/BodyRow/LeftCol/DetailFrame/DetailVBox/DetailPipsRow"]
+custom_minimum_size = Vector2(6, 8)
+layout_mode = 2
+size_flags_horizontal = 3
+color = Color(0.22, 0.26, 0.4, 0.92)
+
+[node name="DPip10" type="ColorRect" parent="ForgePanel/RootVBox/BodyRow/LeftCol/DetailFrame/DetailVBox/DetailPipsRow"]
+custom_minimum_size = Vector2(6, 8)
+layout_mode = 2
+size_flags_horizontal = 3
+color = Color(0.22, 0.26, 0.4, 0.92)
+
+[node name="DPip11" type="ColorRect" parent="ForgePanel/RootVBox/BodyRow/LeftCol/DetailFrame/DetailVBox/DetailPipsRow"]
+custom_minimum_size = Vector2(6, 8)
+layout_mode = 2
+size_flags_horizontal = 3
+color = Color(0.22, 0.26, 0.4, 0.92)
+
+[node name="DPip12" type="ColorRect" parent="ForgePanel/RootVBox/BodyRow/LeftCol/DetailFrame/DetailVBox/DetailPipsRow"]
+custom_minimum_size = Vector2(6, 8)
+layout_mode = 2
+size_flags_horizontal = 3
+color = Color(0.22, 0.26, 0.4, 0.92)
+
+[node name="DPip13" type="ColorRect" parent="ForgePanel/RootVBox/BodyRow/LeftCol/DetailFrame/DetailVBox/DetailPipsRow"]
+custom_minimum_size = Vector2(6, 8)
+layout_mode = 2
+size_flags_horizontal = 3
+color = Color(0.22, 0.26, 0.4, 0.92)
+
+[node name="DPip14" type="ColorRect" parent="ForgePanel/RootVBox/BodyRow/LeftCol/DetailFrame/DetailVBox/DetailPipsRow"]
+custom_minimum_size = Vector2(6, 8)
+layout_mode = 2
+size_flags_horizontal = 3
+color = Color(0.22, 0.26, 0.4, 0.92)
+
+[node name="DPip15" type="ColorRect" parent="ForgePanel/RootVBox/BodyRow/LeftCol/DetailFrame/DetailVBox/DetailPipsRow"]
+custom_minimum_size = Vector2(6, 8)
+layout_mode = 2
+size_flags_horizontal = 3
+color = Color(0.22, 0.26, 0.4, 0.92)
+
+[node name="DPip16" type="ColorRect" parent="ForgePanel/RootVBox/BodyRow/LeftCol/DetailFrame/DetailVBox/DetailPipsRow"]
+custom_minimum_size = Vector2(6, 8)
+layout_mode = 2
+size_flags_horizontal = 3
+color = Color(0.22, 0.26, 0.4, 0.92)
+
+[node name="DPip17" type="ColorRect" parent="ForgePanel/RootVBox/BodyRow/LeftCol/DetailFrame/DetailVBox/DetailPipsRow"]
+custom_minimum_size = Vector2(6, 8)
+layout_mode = 2
+size_flags_horizontal = 3
+color = Color(0.22, 0.26, 0.4, 0.92)
+
+[node name="DPip18" type="ColorRect" parent="ForgePanel/RootVBox/BodyRow/LeftCol/DetailFrame/DetailVBox/DetailPipsRow"]
+custom_minimum_size = Vector2(6, 8)
+layout_mode = 2
+size_flags_horizontal = 3
+color = Color(0.22, 0.26, 0.4, 0.92)
+
+[node name="DPip19" type="ColorRect" parent="ForgePanel/RootVBox/BodyRow/LeftCol/DetailFrame/DetailVBox/DetailPipsRow"]
+custom_minimum_size = Vector2(6, 8)
+layout_mode = 2
+size_flags_horizontal = 3
+color = Color(0.22, 0.26, 0.4, 0.92)
+
+[node name="DetailDesc" type="Label" parent="ForgePanel/RootVBox/BodyRow/LeftCol/DetailFrame/DetailVBox"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.89, 0.91, 0.96, 1)
+theme_override_font_sizes/font_size = 14
+text = "在随身护具内衬刻录定态星纹，永久提升初始最大生命。"
+autowrap_mode = 3
+
+[node name="CompareCard" type="PanelContainer" parent="ForgePanel/RootVBox/BodyRow/LeftCol/DetailFrame/DetailVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_type_variation = &"ListCard"
+
+[node name="CompareVBox" type="VBoxContainer" parent="ForgePanel/RootVBox/BodyRow/LeftCol/DetailFrame/DetailVBox/CompareCard"]
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="DeltaRow" type="HBoxContainer" parent="ForgePanel/RootVBox/BodyRow/LeftCol/DetailFrame/DetailVBox/CompareCard/CompareVBox"]
+layout_mode = 2
+
+[node name="StatNameLabel" type="Label" parent="ForgePanel/RootVBox/BodyRow/LeftCol/DetailFrame/DetailVBox/CompareCard/CompareVBox/DeltaRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.76, 0.82, 0.92, 1)
+theme_override_font_sizes/font_size = 14
+text = "最大生命"
+
+[node name="DetailDelta" type="Label" parent="ForgePanel/RootVBox/BodyRow/LeftCol/DetailFrame/DetailVBox/CompareCard/CompareVBox/DeltaRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.90, 0.44, 1)
+theme_override_font_sizes/font_size = 16
+text = "+0 → +0.5"
+horizontal_alignment = 2
+
+[node name="CapRow" type="HBoxContainer" parent="ForgePanel/RootVBox/BodyRow/LeftCol/DetailFrame/DetailVBox/CompareCard/CompareVBox"]
+layout_mode = 2
+
+[node name="CapKeyLabel" type="Label" parent="ForgePanel/RootVBox/BodyRow/LeftCol/DetailFrame/DetailVBox/CompareCard/CompareVBox/CapRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.58, 0.66, 0.78, 0.95)
+theme_override_font_sizes/font_size = 13
+text = "满级总上限"
+
+[node name="CapValueLabel" type="Label" parent="ForgePanel/RootVBox/BodyRow/LeftCol/DetailFrame/DetailVBox/CompareCard/CompareVBox/CapRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.62, 0.88, 0.95, 1)
+theme_override_font_sizes/font_size = 13
+text = "+10（共 20 级）"
+horizontal_alignment = 2
+
+[node name="CraftBtn" type="Button" parent="ForgePanel/RootVBox/BodyRow/LeftCol/DetailFrame/DetailVBox"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+text = "铭刻锻造 · ◆ 15"
+
+[node name="RightGrid" type="GridContainer" parent="ForgePanel/RootVBox/BodyRow"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 8
+columns = 4
+
+[node name="Slot0" parent="ForgePanel/RootVBox/BodyRow/RightGrid" instance=ExtResource("4_slot")]
+layout_mode = 2
+
+[node name="Slot1" parent="ForgePanel/RootVBox/BodyRow/RightGrid" instance=ExtResource("4_slot")]
+layout_mode = 2
+
+[node name="Slot2" parent="ForgePanel/RootVBox/BodyRow/RightGrid" instance=ExtResource("4_slot")]
+layout_mode = 2
+
+[node name="Slot3" parent="ForgePanel/RootVBox/BodyRow/RightGrid" instance=ExtResource("4_slot")]
+layout_mode = 2
+
+[node name="Slot4" parent="ForgePanel/RootVBox/BodyRow/RightGrid" instance=ExtResource("4_slot")]
+layout_mode = 2
+
+[node name="Slot5" parent="ForgePanel/RootVBox/BodyRow/RightGrid" instance=ExtResource("4_slot")]
+layout_mode = 2
+
+[node name="Slot6" parent="ForgePanel/RootVBox/BodyRow/RightGrid" instance=ExtResource("4_slot")]
+layout_mode = 2
+
+[node name="Slot7" parent="ForgePanel/RootVBox/BodyRow/RightGrid" instance=ExtResource("4_slot")]
+layout_mode = 2
+
+[node name="Slot8" parent="ForgePanel/RootVBox/BodyRow/RightGrid" instance=ExtResource("4_slot")]
+layout_mode = 2
+
+[node name="Slot9" parent="ForgePanel/RootVBox/BodyRow/RightGrid" instance=ExtResource("4_slot")]
+layout_mode = 2
+
+[node name="Slot10" parent="ForgePanel/RootVBox/BodyRow/RightGrid" instance=ExtResource("4_slot")]
+layout_mode = 2
+
+[node name="Slot11" parent="ForgePanel/RootVBox/BodyRow/RightGrid" instance=ExtResource("4_slot")]
+layout_mode = 2
+
+[node name="Slot12" parent="ForgePanel/RootVBox/BodyRow/RightGrid" instance=ExtResource("4_slot")]
+layout_mode = 2
+
+[node name="Slot13" parent="ForgePanel/RootVBox/BodyRow/RightGrid" instance=ExtResource("4_slot")]
+layout_mode = 2
+
+[node name="Slot14" parent="ForgePanel/RootVBox/BodyRow/RightGrid" instance=ExtResource("4_slot")]
+layout_mode = 2
+
+[node name="Slot15" parent="ForgePanel/RootVBox/BodyRow/RightGrid" instance=ExtResource("4_slot")]
+layout_mode = 2
+
+[node name="PageNavRow" type="HBoxContainer" parent="ForgePanel/RootVBox"]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 2
+
+[node name="PageHintLabel" type="Label" parent="ForgePanel/RootVBox/PageNavRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.62, 0.88, 0.95, 0.92)
+theme_override_font_sizes/font_size = 13
+text = "原版核心页与模组扩展页独立成页"
+
+[node name="PrevPageBtn" type="Button" parent="ForgePanel/RootVBox/PageNavRow"]
+custom_minimum_size = Vector2(88, 32)
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"CompactButton"
+text = "上一页"
+
+[node name="PageIndicatorLabel" type="Label" parent="ForgePanel/RootVBox/PageNavRow"]
+custom_minimum_size = Vector2(92, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.941, 0.659, 1)
+theme_override_font_sizes/font_size = 14
+text = "第 1 / 2 页"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="NextPageBtn" type="Button" parent="ForgePanel/RootVBox/PageNavRow"]
+custom_minimum_size = Vector2(88, 32)
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"CompactButton"
+text = "下一页"
+
+[connection signal="pressed" from="ForgePanel/RootVBox/HeaderRow/CloseBtn" to="." method="_on_close_pressed"]
+[connection signal="pressed" from="ForgePanel/RootVBox/PageNavRow/PrevPageBtn" to="." method="_on_prev_page_pressed"]
+[connection signal="pressed" from="ForgePanel/RootVBox/PageNavRow/NextPageBtn" to="." method="_on_next_page_pressed"]
+[connection signal="pressed" from="ForgePanel/RootVBox/BodyRow/LeftCol/DetailFrame/DetailVBox/CraftBtn" to="." method="_on_craft_pressed"]
+[connection signal="pressed" from="ForgePanel/RootVBox/BodyRow/RightGrid/Slot0" to="." method="_on_slot_pressed" binds=[0]]
+[connection signal="mouse_entered" from="ForgePanel/RootVBox/BodyRow/RightGrid/Slot0" to="." method="_on_slot_hovered" binds=[0]]
+[connection signal="mouse_exited" from="ForgePanel/RootVBox/BodyRow/RightGrid/Slot0" to="." method="_on_slot_unhovered" binds=[0]]
+[connection signal="pressed" from="ForgePanel/RootVBox/BodyRow/RightGrid/Slot1" to="." method="_on_slot_pressed" binds=[1]]
+[connection signal="mouse_entered" from="ForgePanel/RootVBox/BodyRow/RightGrid/Slot1" to="." method="_on_slot_hovered" binds=[1]]
+[connection signal="mouse_exited" from="ForgePanel/RootVBox/BodyRow/RightGrid/Slot1" to="." method="_on_slot_unhovered" binds=[1]]
+[connection signal="pressed" from="ForgePanel/RootVBox/BodyRow/RightGrid/Slot2" to="." method="_on_slot_pressed" binds=[2]]
+[connection signal="mouse_entered" from="ForgePanel/RootVBox/BodyRow/RightGrid/Slot2" to="." method="_on_slot_hovered" binds=[2]]
+[connection signal="mouse_exited" from="ForgePanel/RootVBox/BodyRow/RightGrid/Slot2" to="." method="_on_slot_unhovered" binds=[2]]
+[connection signal="pressed" from="ForgePanel/RootVBox/BodyRow/RightGrid/Slot3" to="." method="_on_slot_pressed" binds=[3]]
+[connection signal="mouse_entered" from="ForgePanel/RootVBox/BodyRow/RightGrid/Slot3" to="." method="_on_slot_hovered" binds=[3]]
+[connection signal="mouse_exited" from="ForgePanel/RootVBox/BodyRow/RightGrid/Slot3" to="." method="_on_slot_unhovered" binds=[3]]
+[connection signal="pressed" from="ForgePanel/RootVBox/BodyRow/RightGrid/Slot4" to="." method="_on_slot_pressed" binds=[4]]
+[connection signal="mouse_entered" from="ForgePanel/RootVBox/BodyRow/RightGrid/Slot4" to="." method="_on_slot_hovered" binds=[4]]
+[connection signal="mouse_exited" from="ForgePanel/RootVBox/BodyRow/RightGrid/Slot4" to="." method="_on_slot_unhovered" binds=[4]]
+[connection signal="pressed" from="ForgePanel/RootVBox/BodyRow/RightGrid/Slot5" to="." method="_on_slot_pressed" binds=[5]]
+[connection signal="mouse_entered" from="ForgePanel/RootVBox/BodyRow/RightGrid/Slot5" to="." method="_on_slot_hovered" binds=[5]]
+[connection signal="mouse_exited" from="ForgePanel/RootVBox/BodyRow/RightGrid/Slot5" to="." method="_on_slot_unhovered" binds=[5]]
+[connection signal="pressed" from="ForgePanel/RootVBox/BodyRow/RightGrid/Slot6" to="." method="_on_slot_pressed" binds=[6]]
+[connection signal="mouse_entered" from="ForgePanel/RootVBox/BodyRow/RightGrid/Slot6" to="." method="_on_slot_hovered" binds=[6]]
+[connection signal="mouse_exited" from="ForgePanel/RootVBox/BodyRow/RightGrid/Slot6" to="." method="_on_slot_unhovered" binds=[6]]
+[connection signal="pressed" from="ForgePanel/RootVBox/BodyRow/RightGrid/Slot7" to="." method="_on_slot_pressed" binds=[7]]
+[connection signal="mouse_entered" from="ForgePanel/RootVBox/BodyRow/RightGrid/Slot7" to="." method="_on_slot_hovered" binds=[7]]
+[connection signal="mouse_exited" from="ForgePanel/RootVBox/BodyRow/RightGrid/Slot7" to="." method="_on_slot_unhovered" binds=[7]]
+[connection signal="pressed" from="ForgePanel/RootVBox/BodyRow/RightGrid/Slot8" to="." method="_on_slot_pressed" binds=[8]]
+[connection signal="mouse_entered" from="ForgePanel/RootVBox/BodyRow/RightGrid/Slot8" to="." method="_on_slot_hovered" binds=[8]]
+[connection signal="mouse_exited" from="ForgePanel/RootVBox/BodyRow/RightGrid/Slot8" to="." method="_on_slot_unhovered" binds=[8]]
+[connection signal="pressed" from="ForgePanel/RootVBox/BodyRow/RightGrid/Slot9" to="." method="_on_slot_pressed" binds=[9]]
+[connection signal="mouse_entered" from="ForgePanel/RootVBox/BodyRow/RightGrid/Slot9" to="." method="_on_slot_hovered" binds=[9]]
+[connection signal="mouse_exited" from="ForgePanel/RootVBox/BodyRow/RightGrid/Slot9" to="." method="_on_slot_unhovered" binds=[9]]
+[connection signal="pressed" from="ForgePanel/RootVBox/BodyRow/RightGrid/Slot10" to="." method="_on_slot_pressed" binds=[10]]
+[connection signal="mouse_entered" from="ForgePanel/RootVBox/BodyRow/RightGrid/Slot10" to="." method="_on_slot_hovered" binds=[10]]
+[connection signal="mouse_exited" from="ForgePanel/RootVBox/BodyRow/RightGrid/Slot10" to="." method="_on_slot_unhovered" binds=[10]]
+[connection signal="pressed" from="ForgePanel/RootVBox/BodyRow/RightGrid/Slot11" to="." method="_on_slot_pressed" binds=[11]]
+[connection signal="mouse_entered" from="ForgePanel/RootVBox/BodyRow/RightGrid/Slot11" to="." method="_on_slot_hovered" binds=[11]]
+[connection signal="mouse_exited" from="ForgePanel/RootVBox/BodyRow/RightGrid/Slot11" to="." method="_on_slot_unhovered" binds=[11]]
+[connection signal="pressed" from="ForgePanel/RootVBox/BodyRow/RightGrid/Slot12" to="." method="_on_slot_pressed" binds=[12]]
+[connection signal="mouse_entered" from="ForgePanel/RootVBox/BodyRow/RightGrid/Slot12" to="." method="_on_slot_hovered" binds=[12]]
+[connection signal="mouse_exited" from="ForgePanel/RootVBox/BodyRow/RightGrid/Slot12" to="." method="_on_slot_unhovered" binds=[12]]
+[connection signal="pressed" from="ForgePanel/RootVBox/BodyRow/RightGrid/Slot13" to="." method="_on_slot_pressed" binds=[13]]
+[connection signal="mouse_entered" from="ForgePanel/RootVBox/BodyRow/RightGrid/Slot13" to="." method="_on_slot_hovered" binds=[13]]
+[connection signal="mouse_exited" from="ForgePanel/RootVBox/BodyRow/RightGrid/Slot13" to="." method="_on_slot_unhovered" binds=[13]]
+[connection signal="pressed" from="ForgePanel/RootVBox/BodyRow/RightGrid/Slot14" to="." method="_on_slot_pressed" binds=[14]]
+[connection signal="mouse_entered" from="ForgePanel/RootVBox/BodyRow/RightGrid/Slot14" to="." method="_on_slot_hovered" binds=[14]]
+[connection signal="mouse_exited" from="ForgePanel/RootVBox/BodyRow/RightGrid/Slot14" to="." method="_on_slot_unhovered" binds=[14]]
+[connection signal="pressed" from="ForgePanel/RootVBox/BodyRow/RightGrid/Slot15" to="." method="_on_slot_pressed" binds=[15]]
+[connection signal="mouse_entered" from="ForgePanel/RootVBox/BodyRow/RightGrid/Slot15" to="." method="_on_slot_hovered" binds=[15]]
+[connection signal="mouse_exited" from="ForgePanel/RootVBox/BodyRow/RightGrid/Slot15" to="." method="_on_slot_unhovered" binds=[15]]

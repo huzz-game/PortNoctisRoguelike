@@ -1,0 +1,140 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/menus/boot_splash/boot_splash.gd" id="1_script"]
+[ext_resource type="Theme" path="res://ui/theme/main_theme.tres" id="2_theme"]
+[ext_resource type="PackedScene" path="res://assets/vfx/shader_warmup.tscn" id="3_warmup"]
+[ext_resource type="Texture2D" path="res://ui/menus/main_menu/assets/title_logo_zh.png" id="4_logo_zh"]
+[ext_resource type="Texture2D" path="res://ui/menus/main_menu/assets/title_watch_divider.png" id="5_watch_div"]
+[ext_resource type="Texture2D" path="res://ui/menus/loading/assets/ui_loading_bar_frame_64x18.png" id="6_bar_frame"]
+[ext_resource type="Material" path="res://assets/shaders/mat_loading_progress_fill.tres" id="7_bar_mat"]
+
+[sub_resource type="Gradient" id="Grad_splash_motes"]
+offsets = PackedFloat32Array(0, 0.25, 0.78, 1)
+colors = PackedColorArray(1, 0.9, 0.52, 0, 1, 0.86, 0.44, 0.65, 0.96, 0.82, 0.42, 0.48, 0.95, 0.78, 0.36, 0)
+
+[node name="BootSplash" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_script")
+
+[node name="ShaderWarmup" parent="." instance=ExtResource("3_warmup")]
+layout_mode = 0
+initial_wait_frames = 0
+
+[node name="VoidBg" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.031, 0.027, 0.063, 1)
+
+[node name="StarlightMotes" type="CPUParticles2D" parent="."]
+texture_filter = 1
+position = Vector2(640, 420)
+amount = 14
+lifetime = 4.2
+preprocess = 1.8
+emission_shape = 3
+emission_rect_extents = Vector2(220, 90)
+direction = Vector2(0, -1)
+spread = 24.0
+gravity = Vector2(0, -4)
+initial_velocity_min = 6.0
+initial_velocity_max = 16.0
+scale_amount_min = 2.0
+scale_amount_max = 3.0
+color = Color(1, 0.86, 0.44, 0.72)
+color_ramp = SubResource("Grad_splash_motes")
+
+[node name="CenterStage" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="EmblemBox" type="VBoxContainer" parent="CenterStage"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="TitleLogo" type="TextureRect" parent="CenterStage/EmblemBox"]
+texture_filter = 1
+custom_minimum_size = Vector2(288, 90)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+texture = ExtResource("4_logo_zh")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="WatchDivider" type="TextureRect" parent="CenterStage/EmblemBox"]
+texture_filter = 1
+custom_minimum_size = Vector2(296, 70)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+texture = ExtResource("5_watch_div")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Subtitle" type="Label" parent="CenterStage/EmblemBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.9, 0.74, 0.92)
+theme_override_colors/font_outline_color = Color(0.05, 0.06, 0.13, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 18
+text = "P O R T   N O C T I S"
+horizontal_alignment = 1
+
+[node name="ProgressSpacer" type="Control" parent="CenterStage/EmblemBox"]
+custom_minimum_size = Vector2(0, 22)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="ProgressSlot" type="Control" parent="CenterStage/EmblemBox"]
+custom_minimum_size = Vector2(260, 18)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+
+[node name="Fill" type="ColorRect" parent="CenterStage/EmblemBox/ProgressSlot"]
+material = ExtResource("7_bar_mat")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 14.0
+offset_top = 4.0
+offset_right = -14.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0.232, 1)
+
+[node name="Frame" type="NinePatchRect" parent="CenterStage/EmblemBox/ProgressSlot"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("6_bar_frame")
+patch_margin_left = 18
+patch_margin_top = 4
+patch_margin_right = 18
+patch_margin_bottom = 4

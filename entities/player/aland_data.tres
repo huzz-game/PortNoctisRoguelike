@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3]
+
+[ext_resource type="Script" path="res://core/data/character_data.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/portraits/portrait_aland_128x128.png" id="2_portrait"]
+[ext_resource type="SpriteFrames" path="res://entities/player/aland_frames.tres" id="3_frames"]
+
+[resource]
+script = ExtResource("1_script")
+character_id = &"aland"
+is_playable = true
+display_name = "阿兰德"
+role_label = "坦克 · 重装战士"
+title = "沉舟护航骑士长"
+artifact_name = "旗舰附魔圣物"
+school_name = "镇海声戟"
+signature_weapon_name = "破渊长柄战斧"
+bio_quote = "那支船队不该白白沉在雾里。只要这杆戟还握在手里，我就要替弟兄们撕开那片黑海。"
+portrait_texture = ExtResource("2_portrait")
+custom_sprite_frames = ExtResource("3_frames")
+default_weapon_stance = &"armed"
+base_max_hp = 128.0
+base_attack = 22.0
+base_armor = 8.0
+base_move_speed = 140.0
+base_light_radius = 245.0
+dash_distance = 142.0
+dash_duration = 0.19
+charge_passive_mult = 1.05
+overload_duration_sec = 5.0
+overload_atk_spd_mult = 1.65
+overload_light_mult = 1.4
+innate_weapon_id = &"w16_tidebreaker_halberd"
+starting_stat_modifiers = [{"stat_id": "max_shield", "op": "flat", "value": 16.0}]
+transition_style = &"star_circle"
+sprite_tint = Color(1, 1, 1, 1)
+passive_name = "重甲镇潮"
+passive_desc = "每1点护甲永久转为+1.5%技能范围与+0.6基础攻击；每击杀25只潮兽永久+1护甲与+4最大生命。"
+space_is_dash = true
+space_name = "重甲冲跃"
+space_desc = "无敌闪烁冲跃，落地获得12%最大生命护盾并震退贴脸潮兽。"
+overload_name = "破渊旋风掷"
+overload_desc = "强化长柄战斧并获得45%圣盾与+50%护甲/+25%移速，进行5s高速大风车旋风挥舞清弹续盾；5s后将战斧甩向敌群贯地蓄能0.5s，引爆随护甲加成的破渊大爆炸！"

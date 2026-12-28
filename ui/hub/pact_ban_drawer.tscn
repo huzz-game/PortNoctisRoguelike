@@ -1,0 +1,334 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/hub/pact_ban_drawer.gd" id="1_script"]
+[ext_resource type="Theme" path="res://ui/theme/main_theme.tres" id="2_theme"]
+[ext_resource type="Texture2D" path="res://ui/theme/textures/ui_icon_close_24x24.png" id="3_close"]
+[ext_resource type="Texture2D" path="res://ui/theme/textures/diegetic/panel_wet_stele_9slice_64x64.png" id="4_stele"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBox_stele"]
+content_margin_left = 24.0
+content_margin_top = 20.0
+content_margin_right = 24.0
+content_margin_bottom = 20.0
+texture = ExtResource("4_stele")
+texture_margin_left = 18.0
+texture_margin_top = 18.0
+texture_margin_right = 18.0
+texture_margin_bottom = 18.0
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[node name="PactBanDrawer" type="Control"]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_script")
+
+[node name="Dimmer" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.024, 0.027, 0.063, 0.72)
+
+[node name="CenterBox" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="DrawerPanel" type="PanelContainer" parent="CenterBox"]
+texture_filter = 1
+custom_minimum_size = Vector2(1100, 628)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBox_stele")
+
+[node name="RootVBox" type="VBoxContainer" parent="CenterBox/DrawerPanel"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="HeaderRow" type="HBoxContainer" parent="CenterBox/DrawerPanel/RootVBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="CenterBox/DrawerPanel/RootVBox/HeaderRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.941, 0.659, 1)
+theme_override_font_sizes/font_size = 20
+text = "暗渠祈夜烛碑 · 24 祈夜短烛 · 黑蜡封星 · 副手编队"
+
+[node name="HeatChip" type="Label" parent="CenterBox/DrawerPanel/RootVBox/HeaderRow"]
+custom_minimum_size = Vector2(96, 28)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.612, 0.647, 1)
+theme_override_font_sizes/font_size = 15
+text = "热度 00"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="MultChip" type="Label" parent="CenterBox/DrawerPanel/RootVBox/HeaderRow"]
+custom_minimum_size = Vector2(82, 28)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.843, 0.388, 1)
+theme_override_font_sizes/font_size = 15
+text = "×1.00"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="CloseBtn" type="Button" parent="CenterBox/DrawerPanel/RootVBox/HeaderRow"]
+texture_filter = 1
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"CloseIconButton"
+icon = ExtResource("3_close")
+icon_alignment = 1
+
+[node name="PactGrid" type="GridContainer" parent="CenterBox/DrawerPanel/RootVBox"]
+layout_mode = 2
+theme_override_constants/h_separation = 6
+theme_override_constants/v_separation = 6
+columns = 6
+
+[node name="PactBtn00" type="Button" parent="CenterBox/DrawerPanel/RootVBox/PactGrid"]
+custom_minimum_size = Vector2(166, 42)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 11
+
+[node name="PactBtn01" type="Button" parent="CenterBox/DrawerPanel/RootVBox/PactGrid"]
+custom_minimum_size = Vector2(166, 42)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 11
+
+[node name="PactBtn02" type="Button" parent="CenterBox/DrawerPanel/RootVBox/PactGrid"]
+custom_minimum_size = Vector2(166, 42)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 11
+
+[node name="PactBtn03" type="Button" parent="CenterBox/DrawerPanel/RootVBox/PactGrid"]
+custom_minimum_size = Vector2(166, 42)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 11
+
+[node name="PactBtn04" type="Button" parent="CenterBox/DrawerPanel/RootVBox/PactGrid"]
+custom_minimum_size = Vector2(166, 42)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 11
+
+[node name="PactBtn05" type="Button" parent="CenterBox/DrawerPanel/RootVBox/PactGrid"]
+custom_minimum_size = Vector2(166, 42)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 11
+
+[node name="PactBtn06" type="Button" parent="CenterBox/DrawerPanel/RootVBox/PactGrid"]
+custom_minimum_size = Vector2(166, 42)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 11
+
+[node name="PactBtn07" type="Button" parent="CenterBox/DrawerPanel/RootVBox/PactGrid"]
+custom_minimum_size = Vector2(166, 42)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 11
+
+[node name="PactBtn08" type="Button" parent="CenterBox/DrawerPanel/RootVBox/PactGrid"]
+custom_minimum_size = Vector2(166, 42)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 11
+
+[node name="PactBtn09" type="Button" parent="CenterBox/DrawerPanel/RootVBox/PactGrid"]
+custom_minimum_size = Vector2(166, 42)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 11
+
+[node name="PactBtn10" type="Button" parent="CenterBox/DrawerPanel/RootVBox/PactGrid"]
+custom_minimum_size = Vector2(166, 42)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 11
+
+[node name="PactBtn11" type="Button" parent="CenterBox/DrawerPanel/RootVBox/PactGrid"]
+custom_minimum_size = Vector2(166, 42)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 11
+
+[node name="PactBtn12" type="Button" parent="CenterBox/DrawerPanel/RootVBox/PactGrid"]
+custom_minimum_size = Vector2(166, 42)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 11
+
+[node name="PactBtn13" type="Button" parent="CenterBox/DrawerPanel/RootVBox/PactGrid"]
+custom_minimum_size = Vector2(166, 42)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 11
+
+[node name="PactBtn14" type="Button" parent="CenterBox/DrawerPanel/RootVBox/PactGrid"]
+custom_minimum_size = Vector2(166, 42)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 11
+
+[node name="PactBtn15" type="Button" parent="CenterBox/DrawerPanel/RootVBox/PactGrid"]
+custom_minimum_size = Vector2(166, 42)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 11
+
+[node name="PactBtn16" type="Button" parent="CenterBox/DrawerPanel/RootVBox/PactGrid"]
+custom_minimum_size = Vector2(166, 42)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 11
+
+[node name="PactBtn17" type="Button" parent="CenterBox/DrawerPanel/RootVBox/PactGrid"]
+custom_minimum_size = Vector2(166, 42)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 11
+
+[node name="PactBtn18" type="Button" parent="CenterBox/DrawerPanel/RootVBox/PactGrid"]
+custom_minimum_size = Vector2(166, 42)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 11
+
+[node name="PactBtn19" type="Button" parent="CenterBox/DrawerPanel/RootVBox/PactGrid"]
+custom_minimum_size = Vector2(166, 42)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 11
+
+[node name="PactBtn20" type="Button" parent="CenterBox/DrawerPanel/RootVBox/PactGrid"]
+custom_minimum_size = Vector2(166, 42)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 11
+
+[node name="PactBtn21" type="Button" parent="CenterBox/DrawerPanel/RootVBox/PactGrid"]
+custom_minimum_size = Vector2(166, 42)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 11
+
+[node name="PactBtn22" type="Button" parent="CenterBox/DrawerPanel/RootVBox/PactGrid"]
+custom_minimum_size = Vector2(166, 42)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 11
+
+[node name="PactBtn23" type="Button" parent="CenterBox/DrawerPanel/RootVBox/PactGrid"]
+custom_minimum_size = Vector2(166, 42)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 11
+
+[node name="PactDescLabel" type="Label" parent="CenterBox/DrawerPanel/RootVBox"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.84, 0.89, 0.95, 1)
+theme_override_font_sizes/font_size = 13
+text = "悬停或聚焦任意短烛查看完整夜行契约条文（5 阶解锁，每 +1 热度提升结算星核 +6%）。"
+autowrap_mode = 2
+
+[node name="BanHeader" type="Label" parent="CenterBox/DrawerPanel/RootVBox"]
+layout_mode = 2
+theme_type_variation = &"SectionHeading"
+text = "黑蜡封星槽（最多 3 枚封星蜡印 · 禁止封锁本命武装且池底保留 ≥ 6 件）"
+
+[node name="BanRow" type="HBoxContainer" parent="CenterBox/DrawerPanel/RootVBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="BanSlot0" type="Button" parent="CenterBox/DrawerPanel/RootVBox/BanRow"]
+custom_minimum_size = Vector2(300, 38)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Ban 槽 1"
+
+[node name="BanSlot1" type="Button" parent="CenterBox/DrawerPanel/RootVBox/BanRow"]
+custom_minimum_size = Vector2(300, 38)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Ban 槽 2"
+
+[node name="BanSlot2" type="Button" parent="CenterBox/DrawerPanel/RootVBox/BanRow"]
+custom_minimum_size = Vector2(300, 38)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Ban 槽 3"
+
+[node name="AssistHeader" type="Label" parent="CenterBox/DrawerPanel/RootVBox"]
+layout_mode = 2
+theme_type_variation = &"SectionHeading"
+text = "副手助战编队（F / RB 共鸣触发 · 不可与主控重复）"
+
+[node name="AssistRow" type="HBoxContainer" parent="CenterBox/DrawerPanel/RootVBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="AssistBtn0" type="Button" parent="CenterBox/DrawerPanel/RootVBox/AssistRow"]
+custom_minimum_size = Vector2(162, 56)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 12
+
+[node name="AssistBtn1" type="Button" parent="CenterBox/DrawerPanel/RootVBox/AssistRow"]
+custom_minimum_size = Vector2(162, 56)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 12
+
+[node name="AssistBtn2" type="Button" parent="CenterBox/DrawerPanel/RootVBox/AssistRow"]
+custom_minimum_size = Vector2(162, 56)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 12
+
+[node name="AssistBtn3" type="Button" parent="CenterBox/DrawerPanel/RootVBox/AssistRow"]
+custom_minimum_size = Vector2(162, 56)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 12
+
+[node name="AssistBtn4" type="Button" parent="CenterBox/DrawerPanel/RootVBox/AssistRow"]
+custom_minimum_size = Vector2(162, 56)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 12
+
+[node name="AssistBtn5" type="Button" parent="CenterBox/DrawerPanel/RootVBox/AssistRow"]
+custom_minimum_size = Vector2(162, 56)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 12
+
+[node name="AssistInfoLabel" type="Label" parent="CenterBox/DrawerPanel/RootVBox"]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.549, 0.878, 0.922, 1)
+theme_override_font_sizes/font_size = 13
+text = "副手助战（F / RB）：未编队"
+
+[connection signal="pressed" from="CenterBox/DrawerPanel/RootVBox/HeaderRow/CloseBtn" to="." method="_on_close_pressed"]

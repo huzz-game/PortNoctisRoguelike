@@ -1,0 +1,236 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://stages/branch_regions/branch_region_base.gd" id="1_script"]
+[ext_resource type="Resource" path="res://stages/regions/r1c_ruined_beacon_cliff.tres" id="2_region"]
+[ext_resource type="Texture2D" path="res://stages/branch_regions/assets/arenas/arena_r1c_ruined_beacon_cliff.png" id="3_tile"]
+[ext_resource type="Texture2D" path="res://stages/branch_regions/assets/prop_ruined_lighthouse_128x160.png" id="4_prop"]
+[ext_resource type="PackedScene" path="res://stages/common/outpost_structure.tscn" id="5_outpost"]
+
+[ext_resource type="Shader" path="res://assets/shaders/beacon_beam_pixel.gdshader" id="w5_beam_sh"]
+[ext_resource type="Texture2D" path="res://stages/branch_regions/assets/vfx_light_pool_white_320x240.png" id="w5_pool_lg"]
+[ext_resource type="Texture2D" path="res://stages/branch_regions/assets/vfx_light_pool_white_224x168.png" id="w5_pool_sm"]
+[ext_resource type="Texture2D" path="res://stages/branch_regions/assets/prop_ruined_lighthouse_128x160_shadow.png" id="w5_sh_lh"]
+[ext_resource type="Texture2D" path="res://stages/hub/assets/world_v3_props/prop_stone_brazier.png" id="w5_prop_0"]
+[ext_resource type="Texture2D" path="res://stages/hub/assets/world_v3_props/prop_stone_brazier_shadow.png" id="w5_sh_0"]
+[ext_resource type="Texture2D" path="res://stages/wisteria_shallows/assets/prop_r1_coastal_ruin_arch_128x96.png" id="w5_prop_1"]
+[ext_resource type="Texture2D" path="res://stages/wisteria_shallows/assets/prop_r1_coastal_ruin_arch_128x96_shadow.png" id="w5_sh_1"]
+[ext_resource type="Texture2D" path="res://stages/branch_regions/assets/prop_r1b_salt_boulder_96x80.png" id="w5_prop_2"]
+[ext_resource type="Texture2D" path="res://stages/branch_regions/assets/prop_r1b_salt_boulder_96x80_shadow.png" id="w5_sh_2"]
+
+[sub_resource type="CanvasItemMaterial" id="CIM_w5_add"]
+blend_mode = 1
+light_mode = 1
+
+[sub_resource type="ShaderMaterial" id="SM_beacon_beam"]
+shader = ExtResource("w5_beam_sh")
+shader_parameter/core_color = Color(1.0, 0.90, 0.54, 1.0)
+shader_parameter/rim_color = Color(1.0, 0.66, 0.24, 1.0)
+shader_parameter/max_range = 420.0
+shader_parameter/half_tan = 0.26
+shader_parameter/peak_alpha = 0.34
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h"]
+size = Vector2(2880, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v"]
+size = Vector2(32, 2112)
+
+[node name="RuinedBeaconCliff" type="Node2D"]
+y_sort_enabled = true
+script = ExtResource("1_script")
+region_data = ExtResource("2_region")
+branch_mechanic_id = &"r1c_beacon_beam"
+
+[node name="GroundFloor" type="TextureRect" parent="."]
+z_index = -10
+texture_filter = 1
+offset_right = 2880.0
+offset_bottom = 2112.0
+texture = ExtResource("3_tile")
+stretch_mode = 2
+
+[node name="BoundaryWalls" type="StaticBody2D" parent="."]
+
+[node name="NorthWall" type="CollisionShape2D" parent="BoundaryWalls"]
+position = Vector2(1440, 144)
+shape = SubResource("RectangleShape2D_h")
+
+[node name="SouthWall" type="CollisionShape2D" parent="BoundaryWalls"]
+position = Vector2(1440, 1968)
+shape = SubResource("RectangleShape2D_h")
+
+[node name="WestWall" type="CollisionShape2D" parent="BoundaryWalls"]
+position = Vector2(144, 1056)
+shape = SubResource("RectangleShape2D_v")
+
+[node name="EastWall" type="CollisionShape2D" parent="BoundaryWalls"]
+position = Vector2(2736, 1056)
+shape = SubResource("RectangleShape2D_v")
+
+[node name="PlayerSpawn" type="Marker2D" parent="."]
+position = Vector2(1440, 1056)
+
+[node name="Streetlamps" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Props" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="DynamicProps" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="MechanicLayer" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="RuinedLighthouse" type="Sprite2D" parent="MechanicLayer"]
+texture_filter = 1
+position = Vector2(1440, 804)
+texture = ExtResource("4_prop")
+
+[node name="Shadow" type="Sprite2D" parent="MechanicLayer/RuinedLighthouse"]
+z_index = -1
+modulate = Color(1, 1, 1, 0.90)
+texture_filter = 1
+texture = ExtResource("w5_sh_lh")
+
+[node name="BeaconBeamPoly" type="Polygon2D" parent="MechanicLayer"]
+z_index = 3
+texture_filter = 1
+material = SubResource("SM_beacon_beam")
+position = Vector2(1440, 744)
+rotation = 1.22
+color = Color(1, 1, 1, 1)
+polygon = PackedVector2Array(0, 0, 460, -142, 460, 142)
+
+[node name="CoastalOutpost" parent="." instance=ExtResource("5_outpost")]
+position = Vector2(1216, 1228)
+outpost_id = &"h6_wisteria_lighthouse"
+
+[node name="W5WarmPools" type="Node2D" parent="."]
+z_index = -4
+
+[node name="Pool_BrazierW" type="Sprite2D" parent="W5WarmPools"]
+modulate = Color(1.0, 0.64, 0.22, 0.62)
+material = SubResource("CIM_w5_add")
+position = Vector2(1248, 932)
+texture = ExtResource("w5_pool_lg")
+
+[node name="Pool_BrazierE" type="Sprite2D" parent="W5WarmPools"]
+modulate = Color(1.0, 0.64, 0.22, 0.62)
+material = SubResource("CIM_w5_add")
+position = Vector2(1632, 932)
+texture = ExtResource("w5_pool_lg")
+
+[node name="Pool_Lighthouse" type="Sprite2D" parent="W5WarmPools"]
+modulate = Color(1.0, 0.82, 0.40, 0.54)
+material = SubResource("CIM_w5_add")
+position = Vector2(1440, 744)
+texture = ExtResource("w5_pool_lg")
+
+[node name="Pool_Player" type="Sprite2D" parent="W5WarmPools"]
+modulate = Color(1.0, 0.80, 0.42, 0.46)
+material = SubResource("CIM_w5_add")
+position = Vector2(1440, 1084)
+texture = ExtResource("w5_pool_sm")
+
+[node name="W5BiomeProps" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="RuinArch_0" type="Node2D" parent="W5BiomeProps"]
+position = Vector2(1072, 924)
+
+[node name="Shadow" type="Sprite2D" parent="W5BiomeProps/RuinArch_0"]
+z_index = -1
+modulate = Color(1, 1, 1, 0.88)
+texture_filter = 1
+position = Vector2(0, -34)
+texture = ExtResource("w5_sh_1")
+
+[node name="Sprite" type="Sprite2D" parent="W5BiomeProps/RuinArch_0"]
+texture_filter = 1
+position = Vector2(0, -34)
+texture = ExtResource("w5_prop_1")
+
+[node name="RuinArch_1" type="Node2D" parent="W5BiomeProps"]
+position = Vector2(1804, 1172)
+
+[node name="Shadow" type="Sprite2D" parent="W5BiomeProps/RuinArch_1"]
+z_index = -1
+modulate = Color(1, 1, 1, 0.88)
+texture_filter = 1
+position = Vector2(0, -34)
+flip_h = true
+texture = ExtResource("w5_sh_1")
+
+[node name="Sprite" type="Sprite2D" parent="W5BiomeProps/RuinArch_1"]
+texture_filter = 1
+position = Vector2(0, -34)
+flip_h = true
+texture = ExtResource("w5_prop_1")
+
+[node name="CliffRock_W" type="Node2D" parent="W5BiomeProps"]
+position = Vector2(1108, 1244)
+
+[node name="Shadow" type="Sprite2D" parent="W5BiomeProps/CliffRock_W"]
+z_index = -1
+modulate = Color(1, 1, 1, 0.88)
+texture_filter = 1
+position = Vector2(0, -34)
+texture = ExtResource("w5_sh_2")
+
+[node name="Sprite" type="Sprite2D" parent="W5BiomeProps/CliffRock_W"]
+texture_filter = 1
+position = Vector2(0, -34)
+texture = ExtResource("w5_prop_2")
+
+[node name="CliffRock_E" type="Node2D" parent="W5BiomeProps"]
+position = Vector2(1788, 916)
+
+[node name="Shadow" type="Sprite2D" parent="W5BiomeProps/CliffRock_E"]
+z_index = -1
+modulate = Color(1, 1, 1, 0.88)
+texture_filter = 1
+position = Vector2(0, -34)
+flip_h = true
+texture = ExtResource("w5_sh_2")
+
+[node name="Sprite" type="Sprite2D" parent="W5BiomeProps/CliffRock_E"]
+texture_filter = 1
+position = Vector2(0, -34)
+flip_h = true
+texture = ExtResource("w5_prop_2")
+
+[node name="BeaconBrazier_2" type="Node2D" parent="W5BiomeProps"]
+position = Vector2(1248, 924)
+
+[node name="Shadow" type="Sprite2D" parent="W5BiomeProps/BeaconBrazier_2"]
+z_index = -1
+modulate = Color(1, 1, 1, 0.88)
+texture_filter = 1
+position = Vector2(0, -24)
+texture = ExtResource("w5_sh_0")
+
+[node name="Sprite" type="Sprite2D" parent="W5BiomeProps/BeaconBrazier_2"]
+texture_filter = 1
+position = Vector2(0, -24)
+texture = ExtResource("w5_prop_0")
+
+[node name="BeaconBrazier_3" type="Node2D" parent="W5BiomeProps"]
+position = Vector2(1632, 924)
+
+[node name="Shadow" type="Sprite2D" parent="W5BiomeProps/BeaconBrazier_3"]
+z_index = -1
+modulate = Color(1, 1, 1, 0.88)
+texture_filter = 1
+position = Vector2(0, -24)
+flip_h = true
+texture = ExtResource("w5_sh_0")
+
+[node name="Sprite" type="Sprite2D" parent="W5BiomeProps/BeaconBrazier_3"]
+texture_filter = 1
+position = Vector2(0, -24)
+flip_h = true
+texture = ExtResource("w5_prop_0")
+
+[node name="W5TwilightModulate" type="CanvasModulate" parent="."]
+color = Color(0.76, 0.80, 0.92, 1)

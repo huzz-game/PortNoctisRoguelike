@@ -1,0 +1,8 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/empower_buff_ring.gdshader" id="1_sh"]
+
+[resource]
+shader = ExtResource("1_sh")
+shader_parameter/phase = 0.0
+shader_parameter/ring_tint = Color(1, 0.94, 0.62, 1)

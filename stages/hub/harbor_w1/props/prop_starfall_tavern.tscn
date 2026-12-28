@@ -1,0 +1,68 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://stages/hub/harbor_w1/props/sprites/prop_starfall_tavern.png" id="1_tex"]
+[ext_resource type="Texture2D" path="res://stages/hub/harbor_w1/props/sprites/prop_starfall_tavern_normal.png" id="10_nrm"]
+[ext_resource type="Texture2D" path="res://stages/hub/harbor_w1/props/sprites/prop_starfall_tavern_height.png" id="11_hgt"]
+[ext_resource type="Shader" path="res://assets/shaders/world_25d_modular_lit.gdshader" id="12_lit"]
+[ext_resource type="Script" path="res://components/occlusion/xray_occluder_2d.gd" id="3_xray"]
+
+
+[sub_resource type="ShaderMaterial" id="Mat_lit"]
+shader = ExtResource("12_lit")
+shader_parameter/use_flat_ground = 0.0
+shader_parameter/base_z_px = 0.0
+shader_parameter/normal_tex = ExtResource("10_nrm")
+shader_parameter/height_tex = ExtResource("11_hgt")
+
+[node name="StarfallTavern" type="Node2D"]
+metadata/softtop_spec = "{\"archetype\": \"rect\", \"prop_id\": \"starfall_tavern\", \"sheet_id\": \"v6_sheet_tavern\", \"world_move_polys\": [[[-144.0, -60.0], [40.0, -60.0], [40.0, 60.0], [-144.0, 60.0]], [[40.0, -60.0], [144.0, -60.0], [144.0, 32.0], [40.0, 32.0]]]}"
+
+[node name="Sprite" type="Sprite2D" parent="."]
+material = SubResource("Mat_lit")
+texture_filter = 1
+texture = ExtResource("1_tex")
+centered = false
+offset = Vector2(-165, -283)
+
+[node name="Move_L0" type="StaticBody2D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape_0" type="CollisionPolygon2D" parent="Move_L0"]
+build_mode = 0
+polygon = PackedVector2Array(-144.00, -25.92, 40.00, -25.92, 40.00, 25.20, -144.00, 25.20)
+
+[node name="Shape_1" type="CollisionPolygon2D" parent="Move_L0"]
+build_mode = 0
+polygon = PackedVector2Array(40.00, -25.92, 144.00, -25.92, 144.00, 13.27, 40.00, 13.27)
+
+[node name="Projectile" type="StaticBody2D" parent="."]
+collision_layer = 512
+collision_mask = 0
+
+[node name="Shape_0" type="CollisionPolygon2D" parent="Projectile"]
+polygon = PackedVector2Array(-144.00, -25.92, 40.00, -25.92, 40.00, 25.20, -144.00, 25.20)
+
+[node name="Shape_1" type="CollisionPolygon2D" parent="Projectile"]
+polygon = PackedVector2Array(40.00, -25.92, 144.00, -25.92, 144.00, 13.27, 40.00, 13.27)
+
+[node name="Sight" type="StaticBody2D" parent="."]
+collision_layer = 2048
+collision_mask = 0
+
+[node name="Shape_0" type="CollisionPolygon2D" parent="Sight"]
+polygon = PackedVector2Array(-144.00, -25.92, 40.00, -25.92, 40.00, 25.20, -144.00, 25.20)
+
+[node name="Shape_1" type="CollisionPolygon2D" parent="Sight"]
+polygon = PackedVector2Array(40.00, -25.92, 144.00, -25.92, 144.00, 13.27, 40.00, 13.27)
+
+[node name="XRayOccluder2D" type="Node" parent="."]
+script = ExtResource("3_xray")
+sprite = NodePath("../Sprite")
+
+[node name="FadeBehind_0" type="Area2D" parent="." groups=["fade_behind_rect"]]
+collision_layer = 0
+collision_mask = 2
+
+[node name="Shape" type="CollisionPolygon2D" parent="FadeBehind_0"]
+polygon = PackedVector2Array(-157.00, -275.00, 156.00, -275.00, 156.00, -26.00, -157.00, -26.00)

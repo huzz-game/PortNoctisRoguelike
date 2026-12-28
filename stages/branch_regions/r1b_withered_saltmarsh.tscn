@@ -1,0 +1,271 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://stages/branch_regions/branch_region_base.gd" id="1_script"]
+[ext_resource type="Resource" path="res://stages/regions/r1b_withered_saltmarsh.tres" id="2_region"]
+[ext_resource type="Texture2D" path="res://stages/branch_regions/assets/arenas/arena_r1b_withered_saltmarsh.png" id="3_tile"]
+[ext_resource type="Texture2D" path="res://stages/branch_regions/assets/prop_salt_vein_48x48.png" id="4_prop"]
+[ext_resource type="PackedScene" path="res://stages/common/outpost_structure.tscn" id="5_outpost"]
+
+[ext_resource type="Texture2D" path="res://stages/branch_regions/assets/vfx_light_pool_white_320x240.png" id="w5_pool_lg"]
+[ext_resource type="Texture2D" path="res://stages/branch_regions/assets/vfx_light_pool_white_224x168.png" id="w5_pool_sm"]
+[ext_resource type="Texture2D" path="res://stages/branch_regions/assets/prop_salt_vein_48x48_shadow.png" id="w5_sh_vein"]
+[ext_resource type="Texture2D" path="res://stages/branch_regions/assets/prop_r1b_salt_boulder_96x80.png" id="w5_prop_0"]
+[ext_resource type="Texture2D" path="res://stages/branch_regions/assets/prop_r1b_salt_boulder_96x80_shadow.png" id="w5_sh_0"]
+[ext_resource type="Texture2D" path="res://stages/branch_regions/assets/prop_r1b_salt_tree_128x144.png" id="w5_prop_1"]
+[ext_resource type="Texture2D" path="res://stages/branch_regions/assets/prop_r1b_salt_tree_128x144_shadow.png" id="w5_sh_1"]
+[ext_resource type="Texture2D" path="res://stages/branch_regions/assets/prop_r1b_marsh_lantern_48x96.png" id="w5_prop_2"]
+[ext_resource type="Texture2D" path="res://stages/branch_regions/assets/prop_r1b_marsh_lantern_48x96_shadow.png" id="w5_sh_2"]
+
+[sub_resource type="CanvasItemMaterial" id="CIM_w5_add"]
+blend_mode = 1
+light_mode = 1
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h"]
+size = Vector2(2880, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v"]
+size = Vector2(32, 2112)
+
+[node name="WitheredSaltmarsh" type="Node2D"]
+y_sort_enabled = true
+script = ExtResource("1_script")
+region_data = ExtResource("2_region")
+branch_mechanic_id = &"r1b_salt_tide"
+
+[node name="GroundFloor" type="TextureRect" parent="."]
+z_index = -10
+texture_filter = 1
+offset_right = 2880.0
+offset_bottom = 2112.0
+texture = ExtResource("3_tile")
+stretch_mode = 2
+
+[node name="BoundaryWalls" type="StaticBody2D" parent="."]
+
+[node name="NorthWall" type="CollisionShape2D" parent="BoundaryWalls"]
+position = Vector2(1440, 144)
+shape = SubResource("RectangleShape2D_h")
+
+[node name="SouthWall" type="CollisionShape2D" parent="BoundaryWalls"]
+position = Vector2(1440, 1968)
+shape = SubResource("RectangleShape2D_h")
+
+[node name="WestWall" type="CollisionShape2D" parent="BoundaryWalls"]
+position = Vector2(144, 1056)
+shape = SubResource("RectangleShape2D_v")
+
+[node name="EastWall" type="CollisionShape2D" parent="BoundaryWalls"]
+position = Vector2(2736, 1056)
+shape = SubResource("RectangleShape2D_v")
+
+[node name="PlayerSpawn" type="Marker2D" parent="."]
+position = Vector2(1440, 1056)
+
+[node name="Streetlamps" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Props" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="DynamicProps" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="MechanicLayer" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="SaltVein0" type="Sprite2D" parent="MechanicLayer"]
+texture_filter = 1
+position = Vector2(1080, 860)
+texture = ExtResource("4_prop")
+
+[node name="Shadow" type="Sprite2D" parent="MechanicLayer/SaltVein0"]
+z_index = -1
+modulate = Color(1, 1, 1, 0.88)
+texture_filter = 1
+texture = ExtResource("w5_sh_vein")
+
+[node name="SaltVein1" type="Sprite2D" parent="MechanicLayer"]
+texture_filter = 1
+position = Vector2(1440, 1256)
+flip_h = true
+texture = ExtResource("4_prop")
+
+[node name="Shadow" type="Sprite2D" parent="MechanicLayer/SaltVein1"]
+z_index = -1
+modulate = Color(1, 1, 1, 0.88)
+texture_filter = 1
+flip_h = true
+texture = ExtResource("w5_sh_vein")
+
+[node name="SaltVein2" type="Sprite2D" parent="MechanicLayer"]
+texture_filter = 1
+position = Vector2(1800, 880)
+texture = ExtResource("4_prop")
+
+[node name="Shadow" type="Sprite2D" parent="MechanicLayer/SaltVein2"]
+z_index = -1
+modulate = Color(1, 1, 1, 0.88)
+texture_filter = 1
+texture = ExtResource("w5_sh_vein")
+
+[node name="CoastalOutpost" parent="." instance=ExtResource("5_outpost")]
+position = Vector2(1216, 1228)
+outpost_id = &"h6_wisteria_lighthouse"
+
+[node name="W5WarmPools" type="Node2D" parent="."]
+z_index = -4
+
+[node name="Pool_Vein0" type="Sprite2D" parent="W5WarmPools"]
+modulate = Color(0.32, 0.88, 1.0, 0.44)
+material = SubResource("CIM_w5_add")
+position = Vector2(1080, 872)
+texture = ExtResource("w5_pool_sm")
+
+[node name="Pool_Vein1" type="Sprite2D" parent="W5WarmPools"]
+modulate = Color(0.32, 0.88, 1.0, 0.44)
+material = SubResource("CIM_w5_add")
+position = Vector2(1440, 1268)
+texture = ExtResource("w5_pool_sm")
+
+[node name="Pool_Vein2" type="Sprite2D" parent="W5WarmPools"]
+modulate = Color(0.32, 0.88, 1.0, 0.44)
+material = SubResource("CIM_w5_add")
+position = Vector2(1800, 892)
+texture = ExtResource("w5_pool_sm")
+
+[node name="Pool_LanternW" type="Sprite2D" parent="W5WarmPools"]
+modulate = Color(1.0, 0.72, 0.30, 0.56)
+material = SubResource("CIM_w5_add")
+position = Vector2(1304, 964)
+texture = ExtResource("w5_pool_lg")
+
+[node name="Pool_LanternE" type="Sprite2D" parent="W5WarmPools"]
+modulate = Color(1.0, 0.72, 0.30, 0.56)
+material = SubResource("CIM_w5_add")
+position = Vector2(1576, 964)
+texture = ExtResource("w5_pool_lg")
+
+[node name="Pool_Player" type="Sprite2D" parent="W5WarmPools"]
+modulate = Color(1.0, 0.80, 0.42, 0.46)
+material = SubResource("CIM_w5_add")
+position = Vector2(1440, 1084)
+texture = ExtResource("w5_pool_sm")
+
+[node name="W5BiomeProps" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="SaltTree_0" type="Node2D" parent="W5BiomeProps"]
+position = Vector2(1020, 964)
+
+[node name="Shadow" type="Sprite2D" parent="W5BiomeProps/SaltTree_0"]
+z_index = -1
+modulate = Color(1, 1, 1, 0.90)
+texture_filter = 1
+position = Vector2(0, -56)
+texture = ExtResource("w5_sh_1")
+
+[node name="Sprite" type="Sprite2D" parent="W5BiomeProps/SaltTree_0"]
+texture_filter = 1
+position = Vector2(0, -56)
+texture = ExtResource("w5_prop_1")
+
+[node name="SaltTree_1" type="Node2D" parent="W5BiomeProps"]
+position = Vector2(1876, 980)
+
+[node name="Shadow" type="Sprite2D" parent="W5BiomeProps/SaltTree_1"]
+z_index = -1
+modulate = Color(1, 1, 1, 0.90)
+texture_filter = 1
+position = Vector2(0, -56)
+flip_h = true
+texture = ExtResource("w5_sh_1")
+
+[node name="Sprite" type="Sprite2D" parent="W5BiomeProps/SaltTree_1"]
+texture_filter = 1
+position = Vector2(0, -56)
+flip_h = true
+texture = ExtResource("w5_prop_1")
+
+[node name="SaltTree_2" type="Node2D" parent="W5BiomeProps"]
+position = Vector2(1172, 1256)
+
+[node name="Shadow" type="Sprite2D" parent="W5BiomeProps/SaltTree_2"]
+z_index = -1
+modulate = Color(1, 1, 1, 0.90)
+texture_filter = 1
+position = Vector2(0, -56)
+flip_h = true
+texture = ExtResource("w5_sh_1")
+
+[node name="Sprite" type="Sprite2D" parent="W5BiomeProps/SaltTree_2"]
+texture_filter = 1
+position = Vector2(0, -56)
+flip_h = true
+texture = ExtResource("w5_prop_1")
+
+[node name="SaltBoulder_3" type="Node2D" parent="W5BiomeProps"]
+position = Vector2(1748, 1208)
+
+[node name="Shadow" type="Sprite2D" parent="W5BiomeProps/SaltBoulder_3"]
+z_index = -1
+modulate = Color(1, 1, 1, 0.88)
+texture_filter = 1
+position = Vector2(0, -34)
+texture = ExtResource("w5_sh_0")
+
+[node name="Sprite" type="Sprite2D" parent="W5BiomeProps/SaltBoulder_3"]
+texture_filter = 1
+position = Vector2(0, -34)
+texture = ExtResource("w5_prop_0")
+
+[node name="SaltBoulder_4" type="Node2D" parent="W5BiomeProps"]
+position = Vector2(1300, 824)
+
+[node name="Shadow" type="Sprite2D" parent="W5BiomeProps/SaltBoulder_4"]
+z_index = -1
+modulate = Color(1, 1, 1, 0.88)
+texture_filter = 1
+position = Vector2(0, -34)
+flip_h = true
+texture = ExtResource("w5_sh_0")
+
+[node name="Sprite" type="Sprite2D" parent="W5BiomeProps/SaltBoulder_4"]
+texture_filter = 1
+position = Vector2(0, -34)
+flip_h = true
+texture = ExtResource("w5_prop_0")
+
+[node name="MarshLantern_W" type="Node2D" parent="W5BiomeProps"]
+position = Vector2(1304, 964)
+
+[node name="Shadow" type="Sprite2D" parent="W5BiomeProps/MarshLantern_W"]
+z_index = -1
+modulate = Color(1, 1, 1, 0.90)
+texture_filter = 1
+position = Vector2(0, -48)
+texture = ExtResource("w5_sh_2")
+
+[node name="Sprite" type="Sprite2D" parent="W5BiomeProps/MarshLantern_W"]
+texture_filter = 1
+position = Vector2(0, -48)
+texture = ExtResource("w5_prop_2")
+
+[node name="MarshLantern_E" type="Node2D" parent="W5BiomeProps"]
+position = Vector2(1576, 964)
+
+[node name="Shadow" type="Sprite2D" parent="W5BiomeProps/MarshLantern_E"]
+z_index = -1
+modulate = Color(1, 1, 1, 0.90)
+texture_filter = 1
+position = Vector2(0, -48)
+flip_h = true
+texture = ExtResource("w5_sh_2")
+
+[node name="Sprite" type="Sprite2D" parent="W5BiomeProps/MarshLantern_E"]
+texture_filter = 1
+position = Vector2(0, -48)
+flip_h = true
+texture = ExtResource("w5_prop_2")
+
+[node name="W5TwilightModulate" type="CanvasModulate" parent="."]
+color = Color(0.76, 0.80, 0.92, 1)

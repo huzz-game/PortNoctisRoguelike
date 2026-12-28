@@ -1,0 +1,720 @@
+[gd_scene format=4]
+
+[ext_resource type="Script" path="res://stages/trials/pocket_trial_host.gd" id="1_host"]
+[ext_resource type="TileSet" path="res://stages/trials/sol_crater_tileset.tres" id="2_sol_ts"]
+[ext_resource type="TileSet" path="res://stages/hub/tavern_tileset.tres" id="3_mirror_ts"]
+[ext_resource type="PackedScene" path="res://entities/enemies/enemy_base.tscn" id="4_enemy"]
+[ext_resource type="SpriteFrames" path="res://assets/vfx/pixelfx/ground_rune_circles.tres" id="7_rings"]
+[ext_resource type="SpriteFrames" path="res://stages/trials/lightning_strike_frames.tres" id="8_bolt"]
+[ext_resource type="SpriteFrames" path="res://stages/trials/prism_turret_frames.tres" id="9_turret"]
+[ext_resource type="Texture2D" path="res://stages/trials/assets/prop_amber_ice_pillar_64x96.png" id="10_pillar"]
+[ext_resource type="Texture2D" path="res://stages/trials/assets/prop_amber_ice_pillar_64x96_shadow.png" id="10_pillar_sh"]
+[ext_resource type="Texture2D" path="res://stages/trials/assets/prop_turret_hover_shadow_48x24.png" id="11_turret_sh"]
+[ext_resource type="Script" path="res://components/hurtbox/hurtbox.gd" id="13_hurtbox"]
+[ext_resource type="PackedScene" path="res://components/interactable/interactable.tscn" id="14_interact"]
+[ext_resource type="Texture2D" path="res://stages/trials/assets/prop_vault_bulkhead_gate_96x96.png" id="15_mv_exit"]
+[ext_resource type="Texture2D" path="res://stages/trials/assets/prop_vault_bulkhead_gate_96x96_shadow.png" id="15_mv_exit_sh"]
+[ext_resource type="Texture2D" path="res://stages/trials/assets/prop_vault_honor_pylon_64x80.png" id="16_mv_obj"]
+[ext_resource type="Texture2D" path="res://stages/trials/assets/prop_vault_honor_pylon_64x80_shadow.png" id="16_mv_obj_sh"]
+[ext_resource type="Texture2D" path="res://stages/trials/assets/prop_vault_marrow_altar_96x96.png" id="17_mv_hazard"]
+[ext_resource type="Texture2D" path="res://stages/trials/assets/prop_vault_marrow_altar_96x96_shadow.png" id="17_mv_hazard_sh"]
+[ext_resource type="Texture2D" path="res://stages/trials/assets/prop_vault_marrow_altar_96x96.png" id="18_mv_portal"]
+
+[ext_resource type="Texture2D" path="res://stages/trials/assets/bg_vault_v1_1120x624.png" id="w4_bg_v1"]
+[ext_resource type="Texture2D" path="res://assets/vfx/warm_lamp_pool_256.png" id="w4_pool_lg"]
+[ext_resource type="Texture2D" path="res://assets/vfx/warm_lamp_pool_192.png" id="w4_pool_sm"]
+
+[sub_resource type="CanvasItemMaterial" id="CIM_w4_add"]
+blend_mode = 1
+light_mode = 1
+
+[sub_resource type="RectangleShape2D" id="Rect_tc_h"]
+size = Vector2(768, 32)
+
+[sub_resource type="RectangleShape2D" id="Rect_tc_v"]
+size = Vector2(32, 448)
+
+[sub_resource type="RectangleShape2D" id="Rect_mv_h"]
+size = Vector2(704, 32)
+
+[sub_resource type="RectangleShape2D" id="Rect_mv_v"]
+size = Vector2(32, 448)
+
+[sub_resource type="CircleShape2D" id="Circle_pillar_foot"]
+radius = 16.0
+
+[sub_resource type="CapsuleShape2D" id="Cap_pillar_cover"]
+radius = 20.0
+height = 52.0
+
+[node name="PocketTrialHost" type="Node2D" unique_id=830394956]
+y_sort_enabled = true
+script = ExtResource("1_host")
+
+[node name="VoidBackdrop" type="ColorRect" parent="." unique_id=1033802480]
+z_index = -20
+offset_left = -820.0
+offset_top = -520.0
+offset_right = 820.0
+offset_bottom = 520.0
+mouse_filter = 2
+color = Color(0.031, 0.039, 0.094, 1)
+
+
+[node name="VaultBackdropSprite" type="Sprite2D" parent="."]
+z_index = -8
+texture_filter = 1
+texture = ExtResource("w4_bg_v1")
+
+[node name="VaultWarmPools" type="Node2D" parent="."]
+z_index = -5
+
+[node name="PoolCenter" type="Sprite2D" parent="VaultWarmPools"]
+modulate = Color(0.84, 0.90, 1.0, 0.14)
+material = SubResource("CIM_w4_add")
+position = Vector2(0, 18)
+texture = ExtResource("w4_pool_lg")
+
+[node name="PoolGate" type="Sprite2D" parent="VaultWarmPools"]
+modulate = Color(0.54, 0.90, 1.0, 0.24)
+material = SubResource("CIM_w4_add")
+position = Vector2(-292, 16)
+texture = ExtResource("w4_pool_sm")
+
+[node name="PoolAltar" type="Sprite2D" parent="VaultWarmPools"]
+modulate = Color(1.0, 0.76, 0.38, 0.28)
+material = SubResource("CIM_w4_add")
+position = Vector2(284, 16)
+texture = ExtResource("w4_pool_sm")
+
+[node name="PoolSconceW" type="Sprite2D" parent="VaultWarmPools"]
+modulate = Color(1.0, 0.80, 0.44, 0.24)
+material = SubResource("CIM_w4_add")
+position = Vector2(-218, -158)
+texture = ExtResource("w4_pool_sm")
+
+[node name="PoolSconceE" type="Sprite2D" parent="VaultWarmPools"]
+modulate = Color(1.0, 0.80, 0.44, 0.24)
+material = SubResource("CIM_w4_add")
+position = Vector2(218, -158)
+texture = ExtResource("w4_pool_sm")
+
+[node name="ThunderCliffRoom" type="Node2D" parent="." unique_id=56615570]
+y_sort_enabled = true
+
+[node name="GroundTileMap" type="TileMapLayer" parent="ThunderCliffRoom" unique_id=364419020]
+self_modulate = Color(1, 1, 1, 0)
+z_index = -10
+texture_filter = 1
+tile_map_data = PackedByteArray("AADz//j/AAACAAEAAAD0//j/AAACAAEAAAD1//j/AAACAAEAAAD2//j/AAACAAEAAAD3//j/AAACAAEAAAD4//j/AAACAAEAAAD5//j/AAACAAEAAAD6//j/AAACAAEAAAD7//j/AAACAAEAAAD8//j/AAACAAEAAAD9//j/AAACAAEAAAD+//j/AAACAAEAAAD///j/AAACAAEAAAAAAPj/AAACAAEAAAABAPj/AAACAAEAAAACAPj/AAACAAEAAAADAPj/AAACAAEAAAAEAPj/AAACAAEAAAAFAPj/AAACAAEAAAAGAPj/AAACAAEAAAAHAPj/AAACAAEAAAAIAPj/AAACAAEAAAAJAPj/AAACAAEAAAAKAPj/AAACAAEAAAALAPj/AAACAAEAAAAMAPj/AAACAAEAAADz//n/AAACAAEAAAD0//n/AAAAAAMAAAD1//n/AAAAAAMAAAD2//n/AAAAAAMAAAD3//n/AAAAAAMAAAD4//n/AAAAAAMAAAD5//n/AAAAAAMAAAD6//n/AAAAAAMAAAD7//n/AAAAAAMAAAD8//n/AAAAAAMAAAD9//n/AAAAAAMAAAD+//n/AAAAAAMAAAD///n/AAAAAAMAAAAAAPn/AAAAAAMAAAABAPn/AAAAAAMAAAACAPn/AAAAAAMAAAADAPn/AAAAAAMAAAAEAPn/AAAAAAMAAAAFAPn/AAAAAAMAAAAGAPn/AAAAAAMAAAAHAPn/AAAAAAMAAAAIAPn/AAAAAAMAAAAJAPn/AAAAAAMAAAAKAPn/AAAAAAMAAAALAPn/AAAAAAMAAAAMAPn/AAACAAEAAADz//r/AAACAAEAAAD0//r/AAAAAAMAAAD1//r/AAAAAAMAAAD2//r/AAAAAAMAAAD3//r/AAAAAAMAAAD4//r/AAAAAAMAAAD5//r/AAAAAAMAAAD6//r/AAAAAAMAAAD7//r/AAAAAAMAAAD8//r/AAAAAAMAAAD9//r/AAAAAAMAAAD+//r/AAAAAAMAAAD///r/AAAAAAMAAAAAAPr/AAAAAAMAAAABAPr/AAAAAAMAAAACAPr/AAAAAAMAAAADAPr/AAAAAAMAAAAEAPr/AAAAAAMAAAAFAPr/AAAAAAMAAAAGAPr/AAAAAAMAAAAHAPr/AAAAAAMAAAAIAPr/AAAAAAMAAAAJAPr/AAAAAAMAAAAKAPr/AAAAAAMAAAALAPr/AAAAAAMAAAAMAPr/AAACAAEAAADz//v/AAACAAEAAAD0//v/AAAAAAMAAAD1//v/AAAAAAMAAAD2//v/AAAAAAMAAAD3//v/AAAAAAMAAAD4//v/AAAAAAMAAAD5//v/AAAAAAMAAAD6//v/AAAAAAMAAAD7//v/AAAAAAMAAAD8//v/AAAAAAMAAAD9//v/AAAAAAMAAAD+//v/AAAAAAMAAAD///v/AAAAAAMAAAAAAPv/AAAAAAMAAAABAPv/AAAAAAMAAAACAPv/AAAAAAMAAAADAPv/AAAAAAMAAAAEAPv/AAAAAAMAAAAFAPv/AAAAAAMAAAAGAPv/AAAAAAMAAAAHAPv/AAAAAAMAAAAIAPv/AAAAAAMAAAAJAPv/AAAAAAMAAAAKAPv/AAAAAAMAAAALAPv/AAAAAAMAAAAMAPv/AAACAAEAAADz//z/AAACAAEAAAD0//z/AAAAAAMAAAD1//z/AAAAAAMAAAD2//z/AAAAAAMAAAD3//z/AAAAAAMAAAD4//z/AAAAAAMAAAD5//z/AAAAAAMAAAD6//z/AAAAAAMAAAD7//z/AAAAAAMAAAD8//z/AAAAAAMAAAD9//z/AAAAAAMAAAD+//z/AAAAAAMAAAD///z/AAAAAAMAAAAAAPz/AAAAAAMAAAABAPz/AAAAAAMAAAACAPz/AAAAAAMAAAADAPz/AAAAAAMAAAAEAPz/AAAAAAMAAAAFAPz/AAAAAAMAAAAGAPz/AAAAAAMAAAAHAPz/AAAAAAMAAAAIAPz/AAAAAAMAAAAJAPz/AAAAAAMAAAAKAPz/AAAAAAMAAAALAPz/AAAAAAMAAAAMAPz/AAACAAEAAADz//3/AAACAAEAAAD0//3/AAAAAAMAAAD1//3/AAAAAAMAAAD2//3/AAAAAAMAAAD3//3/AAAAAAMAAAD4//3/AAAAAAMAAAD5//3/AAAAAAMAAAD6//3/AAAAAAMAAAD7//3/AAAAAAMAAAD8//3/AAAAAAMAAAD9//3/AAAAAAMAAAD+//3/AAAAAAMAAAD///3/AAAAAAMAAAAAAP3/AAAAAAMAAAABAP3/AAAAAAMAAAACAP3/AAAAAAMAAAADAP3/AAAAAAMAAAAEAP3/AAAAAAMAAAAFAP3/AAAAAAMAAAAGAP3/AAAAAAMAAAAHAP3/AAAAAAMAAAAIAP3/AAAAAAMAAAAJAP3/AAAAAAMAAAAKAP3/AAAAAAMAAAALAP3/AAAAAAMAAAAMAP3/AAACAAEAAADz//7/AAACAAEAAAD0//7/AAAAAAMAAAD1//7/AAAAAAMAAAD2//7/AAAAAAMAAAD3//7/AAAAAAMAAAD4//7/AAAAAAMAAAD5//7/AAAAAAMAAAD6//7/AAAAAAMAAAD7//7/AAAAAAMAAAD8//7/AAAAAAMAAAD9//7/AAAAAAMAAAD+//7/AAAAAAMAAAD///7/AAAAAAMAAAAAAP7/AAAAAAMAAAABAP7/AAAAAAMAAAACAP7/AAAAAAMAAAADAP7/AAAAAAMAAAAEAP7/AAAAAAMAAAAFAP7/AAAAAAMAAAAGAP7/AAAAAAMAAAAHAP7/AAAAAAMAAAAIAP7/AAAAAAMAAAAJAP7/AAAAAAMAAAAKAP7/AAAAAAMAAAALAP7/AAAAAAMAAAAMAP7/AAACAAEAAADz////AAACAAEAAAD0////AAAAAAMAAAD1////AAAAAAMAAAD2////AAAAAAMAAAD3////AAAAAAMAAAD4////AAAAAAMAAAD5////AAAAAAMAAAD6////AAAAAAMAAAD7////AAAAAAMAAAD8////AAAAAAMAAAD9////AAAAAAMAAAD+////AAAAAAMAAAD/////AAAAAAMAAAAAAP//AAAAAAMAAAABAP//AAAAAAMAAAACAP//AAAAAAMAAAADAP//AAAAAAMAAAAEAP//AAAAAAMAAAAFAP//AAAAAAMAAAAGAP//AAAAAAMAAAAHAP//AAAAAAMAAAAIAP//AAAAAAMAAAAJAP//AAAAAAMAAAAKAP//AAAAAAMAAAALAP//AAAAAAMAAAAMAP//AAACAAEAAADz/wAAAAACAAEAAAD0/wAAAAAAAAMAAAD1/wAAAAAAAAMAAAD2/wAAAAAAAAMAAAD3/wAAAAAAAAMAAAD4/wAAAAAAAAMAAAD5/wAAAAAAAAMAAAD6/wAAAAAAAAMAAAD7/wAAAAAAAAMAAAD8/wAAAAAAAAMAAAD9/wAAAAAAAAMAAAD+/wAAAAAAAAMAAAD//wAAAAAAAAMAAAAAAAAAAAAAAAMAAAABAAAAAAAAAAMAAAACAAAAAAAAAAMAAAADAAAAAAAAAAMAAAAEAAAAAAAAAAMAAAAFAAAAAAAAAAMAAAAGAAAAAAAAAAMAAAAHAAAAAAAAAAMAAAAIAAAAAAAAAAMAAAAJAAAAAAAAAAMAAAAKAAAAAAAAAAMAAAALAAAAAAAAAAMAAAAMAAAAAAACAAEAAADz/wEAAAACAAEAAAD0/wEAAAAAAAMAAAD1/wEAAAAAAAMAAAD2/wEAAAAAAAMAAAD3/wEAAAAAAAMAAAD4/wEAAAAAAAMAAAD5/wEAAAAAAAMAAAD6/wEAAAAAAAMAAAD7/wEAAAAAAAMAAAD8/wEAAAAAAAMAAAD9/wEAAAAAAAMAAAD+/wEAAAAAAAMAAAD//wEAAAAAAAMAAAAAAAEAAAAAAAMAAAABAAEAAAAAAAMAAAACAAEAAAAAAAMAAAADAAEAAAAAAAMAAAAEAAEAAAAAAAMAAAAFAAEAAAAAAAMAAAAGAAEAAAAAAAMAAAAHAAEAAAAAAAMAAAAIAAEAAAAAAAMAAAAJAAEAAAAAAAMAAAAKAAEAAAAAAAMAAAALAAEAAAAAAAMAAAAMAAEAAAACAAEAAADz/wIAAAACAAEAAAD0/wIAAAAAAAMAAAD1/wIAAAAAAAMAAAD2/wIAAAAAAAMAAAD3/wIAAAAAAAMAAAD4/wIAAAAAAAMAAAD5/wIAAAAAAAMAAAD6/wIAAAAAAAMAAAD7/wIAAAAAAAMAAAD8/wIAAAAAAAMAAAD9/wIAAAAAAAMAAAD+/wIAAAAAAAMAAAD//wIAAAAAAAMAAAAAAAIAAAAAAAMAAAABAAIAAAAAAAMAAAACAAIAAAAAAAMAAAADAAIAAAAAAAMAAAAEAAIAAAAAAAMAAAAFAAIAAAAAAAMAAAAGAAIAAAAAAAMAAAAHAAIAAAAAAAMAAAAIAAIAAAAAAAMAAAAJAAIAAAAAAAMAAAAKAAIAAAAAAAMAAAALAAIAAAAAAAMAAAAMAAIAAAACAAEAAADz/wMAAAACAAEAAAD0/wMAAAAAAAMAAAD1/wMAAAAAAAMAAAD2/wMAAAAAAAMAAAD3/wMAAAAAAAMAAAD4/wMAAAAAAAMAAAD5/wMAAAAAAAMAAAD6/wMAAAAAAAMAAAD7/wMAAAAAAAMAAAD8/wMAAAAAAAMAAAD9/wMAAAAAAAMAAAD+/wMAAAAAAAMAAAD//wMAAAAAAAMAAAAAAAMAAAAAAAMAAAABAAMAAAAAAAMAAAACAAMAAAAAAAMAAAADAAMAAAAAAAMAAAAEAAMAAAAAAAMAAAAFAAMAAAAAAAMAAAAGAAMAAAAAAAMAAAAHAAMAAAAAAAMAAAAIAAMAAAAAAAMAAAAJAAMAAAAAAAMAAAAKAAMAAAAAAAMAAAALAAMAAAAAAAMAAAAMAAMAAAACAAEAAADz/wQAAAACAAEAAAD0/wQAAAAAAAMAAAD1/wQAAAAAAAMAAAD2/wQAAAAAAAMAAAD3/wQAAAAAAAMAAAD4/wQAAAAAAAMAAAD5/wQAAAAAAAMAAAD6/wQAAAAAAAMAAAD7/wQAAAAAAAMAAAD8/wQAAAAAAAMAAAD9/wQAAAAAAAMAAAD+/wQAAAAAAAMAAAD//wQAAAAAAAMAAAAAAAQAAAAAAAMAAAABAAQAAAAAAAMAAAACAAQAAAAAAAMAAAADAAQAAAAAAAMAAAAEAAQAAAAAAAMAAAAFAAQAAAAAAAMAAAAGAAQAAAAAAAMAAAAHAAQAAAAAAAMAAAAIAAQAAAAAAAMAAAAJAAQAAAAAAAMAAAAKAAQAAAAAAAMAAAALAAQAAAAAAAMAAAAMAAQAAAACAAEAAADz/wUAAAACAAEAAAD0/wUAAAAAAAMAAAD1/wUAAAAAAAMAAAD2/wUAAAAAAAMAAAD3/wUAAAAAAAMAAAD4/wUAAAAAAAMAAAD5/wUAAAAAAAMAAAD6/wUAAAAAAAMAAAD7/wUAAAAAAAMAAAD8/wUAAAAAAAMAAAD9/wUAAAAAAAMAAAD+/wUAAAAAAAMAAAD//wUAAAAAAAMAAAAAAAUAAAAAAAMAAAABAAUAAAAAAAMAAAACAAUAAAAAAAMAAAADAAUAAAAAAAMAAAAEAAUAAAAAAAMAAAAFAAUAAAAAAAMAAAAGAAUAAAAAAAMAAAAHAAUAAAAAAAMAAAAIAAUAAAAAAAMAAAAJAAUAAAAAAAMAAAAKAAUAAAAAAAMAAAALAAUAAAAAAAMAAAAMAAUAAAACAAEAAADz/wYAAAACAAEAAAD0/wYAAAAAAAMAAAD1/wYAAAAAAAMAAAD2/wYAAAAAAAMAAAD3/wYAAAAAAAMAAAD4/wYAAAAAAAMAAAD5/wYAAAAAAAMAAAD6/wYAAAAAAAMAAAD7/wYAAAAAAAMAAAD8/wYAAAAAAAMAAAD9/wYAAAAAAAMAAAD+/wYAAAAAAAMAAAD//wYAAAAAAAMAAAAAAAYAAAAAAAMAAAABAAYAAAAAAAMAAAACAAYAAAAAAAMAAAADAAYAAAAAAAMAAAAEAAYAAAAAAAMAAAAFAAYAAAAAAAMAAAAGAAYAAAAAAAMAAAAHAAYAAAAAAAMAAAAIAAYAAAAAAAMAAAAJAAYAAAAAAAMAAAAKAAYAAAAAAAMAAAALAAYAAAAAAAMAAAAMAAYAAAACAAEAAADz/wcAAAACAAEAAAD0/wcAAAACAAEAAAD1/wcAAAACAAEAAAD2/wcAAAACAAEAAAD3/wcAAAACAAEAAAD4/wcAAAACAAEAAAD5/wcAAAACAAEAAAD6/wcAAAACAAEAAAD7/wcAAAACAAEAAAD8/wcAAAACAAEAAAD9/wcAAAACAAEAAAD+/wcAAAACAAEAAAD//wcAAAACAAEAAAAAAAcAAAACAAEAAAABAAcAAAACAAEAAAACAAcAAAACAAEAAAADAAcAAAACAAEAAAAEAAcAAAACAAEAAAAFAAcAAAACAAEAAAAGAAcAAAACAAEAAAAHAAcAAAACAAEAAAAIAAcAAAACAAEAAAAJAAcAAAACAAEAAAAKAAcAAAACAAEAAAALAAcAAAACAAEAAAAMAAcAAAACAAEAAAA=")
+tile_set = ExtResource("2_sol_ts")
+
+[node name="BoundaryBody" type="StaticBody2D" parent="ThunderCliffRoom" unique_id=1901761439]
+collision_mask = 0
+
+[node name="WallTop" type="CollisionShape2D" parent="ThunderCliffRoom/BoundaryBody" unique_id=977728769]
+position = Vector2(0, -220)
+shape = SubResource("Rect_tc_h")
+disabled = true
+
+[node name="WallBottom" type="CollisionShape2D" parent="ThunderCliffRoom/BoundaryBody" unique_id=1344534016]
+position = Vector2(0, 220)
+shape = SubResource("Rect_tc_h")
+disabled = true
+
+[node name="WallLeft" type="CollisionShape2D" parent="ThunderCliffRoom/BoundaryBody" unique_id=725738549]
+position = Vector2(-376, 0)
+shape = SubResource("Rect_tc_v")
+disabled = true
+
+[node name="WallRight" type="CollisionShape2D" parent="ThunderCliffRoom/BoundaryBody" unique_id=1670537677]
+position = Vector2(376, 0)
+shape = SubResource("Rect_tc_v")
+disabled = true
+
+[node name="ThunderSpirit" parent="ThunderCliffRoom" unique_id=715210096 instance=ExtResource("4_enemy")]
+visible = false
+position = Vector2(184, -36)
+
+[node name="LightningZones" type="Node2D" parent="ThunderCliffRoom" unique_id=1244985388]
+z_index = 6
+
+[node name="Strike0" type="Node2D" parent="ThunderCliffRoom/LightningZones" unique_id=253266347]
+visible = false
+
+[node name="TelegraphRing" type="AnimatedSprite2D" parent="ThunderCliffRoom/LightningZones/Strike0" unique_id=1804077726]
+z_index = -4
+texture_filter = 1
+scale = Vector2(0.85, 0.53)
+sprite_frames = ExtResource("7_rings")
+animation = &"cyan"
+
+[node name="BoltAnim" type="AnimatedSprite2D" parent="ThunderCliffRoom/LightningZones/Strike0" unique_id=2058269023]
+visible = false
+modulate = Color(0.68, 0.98, 1.25, 1)
+texture_filter = 1
+position = Vector2(0, -38)
+sprite_frames = ExtResource("8_bolt")
+animation = &"strike"
+
+[node name="Strike1" type="Node2D" parent="ThunderCliffRoom/LightningZones" unique_id=1186721083]
+visible = false
+
+[node name="TelegraphRing" type="AnimatedSprite2D" parent="ThunderCliffRoom/LightningZones/Strike1" unique_id=230305819]
+z_index = -4
+texture_filter = 1
+scale = Vector2(0.85, 0.53)
+sprite_frames = ExtResource("7_rings")
+animation = &"cyan"
+
+[node name="BoltAnim" type="AnimatedSprite2D" parent="ThunderCliffRoom/LightningZones/Strike1" unique_id=1635006072]
+visible = false
+modulate = Color(0.68, 0.98, 1.25, 1)
+texture_filter = 1
+position = Vector2(0, -38)
+sprite_frames = ExtResource("8_bolt")
+animation = &"strike"
+
+[node name="Strike2" type="Node2D" parent="ThunderCliffRoom/LightningZones" unique_id=2051315239]
+visible = false
+
+[node name="TelegraphRing" type="AnimatedSprite2D" parent="ThunderCliffRoom/LightningZones/Strike2" unique_id=102231461]
+z_index = -4
+texture_filter = 1
+scale = Vector2(0.85, 0.53)
+sprite_frames = ExtResource("7_rings")
+animation = &"cyan"
+
+[node name="BoltAnim" type="AnimatedSprite2D" parent="ThunderCliffRoom/LightningZones/Strike2" unique_id=1964236424]
+visible = false
+modulate = Color(0.68, 0.98, 1.25, 1)
+texture_filter = 1
+position = Vector2(0, -38)
+sprite_frames = ExtResource("8_bolt")
+animation = &"strike"
+
+[node name="Strike3" type="Node2D" parent="ThunderCliffRoom/LightningZones" unique_id=1747648084]
+visible = false
+
+[node name="TelegraphRing" type="AnimatedSprite2D" parent="ThunderCliffRoom/LightningZones/Strike3" unique_id=1402375769]
+z_index = -4
+texture_filter = 1
+scale = Vector2(0.85, 0.53)
+sprite_frames = ExtResource("7_rings")
+animation = &"cyan"
+
+[node name="BoltAnim" type="AnimatedSprite2D" parent="ThunderCliffRoom/LightningZones/Strike3" unique_id=538745749]
+visible = false
+modulate = Color(0.68, 0.98, 1.25, 1)
+texture_filter = 1
+position = Vector2(0, -38)
+sprite_frames = ExtResource("8_bolt")
+animation = &"strike"
+
+[node name="Strike4" type="Node2D" parent="ThunderCliffRoom/LightningZones" unique_id=526314088]
+visible = false
+
+[node name="TelegraphRing" type="AnimatedSprite2D" parent="ThunderCliffRoom/LightningZones/Strike4" unique_id=1652990398]
+z_index = -4
+texture_filter = 1
+scale = Vector2(0.85, 0.53)
+sprite_frames = ExtResource("7_rings")
+animation = &"cyan"
+
+[node name="BoltAnim" type="AnimatedSprite2D" parent="ThunderCliffRoom/LightningZones/Strike4" unique_id=1241224388]
+visible = false
+modulate = Color(0.68, 0.98, 1.25, 1)
+texture_filter = 1
+position = Vector2(0, -38)
+sprite_frames = ExtResource("8_bolt")
+animation = &"strike"
+
+[node name="Strike5" type="Node2D" parent="ThunderCliffRoom/LightningZones" unique_id=616456006]
+visible = false
+
+[node name="TelegraphRing" type="AnimatedSprite2D" parent="ThunderCliffRoom/LightningZones/Strike5" unique_id=312890895]
+z_index = -4
+texture_filter = 1
+scale = Vector2(0.85, 0.53)
+sprite_frames = ExtResource("7_rings")
+animation = &"cyan"
+
+[node name="BoltAnim" type="AnimatedSprite2D" parent="ThunderCliffRoom/LightningZones/Strike5" unique_id=794349496]
+visible = false
+modulate = Color(0.68, 0.98, 1.25, 1)
+texture_filter = 1
+position = Vector2(0, -38)
+sprite_frames = ExtResource("8_bolt")
+animation = &"strike"
+
+[node name="MirrorVaultRoom" type="Node2D" parent="." unique_id=2048090146]
+visible = false
+y_sort_enabled = true
+
+[node name="GroundTileMap" type="TileMapLayer" parent="MirrorVaultRoom" unique_id=570423943]
+self_modulate = Color(1, 1, 1, 0)
+modulate = Color(0.74, 0.9, 1.08, 1)
+z_index = -10
+texture_filter = 1
+tile_map_data = PackedByteArray("AAD0//j/AAACAAEAAAD1//j/AAACAAEAAAD2//j/AAACAAEAAAD3//j/AAACAAEAAAD4//j/AAACAAEAAAD5//j/AAACAAEAAAD6//j/AAACAAEAAAD7//j/AAACAAEAAAD8//j/AAACAAEAAAD9//j/AAACAAEAAAD+//j/AAACAAEAAAD///j/AAACAAEAAAAAAPj/AAACAAEAAAABAPj/AAACAAEAAAACAPj/AAACAAEAAAADAPj/AAACAAEAAAAEAPj/AAACAAEAAAAFAPj/AAACAAEAAAAGAPj/AAACAAEAAAAHAPj/AAACAAEAAAAIAPj/AAACAAEAAAAJAPj/AAACAAEAAAAKAPj/AAACAAEAAAALAPj/AAACAAEAAAD0//n/AAACAAEAAAD1//n/AAAAAAMAAAD2//n/AAAAAAMAAAD3//n/AAAAAAMAAAD4//n/AAAAAAMAAAD5//n/AAAAAAMAAAD6//n/AAAAAAMAAAD7//n/AAAAAAMAAAD8//n/AAAAAAMAAAD9//n/AAAAAAMAAAD+//n/AAAAAAMAAAD///n/AAAAAAMAAAAAAPn/AAAAAAMAAAABAPn/AAAAAAMAAAACAPn/AAAAAAMAAAADAPn/AAAAAAMAAAAEAPn/AAAAAAMAAAAFAPn/AAAAAAMAAAAGAPn/AAAAAAMAAAAHAPn/AAAAAAMAAAAIAPn/AAAAAAMAAAAJAPn/AAAAAAMAAAAKAPn/AAAAAAMAAAALAPn/AAACAAEAAAD0//r/AAACAAEAAAD1//r/AAAAAAMAAAD2//r/AAAAAAMAAAD3//r/AAAAAAMAAAD4//r/AAAAAAMAAAD5//r/AAAAAAMAAAD6//r/AAAAAAMAAAD7//r/AAAAAAMAAAD8//r/AAAAAAMAAAD9//r/AAAAAAMAAAD+//r/AAAAAAMAAAD///r/AAAAAAMAAAAAAPr/AAAAAAMAAAABAPr/AAAAAAMAAAACAPr/AAAAAAMAAAADAPr/AAAAAAMAAAAEAPr/AAAAAAMAAAAFAPr/AAAAAAMAAAAGAPr/AAAAAAMAAAAHAPr/AAAAAAMAAAAIAPr/AAAAAAMAAAAJAPr/AAAAAAMAAAAKAPr/AAAAAAMAAAALAPr/AAACAAEAAAD0//v/AAACAAEAAAD1//v/AAAAAAMAAAD2//v/AAAAAAMAAAD3//v/AAAAAAMAAAD4//v/AAAAAAMAAAD5//v/AAAAAAMAAAD6//v/AAAAAAMAAAD7//v/AAAAAAMAAAD8//v/AAAAAAMAAAD9//v/AAAAAAMAAAD+//v/AAAAAAMAAAD///v/AAAAAAMAAAAAAPv/AAAAAAMAAAABAPv/AAAAAAMAAAACAPv/AAAAAAMAAAADAPv/AAAAAAMAAAAEAPv/AAAAAAMAAAAFAPv/AAAAAAMAAAAGAPv/AAAAAAMAAAAHAPv/AAAAAAMAAAAIAPv/AAAAAAMAAAAJAPv/AAAAAAMAAAAKAPv/AAAAAAMAAAALAPv/AAACAAEAAAD0//z/AAACAAEAAAD1//z/AAAAAAMAAAD2//z/AAAAAAMAAAD3//z/AAAAAAMAAAD4//z/AAAAAAMAAAD5//z/AAAAAAMAAAD6//z/AAAAAAMAAAD7//z/AAAAAAMAAAD8//z/AAAAAAMAAAD9//z/AAAAAAMAAAD+//z/AAAAAAMAAAD///z/AAAAAAMAAAAAAPz/AAAAAAMAAAABAPz/AAAAAAMAAAACAPz/AAAAAAMAAAADAPz/AAAAAAMAAAAEAPz/AAAAAAMAAAAFAPz/AAAAAAMAAAAGAPz/AAAAAAMAAAAHAPz/AAAAAAMAAAAIAPz/AAAAAAMAAAAJAPz/AAAAAAMAAAAKAPz/AAAAAAMAAAALAPz/AAACAAEAAAD0//3/AAACAAEAAAD1//3/AAAAAAMAAAD2//3/AAAAAAMAAAD3//3/AAAAAAMAAAD4//3/AAAAAAMAAAD5//3/AAAAAAMAAAD6//3/AAAAAAMAAAD7//3/AAAAAAMAAAD8//3/AAAAAAMAAAD9//3/AAAAAAMAAAD+//3/AAAAAAMAAAD///3/AAAAAAMAAAAAAP3/AAAAAAMAAAABAP3/AAAAAAMAAAACAP3/AAAAAAMAAAADAP3/AAAAAAMAAAAEAP3/AAAAAAMAAAAFAP3/AAAAAAMAAAAGAP3/AAAAAAMAAAAHAP3/AAAAAAMAAAAIAP3/AAAAAAMAAAAJAP3/AAAAAAMAAAAKAP3/AAAAAAMAAAALAP3/AAACAAEAAAD0//7/AAACAAEAAAD1//7/AAAAAAMAAAD2//7/AAAAAAMAAAD3//7/AAAAAAMAAAD4//7/AAAAAAMAAAD5//7/AAAAAAMAAAD6//7/AAAAAAMAAAD7//7/AAAAAAMAAAD8//7/AAAAAAMAAAD9//7/AAAAAAMAAAD+//7/AAAAAAMAAAD///7/AAAAAAMAAAAAAP7/AAAAAAMAAAABAP7/AAAAAAMAAAACAP7/AAAAAAMAAAADAP7/AAAAAAMAAAAEAP7/AAAAAAMAAAAFAP7/AAAAAAMAAAAGAP7/AAAAAAMAAAAHAP7/AAAAAAMAAAAIAP7/AAAAAAMAAAAJAP7/AAAAAAMAAAAKAP7/AAAAAAMAAAALAP7/AAACAAEAAAD0////AAACAAEAAAD1////AAAAAAMAAAD2////AAAAAAMAAAD3////AAAAAAMAAAD4////AAAAAAMAAAD5////AAAAAAMAAAD6////AAAAAAMAAAD7////AAAAAAMAAAD8////AAAAAAMAAAD9////AAAAAAMAAAD+////AAAAAAMAAAD/////AAAAAAMAAAAAAP//AAAAAAMAAAABAP//AAAAAAMAAAACAP//AAAAAAMAAAADAP//AAAAAAMAAAAEAP//AAAAAAMAAAAFAP//AAAAAAMAAAAGAP//AAAAAAMAAAAHAP//AAAAAAMAAAAIAP//AAAAAAMAAAAJAP//AAAAAAMAAAAKAP//AAAAAAMAAAALAP//AAACAAEAAAD0/wAAAAACAAEAAAD1/wAAAAAAAAMAAAD2/wAAAAAAAAMAAAD3/wAAAAAAAAMAAAD4/wAAAAAAAAMAAAD5/wAAAAAAAAMAAAD6/wAAAAAAAAMAAAD7/wAAAAAAAAMAAAD8/wAAAAAAAAMAAAD9/wAAAAAAAAMAAAD+/wAAAAAAAAMAAAD//wAAAAAAAAMAAAAAAAAAAAAAAAMAAAABAAAAAAAAAAMAAAACAAAAAAAAAAMAAAADAAAAAAAAAAMAAAAEAAAAAAAAAAMAAAAFAAAAAAAAAAMAAAAGAAAAAAAAAAMAAAAHAAAAAAAAAAMAAAAIAAAAAAAAAAMAAAAJAAAAAAAAAAMAAAAKAAAAAAAAAAMAAAALAAAAAAACAAEAAAD0/wEAAAACAAEAAAD1/wEAAAAAAAMAAAD2/wEAAAAAAAMAAAD3/wEAAAAAAAMAAAD4/wEAAAAAAAMAAAD5/wEAAAAAAAMAAAD6/wEAAAAAAAMAAAD7/wEAAAAAAAMAAAD8/wEAAAAAAAMAAAD9/wEAAAAAAAMAAAD+/wEAAAAAAAMAAAD//wEAAAAAAAMAAAAAAAEAAAAAAAMAAAABAAEAAAAAAAMAAAACAAEAAAAAAAMAAAADAAEAAAAAAAMAAAAEAAEAAAAAAAMAAAAFAAEAAAAAAAMAAAAGAAEAAAAAAAMAAAAHAAEAAAAAAAMAAAAIAAEAAAAAAAMAAAAJAAEAAAAAAAMAAAAKAAEAAAAAAAMAAAALAAEAAAACAAEAAAD0/wIAAAACAAEAAAD1/wIAAAAAAAMAAAD2/wIAAAAAAAMAAAD3/wIAAAAAAAMAAAD4/wIAAAAAAAMAAAD5/wIAAAAAAAMAAAD6/wIAAAAAAAMAAAD7/wIAAAAAAAMAAAD8/wIAAAAAAAMAAAD9/wIAAAAAAAMAAAD+/wIAAAAAAAMAAAD//wIAAAAAAAMAAAAAAAIAAAAAAAMAAAABAAIAAAAAAAMAAAACAAIAAAAAAAMAAAADAAIAAAAAAAMAAAAEAAIAAAAAAAMAAAAFAAIAAAAAAAMAAAAGAAIAAAAAAAMAAAAHAAIAAAAAAAMAAAAIAAIAAAAAAAMAAAAJAAIAAAAAAAMAAAAKAAIAAAAAAAMAAAALAAIAAAACAAEAAAD0/wMAAAACAAEAAAD1/wMAAAAAAAMAAAD2/wMAAAAAAAMAAAD3/wMAAAAAAAMAAAD4/wMAAAAAAAMAAAD5/wMAAAAAAAMAAAD6/wMAAAAAAAMAAAD7/wMAAAAAAAMAAAD8/wMAAAAAAAMAAAD9/wMAAAAAAAMAAAD+/wMAAAAAAAMAAAD//wMAAAAAAAMAAAAAAAMAAAAAAAMAAAABAAMAAAAAAAMAAAACAAMAAAAAAAMAAAADAAMAAAAAAAMAAAAEAAMAAAAAAAMAAAAFAAMAAAAAAAMAAAAGAAMAAAAAAAMAAAAHAAMAAAAAAAMAAAAIAAMAAAAAAAMAAAAJAAMAAAAAAAMAAAAKAAMAAAAAAAMAAAALAAMAAAACAAEAAAD0/wQAAAACAAEAAAD1/wQAAAAAAAMAAAD2/wQAAAAAAAMAAAD3/wQAAAAAAAMAAAD4/wQAAAAAAAMAAAD5/wQAAAAAAAMAAAD6/wQAAAAAAAMAAAD7/wQAAAAAAAMAAAD8/wQAAAAAAAMAAAD9/wQAAAAAAAMAAAD+/wQAAAAAAAMAAAD//wQAAAAAAAMAAAAAAAQAAAAAAAMAAAABAAQAAAAAAAMAAAACAAQAAAAAAAMAAAADAAQAAAAAAAMAAAAEAAQAAAAAAAMAAAAFAAQAAAAAAAMAAAAGAAQAAAAAAAMAAAAHAAQAAAAAAAMAAAAIAAQAAAAAAAMAAAAJAAQAAAAAAAMAAAAKAAQAAAAAAAMAAAALAAQAAAACAAEAAAD0/wUAAAACAAEAAAD1/wUAAAAAAAMAAAD2/wUAAAAAAAMAAAD3/wUAAAAAAAMAAAD4/wUAAAAAAAMAAAD5/wUAAAAAAAMAAAD6/wUAAAAAAAMAAAD7/wUAAAAAAAMAAAD8/wUAAAAAAAMAAAD9/wUAAAAAAAMAAAD+/wUAAAAAAAMAAAD//wUAAAAAAAMAAAAAAAUAAAAAAAMAAAABAAUAAAAAAAMAAAACAAUAAAAAAAMAAAADAAUAAAAAAAMAAAAEAAUAAAAAAAMAAAAFAAUAAAAAAAMAAAAGAAUAAAAAAAMAAAAHAAUAAAAAAAMAAAAIAAUAAAAAAAMAAAAJAAUAAAAAAAMAAAAKAAUAAAAAAAMAAAALAAUAAAACAAEAAAD0/wYAAAACAAEAAAD1/wYAAAAAAAMAAAD2/wYAAAAAAAMAAAD3/wYAAAAAAAMAAAD4/wYAAAAAAAMAAAD5/wYAAAAAAAMAAAD6/wYAAAAAAAMAAAD7/wYAAAAAAAMAAAD8/wYAAAAAAAMAAAD9/wYAAAAAAAMAAAD+/wYAAAAAAAMAAAD//wYAAAAAAAMAAAAAAAYAAAAAAAMAAAABAAYAAAAAAAMAAAACAAYAAAAAAAMAAAADAAYAAAAAAAMAAAAEAAYAAAAAAAMAAAAFAAYAAAAAAAMAAAAGAAYAAAAAAAMAAAAHAAYAAAAAAAMAAAAIAAYAAAAAAAMAAAAJAAYAAAAAAAMAAAAKAAYAAAAAAAMAAAALAAYAAAACAAEAAAD0/wcAAAACAAEAAAD1/wcAAAACAAEAAAD2/wcAAAACAAEAAAD3/wcAAAACAAEAAAD4/wcAAAACAAEAAAD5/wcAAAACAAEAAAD6/wcAAAACAAEAAAD7/wcAAAACAAEAAAD8/wcAAAACAAEAAAD9/wcAAAACAAEAAAD+/wcAAAACAAEAAAD//wcAAAACAAEAAAAAAAcAAAACAAEAAAABAAcAAAACAAEAAAACAAcAAAACAAEAAAADAAcAAAACAAEAAAAEAAcAAAACAAEAAAAFAAcAAAACAAEAAAAGAAcAAAACAAEAAAAHAAcAAAACAAEAAAAIAAcAAAACAAEAAAAJAAcAAAACAAEAAAAKAAcAAAACAAEAAAALAAcAAAACAAEAAAA=")
+tile_set = ExtResource("3_mirror_ts")
+
+[node name="BoundaryBody" type="StaticBody2D" parent="MirrorVaultRoom" unique_id=736091749]
+collision_mask = 0
+
+[node name="WallTop" type="CollisionShape2D" parent="MirrorVaultRoom/BoundaryBody" unique_id=1065274104]
+position = Vector2(0, -216)
+shape = SubResource("Rect_mv_h")
+disabled = true
+
+[node name="WallBottom" type="CollisionShape2D" parent="MirrorVaultRoom/BoundaryBody" unique_id=222884025]
+position = Vector2(0, 216)
+shape = SubResource("Rect_mv_h")
+disabled = true
+
+[node name="WallLeft" type="CollisionShape2D" parent="MirrorVaultRoom/BoundaryBody" unique_id=911497054]
+position = Vector2(-344, 0)
+shape = SubResource("Rect_mv_v")
+disabled = true
+
+[node name="WallRight" type="CollisionShape2D" parent="MirrorVaultRoom/BoundaryBody" unique_id=598133927]
+position = Vector2(344, 0)
+shape = SubResource("Rect_mv_v")
+disabled = true
+
+[node name="Turrets" type="Node2D" parent="MirrorVaultRoom" unique_id=339859480]
+y_sort_enabled = true
+
+[node name="TurretNW" type="AnimatedSprite2D" parent="MirrorVaultRoom/Turrets" unique_id=1716820033]
+texture_filter = 1
+position = Vector2(-248, -96)
+scale = Vector2(0.56, 0.56)
+sprite_frames = ExtResource("9_turret")
+animation = &"idle"
+offset = Vector2(0, -34)
+
+[node name="HoverShadow" type="Sprite2D" parent="MirrorVaultRoom/Turrets/TurretNW"]
+z_index = -2
+texture_filter = 1
+position = Vector2(0, 20)
+scale = Vector2(1.78, 1.78)
+texture = ExtResource("11_turret_sh")
+
+[node name="TurretNE" type="AnimatedSprite2D" parent="MirrorVaultRoom/Turrets" unique_id=15173757]
+texture_filter = 1
+position = Vector2(248, -96)
+scale = Vector2(0.56, 0.56)
+sprite_frames = ExtResource("9_turret")
+animation = &"idle"
+offset = Vector2(0, -34)
+
+[node name="HoverShadow" type="Sprite2D" parent="MirrorVaultRoom/Turrets/TurretNE"]
+z_index = -2
+texture_filter = 1
+position = Vector2(0, 20)
+scale = Vector2(1.78, 1.78)
+texture = ExtResource("11_turret_sh")
+
+[node name="TurretSW" type="AnimatedSprite2D" parent="MirrorVaultRoom/Turrets" unique_id=1342153262]
+texture_filter = 1
+position = Vector2(-248, 128)
+scale = Vector2(0.56, 0.56)
+sprite_frames = ExtResource("9_turret")
+animation = &"idle"
+offset = Vector2(0, -34)
+
+[node name="HoverShadow" type="Sprite2D" parent="MirrorVaultRoom/Turrets/TurretSW"]
+z_index = -2
+texture_filter = 1
+position = Vector2(0, 20)
+scale = Vector2(1.78, 1.78)
+texture = ExtResource("11_turret_sh")
+
+[node name="TurretSE" type="AnimatedSprite2D" parent="MirrorVaultRoom/Turrets" unique_id=2131140411]
+texture_filter = 1
+position = Vector2(248, 128)
+scale = Vector2(0.56, 0.56)
+sprite_frames = ExtResource("9_turret")
+animation = &"idle"
+offset = Vector2(0, -34)
+
+[node name="HoverShadow" type="Sprite2D" parent="MirrorVaultRoom/Turrets/TurretSE"]
+z_index = -2
+texture_filter = 1
+position = Vector2(0, 20)
+scale = Vector2(1.78, 1.78)
+texture = ExtResource("11_turret_sh")
+
+[node name="IcePillars" type="Node2D" parent="MirrorVaultRoom" unique_id=376797942]
+y_sort_enabled = true
+
+[node name="Pillar0" type="Node2D" parent="MirrorVaultRoom/IcePillars" unique_id=1127094569]
+position = Vector2(-146, -24)
+
+[node name="Shadow" type="Sprite2D" parent="MirrorVaultRoom/IcePillars/Pillar0" unique_id=77348263]
+z_index = -2
+modulate = Color(1, 1, 1, 0.9)
+texture_filter = 1
+position = Vector2(0, -38)
+texture = ExtResource("10_pillar_sh")
+
+[node name="Sprite" type="Sprite2D" parent="MirrorVaultRoom/IcePillars/Pillar0" unique_id=1453991465]
+texture_filter = 1
+position = Vector2(0, -38)
+texture = ExtResource("10_pillar")
+
+[node name="BlockerBody" type="StaticBody2D" parent="MirrorVaultRoom/IcePillars/Pillar0" unique_id=1506616974]
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MirrorVaultRoom/IcePillars/Pillar0/BlockerBody" unique_id=633147880]
+shape = SubResource("Circle_pillar_foot")
+disabled = true
+
+[node name="CoverHurtbox" type="Area2D" parent="MirrorVaultRoom/IcePillars/Pillar0" unique_id=805551798]
+collision_layer = 16
+collision_mask = 0
+monitoring = false
+monitorable = false
+script = ExtResource("13_hurtbox")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MirrorVaultRoom/IcePillars/Pillar0/CoverHurtbox" unique_id=955378268]
+position = Vector2(0, -22)
+shape = SubResource("Cap_pillar_cover")
+disabled = true
+
+[node name="Pillar1" type="Node2D" parent="MirrorVaultRoom/IcePillars" unique_id=1348048886]
+position = Vector2(146, -24)
+
+[node name="Shadow" type="Sprite2D" parent="MirrorVaultRoom/IcePillars/Pillar1" unique_id=1203620511]
+z_index = -2
+modulate = Color(1, 1, 1, 0.9)
+texture_filter = 1
+position = Vector2(0, -38)
+texture = ExtResource("10_pillar_sh")
+
+[node name="Sprite" type="Sprite2D" parent="MirrorVaultRoom/IcePillars/Pillar1" unique_id=1052333901]
+texture_filter = 1
+position = Vector2(0, -38)
+texture = ExtResource("10_pillar")
+
+[node name="BlockerBody" type="StaticBody2D" parent="MirrorVaultRoom/IcePillars/Pillar1" unique_id=1978702778]
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MirrorVaultRoom/IcePillars/Pillar1/BlockerBody" unique_id=1949250457]
+shape = SubResource("Circle_pillar_foot")
+disabled = true
+
+[node name="CoverHurtbox" type="Area2D" parent="MirrorVaultRoom/IcePillars/Pillar1" unique_id=858893001]
+collision_layer = 16
+collision_mask = 0
+monitoring = false
+monitorable = false
+script = ExtResource("13_hurtbox")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MirrorVaultRoom/IcePillars/Pillar1/CoverHurtbox" unique_id=1440410145]
+position = Vector2(0, -22)
+shape = SubResource("Cap_pillar_cover")
+disabled = true
+
+[node name="Pillar2" type="Node2D" parent="MirrorVaultRoom/IcePillars" unique_id=1487733030]
+position = Vector2(0, 108)
+
+[node name="Shadow" type="Sprite2D" parent="MirrorVaultRoom/IcePillars/Pillar2" unique_id=743989627]
+z_index = -2
+modulate = Color(1, 1, 1, 0.9)
+texture_filter = 1
+position = Vector2(0, -38)
+texture = ExtResource("10_pillar_sh")
+
+[node name="Sprite" type="Sprite2D" parent="MirrorVaultRoom/IcePillars/Pillar2" unique_id=772074813]
+texture_filter = 1
+position = Vector2(0, -38)
+texture = ExtResource("10_pillar")
+
+[node name="BlockerBody" type="StaticBody2D" parent="MirrorVaultRoom/IcePillars/Pillar2" unique_id=2103170775]
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MirrorVaultRoom/IcePillars/Pillar2/BlockerBody" unique_id=1323784443]
+shape = SubResource("Circle_pillar_foot")
+disabled = true
+
+[node name="CoverHurtbox" type="Area2D" parent="MirrorVaultRoom/IcePillars/Pillar2" unique_id=319666221]
+collision_layer = 16
+collision_mask = 0
+monitoring = false
+monitorable = false
+script = ExtResource("13_hurtbox")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MirrorVaultRoom/IcePillars/Pillar2/CoverHurtbox" unique_id=1691063371]
+position = Vector2(0, -22)
+shape = SubResource("Cap_pillar_cover")
+disabled = true
+
+[node name="VaultObjects" type="Node2D" parent="."]
+visible = false
+y_sort_enabled = true
+
+[node name="WatertightGate" type="Node2D" parent="VaultObjects"]
+position = Vector2(-292, 16)
+
+[node name="Shadow" type="Sprite2D" parent="VaultObjects/WatertightGate"]
+z_index = -2
+modulate = Color(1, 1, 1, 0.92)
+texture_filter = 1
+position = Vector2(0, -22)
+texture = ExtResource("15_mv_exit_sh")
+
+[node name="RuneRing" type="AnimatedSprite2D" parent="VaultObjects/WatertightGate"]
+z_index = -3
+texture_filter = 1
+scale = Vector2(1.05, 0.68)
+sprite_frames = ExtResource("7_rings")
+animation = &"gold"
+
+[node name="Sprite" type="Sprite2D" parent="VaultObjects/WatertightGate"]
+texture_filter = 1
+position = Vector2(0, -22)
+texture = ExtResource("15_mv_exit")
+
+[node name="InteractZone" parent="VaultObjects/WatertightGate" instance=ExtResource("14_interact")]
+zone_id = &"vault_exit_gate"
+prompt_text = "[E] 退出密室"
+prompt_offset_y = -82.0
+interaction_radius = 66.0
+
+[node name="OuterPylons" type="Node2D" parent="VaultObjects"]
+y_sort_enabled = true
+
+[node name="VaultPylon0" type="Node2D" parent="VaultObjects/OuterPylons"]
+position = Vector2(-76, -82)
+
+[node name="Shadow" type="Sprite2D" parent="VaultObjects/OuterPylons/VaultPylon0"]
+z_index = -2
+modulate = Color(1, 1, 1, 0.92)
+texture_filter = 1
+position = Vector2(0, -20)
+texture = ExtResource("16_mv_obj_sh")
+
+[node name="RuneRing" type="AnimatedSprite2D" parent="VaultObjects/OuterPylons/VaultPylon0"]
+z_index = -3
+texture_filter = 1
+scale = Vector2(0.75, 0.48)
+sprite_frames = ExtResource("7_rings")
+animation = &"cyan"
+
+[node name="Sprite" type="Sprite2D" parent="VaultObjects/OuterPylons/VaultPylon0"]
+texture_filter = 1
+position = Vector2(0, -20)
+texture = ExtResource("16_mv_obj")
+
+[node name="InteractZone" parent="VaultObjects/OuterPylons/VaultPylon0" instance=ExtResource("14_interact")]
+zone_id = &"vault_pylon_0"
+prompt_text = "[E] 充能导雷柱"
+prompt_offset_y = -74.0
+interaction_radius = 54.0
+
+[node name="VaultPylon1" type="Node2D" parent="VaultObjects/OuterPylons"]
+position = Vector2(72, 16)
+
+[node name="Shadow" type="Sprite2D" parent="VaultObjects/OuterPylons/VaultPylon1"]
+z_index = -2
+modulate = Color(1, 1, 1, 0.92)
+texture_filter = 1
+position = Vector2(0, -20)
+texture = ExtResource("16_mv_obj_sh")
+
+[node name="RuneRing" type="AnimatedSprite2D" parent="VaultObjects/OuterPylons/VaultPylon1"]
+z_index = -3
+texture_filter = 1
+scale = Vector2(0.75, 0.48)
+sprite_frames = ExtResource("7_rings")
+animation = &"cyan"
+
+[node name="Sprite" type="Sprite2D" parent="VaultObjects/OuterPylons/VaultPylon1"]
+texture_filter = 1
+position = Vector2(0, -20)
+texture = ExtResource("16_mv_obj")
+
+[node name="InteractZone" parent="VaultObjects/OuterPylons/VaultPylon1" instance=ExtResource("14_interact")]
+zone_id = &"vault_pylon_1"
+prompt_text = "[E] 充能导雷柱"
+prompt_offset_y = -74.0
+interaction_radius = 54.0
+
+[node name="VaultPylon2" type="Node2D" parent="VaultObjects/OuterPylons"]
+position = Vector2(-76, 108)
+
+[node name="Shadow" type="Sprite2D" parent="VaultObjects/OuterPylons/VaultPylon2"]
+z_index = -2
+modulate = Color(1, 1, 1, 0.92)
+texture_filter = 1
+position = Vector2(0, -20)
+texture = ExtResource("16_mv_obj_sh")
+
+[node name="RuneRing" type="AnimatedSprite2D" parent="VaultObjects/OuterPylons/VaultPylon2"]
+z_index = -3
+texture_filter = 1
+scale = Vector2(0.75, 0.48)
+sprite_frames = ExtResource("7_rings")
+animation = &"cyan"
+
+[node name="Sprite" type="Sprite2D" parent="VaultObjects/OuterPylons/VaultPylon2"]
+texture_filter = 1
+position = Vector2(0, -20)
+texture = ExtResource("16_mv_obj")
+
+[node name="InteractZone" parent="VaultObjects/OuterPylons/VaultPylon2" instance=ExtResource("14_interact")]
+zone_id = &"vault_pylon_2"
+prompt_text = "[E] 充能导雷柱"
+prompt_offset_y = -74.0
+interaction_radius = 54.0
+
+[node name="RedBulkhead" type="Node2D" parent="VaultObjects"]
+position = Vector2(284, 16)
+
+[node name="Shadow" type="Sprite2D" parent="VaultObjects/RedBulkhead"]
+z_index = -2
+modulate = Color(1, 1, 1, 0.92)
+texture_filter = 1
+position = Vector2(0, -22)
+texture = ExtResource("17_mv_hazard_sh")
+
+[node name="RuneRing" type="AnimatedSprite2D" parent="VaultObjects/RedBulkhead"]
+modulate = Color(1, 0.34, 0.42, 0.92)
+z_index = -3
+texture_filter = 1
+scale = Vector2(0.95, 0.62)
+sprite_frames = ExtResource("7_rings")
+animation = &"gold"
+
+[node name="Sprite" type="Sprite2D" parent="VaultObjects/RedBulkhead"]
+texture_filter = 1
+position = Vector2(0, -22)
+texture = ExtResource("17_mv_hazard")
+
+[node name="InteractZone" parent="VaultObjects/RedBulkhead" instance=ExtResource("14_interact")]
+zone_id = &"vault_red_bulkhead"
+prompt_text = "[E] 拉红闸深潜（启动倒灌计时）"
+prompt_offset_y = -78.0
+interaction_radius = 60.0
+
+[node name="CoreObjects" type="Node2D" parent="VaultObjects"]
+visible = false
+y_sort_enabled = true
+
+[node name="ForceStripCore" type="Node2D" parent="VaultObjects/CoreObjects"]
+position = Vector2(72, 16)
+
+[node name="Shadow" type="Sprite2D" parent="VaultObjects/CoreObjects/ForceStripCore"]
+z_index = -2
+modulate = Color(1, 1, 1, 0.92)
+texture_filter = 1
+position = Vector2(0, -22)
+texture = ExtResource("17_mv_hazard_sh")
+
+[node name="RuneRing" type="AnimatedSprite2D" parent="VaultObjects/CoreObjects/ForceStripCore"]
+modulate = Color(1, 0.42, 0.46, 0.95)
+z_index = -3
+texture_filter = 1
+scale = Vector2(0.95, 0.62)
+sprite_frames = ExtResource("7_rings")
+animation = &"gold"
+
+[node name="Sprite" type="Sprite2D" parent="VaultObjects/CoreObjects/ForceStripCore"]
+texture_filter = 1
+position = Vector2(0, -22)
+texture = ExtResource("18_mv_portal")
+
+[node name="InteractZone" parent="VaultObjects/CoreObjects/ForceStripCore" instance=ExtResource("14_interact")]
+zone_id = &"vault_force_strip"
+prompt_text = "[E] 强行剥核 (-5s)"
+prompt_offset_y = -82.0
+interaction_radius = 60.0
+
+[node name="SiphonStake0" type="Node2D" parent="VaultObjects/CoreObjects"]
+position = Vector2(182, -104)
+
+[node name="Shadow" type="Sprite2D" parent="VaultObjects/CoreObjects/SiphonStake0"]
+z_index = -2
+modulate = Color(1, 1, 1, 0.92)
+texture_filter = 1
+position = Vector2(0, -20)
+texture = ExtResource("16_mv_obj_sh")
+
+[node name="RuneRing" type="AnimatedSprite2D" parent="VaultObjects/CoreObjects/SiphonStake0"]
+z_index = -3
+texture_filter = 1
+scale = Vector2(0.75, 0.48)
+sprite_frames = ExtResource("7_rings")
+animation = &"cyan"
+
+[node name="Sprite" type="Sprite2D" parent="VaultObjects/CoreObjects/SiphonStake0"]
+texture_filter = 1
+position = Vector2(0, -20)
+texture = ExtResource("16_mv_obj")
+
+[node name="InteractZone" parent="VaultObjects/CoreObjects/SiphonStake0" instance=ExtResource("14_interact")]
+zone_id = &"vault_stake_0"
+prompt_text = "[E] 切断导流桩"
+prompt_offset_y = -74.0
+interaction_radius = 54.0
+
+[node name="SiphonStake1" type="Node2D" parent="VaultObjects/CoreObjects"]
+position = Vector2(248, 16)
+
+[node name="Shadow" type="Sprite2D" parent="VaultObjects/CoreObjects/SiphonStake1"]
+z_index = -2
+modulate = Color(1, 1, 1, 0.92)
+texture_filter = 1
+position = Vector2(0, -20)
+texture = ExtResource("16_mv_obj_sh")
+
+[node name="RuneRing" type="AnimatedSprite2D" parent="VaultObjects/CoreObjects/SiphonStake1"]
+z_index = -3
+texture_filter = 1
+scale = Vector2(0.75, 0.48)
+sprite_frames = ExtResource("7_rings")
+animation = &"cyan"
+
+[node name="Sprite" type="Sprite2D" parent="VaultObjects/CoreObjects/SiphonStake1"]
+texture_filter = 1
+position = Vector2(0, -20)
+texture = ExtResource("16_mv_obj")
+
+[node name="InteractZone" parent="VaultObjects/CoreObjects/SiphonStake1" instance=ExtResource("14_interact")]
+zone_id = &"vault_stake_1"
+prompt_text = "[E] 切断导流桩"
+prompt_offset_y = -74.0
+interaction_radius = 54.0
+
+[node name="SiphonStake2" type="Node2D" parent="VaultObjects/CoreObjects"]
+position = Vector2(182, 108)
+
+[node name="Shadow" type="Sprite2D" parent="VaultObjects/CoreObjects/SiphonStake2"]
+z_index = -2
+modulate = Color(1, 1, 1, 0.92)
+texture_filter = 1
+position = Vector2(0, -20)
+texture = ExtResource("16_mv_obj_sh")
+
+[node name="RuneRing" type="AnimatedSprite2D" parent="VaultObjects/CoreObjects/SiphonStake2"]
+z_index = -3
+texture_filter = 1
+scale = Vector2(0.75, 0.48)
+sprite_frames = ExtResource("7_rings")
+animation = &"cyan"
+
+[node name="Sprite" type="Sprite2D" parent="VaultObjects/CoreObjects/SiphonStake2"]
+texture_filter = 1
+position = Vector2(0, -20)
+texture = ExtResource("16_mv_obj")
+
+[node name="InteractZone" parent="VaultObjects/CoreObjects/SiphonStake2" instance=ExtResource("14_interact")]
+zone_id = &"vault_stake_2"
+prompt_text = "[E] 切断导流桩"
+prompt_offset_y = -74.0
+interaction_radius = 54.0
+
+[connection signal="hit_received" from="MirrorVaultRoom/IcePillars/Pillar0/CoverHurtbox" to="." method="_on_pillar_0_hit"]
+[connection signal="hit_received" from="MirrorVaultRoom/IcePillars/Pillar1/CoverHurtbox" to="." method="_on_pillar_1_hit"]
+[connection signal="hit_received" from="MirrorVaultRoom/IcePillars/Pillar2/CoverHurtbox" to="." method="_on_pillar_2_hit"]

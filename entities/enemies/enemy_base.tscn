@@ -1,0 +1,128 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://entities/enemies/enemy_base.gd" id="1_enemy"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/enemy_hydra_f0.png" id="2_tex"]
+[ext_resource type="PackedScene" path="res://components/health/health.tscn" id="3_health"]
+[ext_resource type="PackedScene" path="res://components/hurtbox/hurtbox.tscn" id="4_hurtbox"]
+[ext_resource type="Texture2D" path="res://assets/vfx/contact_shadow_32x16.png" id="5_shadow"]
+[ext_resource type="ShaderMaterial" path="res://entities/enemies/mat_enemy_horde_readable.tres" id="6_mat"]
+[ext_resource type="Texture2D" path="res://assets/vfx/vfx_boss_dark_aura_128x128.png" id="7_aura"]
+[ext_resource type="Texture2D" path="res://weapons/w15_echo_bell/vfx_bell_vuln_mark_24x24.png" id="8_bell_vuln"]
+
+[sub_resource type="CircleShape2D" id="Circle_enemy_foot"]
+resource_local_to_scene = true
+radius = 12.0
+
+[sub_resource type="CapsuleShape2D" id="Capsule_enemy_torso"]
+resource_local_to_scene = true
+radius = 18.0
+height = 42.0
+
+[sub_resource type="CanvasItemMaterial" id="CIM_enemy_bar_unshaded"]
+light_mode = 1
+
+[node name="EnemyBase" type="CharacterBody2D" groups=["enemies"]]
+collision_layer = 4
+collision_mask = 257
+motion_mode = 1
+script = ExtResource("1_enemy")
+
+[node name="WorldMover" type="CollisionShape2D" parent="."]
+position = Vector2(0, -4)
+shape = SubResource("Circle_enemy_foot")
+
+[node name="AuraPivot" type="Node2D" parent="."]
+visible = false
+z_index = -2
+position = Vector2(0, 2)
+scale = Vector2(1, 0.62)
+
+[node name="BossAuraSprite" type="Sprite2D" parent="AuraPivot"]
+texture_filter = 1
+texture = ExtResource("7_aura")
+
+[node name="TelegraphPivot" type="Node2D" parent="."]
+visible = false
+z_index = -2
+position = Vector2(0, 2)
+
+[node name="TelegraphRect" type="ColorRect" parent="TelegraphPivot"]
+texture_filter = 1
+offset_left = 0.0
+offset_top = -32.0
+offset_right = 256.0
+offset_bottom = 32.0
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+
+[node name="ShadowSprite" type="Sprite2D" parent="."]
+z_index = -1
+texture_filter = 1
+position = Vector2(0, 2)
+texture = ExtResource("5_shadow")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+material = ExtResource("6_mat")
+position = Vector2(0, -24)
+texture = ExtResource("2_tex")
+
+[node name="CastAnchor" type="Marker2D" parent="."]
+position = Vector2(20, -24)
+
+[node name="Health" parent="." instance=ExtResource("3_health")]
+
+[node name="Hurtbox" parent="." instance=ExtResource("4_hurtbox")]
+collision_layer = 32
+collision_mask = 0
+
+[node name="CollisionShape2D" parent="Hurtbox" index="0"]
+position = Vector2(0, -22)
+shape = SubResource("Capsule_enemy_torso")
+
+[node name="HpBarBg" type="ColorRect" parent="."]
+visible = false
+z_index = 9
+z_as_relative = false
+material = SubResource("CIM_enemy_bar_unshaded")
+offset_left = -24.0
+offset_top = -58.0
+offset_right = 24.0
+offset_bottom = -52.0
+color = Color(0.031, 0.027, 0.063, 0.94)
+
+[node name="HpBarTrail" type="ColorRect" parent="HpBarBg"]
+visible = false
+z_index = 10
+z_as_relative = false
+use_parent_material = true
+layout_mode = 0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 47.0
+offset_bottom = 5.0
+color = Color(0.961, 0.678, 0.22, 0.96)
+
+[node name="HpBarFill" type="ColorRect" parent="HpBarBg"]
+z_index = 11
+z_as_relative = false
+use_parent_material = true
+layout_mode = 0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 47.0
+offset_bottom = 5.0
+color = Color(1, 0.271, 0.345, 1)
+
+[node name="BellVulnMark" type="Sprite2D" parent="."]
+visible = false
+z_index = 12
+z_as_relative = false
+texture_filter = 1
+position = Vector2(0, -72)
+texture = ExtResource("8_bell_vuln")
+
+[connection signal="died" from="Health" to="." method="_on_health_died"]
+[connection signal="hit_received" from="Hurtbox" to="." method="_on_hurtbox_hit_received"]
+
+[editable path="Hurtbox"]

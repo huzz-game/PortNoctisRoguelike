@@ -1,0 +1,150 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://h2b6fpl6d85g"]
+
+[ext_resource type="Texture2D" uid="uid://culcby66p36eq" path="res://weapons/w08_star_oil_flask/vfx_oil_pool_strip.png" id="1_pool"]
+[ext_resource type="Texture2D" uid="uid://odecxtjpfp15" path="res://weapons/w08_star_oil_flask/vfx_oil_shatter_strip.png" id="2_shatter"]
+
+[sub_resource type="AtlasTexture" id="Atlas_pool_0"]
+atlas = ExtResource("1_pool")
+region = Rect2(0, 0, 128, 80)
+
+[sub_resource type="AtlasTexture" id="Atlas_pool_1"]
+atlas = ExtResource("1_pool")
+region = Rect2(128, 0, 128, 80)
+
+[sub_resource type="AtlasTexture" id="Atlas_pool_2"]
+atlas = ExtResource("1_pool")
+region = Rect2(256, 0, 128, 80)
+
+[sub_resource type="AtlasTexture" id="Atlas_pool_3"]
+atlas = ExtResource("1_pool")
+region = Rect2(384, 0, 128, 80)
+
+[sub_resource type="AtlasTexture" id="Atlas_pool_4"]
+atlas = ExtResource("1_pool")
+region = Rect2(512, 0, 128, 80)
+
+[sub_resource type="AtlasTexture" id="Atlas_pool_5"]
+atlas = ExtResource("1_pool")
+region = Rect2(640, 0, 128, 80)
+
+[sub_resource type="AtlasTexture" id="Atlas_pool_6"]
+atlas = ExtResource("1_pool")
+region = Rect2(768, 0, 128, 80)
+
+[sub_resource type="AtlasTexture" id="Atlas_pool_7"]
+atlas = ExtResource("1_pool")
+region = Rect2(896, 0, 128, 80)
+
+[sub_resource type="AtlasTexture" id="Atlas_pool_8"]
+atlas = ExtResource("1_pool")
+region = Rect2(1024, 0, 128, 80)
+
+[sub_resource type="AtlasTexture" id="Atlas_pool_9"]
+atlas = ExtResource("1_pool")
+region = Rect2(1152, 0, 128, 80)
+
+[sub_resource type="AtlasTexture" id="Atlas_pool_10"]
+atlas = ExtResource("1_pool")
+region = Rect2(1280, 0, 128, 80)
+
+[sub_resource type="AtlasTexture" id="Atlas_pool_11"]
+atlas = ExtResource("1_pool")
+region = Rect2(1408, 0, 128, 80)
+
+[sub_resource type="AtlasTexture" id="Atlas_shat_0"]
+atlas = ExtResource("2_shatter")
+region = Rect2(0, 0, 96, 72)
+
+[sub_resource type="AtlasTexture" id="Atlas_shat_1"]
+atlas = ExtResource("2_shatter")
+region = Rect2(96, 0, 96, 72)
+
+[sub_resource type="AtlasTexture" id="Atlas_shat_2"]
+atlas = ExtResource("2_shatter")
+region = Rect2(192, 0, 96, 72)
+
+[sub_resource type="AtlasTexture" id="Atlas_shat_3"]
+atlas = ExtResource("2_shatter")
+region = Rect2(288, 0, 96, 72)
+
+[sub_resource type="AtlasTexture" id="Atlas_shat_4"]
+atlas = ExtResource("2_shatter")
+region = Rect2(384, 0, 96, 72)
+
+[sub_resource type="AtlasTexture" id="Atlas_shat_5"]
+atlas = ExtResource("2_shatter")
+region = Rect2(480, 0, 96, 72)
+
+[sub_resource type="AtlasTexture" id="Atlas_shat_6"]
+atlas = ExtResource("2_shatter")
+region = Rect2(576, 0, 96, 72)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_pool_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_pool_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_pool_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_pool_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_pool_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_pool_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_pool_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_pool_7")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_pool_8")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_pool_9")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_pool_10")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_pool_11")
+}],
+"loop": 1,
+"name": &"pool_loop",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_shat_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_shat_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_shat_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_shat_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_shat_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_shat_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_shat_6")
+}],
+"loop": 0,
+"name": &"shatter",
+"speed": 17.0
+}]

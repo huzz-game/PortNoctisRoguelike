@@ -1,0 +1,108 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://c7p2ginub1rm7"]
+
+[ext_resource type="Texture2D" uid="uid://du8tjaqryvmu7" path="res://weapons/w05_thunder_spire/assets/prop_thunder_spire_f0.png" id="2_needle_0"]
+[ext_resource type="Texture2D" uid="uid://bbwii5q0eti7p" path="res://weapons/w05_thunder_spire/assets/prop_thunder_spire_f1.png" id="2_needle_1"]
+[ext_resource type="Texture2D" uid="uid://dec1m5kwk3m8e" path="res://weapons/w05_thunder_spire/assets/prop_thunder_spire_f2.png" id="2_needle_2"]
+[ext_resource type="Texture2D" uid="uid://d3jqqxv41int" path="res://weapons/w05_thunder_spire/assets/prop_thunder_spire_f3.png" id="2_needle_3"]
+[ext_resource type="Texture2D" uid="uid://nemv3mvql2e3" path="res://weapons/w05_thunder_spire/assets/prop_thunder_spire_f4.png" id="2_needle_4"]
+[ext_resource type="Texture2D" uid="uid://dvc5kofvvjgup" path="res://weapons/w05_thunder_spire/assets/prop_thunder_spire_f5.png" id="2_needle_5"]
+[ext_resource type="Texture2D" uid="uid://egkgwm4screi" path="res://weapons/w05_thunder_spire/assets/prop_thunder_spire_f6.png" id="2_needle_6"]
+[ext_resource type="Texture2D" uid="uid://bjsu4naskaxeo" path="res://weapons/w05_thunder_spire/assets/prop_thunder_spire_f7.png" id="2_needle_7"]
+[ext_resource type="Texture2D" uid="uid://b166ygg1bjoax" path="res://weapons/w05_thunder_spire/assets/prop_thunder_spire_f8.png" id="2_needle_8"]
+[ext_resource type="Texture2D" uid="uid://bpbb6r3byxlx4" path="res://assets/vfx/pixelfx/vfx_pfx_zap_hit.png" id="4_zap"]
+
+[sub_resource type="AtlasTexture" id="Atlas_zap_0"]
+atlas = ExtResource("4_zap")
+region = Rect2(0, 0, 112, 96)
+
+[sub_resource type="AtlasTexture" id="Atlas_zap_1"]
+atlas = ExtResource("4_zap")
+region = Rect2(112, 0, 112, 96)
+
+[sub_resource type="AtlasTexture" id="Atlas_zap_2"]
+atlas = ExtResource("4_zap")
+region = Rect2(224, 0, 112, 96)
+
+[sub_resource type="AtlasTexture" id="Atlas_zap_3"]
+atlas = ExtResource("4_zap")
+region = Rect2(336, 0, 112, 96)
+
+[sub_resource type="AtlasTexture" id="Atlas_zap_4"]
+atlas = ExtResource("4_zap")
+region = Rect2(448, 0, 112, 96)
+
+[sub_resource type="AtlasTexture" id="Atlas_zap_5"]
+atlas = ExtResource("4_zap")
+region = Rect2(560, 0, 112, 96)
+
+[sub_resource type="AtlasTexture" id="Atlas_zap_6"]
+atlas = ExtResource("4_zap")
+region = Rect2(672, 0, 112, 96)
+
+[sub_resource type="AtlasTexture" id="Atlas_zap_7"]
+atlas = ExtResource("4_zap")
+region = Rect2(784, 0, 112, 96)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_needle_0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_needle_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_needle_2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_needle_3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_needle_4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_needle_5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_needle_6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_needle_7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_needle_8")
+}],
+"loop": 1,
+"name": &"coil",
+"speed": 11.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_zap_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_zap_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_zap_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_zap_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_zap_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_zap_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_zap_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_zap_7")
+}],
+"loop": 0,
+"name": &"zap",
+"speed": 22.0
+}]

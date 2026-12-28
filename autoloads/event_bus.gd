@@ -1,0 +1,28 @@
+extends Node
+## Global lifecycle event bus for decoupled cross-system communication.
+## Only carries high-level cross-system events; intra-scene wiring uses direct signals.
+
+@warning_ignore("unused_signal")
+signal scene_transition_requested(target_scene: String)
+@warning_ignore("unused_signal")
+signal run_started(region_id: StringName, difficulty_id: StringName, run_seed: int)
+@warning_ignore("unused_signal")
+signal run_ended(result: Dictionary)
+@warning_ignore("unused_signal")
+signal player_leveled_up(new_level: int)
+@warning_ignore("unused_signal")
+signal player_health_changed(current_hp: float, max_hp: float, shield: float)
+@warning_ignore("unused_signal")
+signal player_energy_changed(current_energy: float, max_energy: float)
+@warning_ignore("unused_signal")
+signal boss_spawned(boss_id: StringName, display_name: String)
+@warning_ignore("unused_signal")
+signal midnight_crossed()
+@warning_ignore("unused_signal")
+signal recall_beacon_spawned(world_position: Vector2)
+@warning_ignore("unused_signal")
+signal notification_requested(level: StringName, text: String)
+@warning_ignore("unused_signal")
+signal meta_profile_changed()
+@warning_ignore("unused_signal")
+signal active_character_changed(character_id: StringName)

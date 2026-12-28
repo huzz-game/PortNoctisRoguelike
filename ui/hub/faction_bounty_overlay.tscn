@@ -1,0 +1,370 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/hub/faction_bounty_overlay.gd" id="1_script"]
+[ext_resource type="Theme" path="res://ui/theme/main_theme.tres" id="2_theme"]
+[ext_resource type="Texture2D" path="res://ui/theme/textures/ui_icon_close_24x24.png" id="3_close"]
+
+[node name="FactionBountyOverlay" type="Control"]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_script")
+
+[node name="Dimmer" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.024, 0.027, 0.063, 0.76)
+
+[node name="CenterBox" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MainPanel" type="PanelContainer" parent="CenterBox"]
+custom_minimum_size = Vector2(1060, 580)
+layout_mode = 2
+
+[node name="RootVBox" type="VBoxContainer" parent="CenterBox/MainPanel"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="HeaderRow" type="HBoxContainer" parent="CenterBox/MainPanel/RootVBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="CenterBox/MainPanel/RootVBox/HeaderRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.941, 0.659, 1)
+theme_override_font_sizes/font_size = 22
+text = "港城势力与每日悬赏总览"
+
+[node name="CoresLabel" type="Label" parent="CenterBox/MainPanel/RootVBox/HeaderRow"]
+custom_minimum_size = Vector2(140, 28)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.843, 0.388, 1)
+theme_override_font_sizes/font_size = 15
+text = "星核 60◆"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="CloseBtn" type="Button" parent="CenterBox/MainPanel/RootVBox/HeaderRow"]
+texture_filter = 1
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"CloseIconButton"
+icon = ExtResource("3_close")
+icon_alignment = 1
+
+[node name="FactionBar" type="HBoxContainer" parent="CenterBox/MainPanel/RootVBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="FactionBtn0" type="Button" parent="CenterBox/MainPanel/RootVBox/FactionBar"]
+custom_minimum_size = Vector2(162, 54)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 12
+text = "落星酒馆"
+
+[node name="FactionBtn1" type="Button" parent="CenterBox/MainPanel/RootVBox/FactionBar"]
+custom_minimum_size = Vector2(162, 54)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 12
+text = "执政议会"
+
+[node name="FactionBtn2" type="Button" parent="CenterBox/MainPanel/RootVBox/FactionBar"]
+custom_minimum_size = Vector2(162, 54)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 12
+text = "旧世四学派"
+
+[node name="FactionBtn3" type="Button" parent="CenterBox/MainPanel/RootVBox/FactionBar"]
+custom_minimum_size = Vector2(162, 54)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 12
+text = "远征军遗属会"
+
+[node name="FactionBtn4" type="Button" parent="CenterBox/MainPanel/RootVBox/FactionBar"]
+custom_minimum_size = Vector2(162, 54)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 12
+text = "港务灯油行会"
+
+[node name="FactionBtn5" type="Button" parent="CenterBox/MainPanel/RootVBox/FactionBar"]
+custom_minimum_size = Vector2(162, 54)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 12
+text = "港底暗渠旧货网"
+
+[node name="TabRow" type="HBoxContainer" parent="CenterBox/MainPanel/RootVBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="TabBountyBtn" type="Button" parent="CenterBox/MainPanel/RootVBox/TabRow"]
+custom_minimum_size = Vector2(240, 34)
+layout_mode = 2
+text = "晋升委任 · 每日悬赏 · 定种"
+
+[node name="TabFactionBtn" type="Button" parent="CenterBox/MainPanel/RootVBox/TabRow"]
+custom_minimum_size = Vector2(240, 34)
+layout_mode = 2
+text = "势力捐献 · 专属兑换"
+
+[node name="TabOutpostBtn" type="Button" parent="CenterBox/MainPanel/RootVBox/TabRow"]
+custom_minimum_size = Vector2(240, 34)
+layout_mode = 2
+text = "前沿封舱哨建设 (H6–H8)"
+
+[node name="BountyTab" type="VBoxContainer" parent="CenterBox/MainPanel/RootVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 10
+
+[node name="RankBox" type="PanelContainer" parent="CenterBox/MainPanel/RootVBox/BountyTab"]
+layout_mode = 2
+theme_type_variation = &"SubPanel"
+
+[node name="RankSummary" type="Label" parent="CenterBox/MainPanel/RootVBox/BountyTab/RankBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "当前阶位：10 阶「港边新客」"
+
+[node name="BountyGrid" type="GridContainer" parent="CenterBox/MainPanel/RootVBox/BountyTab"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 10
+columns = 2
+
+[node name="BountyCard0" type="PanelContainer" parent="CenterBox/MainPanel/RootVBox/BountyTab/BountyGrid"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_type_variation = &"SubPanel"
+
+[node name="Label" type="Label" parent="CenterBox/MainPanel/RootVBox/BountyTab/BountyGrid/BountyCard0"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+autowrap_mode = 3
+
+[node name="BountyCard1" type="PanelContainer" parent="CenterBox/MainPanel/RootVBox/BountyTab/BountyGrid"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_type_variation = &"SubPanel"
+
+[node name="Label" type="Label" parent="CenterBox/MainPanel/RootVBox/BountyTab/BountyGrid/BountyCard1"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+autowrap_mode = 3
+
+[node name="BountyCard2" type="PanelContainer" parent="CenterBox/MainPanel/RootVBox/BountyTab/BountyGrid"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_type_variation = &"SubPanel"
+
+[node name="Label" type="Label" parent="CenterBox/MainPanel/RootVBox/BountyTab/BountyGrid/BountyCard2"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+autowrap_mode = 3
+
+[node name="BountyCard3" type="PanelContainer" parent="CenterBox/MainPanel/RootVBox/BountyTab/BountyGrid"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_type_variation = &"SubPanel"
+
+[node name="Label" type="Label" parent="CenterBox/MainPanel/RootVBox/BountyTab/BountyGrid/BountyCard3"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+autowrap_mode = 3
+
+[node name="DailySeedBox" type="PanelContainer" parent="CenterBox/MainPanel/RootVBox/BountyTab"]
+layout_mode = 2
+theme_type_variation = &"SubPanel"
+
+[node name="DailySeedRow" type="HBoxContainer" parent="CenterBox/MainPanel/RootVBox/BountyTab/DailySeedBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="DailySeedLabel" type="Label" parent="CenterBox/MainPanel/RootVBox/BountyTab/DailySeedBox/DailySeedRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 13
+text = "每日定种"
+
+[node name="DailySeedLaunchBtn" type="Button" parent="CenterBox/MainPanel/RootVBox/BountyTab/DailySeedBox/DailySeedRow"]
+custom_minimum_size = Vector2(180, 34)
+layout_mode = 2
+text = "挑战今日定种"
+
+[node name="FactionTab" type="VBoxContainer" parent="CenterBox/MainPanel/RootVBox"]
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 10
+
+[node name="FactionDetailBox" type="PanelContainer" parent="CenterBox/MainPanel/RootVBox/FactionTab"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_type_variation = &"SubPanel"
+
+[node name="DetailVBox" type="VBoxContainer" parent="CenterBox/MainPanel/RootVBox/FactionTab/FactionDetailBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="FactionTitle" type="Label" parent="CenterBox/MainPanel/RootVBox/FactionTab/FactionDetailBox/DetailVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.941, 0.659, 1)
+theme_override_font_sizes/font_size = 16
+text = "落星酒馆"
+
+[node name="FactionDesc" type="Label" parent="CenterBox/MainPanel/RootVBox/FactionTab/FactionDetailBox/DetailVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 13
+autowrap_mode = 3
+
+[node name="ActionRow" type="HBoxContainer" parent="CenterBox/MainPanel/RootVBox/FactionTab/FactionDetailBox/DetailVBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="DonateBtn" type="Button" parent="CenterBox/MainPanel/RootVBox/FactionTab/FactionDetailBox/DetailVBox/ActionRow"]
+custom_minimum_size = Vector2(240, 38)
+layout_mode = 2
+text = "捐献 50◆ (+10 声望)"
+
+[node name="RecoverBtn" type="Button" parent="CenterBox/MainPanel/RootVBox/FactionTab/FactionDetailBox/DetailVBox/ActionRow"]
+custom_minimum_size = Vector2(240, 38)
+layout_mode = 2
+text = "执行挽回悬赏 (+12 声望)"
+
+[node name="PerksRow" type="HBoxContainer" parent="CenterBox/MainPanel/RootVBox/FactionTab/FactionDetailBox/DetailVBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="TrustedPerkBtn" type="Button" parent="CenterBox/MainPanel/RootVBox/FactionTab/FactionDetailBox/DetailVBox/PerksRow"]
+custom_minimum_size = Vector2(300, 40)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "信赖兑换"
+
+[node name="AlliedPerkBtn" type="Button" parent="CenterBox/MainPanel/RootVBox/FactionTab/FactionDetailBox/DetailVBox/PerksRow"]
+custom_minimum_size = Vector2(300, 40)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "同盟兑换"
+
+[node name="OutpostTab" type="VBoxContainer" parent="CenterBox/MainPanel/RootVBox"]
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 10
+
+[node name="OutpostHint" type="Label" parent="CenterBox/MainPanel/RootVBox/OutpostTab"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.941, 0.659, 1)
+theme_override_font_sizes/font_size = 13
+text = "退潮窗青铜封舱哨（无人常驻）：远程投料升级至 Lv.3 可解锁三大海域常驻战术支援。"
+
+[node name="OutpostRow" type="HBoxContainer" parent="CenterBox/MainPanel/RootVBox/OutpostTab"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 10
+
+[node name="OutpostCard0" type="PanelContainer" parent="CenterBox/MainPanel/RootVBox/OutpostTab/OutpostRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"SubPanel"
+
+[node name="VBox" type="VBoxContainer" parent="CenterBox/MainPanel/RootVBox/OutpostTab/OutpostRow/OutpostCard0"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Info" type="Label" parent="CenterBox/MainPanel/RootVBox/OutpostTab/OutpostRow/OutpostCard0/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 13
+autowrap_mode = 3
+
+[node name="UpgradeBtn" type="Button" parent="CenterBox/MainPanel/RootVBox/OutpostTab/OutpostRow/OutpostCard0/VBox"]
+custom_minimum_size = Vector2(0, 38)
+layout_mode = 2
+text = "投料升级 H6"
+
+[node name="OutpostCard1" type="PanelContainer" parent="CenterBox/MainPanel/RootVBox/OutpostTab/OutpostRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"SubPanel"
+
+[node name="VBox" type="VBoxContainer" parent="CenterBox/MainPanel/RootVBox/OutpostTab/OutpostRow/OutpostCard1"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Info" type="Label" parent="CenterBox/MainPanel/RootVBox/OutpostTab/OutpostRow/OutpostCard1/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 13
+autowrap_mode = 3
+
+[node name="UpgradeBtn" type="Button" parent="CenterBox/MainPanel/RootVBox/OutpostTab/OutpostRow/OutpostCard1/VBox"]
+custom_minimum_size = Vector2(0, 38)
+layout_mode = 2
+text = "投料升级 H7"
+
+[node name="OutpostCard2" type="PanelContainer" parent="CenterBox/MainPanel/RootVBox/OutpostTab/OutpostRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"SubPanel"
+
+[node name="VBox" type="VBoxContainer" parent="CenterBox/MainPanel/RootVBox/OutpostTab/OutpostRow/OutpostCard2"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Info" type="Label" parent="CenterBox/MainPanel/RootVBox/OutpostTab/OutpostRow/OutpostCard2/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 13
+autowrap_mode = 3
+
+[node name="UpgradeBtn" type="Button" parent="CenterBox/MainPanel/RootVBox/OutpostTab/OutpostRow/OutpostCard2/VBox"]
+custom_minimum_size = Vector2(0, 38)
+layout_mode = 2
+text = "投料升级 H8"
+
+[node name="StatusLabel" type="Label" parent="CenterBox/MainPanel/RootVBox"]
+custom_minimum_size = Vector2(0, 22)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.549, 0.878, 0.922, 1)
+theme_override_font_sizes/font_size = 13
+text = "点击上方任意势力徽章查看声望特权与捐献。"
+
+[connection signal="pressed" from="CenterBox/MainPanel/RootVBox/HeaderRow/CloseBtn" to="." method="_on_close_pressed"]
+[connection signal="pressed" from="CenterBox/MainPanel/RootVBox/TabRow/TabBountyBtn" to="." method="_on_tab_bounty_pressed"]
+[connection signal="pressed" from="CenterBox/MainPanel/RootVBox/TabRow/TabFactionBtn" to="." method="_on_tab_faction_pressed"]
+[connection signal="pressed" from="CenterBox/MainPanel/RootVBox/TabRow/TabOutpostBtn" to="." method="_on_tab_outpost_pressed"]
+[connection signal="pressed" from="CenterBox/MainPanel/RootVBox/BountyTab/DailySeedBox/DailySeedRow/DailySeedLaunchBtn" to="." method="_on_daily_seed_launch_pressed"]
+[connection signal="pressed" from="CenterBox/MainPanel/RootVBox/FactionTab/FactionDetailBox/DetailVBox/ActionRow/DonateBtn" to="." method="_on_donate_pressed"]
+[connection signal="pressed" from="CenterBox/MainPanel/RootVBox/FactionTab/FactionDetailBox/DetailVBox/ActionRow/RecoverBtn" to="." method="_on_recover_pressed"]
+[connection signal="pressed" from="CenterBox/MainPanel/RootVBox/FactionTab/FactionDetailBox/DetailVBox/PerksRow/TrustedPerkBtn" to="." method="_on_trusted_perk_pressed"]
+[connection signal="pressed" from="CenterBox/MainPanel/RootVBox/FactionTab/FactionDetailBox/DetailVBox/PerksRow/AlliedPerkBtn" to="." method="_on_allied_perk_pressed"]

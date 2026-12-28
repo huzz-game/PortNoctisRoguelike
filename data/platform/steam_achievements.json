@@ -1,0 +1,656 @@
+{
+  "schema_version": 1,
+  "studio_name": "Port Noctis Studio",
+  "placeholder_app_id": 480,
+  "count": 36,
+  "achievements": [
+    {
+      "medal_id": "m_survive_5m",
+      "api_name": "ACH_SURVIVE_5M",
+      "category": "conquest",
+      "hidden": false,
+      "title": {
+        "zh_CN": "初沐暗潮",
+        "en": "Survive 5 Minutes",
+        "ja": "暗潮を耐え抜く"
+      },
+      "desc": {
+        "zh_CN": "单局坚持至倒计时剩余 10:00。",
+        "en": "Survive 5 minutes in a single night expedition.",
+        "ja": "1回の出港で5分間生存する。"
+      },
+      "icon_unlocked": "res://assets/icons/achievements/ach_m_survive_5m_unlocked_64x64.png",
+      "icon_locked": "res://assets/icons/achievements/ach_m_survive_5m_locked_64x64.png"
+    },
+    {
+      "medal_id": "m_kill_haishi",
+      "api_name": "ACH_KILL_HAISHI",
+      "category": "conquest",
+      "hidden": false,
+      "title": {
+        "zh_CN": "破雾驱海市",
+        "en": "Mirage Dispersed",
+        "ja": "海市を晴らす"
+      },
+      "desc": {
+        "zh_CN": "击败紫霜浅滩镇域首领。",
+        "en": "Defeat the Region 1 Boss of Wisteria Shallows.",
+        "ja": "紫霜の浅瀬の鎮域首領を撃破する。"
+      },
+      "icon_unlocked": "res://assets/icons/achievements/ach_m_kill_haishi_unlocked_64x64.png",
+      "icon_locked": "res://assets/icons/achievements/ach_m_kill_haishi_locked_64x64.png"
+    },
+    {
+      "medal_id": "m_kill_galleon",
+      "api_name": "ACH_KILL_GALLEON",
+      "category": "conquest",
+      "hidden": false,
+      "title": {
+        "zh_CN": "沉舟断锚",
+        "en": "Sunken Galleon Cleared",
+        "ja": "沈舟の錨を断つ"
+      },
+      "desc": {
+        "zh_CN": "击败沉舟雾湾镇域首领。",
+        "en": "Defeat the Region 2 Boss of Wreckmist Bay.",
+        "ja": "沈舟霧湾の鎮域首領を撃破する。"
+      },
+      "icon_unlocked": "res://assets/icons/achievements/ach_m_kill_galleon_unlocked_64x64.png",
+      "icon_locked": "res://assets/icons/achievements/ach_m_kill_galleon_locked_64x64.png"
+    },
+    {
+      "medal_id": "m_kill_jailer",
+      "api_name": "ACH_KILL_JAILER",
+      "category": "conquest",
+      "hidden": false,
+      "title": {
+        "zh_CN": "星坠破狱",
+        "en": "Crater Warden Cleared",
+        "ja": "墜坑の獄を破る"
+      },
+      "desc": {
+        "zh_CN": "击败星核坠坑镇域首领。",
+        "en": "Defeat the Region 3 Boss of Sol-Crater.",
+        "ja": "星核墜坑の鎮域首領を撃破する。"
+      },
+      "icon_unlocked": "res://assets/icons/achievements/ach_m_kill_jailer_unlocked_64x64.png",
+      "icon_locked": "res://assets/icons/achievements/ach_m_kill_jailer_locked_64x64.png"
+    },
+    {
+      "medal_id": "m_tide_all3",
+      "api_name": "ACH_TIDE_ALL3",
+      "category": "conquest",
+      "hidden": false,
+      "title": {
+        "zh_CN": "暗潮全胜",
+        "en": "Dark Tide Conqueror",
+        "ja": "暗潮制覇"
+      },
+      "desc": {
+        "zh_CN": "在暗潮难度下通关三大主海域。",
+        "en": "Clear all 3 main regions on Dark Tide difficulty.",
+        "ja": "暗潮難易度で3つの主海域をすべて踏破する。"
+      },
+      "icon_unlocked": "res://assets/icons/achievements/ach_m_tide_all3_unlocked_64x64.png",
+      "icon_locked": "res://assets/icons/achievements/ach_m_tide_all3_locked_64x64.png"
+    },
+    {
+      "medal_id": "m_eternal_all3",
+      "api_name": "ACH_ETERNAL_ALL3",
+      "category": "conquest",
+      "hidden": false,
+      "title": {
+        "zh_CN": "永夜不灭",
+        "en": "Eternal Night Conqueror",
+        "ja": "永夜不滅"
+      },
+      "desc": {
+        "zh_CN": "在永夜难度下通关三大主海域。",
+        "en": "Clear all 3 main regions on Eternal Night difficulty.",
+        "ja": "永夜難易度で3つの主海域をすべて踏破する。"
+      },
+      "icon_unlocked": "res://assets/icons/achievements/ach_m_eternal_all3_unlocked_64x64.png",
+      "icon_locked": "res://assets/icons/achievements/ach_m_eternal_all3_locked_64x64.png"
+    },
+    {
+      "medal_id": "m_ending_a",
+      "api_name": "ACH_ENDING_A",
+      "category": "conquest",
+      "hidden": true,
+      "title": {
+        "zh_CN": "长夜未央",
+        "en": "Night Unbroken",
+        "ja": "終わらぬ夜"
+      },
+      "desc": {
+        "zh_CN": "达成第一条终局路线。",
+        "en": "Complete the first finale route.",
+        "ja": "第1の終局ルートを達成する。"
+      },
+      "icon_unlocked": "res://assets/icons/achievements/ach_m_ending_a_unlocked_64x64.png",
+      "icon_locked": "res://assets/icons/achievements/ach_m_ending_a_locked_64x64.png"
+    },
+    {
+      "medal_id": "m_ending_b",
+      "api_name": "ACH_ENDING_B",
+      "category": "conquest",
+      "hidden": true,
+      "title": {
+        "zh_CN": "黎明之前",
+        "en": "Before Dawn",
+        "ja": "夜明け前"
+      },
+      "desc": {
+        "zh_CN": "达成第二条终局路线。",
+        "en": "Complete the second finale route.",
+        "ja": "第2の終局ルートを達成する。"
+      },
+      "icon_unlocked": "res://assets/icons/achievements/ach_m_ending_b_unlocked_64x64.png",
+      "icon_locked": "res://assets/icons/achievements/ach_m_ending_b_locked_64x64.png"
+    },
+    {
+      "medal_id": "m_kills_10k",
+      "api_name": "ACH_KILLS_10K",
+      "category": "conquest",
+      "hidden": false,
+      "title": {
+        "zh_CN": "万潮寂灭",
+        "en": "Ten Thousand Tides",
+        "ja": "万潮鎮魂"
+      },
+      "desc": {
+        "zh_CN": "累计击破 10,000 只潮兽。",
+        "en": "Defeat 10,000 tide-beasts across expeditions.",
+        "ja": "累計10,000体の潮獣を撃破する。"
+      },
+      "icon_unlocked": "res://assets/icons/achievements/ach_m_kills_10k_unlocked_64x64.png",
+      "icon_locked": "res://assets/icons/achievements/ach_m_kills_10k_locked_64x64.png"
+    },
+    {
+      "medal_id": "m_first_awaken",
+      "api_name": "ACH_FIRST_AWAKEN",
+      "category": "build",
+      "hidden": false,
+      "title": {
+        "zh_CN": "星核初醒",
+        "en": "First Awakening",
+        "ja": "星核初覚醒"
+      },
+      "desc": {
+        "zh_CN": "首次在局内触发武装星核觉醒。",
+        "en": "Trigger your first Weapon Star-Core Awakening.",
+        "ja": "初めて武装の星核覚醒を発動する。"
+      },
+      "icon_unlocked": "res://assets/icons/achievements/ach_m_first_awaken_unlocked_64x64.png",
+      "icon_locked": "res://assets/icons/achievements/ach_m_first_awaken_locked_64x64.png"
+    },
+    {
+      "medal_id": "m_triple_awaken",
+      "api_name": "ACH_TRIPLE_AWAKEN",
+      "category": "build",
+      "hidden": false,
+      "title": {
+        "zh_CN": "三星共鸣",
+        "en": "Triple Resonance",
+        "ja": "三星共鳴"
+      },
+      "desc": {
+        "zh_CN": "单局同时拥有 3 件觉醒武装。",
+        "en": "Hold 3 Awakened weapons in a single run.",
+        "ja": "1回の出港で3つの覚醒武装を同時に所持する。"
+      },
+      "icon_unlocked": "res://assets/icons/achievements/ach_m_triple_awaken_unlocked_64x64.png",
+      "icon_locked": "res://assets/icons/achievements/ach_m_triple_awaken_locked_64x64.png"
+    },
+    {
+      "medal_id": "m_crit_1000",
+      "api_name": "ACH_CRIT_1000",
+      "category": "build",
+      "hidden": false,
+      "title": {
+        "zh_CN": "千钧星爆",
+        "en": "Starburst Blow",
+        "ja": "千鈞の星爆"
+      },
+      "desc": {
+        "zh_CN": "单次暴击伤害突破 1,000。",
+        "en": "Deal over 1,000 damage in a single critical hit.",
+        "ja": "単発クリティカルで1,000以上のダメージを与える。"
+      },
+      "icon_unlocked": "res://assets/icons/achievements/ach_m_crit_1000_unlocked_64x64.png",
+      "icon_locked": "res://assets/icons/achievements/ach_m_crit_1000_locked_64x64.png"
+    },
+    {
+      "medal_id": "m_nohit_boss",
+      "api_name": "ACH_NOHIT_BOSS",
+      "category": "build",
+      "hidden": false,
+      "title": {
+        "zh_CN": "无垢独舞",
+        "en": "Untouched Duel",
+        "ja": "無傷の決闘"
+      },
+      "desc": {
+        "zh_CN": "无伤击败任意一位镇域首领。",
+        "en": "Defeat any Region Boss without taking damage.",
+        "ja": "鎮域首領をノーダメージで撃破する。"
+      },
+      "icon_unlocked": "res://assets/icons/achievements/ach_m_nohit_boss_unlocked_64x64.png",
+      "icon_locked": "res://assets/icons/achievements/ach_m_nohit_boss_locked_64x64.png"
+    },
+    {
+      "medal_id": "m_cores_1500",
+      "api_name": "ACH_CORES_1500",
+      "category": "build",
+      "hidden": false,
+      "title": {
+        "zh_CN": "满载星核",
+        "en": "Vault of Cores",
+        "ja": "星核満載"
+      },
+      "desc": {
+        "zh_CN": "单局结算携带超过 1,500 枚星核。",
+        "en": "Finish a run holding over 1,500 Star Cores.",
+        "ja": "1回の出港で星核1,500個以上を持ち帰る。"
+      },
+      "icon_unlocked": "res://assets/icons/achievements/ach_m_cores_1500_unlocked_64x64.png",
+      "icon_locked": "res://assets/icons/achievements/ach_m_cores_1500_locked_64x64.png"
+    },
+    {
+      "medal_id": "m_shield_500",
+      "api_name": "ACH_SHIELD_500",
+      "category": "build",
+      "hidden": false,
+      "title": {
+        "zh_CN": "金汤星障",
+        "en": "Aegis of Starlight",
+        "ja": "星光の障壁"
+      },
+      "desc": {
+        "zh_CN": "单局护盾峰值达到 500。",
+        "en": "Reach 500 active shield in a single run.",
+        "ja": "1回の出港でシールド500以上に到達する。"
+      },
+      "icon_unlocked": "res://assets/icons/achievements/ach_m_shield_500_unlocked_64x64.png",
+      "icon_locked": "res://assets/icons/achievements/ach_m_shield_500_locked_64x64.png"
+    },
+    {
+      "medal_id": "m_fast_lv5",
+      "api_name": "ACH_FAST_LV5",
+      "category": "build",
+      "hidden": false,
+      "title": {
+        "zh_CN": "疾风起势",
+        "en": "Swift Ascent",
+        "ja": "疾風の上昇"
+      },
+      "desc": {
+        "zh_CN": "开局 60 秒内升至 Lv.5。",
+        "en": "Reach Level 5 within the first 60 seconds.",
+        "ja": "出港から60秒以内にLv.5へ到達する。"
+      },
+      "icon_unlocked": "res://assets/icons/achievements/ach_m_fast_lv5_unlocked_64x64.png",
+      "icon_locked": "res://assets/icons/achievements/ach_m_fast_lv5_locked_64x64.png"
+    },
+    {
+      "medal_id": "m_heat_10",
+      "api_name": "ACH_HEAT_10",
+      "category": "build",
+      "hidden": false,
+      "title": {
+        "zh_CN": "炽热契约",
+        "en": "Covenant of Heat",
+        "ja": "熱き契り"
+      },
+      "desc": {
+        "zh_CN": "以总热度 >= 10 的夜行契约通关。",
+        "en": "Clear an expedition with Night Pact Heat >= 10.",
+        "ja": "夜行契約の総熱度10以上で踏破する。"
+      },
+      "icon_unlocked": "res://assets/icons/achievements/ach_m_heat_10_unlocked_64x64.png",
+      "icon_locked": "res://assets/icons/achievements/ach_m_heat_10_locked_64x64.png"
+    },
+    {
+      "medal_id": "m_midnight_escape",
+      "api_name": "ACH_MIDNIGHT_ESCAPE",
+      "category": "build",
+      "hidden": false,
+      "title": {
+        "zh_CN": "午夜生还",
+        "en": "Past Midnight",
+        "ja": "真夜中の生還"
+      },
+      "desc": {
+        "zh_CN": "跨越 00:00 午夜狂暴并成功生还凯旋。",
+        "en": "Survive past 00:00 Midnight Surge and extract.",
+        "ja": "00:00の真夜中狂暴を越えて生還する。"
+      },
+      "icon_unlocked": "res://assets/icons/achievements/ach_m_midnight_escape_unlocked_64x64.png",
+      "icon_locked": "res://assets/icons/achievements/ach_m_midnight_escape_locked_64x64.png"
+    },
+    {
+      "medal_id": "m_eternal_yao",
+      "api_name": "ACH_ETERNAL_YAO",
+      "category": "character",
+      "hidden": false,
+      "title": {
+        "zh_CN": "提灯永夜",
+        "en": "Lantern in the Dark",
+        "ja": "灯火の永夜"
+      },
+      "desc": {
+        "zh_CN": "使用阿曜通关永夜难度。",
+        "en": "Clear Eternal Night difficulty as Yao.",
+        "ja": "耀で永夜難易度をクリアする。"
+      },
+      "icon_unlocked": "res://assets/icons/achievements/ach_m_eternal_yao_unlocked_64x64.png",
+      "icon_locked": "res://assets/icons/achievements/ach_m_eternal_yao_locked_64x64.png"
+    },
+    {
+      "medal_id": "m_eternal_wuzhong",
+      "api_name": "ACH_ETERNAL_WUZHONG",
+      "category": "character",
+      "hidden": false,
+      "title": {
+        "zh_CN": "雾钟长鸣",
+        "en": "Eternal Chime",
+        "ja": "永夜の霧鐘"
+      },
+      "desc": {
+        "zh_CN": "使用雾钟通关永夜难度。",
+        "en": "Clear Eternal Night difficulty as Wuzhong.",
+        "ja": "霧鐘で永夜難易度をクリアする。"
+      },
+      "icon_unlocked": "res://assets/icons/achievements/ach_m_eternal_wuzhong_unlocked_64x64.png",
+      "icon_locked": "res://assets/icons/achievements/ach_m_eternal_wuzhong_locked_64x64.png"
+    },
+    {
+      "medal_id": "m_eternal_shuoxing",
+      "api_name": "ACH_ETERNAL_SHUOXING",
+      "category": "character",
+      "hidden": false,
+      "title": {
+        "zh_CN": "烁星破晓",
+        "en": "Guiding Prism",
+        "ja": "導きの閃星"
+      },
+      "desc": {
+        "zh_CN": "使用烁星通关永夜难度。",
+        "en": "Clear Eternal Night difficulty as Shuoxing.",
+        "ja": "閃星で永夜難易度をクリアする。"
+      },
+      "icon_unlocked": "res://assets/icons/achievements/ach_m_eternal_shuoxing_unlocked_64x64.png",
+      "icon_locked": "res://assets/icons/achievements/ach_m_eternal_shuoxing_locked_64x64.png"
+    },
+    {
+      "medal_id": "m_eternal_aland",
+      "api_name": "ACH_ETERNAL_ALAND",
+      "category": "character",
+      "hidden": false,
+      "title": {
+        "zh_CN": "铁戟镇潮",
+        "en": "Iron Halberd",
+        "ja": "鉄戟の鎮潮"
+      },
+      "desc": {
+        "zh_CN": "使用阿兰德通关永夜难度。",
+        "en": "Clear Eternal Night difficulty as Aland.",
+        "ja": "アランドで永夜難易度をクリアする。"
+      },
+      "icon_unlocked": "res://assets/icons/achievements/ach_m_eternal_aland_unlocked_64x64.png",
+      "icon_locked": "res://assets/icons/achievements/ach_m_eternal_aland_locked_64x64.png"
+    },
+    {
+      "medal_id": "m_eternal_klo",
+      "api_name": "ACH_ETERNAL_KLO",
+      "category": "character",
+      "hidden": false,
+      "title": {
+        "zh_CN": "停摆时针",
+        "en": "Master of Hairspring",
+        "ja": "止まらぬ時針"
+      },
+      "desc": {
+        "zh_CN": "使用克洛通关永夜难度。",
+        "en": "Clear Eternal Night difficulty as Klo.",
+        "ja": "クロで永夜難易度をクリアする。"
+      },
+      "icon_unlocked": "res://assets/icons/achievements/ach_m_eternal_klo_unlocked_64x64.png",
+      "icon_locked": "res://assets/icons/achievements/ach_m_eternal_klo_locked_64x64.png"
+    },
+    {
+      "medal_id": "m_eternal_beryl",
+      "api_name": "ACH_ETERNAL_BERYL",
+      "category": "character",
+      "hidden": false,
+      "title": {
+        "zh_CN": "秘焰炼金",
+        "en": "Alchemical Flame",
+        "ja": "秘焔の錬金"
+      },
+      "desc": {
+        "zh_CN": "使用琉璃通关永夜难度。",
+        "en": "Clear Eternal Night difficulty as Beryl.",
+        "ja": "ベリルで永夜難易度をクリアする。"
+      },
+      "icon_unlocked": "res://assets/icons/achievements/ach_m_eternal_beryl_unlocked_64x64.png",
+      "icon_locked": "res://assets/icons/achievements/ach_m_eternal_beryl_locked_64x64.png"
+    },
+    {
+      "medal_id": "m_all_6_chars",
+      "api_name": "ACH_ALL_6_CHARS",
+      "category": "character",
+      "hidden": false,
+      "title": {
+        "zh_CN": "守夜群星",
+        "en": "Constellation of Six",
+        "ja": "守夜の群星"
+      },
+      "desc": {
+        "zh_CN": "使用全部 6 位守夜人各通关一次。",
+        "en": "Clear an expedition with all 6 playable Nightwatchers.",
+        "ja": "全6人の守夜人それぞれで出港をクリアする。"
+      },
+      "icon_unlocked": "res://assets/icons/achievements/ach_m_all_6_chars_unlocked_64x64.png",
+      "icon_locked": "res://assets/icons/achievements/ach_m_all_6_chars_locked_64x64.png"
+    },
+    {
+      "medal_id": "m_all_silver_stars",
+      "api_name": "ACH_ALL_SILVER_STARS",
+      "category": "character",
+      "hidden": false,
+      "title": {
+        "zh_CN": "满阶银星",
+        "en": "Silver Star Sovereign",
+        "ja": "満階銀星"
+      },
+      "desc": {
+        "zh_CN": "达成最高阶位荣誉认证。",
+        "en": "Reach the pinnacle Nightwatch rank.",
+        "ja": "最高位の守夜人階位に到達する。"
+      },
+      "icon_unlocked": "res://assets/icons/achievements/ach_m_all_silver_stars_unlocked_64x64.png",
+      "icon_locked": "res://assets/icons/achievements/ach_m_all_silver_stars_locked_64x64.png"
+    },
+    {
+      "medal_id": "m_solo_weapon_clear",
+      "api_name": "ACH_SOLO_WEAPON_CLEAR",
+      "category": "character",
+      "hidden": false,
+      "title": {
+        "zh_CN": "孤刃独行",
+        "en": "Single Blade",
+        "ja": "孤刃独行"
+      },
+      "desc": {
+        "zh_CN": "仅凭 1 件本命武装通关整局。",
+        "en": "Clear a full run using only your innate weapon.",
+        "ja": "固有武装1本のみで出港を完遂する。"
+      },
+      "icon_unlocked": "res://assets/icons/achievements/ach_m_solo_weapon_clear_unlocked_64x64.png",
+      "icon_locked": "res://assets/icons/achievements/ach_m_solo_weapon_clear_locked_64x64.png"
+    },
+    {
+      "medal_id": "m_egg_dummy_hat",
+      "api_name": "ACH_EGG_DUMMY_HAT",
+      "category": "secret",
+      "hidden": true,
+      "title": {
+        "zh_CN": "木桩礼帽",
+        "en": "Hats Off to Practice",
+        "ja": "木人への敬意"
+      },
+      "desc": {
+        "zh_CN": "在落星酒馆发现试招木桩的小彩蛋。",
+        "en": "Discover the training dummy secret in Starfall Tavern.",
+        "ja": "落星酒場で試招木人の小さな秘密を見つける。"
+      },
+      "icon_unlocked": "res://assets/icons/achievements/ach_m_egg_dummy_hat_unlocked_64x64.png",
+      "icon_locked": "res://assets/icons/achievements/ach_m_egg_dummy_hat_locked_64x64.png"
+    },
+    {
+      "medal_id": "m_egg_bell_counter",
+      "api_name": "ACH_EGG_BELL_COUNTER",
+      "category": "secret",
+      "hidden": true,
+      "title": {
+        "zh_CN": "以钟回钟",
+        "en": "Counter-Chime",
+        "ja": "鐘には鐘を"
+      },
+      "desc": {
+        "zh_CN": "用钟波类技能回应沉港摇铃客。",
+        "en": "Answer a Bell Ringer with a sonic chime.",
+        "ja": "鐘波系スキルで鐘鳴らしに応答する。"
+      },
+      "icon_unlocked": "res://assets/icons/achievements/ach_m_egg_bell_counter_unlocked_64x64.png",
+      "icon_locked": "res://assets/icons/achievements/ach_m_egg_bell_counter_locked_64x64.png"
+    },
+    {
+      "medal_id": "m_egg_cover_cliff",
+      "api_name": "ACH_EGG_COVER_CLIFF",
+      "category": "secret",
+      "hidden": true,
+      "title": {
+        "zh_CN": "崖下暗影",
+        "en": "Cliffside Refuge",
+        "ja": "崖下の避難"
+      },
+      "desc": {
+        "zh_CN": "在特殊地形掩体下躲过致命一击。",
+        "en": "Use coastal cliff cover during a critical barrage.",
+        "ja": "海岸の崖の遮蔽を活かして猛攻をしのぐ。"
+      },
+      "icon_unlocked": "res://assets/icons/achievements/ach_m_egg_cover_cliff_unlocked_64x64.png",
+      "icon_locked": "res://assets/icons/achievements/ach_m_egg_cover_cliff_locked_64x64.png"
+    },
+    {
+      "medal_id": "m_egg_returner",
+      "api_name": "ACH_EGG_RETURNER",
+      "category": "secret",
+      "hidden": true,
+      "title": {
+        "zh_CN": "归港旧物",
+        "en": "Returned Keepsake",
+        "ja": "帰港の遺品"
+      },
+      "desc": {
+        "zh_CN": "寻回并归还失落的远征旧物。",
+        "en": "Recover and return a lost expedition keepsake.",
+        "ja": "失われた遠征の遺品を持ち帰り返還する。"
+      },
+      "icon_unlocked": "res://assets/icons/achievements/ach_m_egg_returner_unlocked_64x64.png",
+      "icon_locked": "res://assets/icons/achievements/ach_m_egg_returner_locked_64x64.png"
+    },
+    {
+      "medal_id": "m_egg_zero_scratch",
+      "api_name": "ACH_EGG_ZERO_SCRATCH",
+      "category": "secret",
+      "hidden": true,
+      "title": {
+        "zh_CN": "毫发无损",
+        "en": "Not a Scratch",
+        "ja": "かすり傷一つなし"
+      },
+      "desc": {
+        "zh_CN": "在零受击状态下完成一段危险试炼。",
+        "en": "Complete a perilous trial without a single scratch.",
+        "ja": "一撃も受けずに危険な試練を達成する。"
+      },
+      "icon_unlocked": "res://assets/icons/achievements/ach_m_egg_zero_scratch_unlocked_64x64.png",
+      "icon_locked": "res://assets/icons/achievements/ach_m_egg_zero_scratch_locked_64x64.png"
+    },
+    {
+      "medal_id": "m_egg_haishi_stare",
+      "api_name": "ACH_EGG_HAISHI_STARE",
+      "category": "secret",
+      "hidden": true,
+      "title": {
+        "zh_CN": "凝视蜃景",
+        "en": "Into the Mirage",
+        "ja": "蜃気楼の凝視"
+      },
+      "desc": {
+        "zh_CN": "在近距离直面海市凝视并全身而退。",
+        "en": "Endure the Mirage's gaze at close range.",
+        "ja": "至近距離で蜃気楼の凝視に耐え抜く。"
+      },
+      "icon_unlocked": "res://assets/icons/achievements/ach_m_egg_haishi_stare_unlocked_64x64.png",
+      "icon_locked": "res://assets/icons/achievements/ach_m_egg_haishi_stare_locked_64x64.png"
+    },
+    {
+      "medal_id": "m_egg_close_compass",
+      "api_name": "ACH_EGG_CLOSE_COMPASS",
+      "category": "secret",
+      "hidden": true,
+      "title": {
+        "zh_CN": "怀表合盖",
+        "en": "Closed Watch",
+        "ja": "懐中時計の蓋"
+      },
+      "desc": {
+        "zh_CN": "在特殊时刻合上旧怀表罗盘。",
+        "en": "Close the old pocket compass at a fated moment.",
+        "ja": "特別な瞬間に古い羅針盤の蓋を閉じる。"
+      },
+      "icon_unlocked": "res://assets/icons/achievements/ach_m_egg_close_compass_unlocked_64x64.png",
+      "icon_locked": "res://assets/icons/achievements/ach_m_egg_close_compass_locked_64x64.png"
+    },
+    {
+      "medal_id": "m_ending_c",
+      "api_name": "ACH_ENDING_C",
+      "category": "secret",
+      "hidden": true,
+      "title": {
+        "zh_CN": "静默归位",
+        "en": "Silent Return",
+        "ja": "静寂の帰還"
+      },
+      "desc": {
+        "zh_CN": "达成隐藏终局路线。",
+        "en": "Complete the hidden finale route.",
+        "ja": "隠された終局ルートを達成する。"
+      },
+      "icon_unlocked": "res://assets/icons/achievements/ach_m_ending_c_unlocked_64x64.png",
+      "icon_locked": "res://assets/icons/achievements/ach_m_ending_c_locked_64x64.png"
+    },
+    {
+      "medal_id": "m_lamps_50",
+      "api_name": "ACH_LAMPS_50",
+      "category": "secret",
+      "hidden": false,
+      "title": {
+        "zh_CN": "五十长明",
+        "en": "Fifty Beacons",
+        "ja": "五十の長明灯"
+      },
+      "desc": {
+        "zh_CN": "累计在各海域重燃 50 座古港灯桩。",
+        "en": "Re-ignite 50 Old Harbor streetlamps across runs.",
+        "ja": "累計50基の旧港灯柱を再点灯する。"
+      },
+      "icon_unlocked": "res://assets/icons/achievements/ach_m_lamps_50_unlocked_64x64.png",
+      "icon_locked": "res://assets/icons/achievements/ach_m_lamps_50_locked_64x64.png"
+    }
+  ]
+}

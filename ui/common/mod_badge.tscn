@@ -1,0 +1,66 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/common/mod_badge.gd" id="1_mb"]
+[ext_resource type="Texture2D" path="res://ui/theme/textures/ui_mod_badge_default_16x16.png" id="2_tex"]
+
+[node name="ModBadge" type="Control"]
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 20.0
+offset_bottom = 20.0
+mouse_filter = 2
+script = ExtResource("1_mb")
+
+[node name="OuterBorder" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 20.0
+offset_bottom = 20.0
+mouse_filter = 2
+color = Color(0.961, 0.678, 0.22, 1)
+
+[node name="InnerFill" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 19.0
+offset_bottom = 19.0
+mouse_filter = 2
+color = Color(0.078, 0.071, 0.149, 0.96)
+
+[node name="NotchCut" type="ColorRect" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 15.0
+offset_right = 20.0
+offset_bottom = 5.0
+mouse_filter = 2
+color = Color(0.031, 0.027, 0.063, 1)
+
+[node name="BadgeIcon" type="TextureRect" parent="."]
+texture_filter = 1
+layout_mode = 0
+offset_left = 2.0
+offset_top = 2.0
+offset_right = 18.0
+offset_bottom = 18.0
+mouse_filter = 2
+texture = ExtResource("2_tex")
+expand_mode = 1
+stretch_mode = 2
+
+[node name="MultiCountLabel" type="Label" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 24.0
+offset_bottom = 22.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.976, 0.902, 1)
+theme_override_colors/font_outline_color = Color(0.031, 0.027, 0.063, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 10
+text = "+2"
+horizontal_alignment = 2
+vertical_alignment = 2

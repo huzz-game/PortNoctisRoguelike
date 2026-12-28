@@ -1,0 +1,454 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://bsu87a26xh6px"]
+
+[ext_resource type="Texture2D" uid="uid://4y86xd7rqfo2" path="res://assets/vfx/pixelfx/vfx_pfx_hit_spark.png" id="1_hit_spark"]
+[ext_resource type="Texture2D" uid="uid://c7y3k0qpff76g" path="res://assets/vfx/pixelfx/vfx_pfx_crit_hit.png" id="2_crit_hit"]
+[ext_resource type="Texture2D" uid="uid://c5gvqfkuourya" path="res://assets/vfx/pixelfx/vfx_pfx_parry_block.png" id="3_parry_block"]
+[ext_resource type="Texture2D" uid="uid://cw35dxd0unmwy" path="res://assets/vfx/pixelfx/vfx_pfx_phosphor_blast.png" id="4_phosphor_blast"]
+[ext_resource type="Texture2D" uid="uid://bkckgtj8shyvb" path="res://assets/vfx/pixelfx/vfx_pfx_enemy_poof.png" id="5_enemy_poof"]
+[ext_resource type="Texture2D" uid="uid://yvcrl2kutw7m" path="res://assets/vfx/pixelfx/vfx_pfx_star_burst.png" id="6_star_burst"]
+
+[sub_resource type="AtlasTexture" id="Atlas_crit_hit_0"]
+atlas = ExtResource("2_crit_hit")
+region = Rect2(0, 0, 196, 114)
+
+[sub_resource type="AtlasTexture" id="Atlas_crit_hit_1"]
+atlas = ExtResource("2_crit_hit")
+region = Rect2(196, 0, 196, 114)
+
+[sub_resource type="AtlasTexture" id="Atlas_crit_hit_2"]
+atlas = ExtResource("2_crit_hit")
+region = Rect2(392, 0, 196, 114)
+
+[sub_resource type="AtlasTexture" id="Atlas_crit_hit_3"]
+atlas = ExtResource("2_crit_hit")
+region = Rect2(588, 0, 196, 114)
+
+[sub_resource type="AtlasTexture" id="Atlas_crit_hit_4"]
+atlas = ExtResource("2_crit_hit")
+region = Rect2(784, 0, 196, 114)
+
+[sub_resource type="AtlasTexture" id="Atlas_crit_hit_5"]
+atlas = ExtResource("2_crit_hit")
+region = Rect2(980, 0, 196, 114)
+
+[sub_resource type="AtlasTexture" id="Atlas_crit_hit_6"]
+atlas = ExtResource("2_crit_hit")
+region = Rect2(1176, 0, 196, 114)
+
+[sub_resource type="AtlasTexture" id="Atlas_crit_hit_7"]
+atlas = ExtResource("2_crit_hit")
+region = Rect2(1372, 0, 196, 114)
+
+[sub_resource type="AtlasTexture" id="Atlas_crit_hit_8"]
+atlas = ExtResource("2_crit_hit")
+region = Rect2(1568, 0, 196, 114)
+
+[sub_resource type="AtlasTexture" id="Atlas_enemy_poof_0"]
+atlas = ExtResource("5_enemy_poof")
+region = Rect2(0, 0, 90, 96)
+
+[sub_resource type="AtlasTexture" id="Atlas_enemy_poof_1"]
+atlas = ExtResource("5_enemy_poof")
+region = Rect2(90, 0, 90, 96)
+
+[sub_resource type="AtlasTexture" id="Atlas_enemy_poof_2"]
+atlas = ExtResource("5_enemy_poof")
+region = Rect2(180, 0, 90, 96)
+
+[sub_resource type="AtlasTexture" id="Atlas_enemy_poof_3"]
+atlas = ExtResource("5_enemy_poof")
+region = Rect2(270, 0, 90, 96)
+
+[sub_resource type="AtlasTexture" id="Atlas_enemy_poof_4"]
+atlas = ExtResource("5_enemy_poof")
+region = Rect2(360, 0, 90, 96)
+
+[sub_resource type="AtlasTexture" id="Atlas_enemy_poof_5"]
+atlas = ExtResource("5_enemy_poof")
+region = Rect2(450, 0, 90, 96)
+
+[sub_resource type="AtlasTexture" id="Atlas_enemy_poof_6"]
+atlas = ExtResource("5_enemy_poof")
+region = Rect2(540, 0, 90, 96)
+
+[sub_resource type="AtlasTexture" id="Atlas_enemy_poof_7"]
+atlas = ExtResource("5_enemy_poof")
+region = Rect2(630, 0, 90, 96)
+
+[sub_resource type="AtlasTexture" id="Atlas_enemy_poof_8"]
+atlas = ExtResource("5_enemy_poof")
+region = Rect2(720, 0, 90, 96)
+
+[sub_resource type="AtlasTexture" id="Atlas_enemy_poof_9"]
+atlas = ExtResource("5_enemy_poof")
+region = Rect2(810, 0, 90, 96)
+
+[sub_resource type="AtlasTexture" id="Atlas_hit_spark_0"]
+atlas = ExtResource("1_hit_spark")
+region = Rect2(0, 0, 156, 76)
+
+[sub_resource type="AtlasTexture" id="Atlas_hit_spark_1"]
+atlas = ExtResource("1_hit_spark")
+region = Rect2(156, 0, 156, 76)
+
+[sub_resource type="AtlasTexture" id="Atlas_hit_spark_2"]
+atlas = ExtResource("1_hit_spark")
+region = Rect2(312, 0, 156, 76)
+
+[sub_resource type="AtlasTexture" id="Atlas_hit_spark_3"]
+atlas = ExtResource("1_hit_spark")
+region = Rect2(468, 0, 156, 76)
+
+[sub_resource type="AtlasTexture" id="Atlas_hit_spark_4"]
+atlas = ExtResource("1_hit_spark")
+region = Rect2(624, 0, 156, 76)
+
+[sub_resource type="AtlasTexture" id="Atlas_hit_spark_5"]
+atlas = ExtResource("1_hit_spark")
+region = Rect2(780, 0, 156, 76)
+
+[sub_resource type="AtlasTexture" id="Atlas_hit_spark_6"]
+atlas = ExtResource("1_hit_spark")
+region = Rect2(936, 0, 156, 76)
+
+[sub_resource type="AtlasTexture" id="Atlas_parry_block_0"]
+atlas = ExtResource("3_parry_block")
+region = Rect2(0, 0, 158, 88)
+
+[sub_resource type="AtlasTexture" id="Atlas_parry_block_1"]
+atlas = ExtResource("3_parry_block")
+region = Rect2(158, 0, 158, 88)
+
+[sub_resource type="AtlasTexture" id="Atlas_parry_block_2"]
+atlas = ExtResource("3_parry_block")
+region = Rect2(316, 0, 158, 88)
+
+[sub_resource type="AtlasTexture" id="Atlas_parry_block_3"]
+atlas = ExtResource("3_parry_block")
+region = Rect2(474, 0, 158, 88)
+
+[sub_resource type="AtlasTexture" id="Atlas_parry_block_4"]
+atlas = ExtResource("3_parry_block")
+region = Rect2(632, 0, 158, 88)
+
+[sub_resource type="AtlasTexture" id="Atlas_parry_block_5"]
+atlas = ExtResource("3_parry_block")
+region = Rect2(790, 0, 158, 88)
+
+[sub_resource type="AtlasTexture" id="Atlas_parry_block_6"]
+atlas = ExtResource("3_parry_block")
+region = Rect2(948, 0, 158, 88)
+
+[sub_resource type="AtlasTexture" id="Atlas_parry_block_7"]
+atlas = ExtResource("3_parry_block")
+region = Rect2(1106, 0, 158, 88)
+
+[sub_resource type="AtlasTexture" id="Atlas_parry_block_8"]
+atlas = ExtResource("3_parry_block")
+region = Rect2(1264, 0, 158, 88)
+
+[sub_resource type="AtlasTexture" id="Atlas_phosphor_blast_0"]
+atlas = ExtResource("4_phosphor_blast")
+region = Rect2(0, 0, 216, 192)
+
+[sub_resource type="AtlasTexture" id="Atlas_phosphor_blast_1"]
+atlas = ExtResource("4_phosphor_blast")
+region = Rect2(216, 0, 216, 192)
+
+[sub_resource type="AtlasTexture" id="Atlas_phosphor_blast_2"]
+atlas = ExtResource("4_phosphor_blast")
+region = Rect2(432, 0, 216, 192)
+
+[sub_resource type="AtlasTexture" id="Atlas_phosphor_blast_3"]
+atlas = ExtResource("4_phosphor_blast")
+region = Rect2(648, 0, 216, 192)
+
+[sub_resource type="AtlasTexture" id="Atlas_phosphor_blast_4"]
+atlas = ExtResource("4_phosphor_blast")
+region = Rect2(864, 0, 216, 192)
+
+[sub_resource type="AtlasTexture" id="Atlas_phosphor_blast_5"]
+atlas = ExtResource("4_phosphor_blast")
+region = Rect2(1080, 0, 216, 192)
+
+[sub_resource type="AtlasTexture" id="Atlas_phosphor_blast_6"]
+atlas = ExtResource("4_phosphor_blast")
+region = Rect2(1296, 0, 216, 192)
+
+[sub_resource type="AtlasTexture" id="Atlas_phosphor_blast_7"]
+atlas = ExtResource("4_phosphor_blast")
+region = Rect2(1512, 0, 216, 192)
+
+[sub_resource type="AtlasTexture" id="Atlas_phosphor_blast_8"]
+atlas = ExtResource("4_phosphor_blast")
+region = Rect2(1728, 0, 216, 192)
+
+[sub_resource type="AtlasTexture" id="Atlas_phosphor_blast_9"]
+atlas = ExtResource("4_phosphor_blast")
+region = Rect2(1944, 0, 216, 192)
+
+[sub_resource type="AtlasTexture" id="Atlas_phosphor_blast_10"]
+atlas = ExtResource("4_phosphor_blast")
+region = Rect2(2160, 0, 216, 192)
+
+[sub_resource type="AtlasTexture" id="Atlas_phosphor_blast_11"]
+atlas = ExtResource("4_phosphor_blast")
+region = Rect2(2376, 0, 216, 192)
+
+[sub_resource type="AtlasTexture" id="Atlas_star_burst_0"]
+atlas = ExtResource("6_star_burst")
+region = Rect2(0, 0, 178, 170)
+
+[sub_resource type="AtlasTexture" id="Atlas_star_burst_1"]
+atlas = ExtResource("6_star_burst")
+region = Rect2(178, 0, 178, 170)
+
+[sub_resource type="AtlasTexture" id="Atlas_star_burst_2"]
+atlas = ExtResource("6_star_burst")
+region = Rect2(356, 0, 178, 170)
+
+[sub_resource type="AtlasTexture" id="Atlas_star_burst_3"]
+atlas = ExtResource("6_star_burst")
+region = Rect2(534, 0, 178, 170)
+
+[sub_resource type="AtlasTexture" id="Atlas_star_burst_4"]
+atlas = ExtResource("6_star_burst")
+region = Rect2(712, 0, 178, 170)
+
+[sub_resource type="AtlasTexture" id="Atlas_star_burst_5"]
+atlas = ExtResource("6_star_burst")
+region = Rect2(890, 0, 178, 170)
+
+[sub_resource type="AtlasTexture" id="Atlas_star_burst_6"]
+atlas = ExtResource("6_star_burst")
+region = Rect2(1068, 0, 178, 170)
+
+[sub_resource type="AtlasTexture" id="Atlas_star_burst_7"]
+atlas = ExtResource("6_star_burst")
+region = Rect2(1246, 0, 178, 170)
+
+[sub_resource type="AtlasTexture" id="Atlas_star_burst_8"]
+atlas = ExtResource("6_star_burst")
+region = Rect2(1424, 0, 178, 170)
+
+[sub_resource type="AtlasTexture" id="Atlas_star_burst_9"]
+atlas = ExtResource("6_star_burst")
+region = Rect2(1602, 0, 178, 170)
+
+[sub_resource type="AtlasTexture" id="Atlas_star_burst_10"]
+atlas = ExtResource("6_star_burst")
+region = Rect2(1780, 0, 178, 170)
+
+[sub_resource type="AtlasTexture" id="Atlas_star_burst_11"]
+atlas = ExtResource("6_star_burst")
+region = Rect2(1958, 0, 178, 170)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_crit_hit_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_crit_hit_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_crit_hit_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_crit_hit_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_crit_hit_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_crit_hit_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_crit_hit_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_crit_hit_7")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_crit_hit_8")
+}],
+"loop": 0,
+"name": &"crit_hit",
+"speed": 20.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_enemy_poof_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_enemy_poof_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_enemy_poof_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_enemy_poof_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_enemy_poof_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_enemy_poof_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_enemy_poof_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_enemy_poof_7")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_enemy_poof_8")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_enemy_poof_9")
+}],
+"loop": 0,
+"name": &"enemy_poof",
+"speed": 18.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_hit_spark_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_hit_spark_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_hit_spark_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_hit_spark_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_hit_spark_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_hit_spark_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_hit_spark_6")
+}],
+"loop": 0,
+"name": &"hit_spark",
+"speed": 22.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_parry_block_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_parry_block_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_parry_block_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_parry_block_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_parry_block_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_parry_block_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_parry_block_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_parry_block_7")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_parry_block_8")
+}],
+"loop": 0,
+"name": &"parry_block",
+"speed": 20.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_phosphor_blast_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_phosphor_blast_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_phosphor_blast_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_phosphor_blast_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_phosphor_blast_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_phosphor_blast_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_phosphor_blast_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_phosphor_blast_7")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_phosphor_blast_8")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_phosphor_blast_9")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_phosphor_blast_10")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_phosphor_blast_11")
+}],
+"loop": 0,
+"name": &"phosphor_blast",
+"speed": 18.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_star_burst_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_star_burst_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_star_burst_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_star_burst_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_star_burst_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_star_burst_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_star_burst_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_star_burst_7")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_star_burst_8")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_star_burst_9")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_star_burst_10")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_star_burst_11")
+}],
+"loop": 0,
+"name": &"star_burst",
+"speed": 16.0
+}]

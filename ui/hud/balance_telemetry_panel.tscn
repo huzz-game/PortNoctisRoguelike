@@ -1,0 +1,422 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://ui/theme/main_theme.tres" id="1_theme"]
+[ext_resource type="Script" path="res://ui/hud/balance_telemetry_panel.gd" id="2_script"]
+
+[sub_resource type="StyleBoxFlat" id="SB_panel"]
+content_margin_left = 12.0
+content_margin_top = 10.0
+content_margin_right = 12.0
+content_margin_bottom = 10.0
+bg_color = Color(0.043, 0.051, 0.118, 0.90)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.620, 0.478, 0.259, 0.94)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="SB_spark"]
+content_margin_left = 6.0
+content_margin_top = 4.0
+content_margin_right = 6.0
+content_margin_bottom = 4.0
+bg_color = Color(0.024, 0.027, 0.071, 0.92)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.302, 0.255, 0.196, 0.88)
+anti_aliasing = false
+
+[node name="BalanceTelemetryPanel" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("1_theme")
+script = ExtResource("2_script")
+
+[node name="Panel" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -324.0
+offset_top = 142.0
+offset_right = -16.0
+offset_bottom = 446.0
+grow_horizontal = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("SB_panel")
+
+[node name="Margin" type="MarginContainer" parent="Panel"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="VBox" type="VBoxContainer" parent="Panel/Margin"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="HeaderRow" type="HBoxContainer" parent="Panel/Margin/VBox"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="TitleLabel" type="Label" parent="Panel/Margin/VBox/HeaderRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.949, 0.788, 0.467, 1)
+theme_override_font_sizes/font_size = 14
+text = "实时数值分析"
+
+[node name="PhaseLabel" type="Label" parent="Panel/Margin/VBox/HeaderRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.549, 0.902, 0.961, 1)
+theme_override_font_sizes/font_size = 12
+text = "P1 初潮起势"
+horizontal_alignment = 2
+
+[node name="StatusRow" type="Control" parent="Panel/Margin/VBox"]
+custom_minimum_size = Vector2(280, 24)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="StatusBg" type="ColorRect" parent="Panel/Margin/VBox/StatusRow"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.549, 0.902, 0.961, 0.14)
+
+[node name="StatusHBox" type="HBoxContainer" parent="Panel/Margin/VBox/StatusRow"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_right = -8.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="StatusDot" type="ColorRect" parent="Panel/Margin/VBox/StatusRow/StatusHBox"]
+custom_minimum_size = Vector2(8, 8)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+color = Color(0.549, 0.902, 0.961, 1)
+
+[node name="StatusLabel" type="Label" parent="Panel/Margin/VBox/StatusRow/StatusHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 13
+text = "采样中 · 等待接战"
+vertical_alignment = 1
+
+[node name="Divider1" type="ColorRect" parent="Panel/Margin/VBox"]
+custom_minimum_size = Vector2(0, 1)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.46, 0.36, 0.24, 0.65)
+
+[node name="TtkHeader" type="HBoxContainer" parent="Panel/Margin/VBox"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="TtkTitle" type="Label" parent="Panel/Margin/VBox/TtkHeader"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.75, 0.78, 0.86, 1)
+theme_override_font_sizes/font_size = 12
+text = "普怪击杀耗时 (TTK)"
+
+[node name="TtkValueLabel" type="Label" parent="Panel/Margin/VBox/TtkHeader"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 12
+text = "-- / 目标 1.30s"
+horizontal_alignment = 2
+
+[node name="TtkTrack" type="ColorRect" parent="Panel/Margin/VBox"]
+custom_minimum_size = Vector2(280, 10)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.024, 0.027, 0.071, 0.95)
+
+[node name="TtkFill" type="ColorRect" parent="Panel/Margin/VBox/TtkTrack"]
+layout_mode = 0
+offset_right = 0.0
+offset_bottom = 10.0
+mouse_filter = 2
+color = Color(0.424, 0.898, 0.604, 1)
+
+[node name="TtkTargetTick" type="ColorRect" parent="Panel/Margin/VBox/TtkTrack"]
+layout_mode = 0
+offset_left = 155.0
+offset_top = -1.0
+offset_right = 157.0
+offset_bottom = 11.0
+mouse_filter = 2
+color = Color(0.949, 0.788, 0.467, 1)
+
+[node name="OneShotRow" type="HBoxContainer" parent="Panel/Margin/VBox"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="OneShotTitle" type="Label" parent="Panel/Margin/VBox/OneShotRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.75, 0.78, 0.86, 1)
+theme_override_font_sizes/font_size = 12
+text = "一击秒杀率 (≤0.15s)"
+
+[node name="OneShotValue" type="Label" parent="Panel/Margin/VBox/OneShotRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 12
+text = "0%"
+horizontal_alignment = 2
+
+[node name="Divider2" type="ColorRect" parent="Panel/Margin/VBox"]
+custom_minimum_size = Vector2(0, 1)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.46, 0.36, 0.24, 0.50)
+
+[node name="RateHeader" type="HBoxContainer" parent="Panel/Margin/VBox"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="RateTitle" type="Label" parent="Panel/Margin/VBox/RateHeader"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.75, 0.78, 0.86, 1)
+theme_override_font_sizes/font_size = 12
+text = "10s 吞吐"
+
+[node name="RateValueLabel" type="Label" parent="Panel/Margin/VBox/RateHeader"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.91, 0.92, 0.95, 1)
+theme_override_font_sizes/font_size = 12
+text = "刷 0.0/s · 杀 0.0/s"
+horizontal_alignment = 2
+
+[node name="SpawnRateRow" type="HBoxContainer" parent="Panel/Margin/VBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="SpawnTag" type="Label" parent="Panel/Margin/VBox/SpawnRateRow"]
+custom_minimum_size = Vector2(24, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.549, 0.902, 0.961, 1)
+theme_override_font_sizes/font_size = 11
+text = "刷怪"
+
+[node name="SpawnTrack" type="ColorRect" parent="Panel/Margin/VBox/SpawnRateRow"]
+custom_minimum_size = Vector2(248, 7)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+color = Color(0.024, 0.027, 0.071, 0.95)
+
+[node name="SpawnFill" type="ColorRect" parent="Panel/Margin/VBox/SpawnRateRow/SpawnTrack"]
+layout_mode = 0
+offset_right = 0.0
+offset_bottom = 7.0
+mouse_filter = 2
+color = Color(0.549, 0.902, 0.961, 0.92)
+
+[node name="KillRateRow" type="HBoxContainer" parent="Panel/Margin/VBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="KillTag" type="Label" parent="Panel/Margin/VBox/KillRateRow"]
+custom_minimum_size = Vector2(24, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.949, 0.788, 0.467, 1)
+theme_override_font_sizes/font_size = 11
+text = "击杀"
+
+[node name="KillTrack" type="ColorRect" parent="Panel/Margin/VBox/KillRateRow"]
+custom_minimum_size = Vector2(248, 7)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+color = Color(0.024, 0.027, 0.071, 0.95)
+
+[node name="KillFill" type="ColorRect" parent="Panel/Margin/VBox/KillRateRow/KillTrack"]
+layout_mode = 0
+offset_right = 0.0
+offset_bottom = 7.0
+mouse_filter = 2
+color = Color(0.949, 0.788, 0.467, 0.92)
+
+[node name="SummaryRow" type="HBoxContainer" parent="Panel/Margin/VBox"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="ActiveLabel" type="Label" parent="Panel/Margin/VBox/SummaryRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 12
+text = "同屏 0 / 22"
+
+[node name="DpsLabel" type="Label" parent="Panel/Margin/VBox/SummaryRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.949, 0.788, 0.467, 1)
+theme_override_font_sizes/font_size = 12
+text = "DPS 0"
+horizontal_alignment = 2
+
+[node name="SparkTitle" type="Label" parent="Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.68, 0.72, 0.82, 1)
+theme_override_font_sizes/font_size = 11
+text = "16s 同屏怪潮压力走势"
+
+[node name="SparkFrame" type="PanelContainer" parent="Panel/Margin/VBox"]
+custom_minimum_size = Vector2(280, 42)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("SB_spark")
+
+[node name="SparkBars" type="HBoxContainer" parent="Panel/Margin/VBox/SparkFrame"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 5
+alignment = 1
+
+[node name="Bar0" type="ColorRect" parent="Panel/Margin/VBox/SparkFrame/SparkBars"]
+custom_minimum_size = Vector2(12, 3)
+layout_mode = 2
+size_flags_vertical = 8
+mouse_filter = 2
+color = Color(0.424, 0.898, 0.604, 0.85)
+
+[node name="Bar1" type="ColorRect" parent="Panel/Margin/VBox/SparkFrame/SparkBars"]
+custom_minimum_size = Vector2(12, 3)
+layout_mode = 2
+size_flags_vertical = 8
+mouse_filter = 2
+color = Color(0.424, 0.898, 0.604, 0.85)
+
+[node name="Bar2" type="ColorRect" parent="Panel/Margin/VBox/SparkFrame/SparkBars"]
+custom_minimum_size = Vector2(12, 3)
+layout_mode = 2
+size_flags_vertical = 8
+mouse_filter = 2
+color = Color(0.424, 0.898, 0.604, 0.85)
+
+[node name="Bar3" type="ColorRect" parent="Panel/Margin/VBox/SparkFrame/SparkBars"]
+custom_minimum_size = Vector2(12, 3)
+layout_mode = 2
+size_flags_vertical = 8
+mouse_filter = 2
+color = Color(0.424, 0.898, 0.604, 0.85)
+
+[node name="Bar4" type="ColorRect" parent="Panel/Margin/VBox/SparkFrame/SparkBars"]
+custom_minimum_size = Vector2(12, 3)
+layout_mode = 2
+size_flags_vertical = 8
+mouse_filter = 2
+color = Color(0.424, 0.898, 0.604, 0.85)
+
+[node name="Bar5" type="ColorRect" parent="Panel/Margin/VBox/SparkFrame/SparkBars"]
+custom_minimum_size = Vector2(12, 3)
+layout_mode = 2
+size_flags_vertical = 8
+mouse_filter = 2
+color = Color(0.424, 0.898, 0.604, 0.85)
+
+[node name="Bar6" type="ColorRect" parent="Panel/Margin/VBox/SparkFrame/SparkBars"]
+custom_minimum_size = Vector2(12, 3)
+layout_mode = 2
+size_flags_vertical = 8
+mouse_filter = 2
+color = Color(0.424, 0.898, 0.604, 0.85)
+
+[node name="Bar7" type="ColorRect" parent="Panel/Margin/VBox/SparkFrame/SparkBars"]
+custom_minimum_size = Vector2(12, 3)
+layout_mode = 2
+size_flags_vertical = 8
+mouse_filter = 2
+color = Color(0.424, 0.898, 0.604, 0.85)
+
+[node name="Bar8" type="ColorRect" parent="Panel/Margin/VBox/SparkFrame/SparkBars"]
+custom_minimum_size = Vector2(12, 3)
+layout_mode = 2
+size_flags_vertical = 8
+mouse_filter = 2
+color = Color(0.424, 0.898, 0.604, 0.85)
+
+[node name="Bar9" type="ColorRect" parent="Panel/Margin/VBox/SparkFrame/SparkBars"]
+custom_minimum_size = Vector2(12, 3)
+layout_mode = 2
+size_flags_vertical = 8
+mouse_filter = 2
+color = Color(0.424, 0.898, 0.604, 0.85)
+
+[node name="Bar10" type="ColorRect" parent="Panel/Margin/VBox/SparkFrame/SparkBars"]
+custom_minimum_size = Vector2(12, 3)
+layout_mode = 2
+size_flags_vertical = 8
+mouse_filter = 2
+color = Color(0.424, 0.898, 0.604, 0.85)
+
+[node name="Bar11" type="ColorRect" parent="Panel/Margin/VBox/SparkFrame/SparkBars"]
+custom_minimum_size = Vector2(12, 3)
+layout_mode = 2
+size_flags_vertical = 8
+mouse_filter = 2
+color = Color(0.424, 0.898, 0.604, 0.85)
+
+[node name="Bar12" type="ColorRect" parent="Panel/Margin/VBox/SparkFrame/SparkBars"]
+custom_minimum_size = Vector2(12, 3)
+layout_mode = 2
+size_flags_vertical = 8
+mouse_filter = 2
+color = Color(0.424, 0.898, 0.604, 0.85)
+
+[node name="Bar13" type="ColorRect" parent="Panel/Margin/VBox/SparkFrame/SparkBars"]
+custom_minimum_size = Vector2(12, 3)
+layout_mode = 2
+size_flags_vertical = 8
+mouse_filter = 2
+color = Color(0.424, 0.898, 0.604, 0.85)
+
+[node name="Bar14" type="ColorRect" parent="Panel/Margin/VBox/SparkFrame/SparkBars"]
+custom_minimum_size = Vector2(12, 3)
+layout_mode = 2
+size_flags_vertical = 8
+mouse_filter = 2
+color = Color(0.424, 0.898, 0.604, 0.85)
+
+[node name="Bar15" type="ColorRect" parent="Panel/Margin/VBox/SparkFrame/SparkBars"]
+custom_minimum_size = Vector2(12, 3)
+layout_mode = 2
+size_flags_vertical = 8
+mouse_filter = 2
+color = Color(0.424, 0.898, 0.604, 0.85)
+
+[node name="FooterLabel" type="Label" parent="Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.55, 0.60, 0.70, 0.90)
+theme_override_font_sizes/font_size = 11
+text = "[F8] 显隐 · 客户端实时实机采样"
+horizontal_alignment = 2

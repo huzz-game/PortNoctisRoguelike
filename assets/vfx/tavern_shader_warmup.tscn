@@ -1,0 +1,147 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://assets/vfx/shader_warmup.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/vfx/pixel_spark_8x8.png" id="2_spark"]
+[ext_resource type="Shader" path="res://assets/shaders/sharp_bilinear.gdshader" id="3_sharp_sh"]
+[ext_resource type="Shader" path="res://assets/shaders/dynamic_night_light.gdshader" id="4_night_sh"]
+[ext_resource type="Texture2D" path="res://stages/hub/assets/tavern_v3/props/prop_bar_stool_canvas.tres" id="5_norm_stool"]
+[ext_resource type="ShaderMaterial" path="res://entities/player/mat_player_hit_flash.tres" id="6_phit"]
+[ext_resource type="Texture2D" path="res://stages/hub/assets/tavern_v3/point_light_soft_256.png" id="7_lighttex"]
+[ext_resource type="ShaderMaterial" path="res://assets/shaders/mat_teleport_circle.tres" id="8_tp"]
+[ext_resource type="ShaderMaterial" path="res://assets/shaders/mat_pixel_dissolve.tres" id="9_dissolve"]
+[ext_resource type="Material" path="res://assets/shaders/mat_ui_circle_mask.tres" id="10_circle_mask"]
+[ext_resource type="Material" path="res://assets/shaders/mat_portrait_seal_ring.tres" id="11_seal_ring"]
+[ext_resource type="Material" path="res://assets/shaders/mat_rank_crest_fx.tres" id="12_crest_fx"]
+[ext_resource type="Material" path="res://assets/shaders/mat_arrival_feathered_scrim.tres" id="13_arrival_scrim"]
+
+[sub_resource type="ShaderMaterial" id="Mat_sharp_warmup"]
+shader = ExtResource("3_sharp_sh")
+shader_parameter/sharpness = 3.0
+
+[sub_resource type="ShaderMaterial" id="Mat_night_warmup"]
+shader = ExtResource("4_night_sh")
+shader_parameter/light_count = 2
+
+[sub_resource type="CanvasItemMaterial" id="CIM_star_leap_warmup"]
+blend_mode = 1
+light_mode = 1
+
+[node name="TavernWarmup" type="Control"]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 8.0
+offset_bottom = 8.0
+mouse_filter = 2
+script = ExtResource("1_script")
+warmup_group = &"tavern"
+initial_wait_frames = 0
+auto_run = false
+
+[node name="SwSharpBilinear" type="Sprite2D" parent="."]
+visible = false
+material = SubResource("Mat_sharp_warmup")
+position = Vector2(2, 2)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_spark")
+
+[node name="SwNightLight" type="ColorRect" parent="."]
+visible = false
+material = SubResource("Mat_night_warmup")
+layout_mode = 0
+offset_right = 4.0
+offset_bottom = 4.0
+mouse_filter = 2
+
+[node name="SwTavernNormalLit" type="Node2D" parent="."]
+visible = false
+
+[node name="NormalStool" type="Sprite2D" parent="SwTavernNormalLit"]
+position = Vector2(2, 2)
+scale = Vector2(0.15, 0.15)
+texture = ExtResource("5_norm_stool")
+
+[node name="LitPlayerHit" type="Sprite2D" parent="SwTavernNormalLit"]
+material = ExtResource("6_phit")
+position = Vector2(2, 2)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_spark")
+
+[node name="ProbeLight" type="PointLight2D" parent="SwTavernNormalLit"]
+position = Vector2(2, 2)
+energy = 0.65
+range_z_min = -64
+range_z_max = 64
+texture = ExtResource("7_lighttex")
+texture_scale = 0.05
+height = 36.0
+
+[node name="SwStarLeap" type="Node2D" parent="."]
+visible = false
+
+[node name="LeapLine" type="Line2D" parent="SwStarLeap"]
+texture_filter = 1
+material = SubResource("CIM_star_leap_warmup")
+points = PackedVector2Array(0, 2, 2, 1, 4, 3, 6, 2)
+width = 3.0
+default_color = Color(1, 0.93, 0.62, 0.92)
+
+[node name="LeapSpark" type="Sprite2D" parent="SwStarLeap"]
+texture_filter = 1
+material = SubResource("CIM_star_leap_warmup")
+position = Vector2(2, 2)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_spark")
+
+[node name="SwTeleportCircle" type="Sprite2D" parent="."]
+visible = false
+material = ExtResource("8_tp")
+position = Vector2(2, 2)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_spark")
+
+[node name="SwPixelDissolve" type="Sprite2D" parent="."]
+visible = false
+material = ExtResource("9_dissolve")
+position = Vector2(2, 2)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_spark")
+
+[node name="SwHubHudFx" type="Control" parent="."]
+visible = false
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0
+mouse_filter = 2
+
+[node name="CircleMask" type="TextureRect" parent="SwHubHudFx"]
+material = ExtResource("10_circle_mask")
+layout_mode = 0
+offset_right = 4.0
+offset_bottom = 4.0
+mouse_filter = 2
+texture = ExtResource("2_spark")
+expand_mode = 1
+
+[node name="SealRing" type="ColorRect" parent="SwHubHudFx"]
+material = ExtResource("11_seal_ring")
+layout_mode = 0
+offset_right = 4.0
+offset_bottom = 4.0
+mouse_filter = 2
+
+[node name="RankCrestFx" type="TextureRect" parent="SwHubHudFx"]
+material = ExtResource("12_crest_fx")
+layout_mode = 0
+offset_right = 4.0
+offset_bottom = 4.0
+mouse_filter = 2
+texture = ExtResource("2_spark")
+expand_mode = 1
+
+[node name="ArrivalScrim" type="ColorRect" parent="SwHubHudFx"]
+material = ExtResource("13_arrival_scrim")
+layout_mode = 0
+offset_right = 4.0
+offset_bottom = 4.0
+mouse_filter = 2

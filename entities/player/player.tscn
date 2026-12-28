@@ -1,0 +1,435 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://entities/player/player.gd" id="1_player"]
+[ext_resource type="Resource" path="res://entities/player/yao_data.tres" id="2_data"]
+[ext_resource type="SpriteFrames" path="res://entities/player/yao_frames.tres" id="3_frames"]
+[ext_resource type="PackedScene" path="res://components/health/health.tscn" id="4_health"]
+[ext_resource type="PackedScene" path="res://components/hurtbox/hurtbox.tscn" id="5_hurtbox"]
+[ext_resource type="Texture2D" path="res://assets/vfx/contact_shadow_32x16.png" id="6_shadow"]
+[ext_resource type="ShaderMaterial" path="res://entities/player/mat_player_hit_flash.tres" id="7_flashmat"]
+[ext_resource type="SpriteFrames" path="res://entities/player/vfx_q_overload_frames.tres" id="8_qframes"]
+[ext_resource type="ShaderMaterial" path="res://assets/shaders/mat_world_charge_ring.tres" id="9_chargering"]
+[ext_resource type="Texture2D" path="res://assets/vfx/pixel_spark_8x8.png" id="10_spark"]
+[ext_resource type="ShaderMaterial" path="res://assets/shaders/mat_empower_buff_ring.tres" id="11_buffmat"]
+[ext_resource type="ShaderMaterial" path="res://assets/shaders/mat_level_up_pillar.tres" id="12_lvlupmat"]
+[ext_resource type="ShaderMaterial" path="res://assets/shaders/mat_level_up_crest.tres" id="13_crestmat"]
+[ext_resource type="ShaderMaterial" path="res://assets/shaders/mat_teleport_circle.tres" id="14_tpmat"]
+[ext_resource type="Texture2D" path="res://assets/vfx/vfx_friendly_star_ring_96x96.png" id="15_tpring"]
+[ext_resource type="Script" path="res://components/occlusion/occlude_handler.gd" id="16_occlude"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/vfx_star_leap_dissolve_64x64.png" id="17_leap_dissolve"]
+[ext_resource type="Texture2D" path="res://entities/player/assets/vfx_star_leap_reform_64x64.png" id="18_leap_reform"]
+[ext_resource type="Material" path="res://entities/player/mat_player_xray_silhouette.tres" id="19_xray_mat"]
+[ext_resource type="Script" path="res://components/occlusion/xray_silhouette_controller.gd" id="20_xray_ctrl"]
+[ext_resource type="SpriteFrames" path="res://assets/vfx/heroes/yao_compass_lock_frames.tres" id="21_ground_aura_frames"]
+[ext_resource type="SpriteFrames" path="res://assets/vfx/heroes/aland_aegis_ward_frames.tres" id="22_overlay_skill_frames"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_foot"]
+radius = 10.0
+
+[sub_resource type="RectangleShape2D" id="Rect_occlude_body"]
+size = Vector2(28, 44)
+
+[sub_resource type="CanvasItemMaterial" id="CIM_star_leap_add"]
+blend_mode = 1
+light_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CIM_player_vfx_unshaded"]
+light_mode = 1
+
+[node name="Player" type="CharacterBody2D" groups=["player"]]
+visibility_layer = 1048575
+collision_layer = 2
+collision_mask = 257
+motion_mode = 1
+script = ExtResource("1_player")
+character_data = ExtResource("2_data")
+
+[node name="WorldMover" type="CollisionShape2D" parent="."]
+position = Vector2(0, -4)
+shape = SubResource("CircleShape2D_foot")
+
+[node name="ShadowSprite" type="Sprite2D" parent="."]
+visibility_layer = 8
+z_index = -1
+texture_filter = 1
+position = Vector2(0, 1)
+texture = ExtResource("6_shadow")
+
+[node name="TeleportCircle" type="Sprite2D" parent="."]
+visibility_layer = 8
+visible = false
+z_index = -1
+texture_filter = 1
+material = ExtResource("14_tpmat")
+position = Vector2(0, 1)
+scale = Vector2(1.22, 0.76)
+texture = ExtResource("15_tpring")
+
+[node name="HeroGroundAuraFx" type="AnimatedSprite2D" parent="."]
+visibility_layer = 8
+visible = false
+z_index = -2
+texture_filter = 1
+material = SubResource("CIM_star_leap_add")
+position = Vector2(0, 0)
+scale = Vector2(1.0, 0.62)
+sprite_frames = ExtResource("21_ground_aura_frames")
+animation = &"default"
+
+[node name="OverloadFxBack" type="AnimatedSprite2D" parent="."]
+visibility_layer = 8
+visible = false
+z_index = -1
+texture_filter = 1
+material = SubResource("CIM_player_vfx_unshaded")
+position = Vector2(-31, -72)
+sprite_frames = ExtResource("8_qframes")
+animation = &"behind"
+centered = false
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+material = ExtResource("7_flashmat")
+position = Vector2(0, -34)
+sprite_frames = ExtResource("3_frames")
+animation = &"idle_south"
+
+[node name="XRaySilhouette" type="AnimatedSprite2D" parent="."]
+visibility_layer = 8
+visible = false
+z_index = 8
+texture_filter = 1
+material = ExtResource("19_xray_mat")
+position = Vector2(0, -34)
+sprite_frames = ExtResource("3_frames")
+animation = &"idle_south"
+
+[node name="OverloadFxFront" type="AnimatedSprite2D" parent="."]
+visibility_layer = 8
+visible = false
+z_index = 10
+texture_filter = 1
+material = SubResource("CIM_player_vfx_unshaded")
+position = Vector2(-21, -72)
+sprite_frames = ExtResource("8_qframes")
+animation = &"front"
+centered = false
+
+[node name="HeroOverlaySkillFx" type="AnimatedSprite2D" parent="."]
+visibility_layer = 8
+visible = false
+z_index = 11
+texture_filter = 1
+material = SubResource("CIM_player_vfx_unshaded")
+position = Vector2(0, -26)
+sprite_frames = ExtResource("22_overlay_skill_frames")
+animation = &"default"
+
+[node name="BodyCenter" type="Marker2D" parent="."]
+position = Vector2(0, -30)
+
+[node name="WeaponAnchor" type="Marker2D" parent="."]
+position = Vector2(0, -17.8)
+
+[node name="CompassFlare" type="Sprite2D" parent="WeaponAnchor"]
+visibility_layer = 8
+visible = false
+z_index = 12
+texture_filter = 1
+material = SubResource("CIM_star_leap_add")
+scale = Vector2(2.1, 2.1)
+modulate = Color(1, 0.95, 0.72, 0.95)
+texture = ExtResource("10_spark")
+
+[node name="EmpowerRingPivot" type="Node2D" parent="."]
+visibility_layer = 8
+visible = false
+z_index = 14
+position = Vector2(0, -6)
+
+[node name="EmpowerRing" type="ColorRect" parent="EmpowerRingPivot"]
+visibility_layer = 8
+material = ExtResource("11_buffmat")
+offset_left = -22.0
+offset_top = -8.0
+offset_right = 22.0
+offset_bottom = 8.0
+mouse_filter = 2
+
+[node name="EmpowerParticles" type="CPUParticles2D" parent="."]
+visibility_layer = 8
+z_index = 13
+texture_filter = 1
+material = SubResource("CIM_player_vfx_unshaded")
+position = Vector2(0, -14)
+emitting = false
+amount = 10
+texture = ExtResource("10_spark")
+lifetime = 0.6
+one_shot = true
+explosiveness = 0.65
+emission_shape = 3
+emission_rect_extents = Vector2(16, 6)
+direction = Vector2(0, -1)
+spread = 22.0
+gravity = Vector2(0, -35)
+initial_velocity_min = 24.0
+initial_velocity_max = 52.0
+scale_amount_min = 0.5
+scale_amount_max = 0.9
+color = Color(1, 0.94, 0.6, 0.95)
+
+[node name="SanctuaryHealParticles" type="CPUParticles2D" parent="."]
+visibility_layer = 8
+z_index = 14
+texture_filter = 1
+material = SubResource("CIM_player_vfx_unshaded")
+position = Vector2(0, -24)
+emitting = false
+amount = 14
+texture = ExtResource("10_spark")
+lifetime = 0.85
+one_shot = false
+preprocess = 0.1
+emission_shape = 3
+emission_rect_extents = Vector2(18, 22)
+direction = Vector2(0, -1)
+spread = 16.0
+gravity = Vector2(0, -28)
+initial_velocity_min = 18.0
+initial_velocity_max = 42.0
+scale_amount_min = 0.55
+scale_amount_max = 1.05
+color = Color(0.36, 1, 0.62, 0.95)
+
+[node name="ChargeGaugePivot" type="Node2D" parent="."]
+visibility_layer = 8
+visible = false
+z_index = 24
+position = Vector2(0, -90)
+
+[node name="ChargeRing" type="ColorRect" parent="ChargeGaugePivot"]
+visibility_layer = 8
+material = ExtResource("9_chargering")
+offset_left = -12.0
+offset_top = -12.0
+offset_right = 12.0
+offset_bottom = 12.0
+mouse_filter = 2
+
+[node name="LevelUpPillar" type="ColorRect" parent="."]
+visibility_layer = 8
+visible = false
+z_index = 15
+material = ExtResource("12_lvlupmat")
+offset_left = -44.0
+offset_top = -94.0
+offset_right = 44.0
+offset_bottom = 14.0
+mouse_filter = 2
+
+[node name="LevelUpCrestPivot" type="Node2D" parent="."]
+visibility_layer = 8
+visible = false
+z_index = 26
+position = Vector2(0, -94)
+
+[node name="CrestFx" type="ColorRect" parent="LevelUpCrestPivot"]
+visibility_layer = 8
+material = ExtResource("13_crestmat")
+offset_left = -48.0
+offset_top = -24.0
+offset_right = 48.0
+offset_bottom = 24.0
+mouse_filter = 2
+
+[node name="LevelText" type="Label" parent="LevelUpCrestPivot"]
+visibility_layer = 8
+material = SubResource("CIM_player_vfx_unshaded")
+offset_left = -26.0
+offset_top = -3.0
+offset_right = 26.0
+offset_bottom = 17.0
+theme_override_colors/font_color = Color(1, 0.965, 0.72, 1)
+theme_override_colors/font_outline_color = Color(0.05, 0.04, 0.12, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 13
+text = "LV.2"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Health" parent="." instance=ExtResource("4_health")]
+
+[node name="Hurtbox" parent="." instance=ExtResource("5_hurtbox")]
+invulnerable_duration = 0.5
+
+[node name="OverheadBarBg" type="ColorRect" parent="."]
+visibility_layer = 8
+visible = false
+z_index = 24
+z_as_relative = false
+material = SubResource("CIM_player_vfx_unshaded")
+offset_left = -23.0
+offset_top = -74.0
+offset_right = 23.0
+offset_bottom = -68.0
+color = Color(0.031, 0.027, 0.063, 0.94)
+
+[node name="HpTrail" type="ColorRect" parent="OverheadBarBg"]
+visibility_layer = 8
+visible = false
+use_parent_material = true
+layout_mode = 0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 45.0
+offset_bottom = 5.0
+color = Color(0.961, 0.678, 0.22, 0.96)
+
+[node name="HpFill" type="ColorRect" parent="OverheadBarBg"]
+visibility_layer = 8
+use_parent_material = true
+layout_mode = 0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 45.0
+offset_bottom = 5.0
+color = Color(0.92, 0.30, 0.34, 1)
+
+[node name="ShieldTrail" type="ColorRect" parent="OverheadBarBg"]
+visibility_layer = 8
+visible = false
+use_parent_material = true
+layout_mode = 0
+offset_left = 45.0
+offset_top = 1.0
+offset_right = 45.0
+offset_bottom = 5.0
+color = Color(0.36, 0.76, 0.95, 0.92)
+
+[node name="ShieldFill" type="ColorRect" parent="OverheadBarBg"]
+visibility_layer = 8
+visible = false
+use_parent_material = true
+layout_mode = 0
+offset_left = 45.0
+offset_top = 1.0
+offset_right = 45.0
+offset_bottom = 5.0
+color = Color(0.88, 0.91, 0.96, 1)
+
+[node name="Camera2D" type="Camera2D" parent="."]
+process_callback = 0
+position_smoothing_enabled = true
+position_smoothing_speed = 8.0
+
+[node name="OccludeDetector" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 1
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="OccludeDetector"]
+position = Vector2(0, -22)
+shape = SubResource("Rect_occlude_body")
+
+[node name="OccludeHandler" type="Node" parent="." node_paths=PackedStringArray("sprite", "detection_area")]
+script = ExtResource("16_occlude")
+sprite = NodePath("../Sprite")
+detection_area = NodePath("../OccludeDetector")
+
+[node name="XRaySilhouetteController" type="Node" parent="." node_paths=PackedStringArray("source_sprite", "silhouette_sprite", "detection_area")]
+script = ExtResource("20_xray_ctrl")
+source_sprite = NodePath("../Sprite")
+silhouette_sprite = NodePath("../XRaySilhouette")
+detection_area = NodePath("../OccludeDetector")
+
+[node name="StarLeapTrailRoot" type="Node2D" parent="."]
+visibility_layer = 8
+top_level = true
+visible = false
+z_index = 6
+physics_interpolation_mode = 2
+
+[node name="StartGroundRing" type="Sprite2D" parent="StarLeapTrailRoot"]
+visibility_layer = 8
+z_index = -2
+z_as_relative = false
+texture_filter = 1
+material = SubResource("CIM_star_leap_add")
+scale = Vector2(0.54, 0.335)
+modulate = Color(1, 0.94, 0.72, 0.88)
+texture = ExtResource("15_tpring")
+
+[node name="EndGroundRing" type="Sprite2D" parent="StarLeapTrailRoot"]
+visibility_layer = 8
+z_index = -2
+z_as_relative = false
+texture_filter = 1
+material = SubResource("CIM_star_leap_add")
+scale = Vector2(0.54, 0.335)
+modulate = Color(1, 0.96, 0.78, 0.92)
+texture = ExtResource("15_tpring")
+
+[node name="StartDustBurst" type="Sprite2D" parent="StarLeapTrailRoot"]
+visibility_layer = 8
+z_index = 6
+z_as_relative = false
+texture_filter = 1
+material = SubResource("CIM_star_leap_add")
+modulate = Color(1, 0.96, 0.82, 0.94)
+texture = ExtResource("17_leap_dissolve")
+
+[node name="EndDustBurst" type="Sprite2D" parent="StarLeapTrailRoot"]
+visibility_layer = 8
+z_index = 6
+z_as_relative = false
+texture_filter = 1
+material = SubResource("CIM_star_leap_add")
+modulate = Color(1, 0.98, 0.88, 0.96)
+texture = ExtResource("18_leap_reform")
+
+[node name="StarTrailLine" type="Line2D" parent="StarLeapTrailRoot"]
+visibility_layer = 8
+texture_filter = 1
+material = SubResource("CIM_star_leap_add")
+width = 3.0
+default_color = Color(1, 0.93, 0.62, 0.92)
+
+[node name="StarNode0" type="Sprite2D" parent="StarLeapTrailRoot"]
+visibility_layer = 8
+texture_filter = 1
+material = SubResource("CIM_star_leap_add")
+scale = Vector2(1.15, 1.15)
+modulate = Color(1, 0.96, 0.76, 0.95)
+texture = ExtResource("10_spark")
+
+[node name="StarNode1" type="Sprite2D" parent="StarLeapTrailRoot"]
+visibility_layer = 8
+texture_filter = 1
+material = SubResource("CIM_star_leap_add")
+scale = Vector2(1.35, 1.35)
+modulate = Color(0.76, 0.96, 1, 0.95)
+texture = ExtResource("10_spark")
+
+[node name="StarNode2" type="Sprite2D" parent="StarLeapTrailRoot"]
+visibility_layer = 8
+texture_filter = 1
+material = SubResource("CIM_star_leap_add")
+scale = Vector2(1.2, 1.2)
+modulate = Color(1, 0.92, 0.58, 0.95)
+texture = ExtResource("10_spark")
+
+[node name="StarNode3" type="Sprite2D" parent="StarLeapTrailRoot"]
+visibility_layer = 8
+texture_filter = 1
+material = SubResource("CIM_star_leap_add")
+scale = Vector2(1.45, 1.45)
+modulate = Color(1, 0.98, 0.86, 1)
+texture = ExtResource("10_spark")
+
+[connection signal="animation_finished" from="OverloadFxBack" to="." method="_on_overload_fx_back_finished"]
+[connection signal="animation_finished" from="OverloadFxFront" to="." method="_on_overload_fx_front_finished"]
+[connection signal="died" from="Health" to="." method="_on_health_died"]
+[connection signal="health_changed" from="Health" to="." method="_on_health_changed"]
+[connection signal="lethal_guard_triggered" from="Health" to="." method="_on_health_lethal_guard_triggered"]
+[connection signal="hit_received" from="Hurtbox" to="." method="_on_hurtbox_hit_received"]

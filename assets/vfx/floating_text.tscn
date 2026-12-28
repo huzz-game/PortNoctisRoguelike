@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://assets/vfx/floating_text.gd" id="1_ft"]
+
+[sub_resource type="CanvasItemMaterial" id="CIM_ft_unshaded"]
+light_mode = 1
+
+[node name="FloatingText" type="Node2D"]
+z_index = 40
+script = ExtResource("1_ft")
+
+[node name="Label" type="Label" parent="."]
+material = SubResource("CIM_ft_unshaded")
+offset_left = -64.0
+offset_top = -14.0
+offset_right = 64.0
+offset_bottom = 14.0
+theme_override_colors/font_outline_color = Color(0.055, 0.05, 0.11, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 16
+text = "24"
+horizontal_alignment = 1
+vertical_alignment = 1

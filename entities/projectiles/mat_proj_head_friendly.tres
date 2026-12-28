@@ -1,0 +1,15 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/proj_head_flame.gdshader" id="1_sh"]
+
+[resource]
+shader = ExtResource("1_sh")
+shader_parameter/flutter_amp_px = 1.6
+shader_parameter/flutter_speed = 17.0
+shader_parameter/spatial_freq = 13.5
+shader_parameter/flow_speed = 22.0
+shader_parameter/core_pulse_amp = 0.14
+shader_parameter/tail_start_u = 0.76
+shader_parameter/spark_twinkle = 0.8
+shader_parameter/rear_fade_start = 0.6
+shader_parameter/rear_fade_end = 0.34

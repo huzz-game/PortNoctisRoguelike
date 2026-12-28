@@ -1,0 +1,784 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/level_up/level_up_overlay.gd" id="1_lu"]
+[ext_resource type="Theme" path="res://ui/theme/main_theme.tres" id="2_theme"]
+[ext_resource type="Texture2D" path="res://ui/theme/textures/ui_card_weapon_112x160.png" id="3_frame_weapon"]
+[ext_resource type="Texture2D" path="res://ui/theme/textures/ui_card_wick_112x160.png" id="4_frame_wick"]
+[ext_resource type="Texture2D" path="res://ui/theme/textures/ui_card_awakening_112x160.png" id="5_frame_awake"]
+[ext_resource type="Texture2D" path="res://assets/icons/icon_w12_boomerang_star_64x64.png" id="6_ic0"]
+[ext_resource type="Texture2D" path="res://assets/icons/icon_p11_dawn_shard_64x64.png" id="7_ic1"]
+[ext_resource type="Texture2D" path="res://assets/icons/icon_w01_firefly_bolt_64x64.png" id="8_ic2"]
+[ext_resource type="PackedScene" path="res://ui/common/ui_highlight_frame.tscn" id="11_hi"]
+[ext_resource type="ShaderMaterial" path="res://assets/shaders/mat_card_reveal.tres" id="12_cardfx"]
+[ext_resource type="Texture2D" path="res://assets/icons/icon_ui_reroll_dice_24x24.png" id="13_dice"]
+[ext_resource type="PackedScene" path="res://ui/common/mod_badge.tscn" id="14_modbadge"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_hit"]
+
+[node name="LevelUpOverlay" type="Control"]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_lu")
+
+[node name="Dimmer" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = -84.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.031, 0.027, 0.063, 0.64)
+
+[node name="CenterBox" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = -84.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="VBox" type="VBoxContainer" parent="CenterBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 18
+alignment = 1
+
+[node name="Header" type="Label" parent="CenterBox/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.941, 0.659, 1)
+theme_override_font_sizes/font_size = 24
+text = "星辉共鸣 · 点击择一强化"
+horizontal_alignment = 1
+
+[node name="CardsRow" type="HBoxContainer" parent="CenterBox/VBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 30
+alignment = 1
+
+[node name="Card0" type="Control" parent="CenterBox/VBox/CardsRow"]
+custom_minimum_size = Vector2(224, 320)
+layout_mode = 2
+
+[node name="Visual" type="Control" parent="CenterBox/VBox/CardsRow/Card0"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Frame" type="TextureRect" parent="CenterBox/VBox/CardsRow/Card0/Visual"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("3_frame_weapon")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Icon" type="TextureRect" parent="CenterBox/VBox/CardsRow/Card0/Visual"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 78.0
+offset_top = 52.0
+offset_right = 142.0
+offset_bottom = 116.0
+mouse_filter = 2
+texture = ExtResource("6_ic0")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TextBox" type="VBoxContainer" parent="CenterBox/VBox/CardsRow/Card0/Visual"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 18.0
+offset_top = 176.0
+offset_right = -22.0
+offset_bottom = -22.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 7
+
+[node name="TitleRow" type="HBoxContainer" parent="CenterBox/VBox/CardsRow/Card0/Visual/TextBox"]
+custom_minimum_size = Vector2(0, 26)
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="TitleLabel" type="Label" parent="CenterBox/VBox/CardsRow/Card0/Visual/TextBox/TitleRow"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.945, 0.78, 1)
+theme_override_font_sizes/font_size = 18
+text = "回旋金轮"
+horizontal_alignment = 1
+
+[node name="BadgePill" type="PanelContainer" parent="CenterBox/VBox/CardsRow/Card0/Visual/TextBox/TitleRow"]
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_type_variation = &"NewBadgePill"
+
+[node name="BadgeLabel" type="Label" parent="CenterBox/VBox/CardsRow/Card0/Visual/TextBox/TitleRow/BadgePill"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.976, 0.902, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 12
+text = "新"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DescLabel" type="Label" parent="CenterBox/VBox/CardsRow/Card0/Visual/TextBox"]
+custom_minimum_size = Vector2(0, 22)
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.902, 0.894, 0.863, 1)
+theme_override_font_sizes/font_size = 13
+text = "穿透去程回旋切割"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="DeltaLabel" type="Label" parent="CenterBox/VBox/CardsRow/Card0/Visual/TextBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.824, 0.459, 1)
+theme_override_font_sizes/font_size = 12
+text = "倍率 1.1×
+冷却 1.45s"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="HoverHighlight" parent="CenterBox/VBox/CardsRow/Card0/Visual" instance=ExtResource("11_hi")]
+visible = false
+layout_mode = 1
+offset_left = 8.0
+offset_top = 6.0
+offset_right = -12.0
+offset_bottom = -4.0
+
+[node name="ModBadge" parent="CenterBox/VBox/CardsRow/Card0/Visual" instance=ExtResource("14_modbadge")]
+visible = false
+offset_left = 18.0
+offset_top = 14.0
+offset_right = 38.0
+offset_bottom = 34.0
+
+[node name="CardFxOverlay" type="ColorRect" parent="CenterBox/VBox/CardsRow/Card0/Visual"]
+visible = false
+material = ExtResource("12_cardfx")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 6.0
+offset_right = -12.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="HitArea" type="Button" parent="CenterBox/VBox/CardsRow/Card0"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_hit")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_hit")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_hit")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_hit")
+flat = true
+
+[node name="Card1" type="Control" parent="CenterBox/VBox/CardsRow"]
+custom_minimum_size = Vector2(224, 320)
+layout_mode = 2
+
+[node name="Visual" type="Control" parent="CenterBox/VBox/CardsRow/Card1"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Frame" type="TextureRect" parent="CenterBox/VBox/CardsRow/Card1/Visual"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("4_frame_wick")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Icon" type="TextureRect" parent="CenterBox/VBox/CardsRow/Card1/Visual"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 78.0
+offset_top = 52.0
+offset_right = 142.0
+offset_bottom = 116.0
+mouse_filter = 2
+texture = ExtResource("7_ic1")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TextBox" type="VBoxContainer" parent="CenterBox/VBox/CardsRow/Card1/Visual"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 18.0
+offset_top = 176.0
+offset_right = -22.0
+offset_bottom = -22.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 7
+
+[node name="TitleRow" type="HBoxContainer" parent="CenterBox/VBox/CardsRow/Card1/Visual/TextBox"]
+custom_minimum_size = Vector2(0, 26)
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="TitleLabel" type="Label" parent="CenterBox/VBox/CardsRow/Card1/Visual/TextBox/TitleRow"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.945, 0.78, 1)
+theme_override_font_sizes/font_size = 18
+text = "贯甲金镞 Lv.2"
+horizontal_alignment = 1
+
+[node name="BadgePill" type="PanelContainer" parent="CenterBox/VBox/CardsRow/Card1/Visual/TextBox/TitleRow"]
+visible = false
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_type_variation = &"NewBadgePill"
+
+[node name="BadgeLabel" type="Label" parent="CenterBox/VBox/CardsRow/Card1/Visual/TextBox/TitleRow/BadgePill"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.976, 0.902, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 12
+text = "新"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DescLabel" type="Label" parent="CenterBox/VBox/CardsRow/Card1/Visual/TextBox"]
+custom_minimum_size = Vector2(0, 22)
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.902, 0.894, 0.863, 1)
+theme_override_font_sizes/font_size = 13
+text = "增加弹道穿透次数"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="DeltaLabel" type="Label" parent="CenterBox/VBox/CardsRow/Card1/Visual/TextBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.824, 0.459, 1)
+theme_override_font_sizes/font_size = 12
+text = "穿透 +1 → +2"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="HoverHighlight" parent="CenterBox/VBox/CardsRow/Card1/Visual" instance=ExtResource("11_hi")]
+visible = false
+layout_mode = 1
+offset_left = 8.0
+offset_top = 6.0
+offset_right = -12.0
+offset_bottom = -4.0
+
+[node name="ModBadge" parent="CenterBox/VBox/CardsRow/Card1/Visual" instance=ExtResource("14_modbadge")]
+visible = false
+offset_left = 18.0
+offset_top = 14.0
+offset_right = 38.0
+offset_bottom = 34.0
+
+[node name="CardFxOverlay" type="ColorRect" parent="CenterBox/VBox/CardsRow/Card1/Visual"]
+visible = false
+material = ExtResource("12_cardfx")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 6.0
+offset_right = -12.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="HitArea" type="Button" parent="CenterBox/VBox/CardsRow/Card1"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_hit")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_hit")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_hit")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_hit")
+flat = true
+
+[node name="Card2" type="Control" parent="CenterBox/VBox/CardsRow"]
+custom_minimum_size = Vector2(224, 320)
+layout_mode = 2
+
+[node name="Visual" type="Control" parent="CenterBox/VBox/CardsRow/Card2"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Frame" type="TextureRect" parent="CenterBox/VBox/CardsRow/Card2/Visual"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("5_frame_awake")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Icon" type="TextureRect" parent="CenterBox/VBox/CardsRow/Card2/Visual"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 78.0
+offset_top = 52.0
+offset_right = 142.0
+offset_bottom = 116.0
+mouse_filter = 2
+texture = ExtResource("8_ic2")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TextBox" type="VBoxContainer" parent="CenterBox/VBox/CardsRow/Card2/Visual"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 18.0
+offset_top = 176.0
+offset_right = -22.0
+offset_bottom = -22.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 7
+
+[node name="TitleRow" type="HBoxContainer" parent="CenterBox/VBox/CardsRow/Card2/Visual/TextBox"]
+custom_minimum_size = Vector2(0, 26)
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="TitleLabel" type="Label" parent="CenterBox/VBox/CardsRow/Card2/Visual/TextBox/TitleRow"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.945, 0.78, 1)
+theme_override_font_sizes/font_size = 18
+text = "千萤星瀑"
+horizontal_alignment = 1
+
+[node name="BadgePill" type="PanelContainer" parent="CenterBox/VBox/CardsRow/Card2/Visual/TextBox/TitleRow"]
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_type_variation = &"AwakeBadgePill"
+
+[node name="BadgeLabel" type="Label" parent="CenterBox/VBox/CardsRow/Card2/Visual/TextBox/TitleRow/BadgePill"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.976, 0.902, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 12
+text = "觉醒"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DescLabel" type="Label" parent="CenterBox/VBox/CardsRow/Card2/Visual/TextBox"]
+custom_minimum_size = Vector2(0, 22)
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.902, 0.894, 0.863, 1)
+theme_override_font_sizes/font_size = 13
+text = "连潮飞弹极速倾泻"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="DeltaLabel" type="Label" parent="CenterBox/VBox/CardsRow/Card2/Visual/TextBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.824, 0.459, 1)
+theme_override_font_sizes/font_size = 12
+text = "伤害 ×1.32 · 冷却 -18%
+额外弹道 +1 · 穿透 +1"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="HoverHighlight" parent="CenterBox/VBox/CardsRow/Card2/Visual" instance=ExtResource("11_hi")]
+visible = false
+layout_mode = 1
+offset_left = 8.0
+offset_top = 6.0
+offset_right = -12.0
+offset_bottom = -4.0
+
+[node name="ModBadge" parent="CenterBox/VBox/CardsRow/Card2/Visual" instance=ExtResource("14_modbadge")]
+visible = false
+offset_left = 18.0
+offset_top = 14.0
+offset_right = 38.0
+offset_bottom = 34.0
+
+[node name="CardFxOverlay" type="ColorRect" parent="CenterBox/VBox/CardsRow/Card2/Visual"]
+visible = false
+material = ExtResource("12_cardfx")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 6.0
+offset_right = -12.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="HitArea" type="Button" parent="CenterBox/VBox/CardsRow/Card2"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_hit")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_hit")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_hit")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_hit")
+flat = true
+
+[node name="RerollSlot" type="CenterContainer" parent="CenterBox/VBox"]
+custom_minimum_size = Vector2(180, 44)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+
+[node name="RerollButton" type="Button" parent="CenterBox/VBox/RerollSlot"]
+custom_minimum_size = Vector2(180, 44)
+layout_mode = 2
+size_flags_horizontal = 4
+focus_mode = 0
+mouse_default_cursor_shape = 2
+
+[node name="ContentRow" type="HBoxContainer" parent="CenterBox/VBox/RerollSlot/RerollButton"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 7
+alignment = 1
+
+[node name="RerollText" type="Label" parent="CenterBox/VBox/RerollSlot/RerollButton/ContentRow"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.941, 0.659, 1)
+theme_override_colors/font_outline_color = Color(0.078, 0.071, 0.149, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 18
+text = "重随"
+vertical_alignment = 1
+
+[node name="DiceHolder" type="Control" parent="CenterBox/VBox/RerollSlot/RerollButton/ContentRow"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+
+[node name="DiceIcon" type="TextureRect" parent="CenterBox/VBox/RerollSlot/RerollButton/ContentRow/DiceHolder"]
+texture_filter = 1
+layout_mode = 0
+offset_right = 24.0
+offset_bottom = 24.0
+pivot_offset = Vector2(12, 12)
+mouse_filter = 2
+texture = ExtResource("13_dice")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CountLabel" type="Label" parent="CenterBox/VBox/RerollSlot/RerollButton/ContentRow"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.863, 0.44, 1)
+theme_override_colors/font_outline_color = Color(0.078, 0.071, 0.149, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 17
+text = "×1"
+vertical_alignment = 1
+
+[node name="SideDetailPanel" type="PanelContainer" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -242.0
+offset_top = 146.0
+offset_right = -14.0
+offset_bottom = 368.0
+grow_horizontal = 0
+mouse_filter = 2
+theme_type_variation = &"SubPanel"
+
+[node name="DetailVBox" type="VBoxContainer" parent="SideDetailPanel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="DetailTitle" type="Label" parent="SideDetailPanel/DetailVBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.941, 0.659, 1)
+theme_override_font_sizes/font_size = 15
+text = "强化详情"
+
+[node name="ProvenanceLabel" type="Label" parent="SideDetailPanel/DetailVBox"]
+visible = false
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.549, 0.878, 0.922, 1)
+theme_override_font_sizes/font_size = 12
+text = ""
+autowrap_mode = 3
+
+[node name="InfluenceHeader" type="Label" parent="SideDetailPanel/DetailVBox"]
+visible = false
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"SectionHeading"
+text = "受影响武装"
+
+[node name="InfluenceIconsRow" type="HBoxContainer" parent="SideDetailPanel/DetailVBox"]
+visible = false
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="InfSlot0" type="VBoxContainer" parent="SideDetailPanel/DetailVBox/InfluenceIconsRow"]
+visible = false
+custom_minimum_size = Vector2(36, 42)
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 2
+alignment = 1
+
+[node name="Icon" type="TextureRect" parent="SideDetailPanel/DetailVBox/InfluenceIconsRow/InfSlot0"]
+texture_filter = 1
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CapLabel" type="Label" parent="SideDetailPanel/DetailVBox/InfluenceIconsRow/InfSlot0"]
+visible = false
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.76, 0.78, 0.86, 0.92)
+theme_override_font_sizes/font_size = 10
+text = "封顶"
+horizontal_alignment = 1
+
+[node name="InfSlot1" type="VBoxContainer" parent="SideDetailPanel/DetailVBox/InfluenceIconsRow"]
+visible = false
+custom_minimum_size = Vector2(36, 42)
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 2
+alignment = 1
+
+[node name="Icon" type="TextureRect" parent="SideDetailPanel/DetailVBox/InfluenceIconsRow/InfSlot1"]
+texture_filter = 1
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CapLabel" type="Label" parent="SideDetailPanel/DetailVBox/InfluenceIconsRow/InfSlot1"]
+visible = false
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.76, 0.78, 0.86, 0.92)
+theme_override_font_sizes/font_size = 10
+text = "封顶"
+horizontal_alignment = 1
+
+[node name="InfSlot2" type="VBoxContainer" parent="SideDetailPanel/DetailVBox/InfluenceIconsRow"]
+visible = false
+custom_minimum_size = Vector2(36, 42)
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 2
+alignment = 1
+
+[node name="Icon" type="TextureRect" parent="SideDetailPanel/DetailVBox/InfluenceIconsRow/InfSlot2"]
+texture_filter = 1
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CapLabel" type="Label" parent="SideDetailPanel/DetailVBox/InfluenceIconsRow/InfSlot2"]
+visible = false
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.76, 0.78, 0.86, 0.92)
+theme_override_font_sizes/font_size = 10
+text = "封顶"
+horizontal_alignment = 1
+
+[node name="InfSlot3" type="VBoxContainer" parent="SideDetailPanel/DetailVBox/InfluenceIconsRow"]
+visible = false
+custom_minimum_size = Vector2(36, 42)
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 2
+alignment = 1
+
+[node name="Icon" type="TextureRect" parent="SideDetailPanel/DetailVBox/InfluenceIconsRow/InfSlot3"]
+texture_filter = 1
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CapLabel" type="Label" parent="SideDetailPanel/DetailVBox/InfluenceIconsRow/InfSlot3"]
+visible = false
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.76, 0.78, 0.86, 0.92)
+theme_override_font_sizes/font_size = 10
+text = "封顶"
+horizontal_alignment = 1
+
+[node name="InfSlot4" type="VBoxContainer" parent="SideDetailPanel/DetailVBox/InfluenceIconsRow"]
+visible = false
+custom_minimum_size = Vector2(36, 42)
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 2
+alignment = 1
+
+[node name="Icon" type="TextureRect" parent="SideDetailPanel/DetailVBox/InfluenceIconsRow/InfSlot4"]
+texture_filter = 1
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CapLabel" type="Label" parent="SideDetailPanel/DetailVBox/InfluenceIconsRow/InfSlot4"]
+visible = false
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.76, 0.78, 0.86, 0.92)
+theme_override_font_sizes/font_size = 10
+text = "封顶"
+horizontal_alignment = 1
+
+[node name="EnvelopeNoteLabel" type="Label" parent="SideDetailPanel/DetailVBox"]
+visible = false
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.84, 0.88, 0.96, 0.92)
+theme_override_font_sizes/font_size = 12
+text = ""
+autowrap_mode = 3
+
+[node name="TouchConfirmHint" type="Label" parent="SideDetailPanel/DetailVBox"]
+visible = false
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.44, 1)
+theme_override_font_sizes/font_size = 12
+text = "再次点击该卡确认选择"
+horizontal_alignment = 1
+
+[connection signal="mouse_entered" from="CenterBox/VBox/CardsRow/Card0/HitArea" to="." method="_on_card_0_hover"]
+[connection signal="mouse_exited" from="CenterBox/VBox/CardsRow/Card0/HitArea" to="." method="_on_card_0_unhover"]
+[connection signal="pressed" from="CenterBox/VBox/CardsRow/Card0/HitArea" to="." method="_on_card_0_pressed"]
+[connection signal="mouse_entered" from="CenterBox/VBox/CardsRow/Card1/HitArea" to="." method="_on_card_1_hover"]
+[connection signal="mouse_exited" from="CenterBox/VBox/CardsRow/Card1/HitArea" to="." method="_on_card_1_unhover"]
+[connection signal="pressed" from="CenterBox/VBox/CardsRow/Card1/HitArea" to="." method="_on_card_1_pressed"]
+[connection signal="mouse_entered" from="CenterBox/VBox/CardsRow/Card2/HitArea" to="." method="_on_card_2_hover"]
+[connection signal="mouse_exited" from="CenterBox/VBox/CardsRow/Card2/HitArea" to="." method="_on_card_2_unhover"]
+[connection signal="pressed" from="CenterBox/VBox/CardsRow/Card2/HitArea" to="." method="_on_card_2_pressed"]
+[connection signal="mouse_entered" from="CenterBox/VBox/RerollSlot/RerollButton" to="." method="_on_reroll_hover"]
+[connection signal="mouse_exited" from="CenterBox/VBox/RerollSlot/RerollButton" to="." method="_on_reroll_unhover"]
+[connection signal="pressed" from="CenterBox/VBox/RerollSlot/RerollButton" to="." method="_on_reroll_pressed"]

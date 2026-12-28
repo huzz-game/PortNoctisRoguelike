@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/proj_orbit_flame.gdshader" id="1_sh"]
+
+[resource]
+shader = ExtResource("1_sh")
+shader_parameter/frame_count = 10.0
+shader_parameter/nose_center_y = 0.61
+shader_parameter/nose_radius = 0.145

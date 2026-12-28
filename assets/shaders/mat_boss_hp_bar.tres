@@ -1,0 +1,21 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/boss_hp_bar.gdshader" id="1_sh"]
+
+[resource]
+shader = ExtResource("1_sh")
+shader_parameter/rect_size_px = Vector2(720, 48)
+shader_parameter/grid_size = Vector2(360, 24)
+shader_parameter/tube_fill = 1.0
+shader_parameter/trail_fill = 1.0
+shader_parameter/total_fill = 1.0
+shader_parameter/cur_color_idx = 4
+shader_parameter/next_color_idx = 3
+shader_parameter/show_phase_locks = true
+shader_parameter/phase_lock_flash = 0.0
+shader_parameter/break_flash = 0.0
+shader_parameter/flow_strength = 1.0
+shader_parameter/particle_density = 1.2
+shader_parameter/edge_amp = 1.2
+shader_parameter/edge_speed = 1.5
+shader_parameter/edge_rim = 1.0

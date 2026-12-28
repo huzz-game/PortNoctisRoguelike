@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://core/data/weapon_data.gd" id="1_s"]
+[ext_resource type="Texture2D" path="res://assets/icons/icon_w11_star_prism_64x64.png" id="2_i"]
+
+[resource]
+script = ExtResource("1_s")
+weapon_id = &"w11_star_prism"
+display_name = "折射光棱"
+short_desc = "0延迟瞬发折射激光 · 穿透增伤"
+school_name = "占星晶格"
+icon = ExtResource("2_i")
+pattern = 4
+scaling_tags = 57
+awakened_scaling_tags = 0
+awakened_name = "万镜折光"
+awakened_desc = "多束高速折射穿刺"
+base_damage_mult = 0.8
+damage_mult_per_level = 0.2
+base_cooldown = 1.48
+cooldown_reduction_per_level = 0.07
+base_projectiles = 1
+projectile_speed = 680.0
+base_pierce = 1
+base_range = 620.0
+base_radius = 16.0
+knockback = 0.0
+cuts_enemy_light_orbs = false

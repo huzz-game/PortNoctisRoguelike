@@ -1,0 +1,945 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://weapons/w03_meteor_rain/meteor_rain_field.gd" id="1_script"]
+[ext_resource type="ShaderMaterial" path="res://weapons/w03_meteor_rain/mat_meteor_crater.tres" id="2_crater_mat"]
+[ext_resource type="Texture2D" path="res://weapons/w03_meteor_rain/vfx_meteor_crater_96x64.png" id="3_crater_tex"]
+[ext_resource type="Texture2D" path="res://weapons/w03_meteor_rain/vfx_meteor_reticle_96x64.png" id="4_reticle_tex"]
+[ext_resource type="Texture2D" path="res://weapons/w03_meteor_rain/vfx_meteor_target_64x64.png" id="5_glyph_tex"]
+[ext_resource type="Texture2D" path="res://assets/vfx/contact_shadow_32x16.png" id="6_shadow_tex"]
+[ext_resource type="SpriteFrames" path="res://weapons/w03_meteor_rain/meteor_impact_frames.tres" id="7_impact_frames"]
+[ext_resource type="Texture2D" path="res://weapons/w03_meteor_rain/vfx_meteor_scorch_80x56.png" id="8_scorch_tex"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasMat_add"]
+blend_mode = 1
+light_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasMat_unshaded"]
+light_mode = 1
+
+[node name="MeteorRainField" type="Node2D"]
+script = ExtResource("1_script")
+
+[node name="CratersLayer" type="Node2D" parent="."]
+z_index = -3
+
+[node name="Crater0" type="Sprite2D" parent="CratersLayer"]
+visible = false
+texture_filter = 1
+material = ExtResource("2_crater_mat")
+texture = ExtResource("3_crater_tex")
+
+[node name="FirePivot" type="Node2D" parent="CratersLayer/Crater0"]
+z_index = 1
+position = Vector2(0, 10)
+
+[node name="FireAnim" type="AnimatedSprite2D" parent="CratersLayer/Crater0/FirePivot"]
+texture_filter = 1
+material = SubResource("CanvasMat_unshaded")
+sprite_frames = ExtResource("7_impact_frames")
+animation = &"crater_fire"
+offset = Vector2(0, -24)
+
+[node name="Crater1" type="Sprite2D" parent="CratersLayer"]
+visible = false
+texture_filter = 1
+material = ExtResource("2_crater_mat")
+texture = ExtResource("3_crater_tex")
+
+[node name="FirePivot" type="Node2D" parent="CratersLayer/Crater1"]
+z_index = 1
+position = Vector2(0, 10)
+
+[node name="FireAnim" type="AnimatedSprite2D" parent="CratersLayer/Crater1/FirePivot"]
+texture_filter = 1
+material = SubResource("CanvasMat_unshaded")
+sprite_frames = ExtResource("7_impact_frames")
+animation = &"crater_fire"
+offset = Vector2(0, -24)
+
+[node name="Crater2" type="Sprite2D" parent="CratersLayer"]
+visible = false
+texture_filter = 1
+material = ExtResource("2_crater_mat")
+texture = ExtResource("3_crater_tex")
+
+[node name="FirePivot" type="Node2D" parent="CratersLayer/Crater2"]
+z_index = 1
+position = Vector2(0, 10)
+
+[node name="FireAnim" type="AnimatedSprite2D" parent="CratersLayer/Crater2/FirePivot"]
+texture_filter = 1
+material = SubResource("CanvasMat_unshaded")
+sprite_frames = ExtResource("7_impact_frames")
+animation = &"crater_fire"
+offset = Vector2(0, -24)
+
+[node name="Crater3" type="Sprite2D" parent="CratersLayer"]
+visible = false
+texture_filter = 1
+material = ExtResource("2_crater_mat")
+texture = ExtResource("3_crater_tex")
+
+[node name="FirePivot" type="Node2D" parent="CratersLayer/Crater3"]
+z_index = 1
+position = Vector2(0, 10)
+
+[node name="FireAnim" type="AnimatedSprite2D" parent="CratersLayer/Crater3/FirePivot"]
+texture_filter = 1
+material = SubResource("CanvasMat_unshaded")
+sprite_frames = ExtResource("7_impact_frames")
+animation = &"crater_fire"
+offset = Vector2(0, -24)
+
+[node name="Crater4" type="Sprite2D" parent="CratersLayer"]
+visible = false
+texture_filter = 1
+material = ExtResource("2_crater_mat")
+texture = ExtResource("3_crater_tex")
+
+[node name="FirePivot" type="Node2D" parent="CratersLayer/Crater4"]
+z_index = 1
+position = Vector2(0, 10)
+
+[node name="FireAnim" type="AnimatedSprite2D" parent="CratersLayer/Crater4/FirePivot"]
+texture_filter = 1
+material = SubResource("CanvasMat_unshaded")
+sprite_frames = ExtResource("7_impact_frames")
+animation = &"crater_fire"
+offset = Vector2(0, -24)
+
+[node name="Crater5" type="Sprite2D" parent="CratersLayer"]
+visible = false
+texture_filter = 1
+material = ExtResource("2_crater_mat")
+texture = ExtResource("3_crater_tex")
+
+[node name="FirePivot" type="Node2D" parent="CratersLayer/Crater5"]
+z_index = 1
+position = Vector2(0, 10)
+
+[node name="FireAnim" type="AnimatedSprite2D" parent="CratersLayer/Crater5/FirePivot"]
+texture_filter = 1
+material = SubResource("CanvasMat_unshaded")
+sprite_frames = ExtResource("7_impact_frames")
+animation = &"crater_fire"
+offset = Vector2(0, -24)
+
+[node name="Crater6" type="Sprite2D" parent="CratersLayer"]
+visible = false
+texture_filter = 1
+material = ExtResource("2_crater_mat")
+texture = ExtResource("3_crater_tex")
+
+[node name="FirePivot" type="Node2D" parent="CratersLayer/Crater6"]
+z_index = 1
+position = Vector2(0, 10)
+
+[node name="FireAnim" type="AnimatedSprite2D" parent="CratersLayer/Crater6/FirePivot"]
+texture_filter = 1
+material = SubResource("CanvasMat_unshaded")
+sprite_frames = ExtResource("7_impact_frames")
+animation = &"crater_fire"
+offset = Vector2(0, -24)
+
+[node name="Crater7" type="Sprite2D" parent="CratersLayer"]
+visible = false
+texture_filter = 1
+material = ExtResource("2_crater_mat")
+texture = ExtResource("3_crater_tex")
+
+[node name="FirePivot" type="Node2D" parent="CratersLayer/Crater7"]
+z_index = 1
+position = Vector2(0, 10)
+
+[node name="FireAnim" type="AnimatedSprite2D" parent="CratersLayer/Crater7/FirePivot"]
+texture_filter = 1
+material = SubResource("CanvasMat_unshaded")
+sprite_frames = ExtResource("7_impact_frames")
+animation = &"crater_fire"
+offset = Vector2(0, -24)
+
+[node name="Crater8" type="Sprite2D" parent="CratersLayer"]
+visible = false
+texture_filter = 1
+material = ExtResource("2_crater_mat")
+texture = ExtResource("3_crater_tex")
+
+[node name="FirePivot" type="Node2D" parent="CratersLayer/Crater8"]
+z_index = 1
+position = Vector2(0, 10)
+
+[node name="FireAnim" type="AnimatedSprite2D" parent="CratersLayer/Crater8/FirePivot"]
+texture_filter = 1
+material = SubResource("CanvasMat_unshaded")
+sprite_frames = ExtResource("7_impact_frames")
+animation = &"crater_fire"
+offset = Vector2(0, -24)
+
+[node name="Crater9" type="Sprite2D" parent="CratersLayer"]
+visible = false
+texture_filter = 1
+material = ExtResource("2_crater_mat")
+texture = ExtResource("3_crater_tex")
+
+[node name="FirePivot" type="Node2D" parent="CratersLayer/Crater9"]
+z_index = 1
+position = Vector2(0, 10)
+
+[node name="FireAnim" type="AnimatedSprite2D" parent="CratersLayer/Crater9/FirePivot"]
+texture_filter = 1
+material = SubResource("CanvasMat_unshaded")
+sprite_frames = ExtResource("7_impact_frames")
+animation = &"crater_fire"
+offset = Vector2(0, -24)
+
+[node name="Crater10" type="Sprite2D" parent="CratersLayer"]
+visible = false
+texture_filter = 1
+material = ExtResource("2_crater_mat")
+texture = ExtResource("3_crater_tex")
+
+[node name="FirePivot" type="Node2D" parent="CratersLayer/Crater10"]
+z_index = 1
+position = Vector2(0, 10)
+
+[node name="FireAnim" type="AnimatedSprite2D" parent="CratersLayer/Crater10/FirePivot"]
+texture_filter = 1
+material = SubResource("CanvasMat_unshaded")
+sprite_frames = ExtResource("7_impact_frames")
+animation = &"crater_fire"
+offset = Vector2(0, -24)
+
+[node name="Crater11" type="Sprite2D" parent="CratersLayer"]
+visible = false
+texture_filter = 1
+material = ExtResource("2_crater_mat")
+texture = ExtResource("3_crater_tex")
+
+[node name="FirePivot" type="Node2D" parent="CratersLayer/Crater11"]
+z_index = 1
+position = Vector2(0, 10)
+
+[node name="FireAnim" type="AnimatedSprite2D" parent="CratersLayer/Crater11/FirePivot"]
+texture_filter = 1
+material = SubResource("CanvasMat_unshaded")
+sprite_frames = ExtResource("7_impact_frames")
+animation = &"crater_fire"
+offset = Vector2(0, -24)
+
+[node name="Crater12" type="Sprite2D" parent="CratersLayer"]
+visible = false
+texture_filter = 1
+material = ExtResource("2_crater_mat")
+texture = ExtResource("3_crater_tex")
+
+[node name="FirePivot" type="Node2D" parent="CratersLayer/Crater12"]
+z_index = 1
+position = Vector2(0, 10)
+
+[node name="FireAnim" type="AnimatedSprite2D" parent="CratersLayer/Crater12/FirePivot"]
+texture_filter = 1
+material = SubResource("CanvasMat_unshaded")
+sprite_frames = ExtResource("7_impact_frames")
+animation = &"crater_fire"
+offset = Vector2(0, -24)
+
+[node name="Crater13" type="Sprite2D" parent="CratersLayer"]
+visible = false
+texture_filter = 1
+material = ExtResource("2_crater_mat")
+texture = ExtResource("3_crater_tex")
+
+[node name="FirePivot" type="Node2D" parent="CratersLayer/Crater13"]
+z_index = 1
+position = Vector2(0, 10)
+
+[node name="FireAnim" type="AnimatedSprite2D" parent="CratersLayer/Crater13/FirePivot"]
+texture_filter = 1
+material = SubResource("CanvasMat_unshaded")
+sprite_frames = ExtResource("7_impact_frames")
+animation = &"crater_fire"
+offset = Vector2(0, -24)
+
+[node name="Crater14" type="Sprite2D" parent="CratersLayer"]
+visible = false
+texture_filter = 1
+material = ExtResource("2_crater_mat")
+texture = ExtResource("3_crater_tex")
+
+[node name="FirePivot" type="Node2D" parent="CratersLayer/Crater14"]
+z_index = 1
+position = Vector2(0, 10)
+
+[node name="FireAnim" type="AnimatedSprite2D" parent="CratersLayer/Crater14/FirePivot"]
+texture_filter = 1
+material = SubResource("CanvasMat_unshaded")
+sprite_frames = ExtResource("7_impact_frames")
+animation = &"crater_fire"
+offset = Vector2(0, -24)
+
+[node name="Crater15" type="Sprite2D" parent="CratersLayer"]
+visible = false
+texture_filter = 1
+material = ExtResource("2_crater_mat")
+texture = ExtResource("8_scorch_tex")
+
+[node name="FirePivot" type="Node2D" parent="CratersLayer/Crater15"]
+z_index = 1
+position = Vector2(0, 10)
+
+[node name="FireAnim" type="AnimatedSprite2D" parent="CratersLayer/Crater15/FirePivot"]
+texture_filter = 1
+material = SubResource("CanvasMat_unshaded")
+sprite_frames = ExtResource("7_impact_frames")
+animation = &"scorch_fire"
+offset = Vector2(0, -24)
+
+[node name="TargetsLayer" type="Node2D" parent="."]
+z_index = -2
+
+[node name="Target0" type="Node2D" parent="TargetsLayer"]
+visible = false
+
+[node name="ShadowSprite" type="Sprite2D" parent="TargetsLayer/Target0"]
+modulate = Color(0.05, 0.04, 0.12, 0.45)
+texture_filter = 1
+texture = ExtResource("6_shadow_tex")
+
+[node name="ReticleOuter" type="Sprite2D" parent="TargetsLayer/Target0"]
+texture_filter = 1
+material = SubResource("CanvasMat_add")
+texture = ExtResource("4_reticle_tex")
+
+[node name="InnerPivot" type="Node2D" parent="TargetsLayer/Target0"]
+scale = Vector2(1, 0.62)
+
+[node name="ReticleInner" type="Sprite2D" parent="TargetsLayer/Target0/InnerPivot"]
+texture_filter = 1
+material = SubResource("CanvasMat_add")
+texture = ExtResource("5_glyph_tex")
+
+[node name="Target1" type="Node2D" parent="TargetsLayer"]
+visible = false
+
+[node name="ShadowSprite" type="Sprite2D" parent="TargetsLayer/Target1"]
+modulate = Color(0.05, 0.04, 0.12, 0.45)
+texture_filter = 1
+texture = ExtResource("6_shadow_tex")
+
+[node name="ReticleOuter" type="Sprite2D" parent="TargetsLayer/Target1"]
+texture_filter = 1
+material = SubResource("CanvasMat_add")
+texture = ExtResource("4_reticle_tex")
+
+[node name="InnerPivot" type="Node2D" parent="TargetsLayer/Target1"]
+scale = Vector2(1, 0.62)
+
+[node name="ReticleInner" type="Sprite2D" parent="TargetsLayer/Target1/InnerPivot"]
+texture_filter = 1
+material = SubResource("CanvasMat_add")
+texture = ExtResource("5_glyph_tex")
+
+[node name="Target2" type="Node2D" parent="TargetsLayer"]
+visible = false
+
+[node name="ShadowSprite" type="Sprite2D" parent="TargetsLayer/Target2"]
+modulate = Color(0.05, 0.04, 0.12, 0.45)
+texture_filter = 1
+texture = ExtResource("6_shadow_tex")
+
+[node name="ReticleOuter" type="Sprite2D" parent="TargetsLayer/Target2"]
+texture_filter = 1
+material = SubResource("CanvasMat_add")
+texture = ExtResource("4_reticle_tex")
+
+[node name="InnerPivot" type="Node2D" parent="TargetsLayer/Target2"]
+scale = Vector2(1, 0.62)
+
+[node name="ReticleInner" type="Sprite2D" parent="TargetsLayer/Target2/InnerPivot"]
+texture_filter = 1
+material = SubResource("CanvasMat_add")
+texture = ExtResource("5_glyph_tex")
+
+[node name="Target3" type="Node2D" parent="TargetsLayer"]
+visible = false
+
+[node name="ShadowSprite" type="Sprite2D" parent="TargetsLayer/Target3"]
+modulate = Color(0.05, 0.04, 0.12, 0.45)
+texture_filter = 1
+texture = ExtResource("6_shadow_tex")
+
+[node name="ReticleOuter" type="Sprite2D" parent="TargetsLayer/Target3"]
+texture_filter = 1
+material = SubResource("CanvasMat_add")
+texture = ExtResource("4_reticle_tex")
+
+[node name="InnerPivot" type="Node2D" parent="TargetsLayer/Target3"]
+scale = Vector2(1, 0.62)
+
+[node name="ReticleInner" type="Sprite2D" parent="TargetsLayer/Target3/InnerPivot"]
+texture_filter = 1
+material = SubResource("CanvasMat_add")
+texture = ExtResource("5_glyph_tex")
+
+[node name="Target4" type="Node2D" parent="TargetsLayer"]
+visible = false
+
+[node name="ShadowSprite" type="Sprite2D" parent="TargetsLayer/Target4"]
+modulate = Color(0.05, 0.04, 0.12, 0.45)
+texture_filter = 1
+texture = ExtResource("6_shadow_tex")
+
+[node name="ReticleOuter" type="Sprite2D" parent="TargetsLayer/Target4"]
+texture_filter = 1
+material = SubResource("CanvasMat_add")
+texture = ExtResource("4_reticle_tex")
+
+[node name="InnerPivot" type="Node2D" parent="TargetsLayer/Target4"]
+scale = Vector2(1, 0.62)
+
+[node name="ReticleInner" type="Sprite2D" parent="TargetsLayer/Target4/InnerPivot"]
+texture_filter = 1
+material = SubResource("CanvasMat_add")
+texture = ExtResource("5_glyph_tex")
+
+[node name="Target5" type="Node2D" parent="TargetsLayer"]
+visible = false
+
+[node name="ShadowSprite" type="Sprite2D" parent="TargetsLayer/Target5"]
+modulate = Color(0.05, 0.04, 0.12, 0.45)
+texture_filter = 1
+texture = ExtResource("6_shadow_tex")
+
+[node name="ReticleOuter" type="Sprite2D" parent="TargetsLayer/Target5"]
+texture_filter = 1
+material = SubResource("CanvasMat_add")
+texture = ExtResource("4_reticle_tex")
+
+[node name="InnerPivot" type="Node2D" parent="TargetsLayer/Target5"]
+scale = Vector2(1, 0.62)
+
+[node name="ReticleInner" type="Sprite2D" parent="TargetsLayer/Target5/InnerPivot"]
+texture_filter = 1
+material = SubResource("CanvasMat_add")
+texture = ExtResource("5_glyph_tex")
+
+[node name="Target6" type="Node2D" parent="TargetsLayer"]
+visible = false
+
+[node name="ShadowSprite" type="Sprite2D" parent="TargetsLayer/Target6"]
+modulate = Color(0.05, 0.04, 0.12, 0.45)
+texture_filter = 1
+texture = ExtResource("6_shadow_tex")
+
+[node name="ReticleOuter" type="Sprite2D" parent="TargetsLayer/Target6"]
+texture_filter = 1
+material = SubResource("CanvasMat_add")
+texture = ExtResource("4_reticle_tex")
+
+[node name="InnerPivot" type="Node2D" parent="TargetsLayer/Target6"]
+scale = Vector2(1, 0.62)
+
+[node name="ReticleInner" type="Sprite2D" parent="TargetsLayer/Target6/InnerPivot"]
+texture_filter = 1
+material = SubResource("CanvasMat_add")
+texture = ExtResource("5_glyph_tex")
+
+[node name="Target7" type="Node2D" parent="TargetsLayer"]
+visible = false
+
+[node name="ShadowSprite" type="Sprite2D" parent="TargetsLayer/Target7"]
+modulate = Color(0.05, 0.04, 0.12, 0.45)
+texture_filter = 1
+texture = ExtResource("6_shadow_tex")
+
+[node name="ReticleOuter" type="Sprite2D" parent="TargetsLayer/Target7"]
+texture_filter = 1
+material = SubResource("CanvasMat_add")
+texture = ExtResource("4_reticle_tex")
+
+[node name="InnerPivot" type="Node2D" parent="TargetsLayer/Target7"]
+scale = Vector2(1, 0.62)
+
+[node name="ReticleInner" type="Sprite2D" parent="TargetsLayer/Target7/InnerPivot"]
+texture_filter = 1
+material = SubResource("CanvasMat_add")
+texture = ExtResource("5_glyph_tex")
+
+[node name="Target8" type="Node2D" parent="TargetsLayer"]
+visible = false
+
+[node name="ShadowSprite" type="Sprite2D" parent="TargetsLayer/Target8"]
+modulate = Color(0.05, 0.04, 0.12, 0.45)
+texture_filter = 1
+texture = ExtResource("6_shadow_tex")
+
+[node name="ReticleOuter" type="Sprite2D" parent="TargetsLayer/Target8"]
+texture_filter = 1
+material = SubResource("CanvasMat_add")
+texture = ExtResource("4_reticle_tex")
+
+[node name="InnerPivot" type="Node2D" parent="TargetsLayer/Target8"]
+scale = Vector2(1, 0.62)
+
+[node name="ReticleInner" type="Sprite2D" parent="TargetsLayer/Target8/InnerPivot"]
+texture_filter = 1
+material = SubResource("CanvasMat_add")
+texture = ExtResource("5_glyph_tex")
+
+[node name="Target9" type="Node2D" parent="TargetsLayer"]
+visible = false
+
+[node name="ShadowSprite" type="Sprite2D" parent="TargetsLayer/Target9"]
+modulate = Color(0.05, 0.04, 0.12, 0.45)
+texture_filter = 1
+texture = ExtResource("6_shadow_tex")
+
+[node name="ReticleOuter" type="Sprite2D" parent="TargetsLayer/Target9"]
+texture_filter = 1
+material = SubResource("CanvasMat_add")
+texture = ExtResource("4_reticle_tex")
+
+[node name="InnerPivot" type="Node2D" parent="TargetsLayer/Target9"]
+scale = Vector2(1, 0.62)
+
+[node name="ReticleInner" type="Sprite2D" parent="TargetsLayer/Target9/InnerPivot"]
+texture_filter = 1
+material = SubResource("CanvasMat_add")
+texture = ExtResource("5_glyph_tex")
+
+[node name="ImpactsLayer" type="Node2D" parent="."]
+z_index = 12
+
+[node name="Impact0" type="Node2D" parent="ImpactsLayer"]
+visible = false
+
+[node name="PlumeAnim" type="AnimatedSprite2D" parent="ImpactsLayer/Impact0"]
+texture_filter = 1
+material = SubResource("CanvasMat_unshaded")
+sprite_frames = ExtResource("7_impact_frames")
+animation = &"plume"
+offset = Vector2(0, -12)
+
+[node name="ShockAnim" type="AnimatedSprite2D" parent="ImpactsLayer/Impact0"]
+texture_filter = 1
+material = SubResource("CanvasMat_add")
+sprite_frames = ExtResource("7_impact_frames")
+animation = &"shock"
+offset = Vector2(3, 12)
+
+[node name="Impact1" type="Node2D" parent="ImpactsLayer"]
+visible = false
+
+[node name="PlumeAnim" type="AnimatedSprite2D" parent="ImpactsLayer/Impact1"]
+texture_filter = 1
+material = SubResource("CanvasMat_unshaded")
+sprite_frames = ExtResource("7_impact_frames")
+animation = &"plume"
+offset = Vector2(0, -12)
+
+[node name="ShockAnim" type="AnimatedSprite2D" parent="ImpactsLayer/Impact1"]
+texture_filter = 1
+material = SubResource("CanvasMat_add")
+sprite_frames = ExtResource("7_impact_frames")
+animation = &"shock"
+offset = Vector2(3, 12)
+
+[node name="Impact2" type="Node2D" parent="ImpactsLayer"]
+visible = false
+
+[node name="PlumeAnim" type="AnimatedSprite2D" parent="ImpactsLayer/Impact2"]
+texture_filter = 1
+material = SubResource("CanvasMat_unshaded")
+sprite_frames = ExtResource("7_impact_frames")
+animation = &"plume"
+offset = Vector2(0, -12)
+
+[node name="ShockAnim" type="AnimatedSprite2D" parent="ImpactsLayer/Impact2"]
+texture_filter = 1
+material = SubResource("CanvasMat_add")
+sprite_frames = ExtResource("7_impact_frames")
+animation = &"shock"
+offset = Vector2(3, 12)
+
+[node name="Impact3" type="Node2D" parent="ImpactsLayer"]
+visible = false
+
+[node name="PlumeAnim" type="AnimatedSprite2D" parent="ImpactsLayer/Impact3"]
+texture_filter = 1
+material = SubResource("CanvasMat_unshaded")
+sprite_frames = ExtResource("7_impact_frames")
+animation = &"plume"
+offset = Vector2(0, -12)
+
+[node name="ShockAnim" type="AnimatedSprite2D" parent="ImpactsLayer/Impact3"]
+texture_filter = 1
+material = SubResource("CanvasMat_add")
+sprite_frames = ExtResource("7_impact_frames")
+animation = &"shock"
+offset = Vector2(3, 12)
+
+[node name="Impact4" type="Node2D" parent="ImpactsLayer"]
+visible = false
+
+[node name="PlumeAnim" type="AnimatedSprite2D" parent="ImpactsLayer/Impact4"]
+texture_filter = 1
+material = SubResource("CanvasMat_unshaded")
+sprite_frames = ExtResource("7_impact_frames")
+animation = &"plume"
+offset = Vector2(0, -12)
+
+[node name="ShockAnim" type="AnimatedSprite2D" parent="ImpactsLayer/Impact4"]
+texture_filter = 1
+material = SubResource("CanvasMat_add")
+sprite_frames = ExtResource("7_impact_frames")
+animation = &"shock"
+offset = Vector2(3, 12)
+
+[node name="Impact5" type="Node2D" parent="ImpactsLayer"]
+visible = false
+
+[node name="PlumeAnim" type="AnimatedSprite2D" parent="ImpactsLayer/Impact5"]
+texture_filter = 1
+material = SubResource("CanvasMat_unshaded")
+sprite_frames = ExtResource("7_impact_frames")
+animation = &"plume"
+offset = Vector2(0, -12)
+
+[node name="ShockAnim" type="AnimatedSprite2D" parent="ImpactsLayer/Impact5"]
+texture_filter = 1
+material = SubResource("CanvasMat_add")
+sprite_frames = ExtResource("7_impact_frames")
+animation = &"shock"
+offset = Vector2(3, 12)
+
+[node name="Impact6" type="Node2D" parent="ImpactsLayer"]
+visible = false
+
+[node name="PlumeAnim" type="AnimatedSprite2D" parent="ImpactsLayer/Impact6"]
+texture_filter = 1
+material = SubResource("CanvasMat_unshaded")
+sprite_frames = ExtResource("7_impact_frames")
+animation = &"plume"
+offset = Vector2(0, -12)
+
+[node name="ShockAnim" type="AnimatedSprite2D" parent="ImpactsLayer/Impact6"]
+texture_filter = 1
+material = SubResource("CanvasMat_add")
+sprite_frames = ExtResource("7_impact_frames")
+animation = &"shock"
+offset = Vector2(3, 12)
+
+[node name="Impact7" type="Node2D" parent="ImpactsLayer"]
+visible = false
+
+[node name="PlumeAnim" type="AnimatedSprite2D" parent="ImpactsLayer/Impact7"]
+texture_filter = 1
+material = SubResource("CanvasMat_unshaded")
+sprite_frames = ExtResource("7_impact_frames")
+animation = &"plume"
+offset = Vector2(0, -12)
+
+[node name="ShockAnim" type="AnimatedSprite2D" parent="ImpactsLayer/Impact7"]
+texture_filter = 1
+material = SubResource("CanvasMat_add")
+sprite_frames = ExtResource("7_impact_frames")
+animation = &"shock"
+offset = Vector2(3, 12)
+
+[node name="Impact8" type="Node2D" parent="ImpactsLayer"]
+visible = false
+
+[node name="PlumeAnim" type="AnimatedSprite2D" parent="ImpactsLayer/Impact8"]
+texture_filter = 1
+material = SubResource("CanvasMat_unshaded")
+sprite_frames = ExtResource("7_impact_frames")
+animation = &"plume"
+offset = Vector2(0, -12)
+
+[node name="ShockAnim" type="AnimatedSprite2D" parent="ImpactsLayer/Impact8"]
+texture_filter = 1
+material = SubResource("CanvasMat_add")
+sprite_frames = ExtResource("7_impact_frames")
+animation = &"shock"
+offset = Vector2(3, 12)
+
+[node name="Impact9" type="Node2D" parent="ImpactsLayer"]
+visible = false
+
+[node name="PlumeAnim" type="AnimatedSprite2D" parent="ImpactsLayer/Impact9"]
+texture_filter = 1
+material = SubResource("CanvasMat_unshaded")
+sprite_frames = ExtResource("7_impact_frames")
+animation = &"plume"
+offset = Vector2(0, -12)
+
+[node name="ShockAnim" type="AnimatedSprite2D" parent="ImpactsLayer/Impact9"]
+texture_filter = 1
+material = SubResource("CanvasMat_add")
+sprite_frames = ExtResource("7_impact_frames")
+animation = &"shock"
+offset = Vector2(3, 12)
+
+[node name="MeteorsLayer" type="Node2D" parent="."]
+z_index = 13
+
+[node name="Meteor0" type="Node2D" parent="MeteorsLayer"]
+visible = false
+
+[node name="HeadPivot" type="Node2D" parent="MeteorsLayer/Meteor0"]
+
+[node name="MeteorGhost" type="AnimatedSprite2D" parent="MeteorsLayer/Meteor0/HeadPivot"]
+position = Vector2(-14, -14)
+scale = Vector2(0.84, 0.84)
+texture_filter = 1
+material = SubResource("CanvasMat_add")
+sprite_frames = ExtResource("7_impact_frames")
+animation = &"fall"
+offset = Vector2(-12, -13)
+
+[node name="MeteorAnim" type="AnimatedSprite2D" parent="MeteorsLayer/Meteor0/HeadPivot"]
+texture_filter = 1
+material = SubResource("CanvasMat_unshaded")
+sprite_frames = ExtResource("7_impact_frames")
+animation = &"fall"
+offset = Vector2(-12, -13)
+
+[node name="Meteor1" type="Node2D" parent="MeteorsLayer"]
+visible = false
+
+[node name="HeadPivot" type="Node2D" parent="MeteorsLayer/Meteor1"]
+
+[node name="MeteorGhost" type="AnimatedSprite2D" parent="MeteorsLayer/Meteor1/HeadPivot"]
+position = Vector2(-14, -14)
+scale = Vector2(0.84, 0.84)
+texture_filter = 1
+material = SubResource("CanvasMat_add")
+sprite_frames = ExtResource("7_impact_frames")
+animation = &"fall"
+offset = Vector2(-12, -13)
+
+[node name="MeteorAnim" type="AnimatedSprite2D" parent="MeteorsLayer/Meteor1/HeadPivot"]
+texture_filter = 1
+material = SubResource("CanvasMat_unshaded")
+sprite_frames = ExtResource("7_impact_frames")
+animation = &"fall"
+offset = Vector2(-12, -13)
+
+[node name="Meteor2" type="Node2D" parent="MeteorsLayer"]
+visible = false
+
+[node name="HeadPivot" type="Node2D" parent="MeteorsLayer/Meteor2"]
+
+[node name="MeteorGhost" type="AnimatedSprite2D" parent="MeteorsLayer/Meteor2/HeadPivot"]
+position = Vector2(-14, -14)
+scale = Vector2(0.84, 0.84)
+texture_filter = 1
+material = SubResource("CanvasMat_add")
+sprite_frames = ExtResource("7_impact_frames")
+animation = &"fall"
+offset = Vector2(-12, -13)
+
+[node name="MeteorAnim" type="AnimatedSprite2D" parent="MeteorsLayer/Meteor2/HeadPivot"]
+texture_filter = 1
+material = SubResource("CanvasMat_unshaded")
+sprite_frames = ExtResource("7_impact_frames")
+animation = &"fall"
+offset = Vector2(-12, -13)
+
+[node name="Meteor3" type="Node2D" parent="MeteorsLayer"]
+visible = false
+
+[node name="HeadPivot" type="Node2D" parent="MeteorsLayer/Meteor3"]
+
+[node name="MeteorGhost" type="AnimatedSprite2D" parent="MeteorsLayer/Meteor3/HeadPivot"]
+position = Vector2(-14, -14)
+scale = Vector2(0.84, 0.84)
+texture_filter = 1
+material = SubResource("CanvasMat_add")
+sprite_frames = ExtResource("7_impact_frames")
+animation = &"fall"
+offset = Vector2(-12, -13)
+
+[node name="MeteorAnim" type="AnimatedSprite2D" parent="MeteorsLayer/Meteor3/HeadPivot"]
+texture_filter = 1
+material = SubResource("CanvasMat_unshaded")
+sprite_frames = ExtResource("7_impact_frames")
+animation = &"fall"
+offset = Vector2(-12, -13)
+
+[node name="Meteor4" type="Node2D" parent="MeteorsLayer"]
+visible = false
+
+[node name="HeadPivot" type="Node2D" parent="MeteorsLayer/Meteor4"]
+
+[node name="MeteorGhost" type="AnimatedSprite2D" parent="MeteorsLayer/Meteor4/HeadPivot"]
+position = Vector2(-14, -14)
+scale = Vector2(0.84, 0.84)
+texture_filter = 1
+material = SubResource("CanvasMat_add")
+sprite_frames = ExtResource("7_impact_frames")
+animation = &"fall"
+offset = Vector2(-12, -13)
+
+[node name="MeteorAnim" type="AnimatedSprite2D" parent="MeteorsLayer/Meteor4/HeadPivot"]
+texture_filter = 1
+material = SubResource("CanvasMat_unshaded")
+sprite_frames = ExtResource("7_impact_frames")
+animation = &"fall"
+offset = Vector2(-12, -13)
+
+[node name="Meteor5" type="Node2D" parent="MeteorsLayer"]
+visible = false
+
+[node name="HeadPivot" type="Node2D" parent="MeteorsLayer/Meteor5"]
+
+[node name="MeteorGhost" type="AnimatedSprite2D" parent="MeteorsLayer/Meteor5/HeadPivot"]
+position = Vector2(-14, -14)
+scale = Vector2(0.84, 0.84)
+texture_filter = 1
+material = SubResource("CanvasMat_add")
+sprite_frames = ExtResource("7_impact_frames")
+animation = &"fall"
+offset = Vector2(-12, -13)
+
+[node name="MeteorAnim" type="AnimatedSprite2D" parent="MeteorsLayer/Meteor5/HeadPivot"]
+texture_filter = 1
+material = SubResource("CanvasMat_unshaded")
+sprite_frames = ExtResource("7_impact_frames")
+animation = &"fall"
+offset = Vector2(-12, -13)
+
+[node name="Meteor6" type="Node2D" parent="MeteorsLayer"]
+visible = false
+
+[node name="HeadPivot" type="Node2D" parent="MeteorsLayer/Meteor6"]
+
+[node name="MeteorGhost" type="AnimatedSprite2D" parent="MeteorsLayer/Meteor6/HeadPivot"]
+position = Vector2(-14, -14)
+scale = Vector2(0.84, 0.84)
+texture_filter = 1
+material = SubResource("CanvasMat_add")
+sprite_frames = ExtResource("7_impact_frames")
+animation = &"fall"
+offset = Vector2(-12, -13)
+
+[node name="MeteorAnim" type="AnimatedSprite2D" parent="MeteorsLayer/Meteor6/HeadPivot"]
+texture_filter = 1
+material = SubResource("CanvasMat_unshaded")
+sprite_frames = ExtResource("7_impact_frames")
+animation = &"fall"
+offset = Vector2(-12, -13)
+
+[node name="Meteor7" type="Node2D" parent="MeteorsLayer"]
+visible = false
+
+[node name="HeadPivot" type="Node2D" parent="MeteorsLayer/Meteor7"]
+
+[node name="MeteorGhost" type="AnimatedSprite2D" parent="MeteorsLayer/Meteor7/HeadPivot"]
+position = Vector2(-14, -14)
+scale = Vector2(0.84, 0.84)
+texture_filter = 1
+material = SubResource("CanvasMat_add")
+sprite_frames = ExtResource("7_impact_frames")
+animation = &"fall"
+offset = Vector2(-12, -13)
+
+[node name="MeteorAnim" type="AnimatedSprite2D" parent="MeteorsLayer/Meteor7/HeadPivot"]
+texture_filter = 1
+material = SubResource("CanvasMat_unshaded")
+sprite_frames = ExtResource("7_impact_frames")
+animation = &"fall"
+offset = Vector2(-12, -13)
+
+[node name="Meteor8" type="Node2D" parent="MeteorsLayer"]
+visible = false
+
+[node name="HeadPivot" type="Node2D" parent="MeteorsLayer/Meteor8"]
+
+[node name="MeteorGhost" type="AnimatedSprite2D" parent="MeteorsLayer/Meteor8/HeadPivot"]
+position = Vector2(-14, -14)
+scale = Vector2(0.84, 0.84)
+texture_filter = 1
+material = SubResource("CanvasMat_add")
+sprite_frames = ExtResource("7_impact_frames")
+animation = &"fall"
+offset = Vector2(-12, -13)
+
+[node name="MeteorAnim" type="AnimatedSprite2D" parent="MeteorsLayer/Meteor8/HeadPivot"]
+texture_filter = 1
+material = SubResource("CanvasMat_unshaded")
+sprite_frames = ExtResource("7_impact_frames")
+animation = &"fall"
+offset = Vector2(-12, -13)
+
+[node name="Meteor9" type="Node2D" parent="MeteorsLayer"]
+visible = false
+
+[node name="HeadPivot" type="Node2D" parent="MeteorsLayer/Meteor9"]
+
+[node name="MeteorGhost" type="AnimatedSprite2D" parent="MeteorsLayer/Meteor9/HeadPivot"]
+position = Vector2(-14, -14)
+scale = Vector2(0.84, 0.84)
+texture_filter = 1
+material = SubResource("CanvasMat_add")
+sprite_frames = ExtResource("7_impact_frames")
+animation = &"fall"
+offset = Vector2(-12, -13)
+
+[node name="MeteorAnim" type="AnimatedSprite2D" parent="MeteorsLayer/Meteor9/HeadPivot"]
+texture_filter = 1
+material = SubResource("CanvasMat_unshaded")
+sprite_frames = ExtResource("7_impact_frames")
+animation = &"fall"
+offset = Vector2(-12, -13)
+
+[node name="RiftsLayer" type="Node2D" parent="."]
+z_index = 14
+
+[node name="VolleyRift0" type="Node2D" parent="RiftsLayer"]
+visible = false
+
+[node name="RiftGlow" type="Sprite2D" parent="RiftsLayer/VolleyRift0"]
+modulate = Color(1, 0.92, 0.56, 0.55)
+scale = Vector2(1.4, 0.9)
+texture_filter = 1
+material = SubResource("CanvasMat_add")
+texture = ExtResource("5_glyph_tex")
+
+[node name="RiftAnim" type="AnimatedSprite2D" parent="RiftsLayer/VolleyRift0"]
+texture_filter = 1
+material = SubResource("CanvasMat_unshaded")
+sprite_frames = ExtResource("7_impact_frames")
+animation = &"rift"
+
+[node name="VolleyRift1" type="Node2D" parent="RiftsLayer"]
+visible = false
+
+[node name="RiftGlow" type="Sprite2D" parent="RiftsLayer/VolleyRift1"]
+modulate = Color(1, 0.92, 0.56, 0.55)
+scale = Vector2(1.4, 0.9)
+texture_filter = 1
+material = SubResource("CanvasMat_add")
+texture = ExtResource("5_glyph_tex")
+
+[node name="RiftAnim" type="AnimatedSprite2D" parent="RiftsLayer/VolleyRift1"]
+texture_filter = 1
+material = SubResource("CanvasMat_unshaded")
+sprite_frames = ExtResource("7_impact_frames")
+animation = &"rift"
+
+[node name="VolleyRift2" type="Node2D" parent="RiftsLayer"]
+visible = false
+
+[node name="RiftGlow" type="Sprite2D" parent="RiftsLayer/VolleyRift2"]
+modulate = Color(1, 0.92, 0.56, 0.55)
+scale = Vector2(1.4, 0.9)
+texture_filter = 1
+material = SubResource("CanvasMat_add")
+texture = ExtResource("5_glyph_tex")
+
+[node name="RiftAnim" type="AnimatedSprite2D" parent="RiftsLayer/VolleyRift2"]
+texture_filter = 1
+material = SubResource("CanvasMat_unshaded")
+sprite_frames = ExtResource("7_impact_frames")
+animation = &"rift"

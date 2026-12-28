@@ -1,0 +1,414 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/story/clue_web_overlay.gd" id="1_script"]
+[ext_resource type="Theme" path="res://ui/theme/main_theme.tres" id="2_theme"]
+[ext_resource type="Texture2D" path="res://ui/theme/textures/ui_icon_close_24x24.png" id="3_close"]
+
+[node name="ClueWebOverlay" type="Control"]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_script")
+
+[node name="Dimmer" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.024, 0.027, 0.063, 0.8)
+
+[node name="CenterBox" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MainPanel" type="PanelContainer" parent="CenterBox"]
+custom_minimum_size = Vector2(1140, 610)
+layout_mode = 2
+
+[node name="RootVBox" type="VBoxContainer" parent="CenterBox/MainPanel"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="HeaderRow" type="HBoxContainer" parent="CenterBox/MainPanel/RootVBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="CenterBox/MainPanel/RootVBox/HeaderRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.941, 0.659, 1)
+theme_override_font_sizes/font_size = 22
+text = "酒馆密窖 · 真相星图"
+
+[node name="CountLabel" type="Label" parent="CenterBox/MainPanel/RootVBox/HeaderRow"]
+custom_minimum_size = Vector2(148, 28)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.549, 0.878, 0.922, 1)
+theme_override_font_sizes/font_size = 15
+text = "已查明 00 / 40"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="CloseBtn" type="Button" parent="CenterBox/MainPanel/RootVBox/HeaderRow"]
+texture_filter = 1
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"CloseIconButton"
+icon = ExtResource("3_close")
+icon_alignment = 1
+
+[node name="BodyRow" type="HBoxContainer" parent="CenterBox/MainPanel/RootVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 12
+
+[node name="ConstellationPanel" type="PanelContainer" parent="CenterBox/MainPanel/RootVBox/BodyRow"]
+custom_minimum_size = Vector2(760, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 2.3
+theme_type_variation = &"SubPanel"
+
+[node name="ConstellationVBox" type="VBoxContainer" parent="CenterBox/MainPanel/RootVBox/BodyRow/ConstellationPanel"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="ClueGrid" type="GridContainer" parent="CenterBox/MainPanel/RootVBox/BodyRow/ConstellationPanel/ConstellationVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/h_separation = 6
+theme_override_constants/v_separation = 6
+columns = 5
+
+[node name="NodeSlot00" type="Button" parent="CenterBox/MainPanel/RootVBox/BodyRow/ConstellationPanel/ConstellationVBox/ClueGrid"]
+custom_minimum_size = Vector2(138, 54)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 11
+text = "未查明 #01"
+
+[node name="NodeSlot01" type="Button" parent="CenterBox/MainPanel/RootVBox/BodyRow/ConstellationPanel/ConstellationVBox/ClueGrid"]
+custom_minimum_size = Vector2(138, 54)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 11
+text = "未查明 #02"
+
+[node name="NodeSlot02" type="Button" parent="CenterBox/MainPanel/RootVBox/BodyRow/ConstellationPanel/ConstellationVBox/ClueGrid"]
+custom_minimum_size = Vector2(138, 54)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 11
+text = "未查明 #03"
+
+[node name="NodeSlot03" type="Button" parent="CenterBox/MainPanel/RootVBox/BodyRow/ConstellationPanel/ConstellationVBox/ClueGrid"]
+custom_minimum_size = Vector2(138, 54)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 11
+text = "未查明 #04"
+
+[node name="NodeSlot04" type="Button" parent="CenterBox/MainPanel/RootVBox/BodyRow/ConstellationPanel/ConstellationVBox/ClueGrid"]
+custom_minimum_size = Vector2(138, 54)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 11
+text = "未查明 #05"
+
+[node name="NodeSlot05" type="Button" parent="CenterBox/MainPanel/RootVBox/BodyRow/ConstellationPanel/ConstellationVBox/ClueGrid"]
+custom_minimum_size = Vector2(138, 54)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 11
+text = "未查明 #06"
+
+[node name="NodeSlot06" type="Button" parent="CenterBox/MainPanel/RootVBox/BodyRow/ConstellationPanel/ConstellationVBox/ClueGrid"]
+custom_minimum_size = Vector2(138, 54)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 11
+text = "未查明 #07"
+
+[node name="NodeSlot07" type="Button" parent="CenterBox/MainPanel/RootVBox/BodyRow/ConstellationPanel/ConstellationVBox/ClueGrid"]
+custom_minimum_size = Vector2(138, 54)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 11
+text = "未查明 #08"
+
+[node name="NodeSlot08" type="Button" parent="CenterBox/MainPanel/RootVBox/BodyRow/ConstellationPanel/ConstellationVBox/ClueGrid"]
+custom_minimum_size = Vector2(138, 54)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 11
+text = "未查明 #09"
+
+[node name="NodeSlot09" type="Button" parent="CenterBox/MainPanel/RootVBox/BodyRow/ConstellationPanel/ConstellationVBox/ClueGrid"]
+custom_minimum_size = Vector2(138, 54)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 11
+text = "未查明 #10"
+
+[node name="NodeSlot10" type="Button" parent="CenterBox/MainPanel/RootVBox/BodyRow/ConstellationPanel/ConstellationVBox/ClueGrid"]
+custom_minimum_size = Vector2(138, 54)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 11
+text = "未查明 #11"
+
+[node name="NodeSlot11" type="Button" parent="CenterBox/MainPanel/RootVBox/BodyRow/ConstellationPanel/ConstellationVBox/ClueGrid"]
+custom_minimum_size = Vector2(138, 54)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 11
+text = "未查明 #12"
+
+[node name="NodeSlot12" type="Button" parent="CenterBox/MainPanel/RootVBox/BodyRow/ConstellationPanel/ConstellationVBox/ClueGrid"]
+custom_minimum_size = Vector2(138, 54)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 11
+text = "未查明 #13"
+
+[node name="NodeSlot13" type="Button" parent="CenterBox/MainPanel/RootVBox/BodyRow/ConstellationPanel/ConstellationVBox/ClueGrid"]
+custom_minimum_size = Vector2(138, 54)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 11
+text = "未查明 #14"
+
+[node name="NodeSlot14" type="Button" parent="CenterBox/MainPanel/RootVBox/BodyRow/ConstellationPanel/ConstellationVBox/ClueGrid"]
+custom_minimum_size = Vector2(138, 54)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 11
+text = "未查明 #15"
+
+[node name="NodeSlot15" type="Button" parent="CenterBox/MainPanel/RootVBox/BodyRow/ConstellationPanel/ConstellationVBox/ClueGrid"]
+custom_minimum_size = Vector2(138, 54)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 11
+text = "未查明 #16"
+
+[node name="NodeSlot16" type="Button" parent="CenterBox/MainPanel/RootVBox/BodyRow/ConstellationPanel/ConstellationVBox/ClueGrid"]
+custom_minimum_size = Vector2(138, 54)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 11
+text = "未查明 #17"
+
+[node name="NodeSlot17" type="Button" parent="CenterBox/MainPanel/RootVBox/BodyRow/ConstellationPanel/ConstellationVBox/ClueGrid"]
+custom_minimum_size = Vector2(138, 54)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 11
+text = "未查明 #18"
+
+[node name="NodeSlot18" type="Button" parent="CenterBox/MainPanel/RootVBox/BodyRow/ConstellationPanel/ConstellationVBox/ClueGrid"]
+custom_minimum_size = Vector2(138, 54)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 11
+text = "未查明 #19"
+
+[node name="NodeSlot19" type="Button" parent="CenterBox/MainPanel/RootVBox/BodyRow/ConstellationPanel/ConstellationVBox/ClueGrid"]
+custom_minimum_size = Vector2(138, 54)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 11
+text = "未查明 #20"
+
+[node name="NodeSlot20" type="Button" parent="CenterBox/MainPanel/RootVBox/BodyRow/ConstellationPanel/ConstellationVBox/ClueGrid"]
+custom_minimum_size = Vector2(138, 54)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 11
+text = "未查明 #21"
+
+[node name="NodeSlot21" type="Button" parent="CenterBox/MainPanel/RootVBox/BodyRow/ConstellationPanel/ConstellationVBox/ClueGrid"]
+custom_minimum_size = Vector2(138, 54)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 11
+text = "未查明 #22"
+
+[node name="NodeSlot22" type="Button" parent="CenterBox/MainPanel/RootVBox/BodyRow/ConstellationPanel/ConstellationVBox/ClueGrid"]
+custom_minimum_size = Vector2(138, 54)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 11
+text = "未查明 #23"
+
+[node name="NodeSlot23" type="Button" parent="CenterBox/MainPanel/RootVBox/BodyRow/ConstellationPanel/ConstellationVBox/ClueGrid"]
+custom_minimum_size = Vector2(138, 54)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 11
+text = "未查明 #24"
+
+[node name="NodeSlot24" type="Button" parent="CenterBox/MainPanel/RootVBox/BodyRow/ConstellationPanel/ConstellationVBox/ClueGrid"]
+custom_minimum_size = Vector2(138, 54)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 11
+text = "未查明 #25"
+
+[node name="NodeSlot25" type="Button" parent="CenterBox/MainPanel/RootVBox/BodyRow/ConstellationPanel/ConstellationVBox/ClueGrid"]
+custom_minimum_size = Vector2(138, 54)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 11
+text = "未查明 #26"
+
+[node name="NodeSlot26" type="Button" parent="CenterBox/MainPanel/RootVBox/BodyRow/ConstellationPanel/ConstellationVBox/ClueGrid"]
+custom_minimum_size = Vector2(138, 54)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 11
+text = "未查明 #27"
+
+[node name="NodeSlot27" type="Button" parent="CenterBox/MainPanel/RootVBox/BodyRow/ConstellationPanel/ConstellationVBox/ClueGrid"]
+custom_minimum_size = Vector2(138, 54)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 11
+text = "未查明 #28"
+
+[node name="NodeSlot28" type="Button" parent="CenterBox/MainPanel/RootVBox/BodyRow/ConstellationPanel/ConstellationVBox/ClueGrid"]
+custom_minimum_size = Vector2(138, 54)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 11
+text = "未查明 #29"
+
+[node name="NodeSlot29" type="Button" parent="CenterBox/MainPanel/RootVBox/BodyRow/ConstellationPanel/ConstellationVBox/ClueGrid"]
+custom_minimum_size = Vector2(138, 54)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 11
+text = "未查明 #30"
+
+[node name="NodeSlot30" type="Button" parent="CenterBox/MainPanel/RootVBox/BodyRow/ConstellationPanel/ConstellationVBox/ClueGrid"]
+custom_minimum_size = Vector2(138, 54)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 11
+text = "未查明 #31"
+
+[node name="NodeSlot31" type="Button" parent="CenterBox/MainPanel/RootVBox/BodyRow/ConstellationPanel/ConstellationVBox/ClueGrid"]
+custom_minimum_size = Vector2(138, 54)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 11
+text = "未查明 #32"
+
+[node name="NodeSlot32" type="Button" parent="CenterBox/MainPanel/RootVBox/BodyRow/ConstellationPanel/ConstellationVBox/ClueGrid"]
+custom_minimum_size = Vector2(138, 54)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 11
+text = "未查明 #33"
+
+[node name="NodeSlot33" type="Button" parent="CenterBox/MainPanel/RootVBox/BodyRow/ConstellationPanel/ConstellationVBox/ClueGrid"]
+custom_minimum_size = Vector2(138, 54)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 11
+text = "未查明 #34"
+
+[node name="NodeSlot34" type="Button" parent="CenterBox/MainPanel/RootVBox/BodyRow/ConstellationPanel/ConstellationVBox/ClueGrid"]
+custom_minimum_size = Vector2(138, 54)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 11
+text = "未查明 #35"
+
+[node name="NodeSlot35" type="Button" parent="CenterBox/MainPanel/RootVBox/BodyRow/ConstellationPanel/ConstellationVBox/ClueGrid"]
+custom_minimum_size = Vector2(138, 54)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 11
+text = "未查明 #36"
+
+[node name="NodeSlot36" type="Button" parent="CenterBox/MainPanel/RootVBox/BodyRow/ConstellationPanel/ConstellationVBox/ClueGrid"]
+custom_minimum_size = Vector2(138, 54)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 11
+text = "未查明 #37"
+
+[node name="NodeSlot37" type="Button" parent="CenterBox/MainPanel/RootVBox/BodyRow/ConstellationPanel/ConstellationVBox/ClueGrid"]
+custom_minimum_size = Vector2(138, 54)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 11
+text = "未查明 #38"
+
+[node name="NodeSlot38" type="Button" parent="CenterBox/MainPanel/RootVBox/BodyRow/ConstellationPanel/ConstellationVBox/ClueGrid"]
+custom_minimum_size = Vector2(138, 54)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 11
+text = "未查明 #39"
+
+[node name="NodeSlot39" type="Button" parent="CenterBox/MainPanel/RootVBox/BodyRow/ConstellationPanel/ConstellationVBox/ClueGrid"]
+custom_minimum_size = Vector2(138, 54)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 11
+text = "未查明 #40"
+
+[node name="DetailPanel" type="PanelContainer" parent="CenterBox/MainPanel/RootVBox/BodyRow"]
+custom_minimum_size = Vector2(320, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"SubPanel"
+
+[node name="DetailVBox" type="VBoxContainer" parent="CenterBox/MainPanel/RootVBox/BodyRow/DetailPanel"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="DetailTitle" type="Label" parent="CenterBox/MainPanel/RootVBox/BodyRow/DetailPanel/DetailVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.941, 0.659, 1)
+theme_override_font_sizes/font_size = 16
+text = "未查明线索 #01"
+
+[node name="DetailCluster" type="Label" parent="CenterBox/MainPanel/RootVBox/BodyRow/DetailPanel/DetailVBox"]
+layout_mode = 2
+theme_type_variation = &"SectionHeading"
+text = "线索簇：浅滩潮迹簇"
+
+[node name="DetailBody" type="Label" parent="CenterBox/MainPanel/RootVBox/BodyRow/DetailPanel/DetailVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 13
+autowrap_mode = 3
+
+[node name="VaultProgressLabel" type="Label" parent="CenterBox/MainPanel/RootVBox/BodyRow/DetailPanel/DetailVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.549, 0.878, 0.922, 1)
+theme_override_font_sizes/font_size = 13
+text = "退潮大秘室档案：0 / 5  |  暗室：0 / 10"
+
+[node name="OathProgressLabel" type="Label" parent="CenterBox/MainPanel/RootVBox/BodyRow/DetailPanel/DetailVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "同伴誓约：0 / 6"
+autowrap_mode = 3
+
+[connection signal="pressed" from="CenterBox/MainPanel/RootVBox/HeaderRow/CloseBtn" to="." method="_on_close_pressed"]

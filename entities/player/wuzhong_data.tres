@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3]
+
+[ext_resource type="Script" path="res://core/data/character_data.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/portraits/portrait_wuzhong_128x128.png" id="2_portrait"]
+[ext_resource type="SpriteFrames" path="res://entities/player/wuzhong_frames.tres" id="3_frames"]
+
+[resource]
+script = ExtResource("1_script")
+character_id = &"wuzhong"
+is_playable = false
+display_name = "陆衡"
+role_label = "酒馆同伴 · 司钟人"
+title = "沉港司钟人"
+artifact_name = "镇海古钟"
+school_name = "镇海声戟"
+signature_weapon_name = "回声钟波"
+bio_quote = "黑雾里听不见钟声的港口，迟早会沉。别离我的钟波太远。"
+portrait_texture = ExtResource("2_portrait")
+custom_sprite_frames = ExtResource("3_frames")
+base_max_hp = 115.0
+base_attack = 18.0
+base_armor = 7.0
+base_move_speed = 138.0
+base_light_radius = 255.0
+dash_distance = 136.0
+dash_duration = 0.18
+charge_passive_mult = 1.05
+overload_duration_sec = 5.5
+overload_atk_spd_mult = 1.55
+overload_light_mult = 1.4
+innate_weapon_id = &"w15_echo_bell"
+starting_stat_modifiers = [{"stat": "max_shield", "op": "flat", "value": 24.0}]
+transition_style = &"bell_echo"
+sprite_tint = Color(1, 1, 1, 1)
+passive_name = "月鸣护壁"
+passive_desc = "每蓄满 1 格聚星环自动凝结护盾，擅于反制敌弹。"
+overload_name = "震渊钟鸣"
+overload_desc = "释放广域钟波震飞周遭潮兽并清碎全屏轻弹。"

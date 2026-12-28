@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3 uid="uid://3knwrdejswjr"]
+
+[ext_resource type="Script" uid="uid://d0tnvwc4wwnoh" path="res://core/data/enemy_data.gd" id="1_s"]
+[ext_resource type="Texture2D" uid="uid://b7ef4rocwv3da" path="res://entities/enemies/assets/wisteria_normal_mobs_atlas.png" id="2_atlas"]
+
+[sub_resource type="AtlasTexture" id="Atlas_h0"]
+atlas = ExtResource("2_atlas")
+region = Rect2(16, 16, 64, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas_h1"]
+atlas = ExtResource("2_atlas")
+region = Rect2(112, 16, 64, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas_h2"]
+atlas = ExtResource("2_atlas")
+region = Rect2(208, 16, 64, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas_h3"]
+atlas = ExtResource("2_atlas")
+region = Rect2(304, 16, 64, 64)
+
+[resource]
+script = ExtResource("1_s")
+sprite_texture = SubResource("Atlas_h0")
+anim_frames = Array[Texture2D]([SubResource("Atlas_h0"), SubResource("Atlas_h1"), SubResource("Atlas_h2"), SubResource("Atlas_h3")])
+foot_radius = 12.0
+hurtbox_radius = 18.0
+hurtbox_height = 42.0
+hurtbox_offset_y = -22.0
+max_hp = 38.0
+contact_damage = 8.0
+trait_phototaxis = true
+phase_locks = null

@@ -1,0 +1,452 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://ui/theme/main_theme.tres" id="1_theme"]
+[ext_resource type="Script" path="res://ui/story/story_chronicle_overlay.gd" id="2_script"]
+[ext_resource type="Texture2D" path="res://ui/story/assets/cg_intro_01_sol_arc.png" id="3_act1"]
+[ext_resource type="Texture2D" path="res://assets/portraits/portrait_yao_128x128.png" id="4_portrait"]
+[ext_resource type="Texture2D" path="res://stages/hub/assets/tavern_v3/point_light_soft_256.png" id="5_glow"]
+[ext_resource type="Texture2D" path="res://assets/vfx/pixel_spark_8x8.png" id="6_spark"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasMat_add"]
+blend_mode = 1
+light_mode = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_top_bar"]
+bg_color = Color(0.024, 0.028, 0.062, 0.94)
+border_width_bottom = 1
+border_color = Color(0.847, 0.671, 0.306, 0.72)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_bot_bar"]
+bg_color = Color(0.024, 0.028, 0.062, 0.95)
+border_width_top = 1
+border_color = Color(0.847, 0.671, 0.306, 0.78)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_portrait"]
+content_margin_left = 2.0
+content_margin_top = 2.0
+content_margin_right = 2.0
+content_margin_bottom = 2.0
+bg_color = Color(0.05, 0.062, 0.12, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.92, 0.76, 0.38, 0.95)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_ghost_btn"]
+content_margin_left = 10.0
+content_margin_top = 4.0
+content_margin_right = 10.0
+content_margin_bottom = 4.0
+bg_color = Color(0.07, 0.088, 0.165, 0.72)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.74, 0.62, 0.34, 0.65)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_ghost_btn_hover"]
+content_margin_left = 10.0
+content_margin_top = 4.0
+content_margin_right = 10.0
+content_margin_bottom = 4.0
+bg_color = Color(0.14, 0.165, 0.28, 0.92)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 0.87, 0.48, 0.96)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_hold_skip"]
+content_margin_left = 12.0
+content_margin_top = 6.0
+content_margin_right = 12.0
+content_margin_bottom = 6.0
+bg_color = Color(0.035, 0.042, 0.092, 0.88)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.847, 0.671, 0.306, 0.72)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_video_sub"]
+content_margin_left = 22.0
+content_margin_top = 8.0
+content_margin_right = 22.0
+content_margin_bottom = 8.0
+bg_color = Color(0.018, 0.022, 0.052, 0.72)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+anti_aliasing = false
+
+[node name="StoryChronicleOverlay" type="Control"]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_theme")
+script = ExtResource("2_script")
+
+[node name="Backdrop" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.02, 0.024, 0.055, 1)
+
+[node name="CinemaViewport" type="Control" parent="."]
+clip_contents = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="SlideImagePrev" type="TextureRect" parent="CinemaViewport"]
+visible = false
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(640, 360)
+mouse_filter = 2
+texture = ExtResource("3_act1")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="SlideImageCurr" type="TextureRect" parent="CinemaViewport"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(640, 360)
+mouse_filter = 2
+texture = ExtResource("3_act1")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="CinemaGlowOverlay" type="TextureRect" parent="CinemaViewport"]
+material = SubResource("CanvasMat_add")
+layout_mode = 0
+offset_left = 260.0
+offset_top = 40.0
+offset_right = 620.0
+offset_bottom = 400.0
+mouse_filter = 2
+modulate = Color(1, 0.88, 0.52, 0.34)
+texture = ExtResource("5_glow")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CinemaParticles" type="CPUParticles2D" parent="CinemaViewport"]
+texture_filter = 1
+material = SubResource("CanvasMat_add")
+position = Vector2(640, 360)
+amount = 44
+lifetime = 3.2
+preprocess = 1.6
+texture = ExtResource("6_spark")
+emission_shape = 3
+emission_rect_extents = Vector2(620, 260)
+direction = Vector2(0, -1)
+spread = 32.0
+gravity = Vector2(0, -10)
+initial_velocity_min = 12.0
+initial_velocity_max = 36.0
+scale_amount_min = 0.65
+scale_amount_max = 1.45
+color = Color(1, 0.91, 0.58, 0.72)
+
+[node name="ImpactFlash" type="ColorRect" parent="CinemaViewport"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 0.92, 0.68, 0)
+
+[node name="TopLetterbox" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 46.0
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("StyleBox_top_bar")
+
+[node name="TopMargin" type="MarginContainer" parent="TopLetterbox"]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 6
+
+[node name="TopRow" type="HBoxContainer" parent="TopLetterbox/TopMargin"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="ChapterBadge" type="Label" parent="TopLetterbox/TopMargin/TopRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.81, 0.44, 0.96)
+theme_override_font_sizes/font_size = 14
+text = "序幕 · 星光纪元"
+vertical_alignment = 1
+
+[node name="DotSep" type="Label" parent="TopLetterbox/TopMargin/TopRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.62, 0.56, 0.42, 0.8)
+theme_override_font_sizes/font_size = 14
+text = "—"
+vertical_alignment = 1
+
+[node name="TitleLabel" type="Label" parent="TopLetterbox/TopMargin/TopRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.96, 0.96, 0.99, 1)
+theme_override_font_sizes/font_size = 15
+text = "白昼星"
+vertical_alignment = 1
+
+[node name="ProgressLabel" type="Label" parent="TopLetterbox/TopMargin/TopRow"]
+custom_minimum_size = Vector2(56, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.76, 0.82, 0.92, 0.92)
+theme_override_font_sizes/font_size = 13
+text = "1 / 5"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="SkipSpacer" type="Control" parent="TopLetterbox/TopMargin/TopRow"]
+custom_minimum_size = Vector2(82, 0)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="ActProgressBg" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 45.0
+offset_bottom = 48.0
+grow_horizontal = 2
+mouse_filter = 2
+color = Color(0.14, 0.16, 0.26, 0.6)
+
+[node name="ActProgressFill" type="ColorRect" parent="ActProgressBg"]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_right = 128.0
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.98, 0.84, 0.42, 0.95)
+
+[node name="SkipBtn" type="Button" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -98.0
+offset_top = 10.0
+offset_right = -20.0
+offset_bottom = 38.0
+grow_horizontal = 0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.84, 0.86, 0.92, 0.9)
+theme_override_colors/font_hover_color = Color(1, 0.92, 0.62, 1)
+theme_override_font_sizes/font_size = 13
+theme_override_styles/normal = SubResource("StyleBox_ghost_btn")
+theme_override_styles/hover = SubResource("StyleBox_ghost_btn_hover")
+theme_override_styles/pressed = SubResource("StyleBox_ghost_btn_hover")
+text = "跳过"
+
+[node name="CinemaSubBar" type="PanelContainer" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -460.0
+offset_top = -90.0
+offset_right = 460.0
+offset_bottom = -26.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_video_sub")
+
+[node name="CinemaSubRich" type="RichTextLabel" parent="CinemaSubBar"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/default_color = Color(0.98, 0.96, 0.91, 1)
+theme_override_font_sizes/normal_font_size = 26
+bbcode_enabled = true
+text = "[center]三百年前，白昼星照耀东海。[/center]"
+fit_content = true
+scroll_active = false
+
+[node name="HoldSkipBox" type="PanelContainer" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -208.0
+offset_top = -62.0
+offset_right = -20.0
+offset_bottom = -28.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_hold_skip")
+
+[node name="VBox" type="VBoxContainer" parent="HoldSkipBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="HoldSkipLabel" type="Label" parent="HoldSkipBox/VBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.95, 0.85, 0.54, 0.95)
+theme_override_font_sizes/font_size = 12
+text = "长按 ESC 跳过"
+horizontal_alignment = 1
+
+[node name="HoldBarBg" type="ColorRect" parent="HoldSkipBox/VBox"]
+custom_minimum_size = Vector2(164, 4)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.14, 0.16, 0.28, 0.85)
+
+[node name="HoldSkipFill" type="ColorRect" parent="HoldSkipBox/VBox/HoldBarBg"]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_right = 0.0
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 0.86, 0.42, 1)
+
+[node name="BottomLetterbox" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -108.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBox_bot_bar")
+
+[node name="BotMargin" type="MarginContainer" parent="BottomLetterbox"]
+layout_mode = 2
+theme_override_constants/margin_left = 36
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 28
+theme_override_constants/margin_bottom = 12
+
+[node name="BotHBox" type="HBoxContainer" parent="BottomLetterbox/BotMargin"]
+layout_mode = 2
+theme_override_constants/separation = 18
+alignment = 1
+
+[node name="PortraitFrame" type="PanelContainer" parent="BottomLetterbox/BotMargin/BotHBox"]
+visible = false
+custom_minimum_size = Vector2(72, 72)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBox_portrait")
+
+[node name="Portrait" type="TextureRect" parent="BottomLetterbox/BotMargin/BotHBox/PortraitFrame"]
+texture_filter = 1
+layout_mode = 2
+texture = ExtResource("4_portrait")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SubCol" type="VBoxContainer" parent="BottomLetterbox/BotMargin/BotHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="NarrationRich" type="RichTextLabel" parent="BottomLetterbox/BotMargin/BotHBox/SubCol"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/default_color = Color(0.96, 0.96, 0.99, 1)
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "[center]三百年前，天上还有白昼星。星光落处，筑城、炼金、镇海、校时，样样都活。[/center]"
+fit_content = true
+scroll_active = false
+
+[node name="ChoiceRow" type="HBoxContainer" parent="BottomLetterbox/BotMargin/BotHBox/SubCol"]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="ChoiceABtn" type="Button" parent="BottomLetterbox/BotMargin/BotHBox/SubCol/ChoiceRow"]
+custom_minimum_size = Vector2(228, 34)
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 14
+text = "代师执光 · 换班守望"
+
+[node name="ChoiceBBtn" type="Button" parent="BottomLetterbox/BotMargin/BotHBox/SubCol/ChoiceRow"]
+custom_minimum_size = Vector2(228, 34)
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 14
+text = "粉碎怀表 · 表针重启"
+
+[node name="NextBtn" type="Button" parent="BottomLetterbox/BotMargin/BotHBox"]
+custom_minimum_size = Vector2(128, 34)
+layout_mode = 2
+size_flags_vertical = 8
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 0.91, 0.62, 0.96)
+theme_override_colors/font_hover_color = Color(1, 0.98, 0.82, 1)
+theme_override_font_sizes/font_size = 13
+theme_override_styles/normal = SubResource("StyleBox_ghost_btn")
+theme_override_styles/hover = SubResource("StyleBox_ghost_btn_hover")
+theme_override_styles/pressed = SubResource("StyleBox_ghost_btn_hover")
+text = "继续"
+
+[connection signal="pressed" from="SkipBtn" to="." method="_on_skip_pressed"]
+[connection signal="pressed" from="BottomLetterbox/BotMargin/BotHBox/SubCol/ChoiceRow/ChoiceABtn" to="." method="_on_choice_a_pressed"]
+[connection signal="pressed" from="BottomLetterbox/BotMargin/BotHBox/SubCol/ChoiceRow/ChoiceBBtn" to="." method="_on_choice_b_pressed"]
+[connection signal="pressed" from="BottomLetterbox/BotMargin/BotHBox/NextBtn" to="." method="_on_next_pressed"]

@@ -1,0 +1,103 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://core/data/enemy_data.gd" id="1_scr"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/thirteenth_ringer/base.png" id="3_tex"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/thirteenth_ringer/move_f0.png" id="4_tex"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/thirteenth_ringer/move_f1.png" id="5_tex"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/thirteenth_ringer/move_f2.png" id="6_tex"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/thirteenth_ringer/move_f3.png" id="7_tex"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/thirteenth_ringer/move_f4.png" id="8_tex"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/thirteenth_ringer/move_f5.png" id="9_tex"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/thirteenth_ringer/move_f6.png" id="10_tex"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/thirteenth_ringer/death_f0.png" id="11_tex"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/thirteenth_ringer/death_f1.png" id="12_tex"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/thirteenth_ringer/death_f2.png" id="13_tex"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/thirteenth_ringer/death_f3.png" id="14_tex"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/thirteenth_ringer/death_f4.png" id="15_tex"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/thirteenth_ringer/death_f5.png" id="16_tex"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/thirteenth_ringer/death_f6.png" id="17_tex"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/thirteenth_ringer/death_f7.png" id="18_tex"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/thirteenth_ringer/death_f8.png" id="19_tex"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/thirteenth_ringer/death_f9.png" id="20_tex"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/thirteenth_ringer/death_f10.png" id="21_tex"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/thirteenth_ringer/death_f11.png" id="22_tex"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/thirteenth_ringer/death_f12.png" id="23_tex"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/thirteenth_ringer/death_f13.png" id="24_tex"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/thirteenth_ringer/death_f14.png" id="25_tex"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/thirteenth_ringer/death_f15.png" id="26_tex"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/thirteenth_ringer/death_f16.png" id="27_tex"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/thirteenth_ringer/bell_toll_slam_f0.png" id="28_tex"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/thirteenth_ringer/bell_toll_slam_f1.png" id="29_tex"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/thirteenth_ringer/bell_toll_slam_f2.png" id="30_tex"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/thirteenth_ringer/bell_toll_slam_f3.png" id="31_tex"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/thirteenth_ringer/bell_toll_slam_f4.png" id="32_tex"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/thirteenth_ringer/bell_toll_slam_f5.png" id="33_tex"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/thirteenth_ringer/bell_toll_slam_f6.png" id="34_tex"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/thirteenth_ringer/bell_toll_slam_f7.png" id="35_tex"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/thirteenth_ringer/bell_toll_slam_f8.png" id="36_tex"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/thirteenth_ringer/bell_toll_slam_f9.png" id="37_tex"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/thirteenth_ringer/bell_toll_slam_f10.png" id="38_tex"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/thirteenth_ringer/bell_toll_slam_f11.png" id="39_tex"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/thirteenth_ringer/bell_toll_slam_f12.png" id="40_tex"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/thirteenth_ringer/bell_toll_slam_f13.png" id="41_tex"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/thirteenth_ringer/bell_toll_slam_f14.png" id="42_tex"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/thirteenth_ringer/cast_f0.png" id="43_tex"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/thirteenth_ringer/cast_f1.png" id="44_tex"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/thirteenth_ringer/cast_f2.png" id="45_tex"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/thirteenth_ringer/cast_f3.png" id="46_tex"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/thirteenth_ringer/cast_f4.png" id="47_tex"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/thirteenth_ringer/cast_f5.png" id="48_tex"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/thirteenth_ringer/cast_f6.png" id="49_tex"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/thirteenth_ringer/clock_dash_f0.png" id="50_tex"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/thirteenth_ringer/clock_dash_f1.png" id="51_tex"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/thirteenth_ringer/clock_dash_f2.png" id="52_tex"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/thirteenth_ringer/clock_dash_f3.png" id="53_tex"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/thirteenth_ringer/clock_dash_f4.png" id="54_tex"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/thirteenth_ringer/clock_dash_f5.png" id="55_tex"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/thirteenth_ringer/clock_dash_f6.png" id="56_tex"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/thirteenth_ringer/clock_dash_f7.png" id="57_tex"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/thirteenth_ringer/clock_dash_f8.png" id="58_tex"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/thirteenth_ringer/clock_dash_f9.png" id="59_tex"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/thirteenth_ringer/clock_dash_f10.png" id="60_tex"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/thirteenth_ringer/phase_f0.png" id="61_tex"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/thirteenth_ringer/phase_f1.png" id="62_tex"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/thirteenth_ringer/phase_f2.png" id="63_tex"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/thirteenth_ringer/phase_f3.png" id="64_tex"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/thirteenth_ringer/phase_f4.png" id="65_tex"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/thirteenth_ringer/phase_f5.png" id="66_tex"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/thirteenth_ringer/phase_f6.png" id="67_tex"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/portraits/portrait_thirteenth_ringer_48x48.png" id="68_port"]
+
+[resource]
+script = ExtResource("1_scr")
+enemy_id = &"thirteenth_ringer"
+display_name = "第十三声敲钟人"
+tier = 2
+sprite_texture = ExtResource("3_tex")
+boss_portrait = ExtResource("68_port")
+anim_frames = Array[Texture2D]([ExtResource("4_tex"), ExtResource("5_tex"), ExtResource("6_tex"), ExtResource("7_tex"), ExtResource("8_tex"), ExtResource("9_tex"), ExtResource("10_tex")])
+anim_fps = 7.5
+death_frames = Array[Texture2D]([ExtResource("11_tex"), ExtResource("12_tex"), ExtResource("13_tex"), ExtResource("14_tex"), ExtResource("15_tex"), ExtResource("16_tex"), ExtResource("17_tex"), ExtResource("18_tex"), ExtResource("19_tex"), ExtResource("20_tex"), ExtResource("21_tex"), ExtResource("22_tex"), ExtResource("23_tex"), ExtResource("24_tex"), ExtResource("25_tex"), ExtResource("26_tex"), ExtResource("27_tex")])
+death_fps = 12.0
+action_clips = {
+&"bell_toll_slam": [ExtResource("28_tex"), ExtResource("29_tex"), ExtResource("30_tex"), ExtResource("31_tex"), ExtResource("32_tex"), ExtResource("33_tex"), ExtResource("34_tex"), ExtResource("35_tex"), ExtResource("36_tex"), ExtResource("37_tex"), ExtResource("38_tex"), ExtResource("39_tex"), ExtResource("40_tex"), ExtResource("41_tex"), ExtResource("42_tex")],
+&"cast": [ExtResource("43_tex"), ExtResource("44_tex"), ExtResource("45_tex"), ExtResource("46_tex"), ExtResource("47_tex"), ExtResource("48_tex"), ExtResource("49_tex")],
+&"clock_dash": [ExtResource("50_tex"), ExtResource("51_tex"), ExtResource("52_tex"), ExtResource("53_tex"), ExtResource("54_tex"), ExtResource("55_tex"), ExtResource("56_tex"), ExtResource("57_tex"), ExtResource("58_tex"), ExtResource("59_tex"), ExtResource("60_tex")],
+&"phase": [ExtResource("61_tex"), ExtResource("62_tex"), ExtResource("63_tex"), ExtResource("64_tex"), ExtResource("65_tex"), ExtResource("66_tex"), ExtResource("67_tex")]
+}
+sprite_offset_y = -70.4
+foot_radius = 32.0
+hurtbox_radius = 50.0
+hurtbox_height = 128.0
+hurtbox_offset_y = -64.0
+cast_anchor_offset = Vector2(36, -72)
+max_hp = 8800.0
+move_speed = 52.0
+contact_damage = 34.0
+knockback_resist = 0.94
+xp_drops = 44
+star_core_drops = 26
+trait_ranged_caster = true
+trait_thorny_sigil = true
+cast_interval = 3.1
+sfx_prefix = "enemy_clock_toll"

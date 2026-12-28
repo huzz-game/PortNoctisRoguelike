@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="MarrowData" format=3]
+
+[ext_resource type="Script" path="res://core/data/marrow_data.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/icons/icon_m04_cold_amber_64x64.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_script")
+marrow_id = &"m04_cold_amber"
+display_name = "寒珀髓"
+awaken_suffix = "霜封"
+status_kind = 3
+trial_title = "凝时镜室"
+short_desc = "淬入凝时寒珀，概率将潮兽封入【寒珀霜封】：冻结禁动且免伤，友方弹体自动穿越冰雕直取后排。"
+card_delta_line = "概率寒珀霜封 · 禁动免伤"
+icon = ExtResource("2_icon")
+accent_color = Color(0.56, 0.94, 1, 1)
+base_proc_chance = 0.18
+duration_sec = 1.6
+magnitude = 0.20

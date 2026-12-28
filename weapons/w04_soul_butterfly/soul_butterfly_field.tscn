@@ -1,0 +1,594 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://weapons/w04_soul_butterfly/soul_butterfly_field.gd" id="1_script"]
+[ext_resource type="SpriteFrames" path="res://weapons/w04_soul_butterfly/soul_butterfly_frames.tres" id="2_frames"]
+[ext_resource type="Texture2D" path="res://assets/vfx/pixel_spark_8x8.png" id="3_spark"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasMat_add"]
+blend_mode = 1
+light_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasMat_unshaded"]
+light_mode = 1
+
+[node name="SoulButterflyField" type="Node2D"]
+script = ExtResource("1_script")
+
+[node name="ButterfliesLayer" type="Node2D" parent="."]
+z_index = 9
+
+[node name="Butterfly0" type="Node2D" parent="ButterfliesLayer"]
+visible = false
+
+[node name="WingPivot" type="Node2D" parent="ButterfliesLayer/Butterfly0"]
+
+[node name="GlowSprite" type="Sprite2D" parent="ButterfliesLayer/Butterfly0/WingPivot"]
+modulate = Color(1, 0.9, 0.52, 0.34)
+scale = Vector2(2.2, 2.2)
+texture_filter = 1
+material = SubResource("CanvasMat_add")
+texture = ExtResource("3_spark")
+
+[node name="WingAnim" type="AnimatedSprite2D" parent="ButterfliesLayer/Butterfly0/WingPivot"]
+texture_filter = 1
+material = SubResource("CanvasMat_unshaded")
+sprite_frames = ExtResource("2_frames")
+animation = &"flutter"
+
+[node name="Butterfly1" type="Node2D" parent="ButterfliesLayer"]
+visible = false
+
+[node name="WingPivot" type="Node2D" parent="ButterfliesLayer/Butterfly1"]
+
+[node name="GlowSprite" type="Sprite2D" parent="ButterfliesLayer/Butterfly1/WingPivot"]
+modulate = Color(1, 0.9, 0.52, 0.34)
+scale = Vector2(2.2, 2.2)
+texture_filter = 1
+material = SubResource("CanvasMat_add")
+texture = ExtResource("3_spark")
+
+[node name="WingAnim" type="AnimatedSprite2D" parent="ButterfliesLayer/Butterfly1/WingPivot"]
+texture_filter = 1
+material = SubResource("CanvasMat_unshaded")
+sprite_frames = ExtResource("2_frames")
+animation = &"flutter"
+
+[node name="Butterfly2" type="Node2D" parent="ButterfliesLayer"]
+visible = false
+
+[node name="WingPivot" type="Node2D" parent="ButterfliesLayer/Butterfly2"]
+
+[node name="GlowSprite" type="Sprite2D" parent="ButterfliesLayer/Butterfly2/WingPivot"]
+modulate = Color(1, 0.9, 0.52, 0.34)
+scale = Vector2(2.2, 2.2)
+texture_filter = 1
+material = SubResource("CanvasMat_add")
+texture = ExtResource("3_spark")
+
+[node name="WingAnim" type="AnimatedSprite2D" parent="ButterfliesLayer/Butterfly2/WingPivot"]
+texture_filter = 1
+material = SubResource("CanvasMat_unshaded")
+sprite_frames = ExtResource("2_frames")
+animation = &"flutter"
+
+[node name="Butterfly3" type="Node2D" parent="ButterfliesLayer"]
+visible = false
+
+[node name="WingPivot" type="Node2D" parent="ButterfliesLayer/Butterfly3"]
+
+[node name="GlowSprite" type="Sprite2D" parent="ButterfliesLayer/Butterfly3/WingPivot"]
+modulate = Color(1, 0.9, 0.52, 0.34)
+scale = Vector2(2.2, 2.2)
+texture_filter = 1
+material = SubResource("CanvasMat_add")
+texture = ExtResource("3_spark")
+
+[node name="WingAnim" type="AnimatedSprite2D" parent="ButterfliesLayer/Butterfly3/WingPivot"]
+texture_filter = 1
+material = SubResource("CanvasMat_unshaded")
+sprite_frames = ExtResource("2_frames")
+animation = &"flutter"
+
+[node name="Butterfly4" type="Node2D" parent="ButterfliesLayer"]
+visible = false
+
+[node name="WingPivot" type="Node2D" parent="ButterfliesLayer/Butterfly4"]
+
+[node name="GlowSprite" type="Sprite2D" parent="ButterfliesLayer/Butterfly4/WingPivot"]
+modulate = Color(1, 0.9, 0.52, 0.34)
+scale = Vector2(2.2, 2.2)
+texture_filter = 1
+material = SubResource("CanvasMat_add")
+texture = ExtResource("3_spark")
+
+[node name="WingAnim" type="AnimatedSprite2D" parent="ButterfliesLayer/Butterfly4/WingPivot"]
+texture_filter = 1
+material = SubResource("CanvasMat_unshaded")
+sprite_frames = ExtResource("2_frames")
+animation = &"flutter"
+
+[node name="Butterfly5" type="Node2D" parent="ButterfliesLayer"]
+visible = false
+
+[node name="WingPivot" type="Node2D" parent="ButterfliesLayer/Butterfly5"]
+
+[node name="GlowSprite" type="Sprite2D" parent="ButterfliesLayer/Butterfly5/WingPivot"]
+modulate = Color(1, 0.9, 0.52, 0.34)
+scale = Vector2(2.2, 2.2)
+texture_filter = 1
+material = SubResource("CanvasMat_add")
+texture = ExtResource("3_spark")
+
+[node name="WingAnim" type="AnimatedSprite2D" parent="ButterfliesLayer/Butterfly5/WingPivot"]
+texture_filter = 1
+material = SubResource("CanvasMat_unshaded")
+sprite_frames = ExtResource("2_frames")
+animation = &"flutter"
+
+[node name="Butterfly6" type="Node2D" parent="ButterfliesLayer"]
+visible = false
+
+[node name="WingPivot" type="Node2D" parent="ButterfliesLayer/Butterfly6"]
+
+[node name="GlowSprite" type="Sprite2D" parent="ButterfliesLayer/Butterfly6/WingPivot"]
+modulate = Color(1, 0.9, 0.52, 0.34)
+scale = Vector2(2.2, 2.2)
+texture_filter = 1
+material = SubResource("CanvasMat_add")
+texture = ExtResource("3_spark")
+
+[node name="WingAnim" type="AnimatedSprite2D" parent="ButterfliesLayer/Butterfly6/WingPivot"]
+texture_filter = 1
+material = SubResource("CanvasMat_unshaded")
+sprite_frames = ExtResource("2_frames")
+animation = &"flutter"
+
+[node name="Butterfly7" type="Node2D" parent="ButterfliesLayer"]
+visible = false
+
+[node name="WingPivot" type="Node2D" parent="ButterfliesLayer/Butterfly7"]
+
+[node name="GlowSprite" type="Sprite2D" parent="ButterfliesLayer/Butterfly7/WingPivot"]
+modulate = Color(1, 0.9, 0.52, 0.34)
+scale = Vector2(2.2, 2.2)
+texture_filter = 1
+material = SubResource("CanvasMat_add")
+texture = ExtResource("3_spark")
+
+[node name="WingAnim" type="AnimatedSprite2D" parent="ButterfliesLayer/Butterfly7/WingPivot"]
+texture_filter = 1
+material = SubResource("CanvasMat_unshaded")
+sprite_frames = ExtResource("2_frames")
+animation = &"flutter"
+
+[node name="Butterfly8" type="Node2D" parent="ButterfliesLayer"]
+visible = false
+
+[node name="WingPivot" type="Node2D" parent="ButterfliesLayer/Butterfly8"]
+
+[node name="GlowSprite" type="Sprite2D" parent="ButterfliesLayer/Butterfly8/WingPivot"]
+modulate = Color(1, 0.9, 0.52, 0.34)
+scale = Vector2(2.2, 2.2)
+texture_filter = 1
+material = SubResource("CanvasMat_add")
+texture = ExtResource("3_spark")
+
+[node name="WingAnim" type="AnimatedSprite2D" parent="ButterfliesLayer/Butterfly8/WingPivot"]
+texture_filter = 1
+material = SubResource("CanvasMat_unshaded")
+sprite_frames = ExtResource("2_frames")
+animation = &"flutter"
+
+[node name="Butterfly9" type="Node2D" parent="ButterfliesLayer"]
+visible = false
+
+[node name="WingPivot" type="Node2D" parent="ButterfliesLayer/Butterfly9"]
+
+[node name="GlowSprite" type="Sprite2D" parent="ButterfliesLayer/Butterfly9/WingPivot"]
+modulate = Color(1, 0.9, 0.52, 0.34)
+scale = Vector2(2.2, 2.2)
+texture_filter = 1
+material = SubResource("CanvasMat_add")
+texture = ExtResource("3_spark")
+
+[node name="WingAnim" type="AnimatedSprite2D" parent="ButterfliesLayer/Butterfly9/WingPivot"]
+texture_filter = 1
+material = SubResource("CanvasMat_unshaded")
+sprite_frames = ExtResource("2_frames")
+animation = &"flutter"
+
+[node name="Butterfly10" type="Node2D" parent="ButterfliesLayer"]
+visible = false
+
+[node name="WingPivot" type="Node2D" parent="ButterfliesLayer/Butterfly10"]
+
+[node name="GlowSprite" type="Sprite2D" parent="ButterfliesLayer/Butterfly10/WingPivot"]
+modulate = Color(1, 0.9, 0.52, 0.34)
+scale = Vector2(2.2, 2.2)
+texture_filter = 1
+material = SubResource("CanvasMat_add")
+texture = ExtResource("3_spark")
+
+[node name="WingAnim" type="AnimatedSprite2D" parent="ButterfliesLayer/Butterfly10/WingPivot"]
+texture_filter = 1
+material = SubResource("CanvasMat_unshaded")
+sprite_frames = ExtResource("2_frames")
+animation = &"flutter"
+
+[node name="Butterfly11" type="Node2D" parent="ButterfliesLayer"]
+visible = false
+
+[node name="WingPivot" type="Node2D" parent="ButterfliesLayer/Butterfly11"]
+
+[node name="GlowSprite" type="Sprite2D" parent="ButterfliesLayer/Butterfly11/WingPivot"]
+modulate = Color(1, 0.9, 0.52, 0.34)
+scale = Vector2(2.2, 2.2)
+texture_filter = 1
+material = SubResource("CanvasMat_add")
+texture = ExtResource("3_spark")
+
+[node name="WingAnim" type="AnimatedSprite2D" parent="ButterfliesLayer/Butterfly11/WingPivot"]
+texture_filter = 1
+material = SubResource("CanvasMat_unshaded")
+sprite_frames = ExtResource("2_frames")
+animation = &"flutter"
+
+[node name="Butterfly12" type="Node2D" parent="ButterfliesLayer"]
+visible = false
+
+[node name="WingPivot" type="Node2D" parent="ButterfliesLayer/Butterfly12"]
+
+[node name="GlowSprite" type="Sprite2D" parent="ButterfliesLayer/Butterfly12/WingPivot"]
+modulate = Color(1, 0.9, 0.52, 0.34)
+scale = Vector2(2.2, 2.2)
+texture_filter = 1
+material = SubResource("CanvasMat_add")
+texture = ExtResource("3_spark")
+
+[node name="WingAnim" type="AnimatedSprite2D" parent="ButterfliesLayer/Butterfly12/WingPivot"]
+texture_filter = 1
+material = SubResource("CanvasMat_unshaded")
+sprite_frames = ExtResource("2_frames")
+animation = &"flutter"
+
+[node name="Butterfly13" type="Node2D" parent="ButterfliesLayer"]
+visible = false
+
+[node name="WingPivot" type="Node2D" parent="ButterfliesLayer/Butterfly13"]
+
+[node name="GlowSprite" type="Sprite2D" parent="ButterfliesLayer/Butterfly13/WingPivot"]
+modulate = Color(1, 0.9, 0.52, 0.34)
+scale = Vector2(2.2, 2.2)
+texture_filter = 1
+material = SubResource("CanvasMat_add")
+texture = ExtResource("3_spark")
+
+[node name="WingAnim" type="AnimatedSprite2D" parent="ButterfliesLayer/Butterfly13/WingPivot"]
+texture_filter = 1
+material = SubResource("CanvasMat_unshaded")
+sprite_frames = ExtResource("2_frames")
+animation = &"flutter"
+
+[node name="Butterfly14" type="Node2D" parent="ButterfliesLayer"]
+visible = false
+
+[node name="WingPivot" type="Node2D" parent="ButterfliesLayer/Butterfly14"]
+
+[node name="GlowSprite" type="Sprite2D" parent="ButterfliesLayer/Butterfly14/WingPivot"]
+modulate = Color(1, 0.9, 0.52, 0.34)
+scale = Vector2(2.2, 2.2)
+texture_filter = 1
+material = SubResource("CanvasMat_add")
+texture = ExtResource("3_spark")
+
+[node name="WingAnim" type="AnimatedSprite2D" parent="ButterfliesLayer/Butterfly14/WingPivot"]
+texture_filter = 1
+material = SubResource("CanvasMat_unshaded")
+sprite_frames = ExtResource("2_frames")
+animation = &"flutter"
+
+[node name="Butterfly15" type="Node2D" parent="ButterfliesLayer"]
+visible = false
+
+[node name="WingPivot" type="Node2D" parent="ButterfliesLayer/Butterfly15"]
+
+[node name="GlowSprite" type="Sprite2D" parent="ButterfliesLayer/Butterfly15/WingPivot"]
+modulate = Color(1, 0.9, 0.52, 0.34)
+scale = Vector2(2.2, 2.2)
+texture_filter = 1
+material = SubResource("CanvasMat_add")
+texture = ExtResource("3_spark")
+
+[node name="WingAnim" type="AnimatedSprite2D" parent="ButterfliesLayer/Butterfly15/WingPivot"]
+texture_filter = 1
+material = SubResource("CanvasMat_unshaded")
+sprite_frames = ExtResource("2_frames")
+animation = &"flutter"
+
+[node name="Butterfly16" type="Node2D" parent="ButterfliesLayer"]
+visible = false
+
+[node name="WingPivot" type="Node2D" parent="ButterfliesLayer/Butterfly16"]
+
+[node name="GlowSprite" type="Sprite2D" parent="ButterfliesLayer/Butterfly16/WingPivot"]
+modulate = Color(1, 0.9, 0.52, 0.34)
+scale = Vector2(2.2, 2.2)
+texture_filter = 1
+material = SubResource("CanvasMat_add")
+texture = ExtResource("3_spark")
+
+[node name="WingAnim" type="AnimatedSprite2D" parent="ButterfliesLayer/Butterfly16/WingPivot"]
+texture_filter = 1
+material = SubResource("CanvasMat_unshaded")
+sprite_frames = ExtResource("2_frames")
+animation = &"flutter"
+
+[node name="Butterfly17" type="Node2D" parent="ButterfliesLayer"]
+visible = false
+
+[node name="WingPivot" type="Node2D" parent="ButterfliesLayer/Butterfly17"]
+
+[node name="GlowSprite" type="Sprite2D" parent="ButterfliesLayer/Butterfly17/WingPivot"]
+modulate = Color(1, 0.9, 0.52, 0.34)
+scale = Vector2(2.2, 2.2)
+texture_filter = 1
+material = SubResource("CanvasMat_add")
+texture = ExtResource("3_spark")
+
+[node name="WingAnim" type="AnimatedSprite2D" parent="ButterfliesLayer/Butterfly17/WingPivot"]
+texture_filter = 1
+material = SubResource("CanvasMat_unshaded")
+sprite_frames = ExtResource("2_frames")
+animation = &"flutter"
+
+[node name="BurstsLayer" type="Node2D" parent="."]
+z_index = 11
+
+[node name="Burst0" type="Node2D" parent="BurstsLayer"]
+visible = false
+
+[node name="BurstAnim" type="AnimatedSprite2D" parent="BurstsLayer/Burst0"]
+texture_filter = 1
+material = SubResource("CanvasMat_unshaded")
+sprite_frames = ExtResource("2_frames")
+animation = &"burst"
+
+[node name="PopAnim" type="AnimatedSprite2D" parent="BurstsLayer/Burst0"]
+scale = Vector2(1.25, 1.25)
+texture_filter = 1
+material = SubResource("CanvasMat_add")
+sprite_frames = ExtResource("2_frames")
+animation = &"pop"
+
+[node name="Burst1" type="Node2D" parent="BurstsLayer"]
+visible = false
+
+[node name="BurstAnim" type="AnimatedSprite2D" parent="BurstsLayer/Burst1"]
+texture_filter = 1
+material = SubResource("CanvasMat_unshaded")
+sprite_frames = ExtResource("2_frames")
+animation = &"burst"
+
+[node name="PopAnim" type="AnimatedSprite2D" parent="BurstsLayer/Burst1"]
+scale = Vector2(1.25, 1.25)
+texture_filter = 1
+material = SubResource("CanvasMat_add")
+sprite_frames = ExtResource("2_frames")
+animation = &"pop"
+
+[node name="Burst2" type="Node2D" parent="BurstsLayer"]
+visible = false
+
+[node name="BurstAnim" type="AnimatedSprite2D" parent="BurstsLayer/Burst2"]
+texture_filter = 1
+material = SubResource("CanvasMat_unshaded")
+sprite_frames = ExtResource("2_frames")
+animation = &"burst"
+
+[node name="PopAnim" type="AnimatedSprite2D" parent="BurstsLayer/Burst2"]
+scale = Vector2(1.25, 1.25)
+texture_filter = 1
+material = SubResource("CanvasMat_add")
+sprite_frames = ExtResource("2_frames")
+animation = &"pop"
+
+[node name="Burst3" type="Node2D" parent="BurstsLayer"]
+visible = false
+
+[node name="BurstAnim" type="AnimatedSprite2D" parent="BurstsLayer/Burst3"]
+texture_filter = 1
+material = SubResource("CanvasMat_unshaded")
+sprite_frames = ExtResource("2_frames")
+animation = &"burst"
+
+[node name="PopAnim" type="AnimatedSprite2D" parent="BurstsLayer/Burst3"]
+scale = Vector2(1.25, 1.25)
+texture_filter = 1
+material = SubResource("CanvasMat_add")
+sprite_frames = ExtResource("2_frames")
+animation = &"pop"
+
+[node name="Burst4" type="Node2D" parent="BurstsLayer"]
+visible = false
+
+[node name="BurstAnim" type="AnimatedSprite2D" parent="BurstsLayer/Burst4"]
+texture_filter = 1
+material = SubResource("CanvasMat_unshaded")
+sprite_frames = ExtResource("2_frames")
+animation = &"burst"
+
+[node name="PopAnim" type="AnimatedSprite2D" parent="BurstsLayer/Burst4"]
+scale = Vector2(1.25, 1.25)
+texture_filter = 1
+material = SubResource("CanvasMat_add")
+sprite_frames = ExtResource("2_frames")
+animation = &"pop"
+
+[node name="Burst5" type="Node2D" parent="BurstsLayer"]
+visible = false
+
+[node name="BurstAnim" type="AnimatedSprite2D" parent="BurstsLayer/Burst5"]
+texture_filter = 1
+material = SubResource("CanvasMat_unshaded")
+sprite_frames = ExtResource("2_frames")
+animation = &"burst"
+
+[node name="PopAnim" type="AnimatedSprite2D" parent="BurstsLayer/Burst5"]
+scale = Vector2(1.25, 1.25)
+texture_filter = 1
+material = SubResource("CanvasMat_add")
+sprite_frames = ExtResource("2_frames")
+animation = &"pop"
+
+[node name="Burst6" type="Node2D" parent="BurstsLayer"]
+visible = false
+
+[node name="BurstAnim" type="AnimatedSprite2D" parent="BurstsLayer/Burst6"]
+texture_filter = 1
+material = SubResource("CanvasMat_unshaded")
+sprite_frames = ExtResource("2_frames")
+animation = &"burst"
+
+[node name="PopAnim" type="AnimatedSprite2D" parent="BurstsLayer/Burst6"]
+scale = Vector2(1.25, 1.25)
+texture_filter = 1
+material = SubResource("CanvasMat_add")
+sprite_frames = ExtResource("2_frames")
+animation = &"pop"
+
+[node name="Burst7" type="Node2D" parent="BurstsLayer"]
+visible = false
+
+[node name="BurstAnim" type="AnimatedSprite2D" parent="BurstsLayer/Burst7"]
+texture_filter = 1
+material = SubResource("CanvasMat_unshaded")
+sprite_frames = ExtResource("2_frames")
+animation = &"burst"
+
+[node name="PopAnim" type="AnimatedSprite2D" parent="BurstsLayer/Burst7"]
+scale = Vector2(1.25, 1.25)
+texture_filter = 1
+material = SubResource("CanvasMat_add")
+sprite_frames = ExtResource("2_frames")
+animation = &"pop"
+
+[node name="Burst8" type="Node2D" parent="BurstsLayer"]
+visible = false
+
+[node name="BurstAnim" type="AnimatedSprite2D" parent="BurstsLayer/Burst8"]
+texture_filter = 1
+material = SubResource("CanvasMat_unshaded")
+sprite_frames = ExtResource("2_frames")
+animation = &"burst"
+
+[node name="PopAnim" type="AnimatedSprite2D" parent="BurstsLayer/Burst8"]
+scale = Vector2(1.25, 1.25)
+texture_filter = 1
+material = SubResource("CanvasMat_add")
+sprite_frames = ExtResource("2_frames")
+animation = &"pop"
+
+[node name="Burst9" type="Node2D" parent="BurstsLayer"]
+visible = false
+
+[node name="BurstAnim" type="AnimatedSprite2D" parent="BurstsLayer/Burst9"]
+texture_filter = 1
+material = SubResource("CanvasMat_unshaded")
+sprite_frames = ExtResource("2_frames")
+animation = &"burst"
+
+[node name="PopAnim" type="AnimatedSprite2D" parent="BurstsLayer/Burst9"]
+scale = Vector2(1.25, 1.25)
+texture_filter = 1
+material = SubResource("CanvasMat_add")
+sprite_frames = ExtResource("2_frames")
+animation = &"pop"
+
+[node name="Burst10" type="Node2D" parent="BurstsLayer"]
+visible = false
+
+[node name="BurstAnim" type="AnimatedSprite2D" parent="BurstsLayer/Burst10"]
+texture_filter = 1
+material = SubResource("CanvasMat_unshaded")
+sprite_frames = ExtResource("2_frames")
+animation = &"burst"
+
+[node name="PopAnim" type="AnimatedSprite2D" parent="BurstsLayer/Burst10"]
+scale = Vector2(1.25, 1.25)
+texture_filter = 1
+material = SubResource("CanvasMat_add")
+sprite_frames = ExtResource("2_frames")
+animation = &"pop"
+
+[node name="Burst11" type="Node2D" parent="BurstsLayer"]
+visible = false
+
+[node name="BurstAnim" type="AnimatedSprite2D" parent="BurstsLayer/Burst11"]
+texture_filter = 1
+material = SubResource("CanvasMat_unshaded")
+sprite_frames = ExtResource("2_frames")
+animation = &"burst"
+
+[node name="PopAnim" type="AnimatedSprite2D" parent="BurstsLayer/Burst11"]
+scale = Vector2(1.25, 1.25)
+texture_filter = 1
+material = SubResource("CanvasMat_add")
+sprite_frames = ExtResource("2_frames")
+animation = &"pop"
+
+[node name="WispsLayer" type="Node2D" parent="."]
+z_index = 12
+
+[node name="Wisp0" type="Node2D" parent="WispsLayer"]
+visible = false
+
+[node name="WispAnim" type="AnimatedSprite2D" parent="WispsLayer/Wisp0"]
+texture_filter = 1
+material = SubResource("CanvasMat_unshaded")
+sprite_frames = ExtResource("2_frames")
+animation = &"wisp"
+
+[node name="Wisp1" type="Node2D" parent="WispsLayer"]
+visible = false
+
+[node name="WispAnim" type="AnimatedSprite2D" parent="WispsLayer/Wisp1"]
+texture_filter = 1
+material = SubResource("CanvasMat_unshaded")
+sprite_frames = ExtResource("2_frames")
+animation = &"wisp"
+
+[node name="Wisp2" type="Node2D" parent="WispsLayer"]
+visible = false
+
+[node name="WispAnim" type="AnimatedSprite2D" parent="WispsLayer/Wisp2"]
+texture_filter = 1
+material = SubResource("CanvasMat_unshaded")
+sprite_frames = ExtResource("2_frames")
+animation = &"wisp"
+
+[node name="Wisp3" type="Node2D" parent="WispsLayer"]
+visible = false
+
+[node name="WispAnim" type="AnimatedSprite2D" parent="WispsLayer/Wisp3"]
+texture_filter = 1
+material = SubResource("CanvasMat_unshaded")
+sprite_frames = ExtResource("2_frames")
+animation = &"wisp"
+
+[node name="Wisp4" type="Node2D" parent="WispsLayer"]
+visible = false
+
+[node name="WispAnim" type="AnimatedSprite2D" parent="WispsLayer/Wisp4"]
+texture_filter = 1
+material = SubResource("CanvasMat_unshaded")
+sprite_frames = ExtResource("2_frames")
+animation = &"wisp"
+
+[node name="Wisp5" type="Node2D" parent="WispsLayer"]
+visible = false
+
+[node name="WispAnim" type="AnimatedSprite2D" parent="WispsLayer/Wisp5"]
+texture_filter = 1
+material = SubResource("CanvasMat_unshaded")
+sprite_frames = ExtResource("2_frames")
+animation = &"wisp"

@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://core/data/weapon_data.gd" id="1_s"]
+[ext_resource type="Texture2D" path="res://assets/icons/icon_w10_molten_mine_64x64.png" id="2_i"]
+
+[resource]
+script = ExtResource("1_s")
+weapon_id = &"w10_molten_mine"
+display_name = "熔金星雷"
+short_desc = "布设感应星雷 · 触敌吸附引爆"
+school_name = "炼金封域"
+icon = ExtResource("2_i")
+pattern = 12
+scaling_tags = 47
+awakened_scaling_tags = 0
+awakened_name = "连环星雷阵"
+awakened_desc = "火引链式引爆 · 残留灼热熔斑"
+base_damage_mult = 1.25
+damage_mult_per_level = 0.28
+base_cooldown = 2.35
+cooldown_reduction_per_level = 0.14
+base_projectiles = 1
+projectile_speed = 0.0
+base_pierce = 99
+base_range = 240.0
+base_radius = 68.0
+knockback = 95.0
+cuts_enemy_light_orbs = false

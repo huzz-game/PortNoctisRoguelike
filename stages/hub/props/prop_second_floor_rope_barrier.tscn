@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://stages/hub/assets/harbor_v2/prop_rope_barrier_64x48.png" id="1_tex"]
+[ext_resource type="Script" path="res://components/world_prop/world_prop_25d.gd" id="2_prop"]
+
+[node name="SecondFloorRopeBarrier" type="Node2D"]
+script = ExtResource("2_prop")
+prop_id = &"second_floor_rope_barrier"
+blocks_movement = true
+blocks_projectiles = false
+blocks_sight = false
+supports_xray_occlusion = false
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture_filter = 1
+texture = ExtResource("1_tex")
+centered = false
+offset = Vector2(-32, -37)
+
+[node name="Move_L0" type="StaticBody2D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape_0" type="CollisionPolygon2D" parent="Move_L0"]
+build_mode = 0
+polygon = PackedVector2Array(-24.00, -5.00, 24.00, -5.00, 24.00, 5.00, -24.00, 5.00)

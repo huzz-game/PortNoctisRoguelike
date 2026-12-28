@@ -1,0 +1,12 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/teleport_circle_charge.gdshader" id="1_sh"]
+[ext_resource type="Texture2D" path="res://stages/hub/assets/prop_old_star_disk_64x64.png" id="2_core"]
+
+[resource]
+shader = ExtResource("1_sh")
+shader_parameter/core_tex = ExtResource("2_core")
+shader_parameter/dormant_tint = Color(0.58, 0.62, 0.88, 1)
+shader_parameter/charge_gold = Color(1, 0.86, 0.42, 1)
+shader_parameter/charge_cyan = Color(0.55, 0.9, 0.96, 1)
+shader_parameter/flash_white = Color(1, 0.99, 0.9, 1)

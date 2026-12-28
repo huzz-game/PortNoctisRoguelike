@@ -1,0 +1,170 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/common/area_arrival_banner.gd" id="1_script"]
+[ext_resource type="Theme" path="res://ui/theme/main_theme.tres" id="2_theme"]
+[ext_resource type="Material" path="res://assets/shaders/mat_arrival_feathered_scrim.tres" id="3_scrim_mat"]
+[ext_resource type="Texture2D" path="res://ui/theme/textures/hud_arrival_wings_200x20.png" id="4_wings"]
+[ext_resource type="Texture2D" path="res://ui/theme/textures/hud_arrival_jewel_26x20.png" id="5_jewel"]
+[ext_resource type="Font" path="res://assets/fonts/font_serif_bold.tres" id="6_serif_bold"]
+
+[sub_resource type="CanvasItemMaterial" id="CIM_arrival_sparks"]
+light_mode = 1
+
+[sub_resource type="Gradient" id="Grad_arrival_sparks"]
+offsets = PackedFloat32Array(0, 0.35, 1)
+colors = PackedColorArray(1, 0.984, 0.902, 1, 0.549, 0.878, 0.922, 0.9, 1, 0.843, 0.388, 0)
+
+[node name="AreaArrivalBanner" type="Control"]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_script")
+
+[node name="BannerStage" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -340.0
+offset_top = 104.0
+offset_right = 340.0
+offset_bottom = 252.0
+grow_horizontal = 2
+mouse_filter = 2
+
+[node name="FeatheredScrim" type="ColorRect" parent="BannerStage"]
+material = ExtResource("3_scrim_mat")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+
+[node name="WingsRow" type="Control" parent="BannerStage"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -220.0
+offset_top = 16.0
+offset_right = 220.0
+offset_bottom = 56.0
+grow_horizontal = 2
+mouse_filter = 2
+
+[node name="WingsClip" type="Control" parent="BannerStage/WingsRow"]
+clip_contents = true
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -200.0
+offset_right = 200.0
+offset_bottom = 40.0
+grow_horizontal = 2
+mouse_filter = 2
+
+[node name="WingsTex" type="TextureRect" parent="BannerStage/WingsRow/WingsClip"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -200.0
+offset_right = 200.0
+offset_bottom = 40.0
+grow_horizontal = 2
+mouse_filter = 2
+texture = ExtResource("4_wings")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CenterJewel" type="TextureRect" parent="BannerStage/WingsRow"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -26.0
+offset_right = 26.0
+offset_bottom = 40.0
+grow_horizontal = 2
+pivot_offset = Vector2(26, 20)
+mouse_filter = 2
+texture = ExtResource("5_jewel")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="JewelSparks" type="CPUParticles2D" parent="BannerStage/WingsRow"]
+texture_filter = 1
+material = SubResource("CIM_arrival_sparks")
+position = Vector2(220, 20)
+emitting = false
+amount = 16
+lifetime = 0.34
+one_shot = true
+explosiveness = 0.85
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 38.0
+initial_velocity_max = 96.0
+scale_amount_min = 2.0
+scale_amount_max = 3.0
+color = Color(1, 0.941, 0.659, 1)
+color_ramp = SubResource("Grad_arrival_sparks")
+
+[node name="TextClip" type="Control" parent="BannerStage"]
+clip_contents = true
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -260.0
+offset_top = 56.0
+offset_right = 260.0
+offset_bottom = 124.0
+grow_horizontal = 2
+mouse_filter = 2
+
+[node name="TextVBox" type="VBoxContainer" parent="BannerStage/TextClip"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -260.0
+offset_right = 260.0
+offset_bottom = 66.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_constants/separation = 3
+alignment = 1
+
+[node name="TitleZhLabel" type="Label" parent="BannerStage/TextClip/TextVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.941, 0.659, 1)
+theme_override_colors/font_outline_color = Color(0.031, 0.027, 0.063, 1)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("6_serif_bold")
+theme_override_font_sizes/font_size = 26
+text = "落 星 酒 馆"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TitleEnLabel" type="Label" parent="BannerStage/TextClip/TextVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.902, 0.843, 0.659, 0.92)
+theme_override_colors/font_outline_color = Color(0.031, 0.027, 0.063, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 12
+text = "S T A R F A L L   T A V E R N"
+horizontal_alignment = 1
+vertical_alignment = 1

@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://core/data/weapon_data.gd" id="1_s"]
+[ext_resource type="Texture2D" path="res://assets/icons/icon_w07_lamp_post_64x64.png" id="2_i"]
+
+[resource]
+script = ExtResource("1_s")
+weapon_id = &"w07_lamp_post"
+display_name = "封域星楔"
+short_desc = "布阵连线爆破"
+school_name = "炼金封域"
+icon = ExtResource("2_i")
+pattern = 3
+scaling_tags = 42
+awakened_scaling_tags = 0
+awakened_name = "封星圣域"
+awakened_desc = "六楔极速闭环爆破并切弹"
+base_damage_mult = 0.65
+damage_mult_per_level = 0.2
+base_cooldown = 4.0
+cooldown_reduction_per_level = 0.4
+base_projectiles = 1
+projectile_speed = 0.0
+base_pierce = 99
+base_range = 320.0
+base_radius = 112.0
+knockback = 0.0
+cuts_enemy_light_orbs = true

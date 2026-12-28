@@ -1,0 +1,35 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://stages/hub/harbor_w1/props/sprites/prop_tall_coastal_pine.png" id="1_tex"]
+[ext_resource type="Texture2D" path="res://stages/hub/harbor_w1/props/sprites/prop_tall_coastal_pine_normal.png" id="10_nrm"]
+[ext_resource type="Texture2D" path="res://stages/hub/harbor_w1/props/sprites/prop_tall_coastal_pine_height.png" id="11_hgt"]
+[ext_resource type="Shader" path="res://assets/shaders/world_25d_modular_lit.gdshader" id="12_lit"]
+[ext_resource type="Texture2D" path="res://stages/hub/harbor_w1/props/sprites/prop_tall_coastal_pine_attr.png" id="13_attr"]
+
+
+[sub_resource type="ShaderMaterial" id="Mat_lit"]
+shader = ExtResource("12_lit")
+shader_parameter/use_flat_ground = 0.0
+shader_parameter/base_z_px = 0.0
+shader_parameter/normal_tex = ExtResource("10_nrm")
+shader_parameter/height_tex = ExtResource("11_hgt")
+shader_parameter/use_surface_attr = 1.0
+shader_parameter/surface_attr_tex = ExtResource("13_attr")
+
+[node name="TallCoastalPine" type="Node2D"]
+metadata/softtop_spec = "{\"archetype\": \"tree\", \"prop_id\": \"tall_coastal_pine\", \"sheet_id\": \"cal_tall_coastal_pine\", \"world_move_polys\": [[[21.12, 0.0], [18.29, 10.56], [10.56, 18.29], [0.0, 21.12], [-10.56, 18.29], [-18.29, 10.56], [-21.12, 0.0], [-18.29, -10.56], [-10.56, -18.29], [-0.0, -21.12], [10.56, -18.29], [18.29, -10.56]]]}"
+
+[node name="Sprite" type="Sprite2D" parent="."]
+material = SubResource("Mat_lit")
+texture_filter = 1
+texture = ExtResource("1_tex")
+centered = false
+offset = Vector2(-70, -210)
+
+[node name="Move_L0" type="StaticBody2D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape_0" type="CollisionPolygon2D" parent="Move_L0"]
+build_mode = 0
+polygon = PackedVector2Array(21.62, 0.12, 18.79, 4.62, 11.06, 7.91, 0.50, 9.12, -10.06, 7.91, -17.79, 4.62, -20.62, 0.12, -17.79, -4.38, -10.06, -7.67, 0.50, -8.88, 11.06, -7.67, 18.79, -4.38)

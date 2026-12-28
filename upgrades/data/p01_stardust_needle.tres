@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="WickData" format=3 uid="uid://4wwys6sksqny"]
+
+[ext_resource type="Script" uid="uid://dq8qrvfqaqdha" path="res://core/data/wick_data.gd" id="1_s"]
+[ext_resource type="Texture2D" path="res://assets/icons/icon_p01_stardust_needle_64x64.png" id="2_i"]
+
+[resource]
+script = ExtResource("1_s")
+wick_id = &"p01_stardust_needle"
+display_name = "寻隙罗针"
+short_desc = "提高暴击率与暴击伤害"
+icon = ExtResource("2_i")
+max_level = 5
+affinity_scaling_tags = 32
+crit_chance_per_lvl = 0.08
+crit_damage_per_lvl = 0.16

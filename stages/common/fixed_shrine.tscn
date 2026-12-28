@@ -1,0 +1,109 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://stages/common/fixed_shrine.gd" id="1_shrine"]
+[ext_resource type="Texture2D" path="res://stages/wisteria_shallows/assets/shrine_star_bell_ready_96x112_shadow.png" id="2_shadow"]
+[ext_resource type="Texture2D" path="res://stages/wisteria_shallows/assets/prop_star_brazier_lit_f0.png" id="3_pedestal"]
+[ext_resource type="Texture2D" path="res://assets/vfx/pixel_spark_8x8.png" id="4_spark"]
+[ext_resource type="SpriteFrames" path="res://assets/vfx/pixelfx/ground_rune_circles.tres" id="5_runes"]
+[ext_resource type="ShaderMaterial" path="res://assets/shaders/mat_shrine_cd_arc.tres" id="6_cdmat"]
+
+[sub_resource type="CircleShape2D" id="Circle_shrine_foot"]
+radius = 24.0
+
+[sub_resource type="CanvasItemMaterial" id="CIM_add_glow"]
+blend_mode = 1
+light_mode = 1
+
+[node name="FixedShrine" type="StaticBody2D" groups=["fixed_shrines"]]
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("1_shrine")
+
+[node name="ActiveZoneRect" type="ColorRect" parent="."]
+visible = false
+z_index = -2
+z_as_relative = false
+texture_filter = 1
+offset_left = -260.0
+offset_top = -164.0
+offset_right = 260.0
+offset_bottom = 168.0
+mouse_filter = 2
+
+[node name="GroundZonePivot" type="Node2D" parent="."]
+z_index = -2
+z_as_relative = false
+
+[node name="ActiveZoneRing" type="AnimatedSprite2D" parent="GroundZonePivot"]
+visible = false
+texture_filter = 1
+material = SubResource("CIM_add_glow")
+sprite_frames = ExtResource("5_runes")
+animation = &"gold"
+
+[node name="CooldownArcRect" type="ColorRect" parent="GroundZonePivot"]
+visible = false
+texture_filter = 1
+material = ExtResource("6_cdmat")
+offset_left = -46.0
+offset_top = -30.0
+offset_right = 46.0
+offset_bottom = 30.0
+mouse_filter = 2
+
+[node name="ShadowSprite" type="Sprite2D" parent="."]
+z_index = -1
+modulate = Color(1, 1, 1, 0.86)
+texture_filter = 1
+position = Vector2(0, -48)
+texture = ExtResource("2_shadow")
+
+[node name="PedestalSprite" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(0, -30)
+texture = ExtResource("3_pedestal")
+
+[node name="ReadyGlowSprite" type="Sprite2D" parent="."]
+z_index = 1
+texture_filter = 1
+material = SubResource("CIM_add_glow")
+position = Vector2(0, -56)
+modulate = Color(1, 0.88, 0.46, 0.72)
+texture = ExtResource("4_spark")
+
+[node name="ReadyParticles" type="CPUParticles2D" parent="."]
+z_index = 2
+texture_filter = 1
+material = SubResource("CIM_add_glow")
+position = Vector2(0, -36)
+amount = 8
+texture = ExtResource("4_spark")
+lifetime = 0.95
+emission_shape = 3
+emission_rect_extents = Vector2(14, 6)
+direction = Vector2(0, -1)
+spread = 24.0
+gravity = Vector2(0, -12)
+initial_velocity_min = 12.0
+initial_velocity_max = 28.0
+scale_amount_min = 0.5
+scale_amount_max = 0.85
+color = Color(1, 0.9, 0.48, 0.86)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -4)
+shape = SubResource("Circle_shrine_foot")
+
+[node name="FootprintPolygon0" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(-8, -8, 8, -8, 8, 0, -8, 0)
+disabled = true
+
+[node name="XRayOccludeArea" type="Area2D" parent="." groups=["xray_occlude_y_sort"]]
+collision_layer = 1
+collision_mask = 0
+monitoring = false
+monitorable = false
+
+[node name="OccludePoly" type="CollisionPolygon2D" parent="XRayOccludeArea"]
+polygon = PackedVector2Array(-8, -8, 8, -8, 8, 0, -8, 0)
+disabled = true

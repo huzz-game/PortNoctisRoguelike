@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="WickData" format=3 uid="uid://dq8gdqajnrsi4"]
+
+[ext_resource type="Script" uid="uid://dq8qrvfqaqdha" path="res://core/data/wick_data.gd" id="1_s"]
+[ext_resource type="Texture2D" path="res://assets/icons/icon_p02_wide_hood_64x64.png" id="2_i"]
+
+[resource]
+script = ExtResource("1_s")
+wick_id = &"p02_wide_hood"
+display_name = "散辉灯穹"
+short_desc = "扩大技能范围"
+icon = ExtResource("2_i")
+max_level = 3
+affinity_scaling_tags = 2
+skill_area_per_lvl = 0.16

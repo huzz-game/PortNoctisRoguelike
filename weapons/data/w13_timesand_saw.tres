@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://core/data/weapon_data.gd" id="1_s"]
+[ext_resource type="Texture2D" path="res://assets/icons/icon_w13_timesand_saw_64x64.png" id="2_i"]
+
+[resource]
+script = ExtResource("1_s")
+weapon_id = &"w13_timesand_saw"
+display_name = "时砂锯轮"
+short_desc = "折角弹跳的铜棘时轮"
+school_name = "占星晶格"
+icon = ExtResource("2_i")
+pattern = 13
+scaling_tags = 45
+awakened_scaling_tags = 2
+awakened_name = "永动时轮"
+awakened_desc = "弹跳叠层扩径 · 满弹回溯斩"
+base_damage_mult = 0.72
+damage_mult_per_level = 0.17
+base_cooldown = 1.9
+cooldown_reduction_per_level = 0.09
+base_projectiles = 1
+projectile_speed = 430.0
+base_pierce = 99
+base_range = 420.0
+base_radius = 22.0
+knockback = 32.0
+cuts_enemy_light_orbs = false

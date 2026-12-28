@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="WickData" format=3 uid="uid://d1ty2capep1bu"]
+
+[ext_resource type="Script" uid="uid://dq8qrvfqaqdha" path="res://core/data/wick_data.gd" id="1_s"]
+[ext_resource type="Texture2D" path="res://assets/icons/icon_p20_greed_scale_64x64.png" id="2_i"]
+
+[resource]
+script = ExtResource("1_s")
+wick_id = &"p20_greed_scale"
+display_name = "贪婪金秤"
+short_desc = "提高经验星核收益与拾取范围"
+icon = ExtResource("2_i")
+max_level = 5
+shard_xp_mult_per_lvl = 0.15
+pickup_radius_pct_per_lvl = 0.15

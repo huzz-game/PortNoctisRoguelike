@@ -1,0 +1,207 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://weapons/w03_meteor_rain/crater_burst/burst_f0.png" id="1_p0"]
+[ext_resource type="Texture2D" path="res://weapons/w03_meteor_rain/crater_burst/burst_f1.png" id="2_p1"]
+[ext_resource type="Texture2D" path="res://weapons/w03_meteor_rain/crater_burst/burst_f2.png" id="3_p2"]
+[ext_resource type="Texture2D" path="res://weapons/w03_meteor_rain/crater_burst/burst_f3.png" id="4_p3"]
+[ext_resource type="Texture2D" path="res://weapons/w03_meteor_rain/crater_burst/burst_f4.png" id="5_p4"]
+[ext_resource type="Texture2D" path="res://weapons/w03_meteor_rain/crater_burst/burst_f5.png" id="6_p5"]
+[ext_resource type="Texture2D" path="res://weapons/w03_meteor_rain/crater_burst/burst_f6.png" id="7_p6"]
+[ext_resource type="Texture2D" path="res://weapons/w03_meteor_rain/vfx_meteor_impact_f0.png" id="8_s0"]
+[ext_resource type="Texture2D" path="res://weapons/w03_meteor_rain/vfx_meteor_impact_f1.png" id="9_s1"]
+[ext_resource type="Texture2D" path="res://weapons/w03_meteor_rain/vfx_meteor_impact_f2.png" id="10_s2"]
+[ext_resource type="Texture2D" path="res://weapons/w03_meteor_rain/vfx_meteor_impact_f3.png" id="11_s3"]
+[ext_resource type="Texture2D" path="res://weapons/w03_meteor_rain/vfx_meteor_impact_f4.png" id="12_s4"]
+[ext_resource type="Texture2D" path="res://weapons/w03_meteor_rain/vfx_meteor_impact_f5.png" id="13_s5"]
+[ext_resource type="Texture2D" path="res://weapons/w03_meteor_rain/vfx_meteor_impact_f6.png" id="14_s6"]
+[ext_resource type="Texture2D" path="res://weapons/w03_meteor_rain/vfx_meteor_impact_f7.png" id="15_s7"]
+[ext_resource type="Texture2D" path="res://weapons/w03_meteor_rain/proj_meteor_fall_f0.png" id="16_f0"]
+[ext_resource type="Texture2D" path="res://weapons/w03_meteor_rain/proj_meteor_fall_f1.png" id="17_f1"]
+[ext_resource type="Texture2D" path="res://weapons/w03_meteor_rain/proj_meteor_fall_f2.png" id="18_f2"]
+[ext_resource type="Texture2D" path="res://weapons/w03_meteor_rain/proj_meteor_fall_f3.png" id="19_f3"]
+[ext_resource type="Texture2D" path="res://weapons/w03_meteor_rain/proj_meteor_fall_f4.png" id="20_f4"]
+[ext_resource type="Texture2D" path="res://weapons/w03_meteor_rain/proj_meteor_fall_f5.png" id="21_f5"]
+[ext_resource type="Texture2D" path="res://weapons/w03_meteor_rain/proj_meteor_fall_f6.png" id="22_f6"]
+[ext_resource type="Texture2D" path="res://weapons/w03_meteor_rain/vfx_sky_rift_f0.png" id="23_r0"]
+[ext_resource type="Texture2D" path="res://weapons/w03_meteor_rain/vfx_sky_rift_f1.png" id="24_r1"]
+[ext_resource type="Texture2D" path="res://weapons/w03_meteor_rain/vfx_sky_rift_f2.png" id="25_r2"]
+[ext_resource type="Texture2D" path="res://weapons/w03_meteor_rain/vfx_sky_rift_f3.png" id="26_r3"]
+[ext_resource type="Texture2D" path="res://weapons/w03_meteor_rain/vfx_sky_rift_f4.png" id="27_r4"]
+[ext_resource type="Texture2D" path="res://weapons/w03_meteor_rain/vfx_sky_rift_f5.png" id="28_r5"]
+[ext_resource type="Texture2D" path="res://weapons/w03_meteor_rain/vfx_sky_rift_f6.png" id="29_r6"]
+[ext_resource type="Texture2D" path="res://weapons/w03_meteor_rain/vfx_crater_fire_f0.png" id="30_cf0"]
+[ext_resource type="Texture2D" path="res://weapons/w03_meteor_rain/vfx_crater_fire_f1.png" id="31_cf1"]
+[ext_resource type="Texture2D" path="res://weapons/w03_meteor_rain/vfx_crater_fire_f2.png" id="32_cf2"]
+[ext_resource type="Texture2D" path="res://weapons/w03_meteor_rain/vfx_crater_fire_f3.png" id="33_cf3"]
+[ext_resource type="Texture2D" path="res://weapons/w03_meteor_rain/vfx_crater_fire_f4.png" id="34_cf4"]
+[ext_resource type="Texture2D" path="res://weapons/w03_meteor_rain/vfx_crater_fire_f5.png" id="35_cf5"]
+[ext_resource type="Texture2D" path="res://weapons/w03_meteor_rain/vfx_crater_fire_f6.png" id="36_cf6"]
+[ext_resource type="Texture2D" path="res://weapons/w03_meteor_rain/vfx_scorch_fire_f0.png" id="37_sf0"]
+[ext_resource type="Texture2D" path="res://weapons/w03_meteor_rain/vfx_scorch_fire_f1.png" id="38_sf1"]
+[ext_resource type="Texture2D" path="res://weapons/w03_meteor_rain/vfx_scorch_fire_f2.png" id="39_sf2"]
+[ext_resource type="Texture2D" path="res://weapons/w03_meteor_rain/vfx_scorch_fire_f3.png" id="40_sf3"]
+[ext_resource type="Texture2D" path="res://weapons/w03_meteor_rain/vfx_scorch_fire_f4.png" id="41_sf4"]
+[ext_resource type="Texture2D" path="res://weapons/w03_meteor_rain/vfx_scorch_fire_f5.png" id="42_sf5"]
+[ext_resource type="Texture2D" path="res://weapons/w03_meteor_rain/vfx_scorch_fire_f6.png" id="43_sf6"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("30_cf0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("31_cf1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("32_cf2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("33_cf3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("34_cf4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("35_cf5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("36_cf6")
+}],
+"loop": true,
+"name": &"crater_fire",
+"speed": 16.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("16_f0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_f1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_f2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_f3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_f4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_f5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_f6")
+}],
+"loop": true,
+"name": &"fall",
+"speed": 18.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_p0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_p1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_p2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_p3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_p4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_p5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_p6")
+}],
+"loop": false,
+"name": &"plume",
+"speed": 20.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("23_r0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_r1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25_r2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26_r3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("27_r4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("28_r5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("29_r6")
+}],
+"loop": true,
+"name": &"rift",
+"speed": 18.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("37_sf0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("38_sf1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("39_sf2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("40_sf3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("41_sf4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("42_sf5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("43_sf6")
+}],
+"loop": true,
+"name": &"scorch_fire",
+"speed": 15.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_s0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_s1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_s2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_s3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_s4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_s5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_s6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_s7")
+}],
+"loop": false,
+"name": &"shock",
+"speed": 20.0
+}]

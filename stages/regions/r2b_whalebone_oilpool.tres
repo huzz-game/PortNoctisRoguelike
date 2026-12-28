@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="RegionData" format=3]
+
+[ext_resource type="Script" path="res://core/data/region_data.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://ui/theme/textures/ui_region_wreckmist_192x96.png" id="2_vista"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/bgm_branch_r2_oil_bell.mp3" id="3_bgm"]
+
+[resource]
+script = ExtResource("1_script")
+region_id = &"whalebone_oilpool"
+roman_numeral = "Ⅱ-B"
+display_name = "鲸骨暗油池"
+subtitle = "白骨鲸肋廊道与可引爆流动星油河"
+required_bounty_rank = 6
+prerequisite_region_id = &"wreckmist_bay"
+unlock_hint = "击败《黄金船骸·贪婪号》并升至 6 阶解锁"
+stage_scene_path = "res://stages/branch_regions/r2b_whalebone_oilpool.tscn"
+vista_texture = ExtResource("2_vista")
+preview_bgm = ExtResource("3_bgm")
+boss_icon_id = &"whalebone_abyssal"
+boss_name = "鲸骸·渊影"
+boss_hint = "倒计时 02:00 降临 · 60%/30% 双阶段锁血转阶段"
+trait_icon_id = &"lantern"
+trait_title = "流动星油火龙"
+trait_desc = "24 格预分配油河单元与 6 只焦油桶，引爆后以 420px/s 顺流链式燃爆。"
+ambient_night_color = Color(0.042, 0.064, 0.135, 0)

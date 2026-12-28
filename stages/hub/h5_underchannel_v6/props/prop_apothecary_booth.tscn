@@ -1,0 +1,28 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://stages/hub/h5_underchannel_v6/props/sprites/prop_apothecary_booth.png" id="1_tex"]
+[ext_resource type="Texture2D" path="res://stages/hub/h5_underchannel_v6/props/sprites/prop_apothecary_booth_shadow.png" id="2_sh"]
+
+[node name="ApothecaryBoothSW" type="Node2D"]
+metadata/softtop_spec = "{\"archetype\": \"rect\", \"prop_id\": \"apothecary_booth\", \"sheet_id\": \"h5_softtop_sheet_2x2\", \"world_move_polys\": [[[-72.0, -48.0], [72.0, -48.0], [72.0, 48.0], [-72.0, 48.0]]]}"
+
+[node name="Shadow" type="Sprite2D" parent="."]
+z_index = -1
+texture_filter = 1
+centered = false
+offset = Vector2(-82, -122)
+texture = ExtResource("2_sh")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture_filter = 1
+texture = ExtResource("1_tex")
+centered = false
+offset = Vector2(-82, -122)
+
+[node name="Move_L0" type="StaticBody2D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape_0" type="CollisionPolygon2D" parent="Move_L0"]
+build_mode = 0
+polygon = PackedVector2Array(-72.00, -20.62, 72.00, -20.62, 72.00, 20.28, -72.00, 20.28)

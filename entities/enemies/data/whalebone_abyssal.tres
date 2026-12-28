@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://core/data/enemy_data.gd" id="1_s"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/whalebone_abyssal/idle_f0.png" id="2_f0"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/whalebone_abyssal/idle_f1.png" id="3_f1"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/whalebone_abyssal/idle_f2.png" id="4_f2"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/whalebone_abyssal/idle_f3.png" id="5_f3"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/whalebone_abyssal/idle_f4.png" id="6_f4"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/whalebone_abyssal/idle_f5.png" id="7_f5"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/portraits/portrait_whalebone_abyssal_48x48.png" id="8_port"]
+
+[resource]
+script = ExtResource("1_s")
+enemy_id = &"whalebone_abyssal"
+display_name = "鲸骸·渊影"
+tier = 3
+sprite_texture = ExtResource("2_f0")
+boss_portrait = ExtResource("8_port")
+anim_frames = Array[Texture2D]([ExtResource("2_f0"), ExtResource("3_f1"), ExtResource("4_f2"), ExtResource("5_f3"), ExtResource("6_f4"), ExtResource("7_f5")])
+anim_fps = 6.0
+sprite_offset_y = -96.0
+foot_radius = 46.0
+hurtbox_radius = 72.0
+hurtbox_height = 144.0
+hurtbox_offset_y = -88.0
+cast_anchor_offset = Vector2(0, -92.0)
+max_hp = 22000.0
+move_speed = 54.0
+contact_damage = 30.0
+knockback_resist = 0.98
+xp_drops = 34
+star_core_drops = 34
+trait_ranged_caster = true
+trait_thorny_sigil = true
+cast_interval = 2.4
+phase_locks = PackedFloat32Array(0.6, 0.3)

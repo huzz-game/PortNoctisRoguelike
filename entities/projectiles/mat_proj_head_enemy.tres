@@ -1,0 +1,10 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/proj_head_enemy.gdshader" id="1_sh"]
+
+[resource]
+shader = ExtResource("1_sh")
+shader_parameter/void_core_color = Color(0.0313726, 0.0235294, 0.0627451, 1)
+shader_parameter/crimson_peak_color = Color(1, 0.239216, 0.360784, 1)
+shader_parameter/pulse_speed = 12.0
+shader_parameter/writhe_amp_px = 0.9

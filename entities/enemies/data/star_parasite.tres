@@ -1,0 +1,53 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://core/data/enemy_data.gd" id="1_scr"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/star_parasite/base.png" id="3_tex"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/star_parasite/move_f0.png" id="4_tex"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/star_parasite/move_f1.png" id="5_tex"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/star_parasite/move_f2.png" id="6_tex"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/star_parasite/move_f3.png" id="7_tex"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/star_parasite/move_f4.png" id="8_tex"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/star_parasite/move_f5.png" id="9_tex"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/star_parasite/move_f6.png" id="10_tex"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/star_parasite/death_f0.png" id="11_tex"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/star_parasite/death_f1.png" id="12_tex"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/star_parasite/death_f2.png" id="13_tex"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/star_parasite/death_f3.png" id="14_tex"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/star_parasite/death_f4.png" id="15_tex"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/star_parasite/death_f5.png" id="16_tex"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/star_parasite/death_f6.png" id="17_tex"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/star_parasite/death_f7.png" id="18_tex"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/star_parasite/death_f8.png" id="19_tex"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/star_parasite/action_f0.png" id="20_tex"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/star_parasite/action_f1.png" id="21_tex"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/star_parasite/action_f2.png" id="22_tex"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/star_parasite/action_f3.png" id="23_tex"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/star_parasite/action_f4.png" id="24_tex"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/star_parasite/action_f5.png" id="25_tex"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/star_parasite/action_f6.png" id="26_tex"]
+
+[resource]
+script = ExtResource("1_scr")
+enemy_id = &"star_parasite"
+display_name = "星屑寄虫"
+tier = 0
+sprite_texture = ExtResource("3_tex")
+anim_frames = Array[Texture2D]([ExtResource("4_tex"), ExtResource("5_tex"), ExtResource("6_tex"), ExtResource("7_tex"), ExtResource("8_tex"), ExtResource("9_tex"), ExtResource("10_tex")])
+anim_fps = 7.5
+death_frames = Array[Texture2D]([ExtResource("11_tex"), ExtResource("12_tex"), ExtResource("13_tex"), ExtResource("14_tex"), ExtResource("15_tex"), ExtResource("16_tex"), ExtResource("17_tex"), ExtResource("18_tex"), ExtResource("19_tex")])
+death_fps = 12.0
+action_clips = {
+&"action": [ExtResource("20_tex"), ExtResource("21_tex"), ExtResource("22_tex"), ExtResource("23_tex"), ExtResource("24_tex"), ExtResource("25_tex"), ExtResource("26_tex")]
+}
+sprite_offset_y = -28.2
+foot_radius = 13.0
+hurtbox_radius = 18.0
+hurtbox_height = 44.0
+hurtbox_offset_y = -22.9
+cast_anchor_offset = Vector2(0, -22.9)
+max_hp = 54.0
+move_speed = 96.0
+contact_damage = 13.0
+knockback_resist = 0.05
+xp_drops = 3
+star_core_drops = 2

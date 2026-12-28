@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://core/data/weapon_data.gd" id="1_s"]
+[ext_resource type="Texture2D" path="res://assets/icons/icon_w08_star_oil_flask_64x64.png" id="2_i"]
+
+[resource]
+script = ExtResource("1_s")
+weapon_id = &"w08_star_oil_flask"
+display_name = "炼金火瓶"
+short_desc = "高抛生息火瓶 · 灼敌且池内持续回血"
+school_name = "炼金封域"
+icon = ExtResource("2_i")
+pattern = 10
+scaling_tags = 47
+awakened_scaling_tags = 0
+awakened_name = "不熄火海"
+awakened_desc = "碎瓶溅池减速 · 击杀续燃"
+base_damage_mult = 0.55
+damage_mult_per_level = 0.13
+base_cooldown = 3.1
+cooldown_reduction_per_level = 0.2
+base_projectiles = 1
+projectile_speed = 0.0
+base_pierce = 99
+base_range = 360.0
+base_radius = 62.0
+knockback = 0.0
+cuts_enemy_light_orbs = false

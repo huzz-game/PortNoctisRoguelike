@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="RegionData" format=3]
+
+[ext_resource type="Script" path="res://core/data/region_data.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://ui/theme/textures/ui_region_sol_crater_192x96.png" id="2_vista"]
+[ext_resource type="SpriteFrames" path="res://ui/theme/textures/region_loops/sol_crater_vista_frames.tres" id="3_vista_frames"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/region_preview_sol_crater.mp3" id="4_preview_bgm"]
+
+[resource]
+script = ExtResource("1_script")
+region_id = &"sol_crater"
+roman_numeral = "Ⅲ"
+display_name = "星核坠坑"
+subtitle = "黑曜石裂谷与囚星残链渊口"
+required_bounty_rank = 5
+prerequisite_region_id = &"wreckmist_bay"
+unlock_hint = "击败沉舟雾湾镇域首领《黄金船骸·贪婪号》解锁"
+stage_scene_path = "res://stages/sol_crater/sol_crater.tscn"
+vista_texture = ExtResource("2_vista")
+vista_frames = ExtResource("3_vista_frames")
+preview_bgm = ExtResource("4_preview_bgm")
+boss_icon_id = &"warden"
+boss_name = "残日狱卒"
+boss_hint = "倒计时 02:00 降临 · 黄金锁链战阵与残阳长枪"
+trait_icon_id = &"chain"
+trait_title = "残链星雷"
+trait_desc = "囚星坠海形成的环形黑曜石裂谷；断裂金链周期充能降下危红星雷，通往终局渊口。"
+ambient_night_color = Color(0.085, 0.045, 0.125, 0)

@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3]
+
+[ext_resource type="Script" path="res://core/data/character_data.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/portraits/portrait_shuoxing_128x128.png" id="2_portrait"]
+[ext_resource type="SpriteFrames" path="res://entities/player/shuoxing_frames.tres" id="3_frames"]
+
+[resource]
+script = ExtResource("1_script")
+character_id = &"shuoxing"
+is_playable = true
+display_name = "烁星"
+role_label = "法师 · 高爆发奥术"
+title = "异端占星师"
+artifact_name = "浑天棱镜"
+school_name = "占星晶格"
+signature_weapon_name = "星轨折光射线"
+bio_quote = "学院里那群老古董对着黑天背书三百年了——真正活着的星辉，分明就涌动在我们脚底下。"
+portrait_texture = ExtResource("2_portrait")
+custom_sprite_frames = ExtResource("3_frames")
+base_max_hp = 85.0
+base_attack = 23.0
+base_armor = 2.0
+base_move_speed = 150.0
+base_light_radius = 265.0
+dash_distance = 152.0
+dash_duration = 0.17
+charge_passive_mult = 1.1
+overload_duration_sec = 6.0
+overload_atk_spd_mult = 1.7
+overload_light_mult = 1.5
+innate_weapon_id = &"w11_star_prism"
+starting_stat_modifiers = [{"stat_id": "crit_chance", "op": "flat", "value": 0.10}, {"stat_id": "pierce", "op": "flat", "value": 1.0}, {"stat_id": "crit_overflow_mult", "op": "flat", "value": 1.0}]
+transition_style = &"prism_refract"
+sprite_tint = Color(1, 1, 1, 1)
+passive_name = "奥术折爆"
+passive_desc = "初始暴击+10%且溢出转暴伤强化为1:2.5；每+1穿透多折射1次且折射增伤+15%；每3发射线升级为必暴1.8×星陨贯光；每25次暴击永久+2%暴伤与+1%冷却缩减。"
+space_is_dash = true
+space_name = "星轨闪烁"
+space_desc = "无敌闪烁位移，起止点间拉出必暴切割激光，并立刻刷新一次星陨贯光强化炮。"
+overload_name = "浑天星阵"
+overload_desc = "展开4枚旋转占星棱镜5s：开启瞬间在阵心降下巨额星陨奥爆，期间暴击率+35%且射线在棱镜间全屏反弹。"

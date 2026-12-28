@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3]
+
+[ext_resource type="Script" path="res://core/data/character_data.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/portraits/portrait_beryl_128x128.png" id="2_portrait"]
+[ext_resource type="SpriteFrames" path="res://entities/player/beryl_frames.tres" id="3_frames"]
+
+[resource]
+script = ExtResource("1_script")
+character_id = &"beryl"
+is_playable = true
+display_name = "琉璃"
+role_label = "战斗辅助 · 炼金药师"
+title = "秘焰炼金师"
+artifact_name = "星油琉璃瓶"
+school_name = "炼金封域"
+signature_weapon_name = "炼金生息瓶"
+bio_quote = "普通凡火烧不动暗潮，但星辉催燃的秘焰可以！等等——我刚化验完潮兽灰烬，里面的星辉结晶成分竟然和星核一模一样？！"
+portrait_texture = ExtResource("2_portrait")
+custom_sprite_frames = ExtResource("3_frames")
+base_max_hp = 94.0
+base_attack = 21.0
+base_armor = 3.0
+base_move_speed = 146.0
+base_light_radius = 260.0
+dash_distance = 144.0
+dash_duration = 0.18
+charge_passive_mult = 1.12
+overload_duration_sec = 6.0
+overload_atk_spd_mult = 1.65
+overload_light_mult = 1.55
+innate_weapon_id = &"w08_star_oil_flask"
+starting_stat_modifiers = [{"stat_id": "hp_regen", "op": "flat", "value": 1.5}]
+transition_style = &"star_circle"
+sprite_tint = Color(1, 1, 1, 1)
+passive_name = "星露调和"
+passive_desc = "每1点/s生命回复永久转为+3%范围与+4%攻击；满血溢出治疗100%转星露护盾（持盾冷却-10%）；每回100血或每升2级永久+0.3/s回血与+5生命。"
+space_is_dash = true
+space_name = "药雾闪烁"
+space_desc = "无敌闪烁位移，原地绽放翠绿药雾：瞬间回复12%最大生命（溢疗100%转星露盾）并引爆附近星油火区。"
+overload_name = "永昼圣泉"
+overload_desc = "展开6s大范围永昼星焰圣泉：池内高速持续回血、每秒脉冲灼烧并净化敌弹，赋予+20%攻速与移速鼓舞。"

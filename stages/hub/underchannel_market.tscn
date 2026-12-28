@@ -1,0 +1,295 @@
+[gd_scene format=4]
+
+[ext_resource type="Theme" path="res://ui/theme/main_theme.tres" id="1_sdqcm"]
+[ext_resource type="Script" path="res://stages/hub/underchannel_market.gd" id="2_kk381"]
+[ext_resource type="Texture2D" path="res://stages/hub/assets/tavern_v3/point_light_soft_256.png" id="4_3rqe3"]
+[ext_resource type="PackedScene" path="res://components/interactable/seamless_portal.tscn" id="5_5smo5"]
+[ext_resource type="PackedScene" path="res://components/interactable/interactable.tscn" id="11_foaa8"]
+[ext_resource type="PackedScene" path="res://stages/hub/hub_npc_roster.tscn" id="17_w854r"]
+[ext_resource type="PackedScene" path="res://entities/player/player.tscn" id="18_mxcqx"]
+[ext_resource type="PackedScene" path="res://ui/hub/hub_profile_hud.tscn" id="19_wc51x"]
+[ext_resource type="PackedScene" path="res://ui/hub/hub_guide_hud.tscn" id="20_xquxu"]
+[ext_resource type="PackedScene" path="res://ui/common/pixel_tooltip.tscn" id="21_m4rbx"]
+[ext_resource type="PackedScene" path="res://ui/common/area_arrival_banner.tscn" id="22_t21fh"]
+[ext_resource type="PackedScene" path="res://ui/hub/belt_satchel_overlay.tscn" id="23_wk80j"]
+[ext_resource type="Material" path="res://assets/shaders/mat_screen_transition.tres" id="24_kvgfr"]
+[ext_resource type="PackedScene" path="res://ui/hub/pact_ban_drawer.tscn" id="25_orb36"]
+[ext_resource type="PackedScene" path="res://ui/hub/dialogue_overlay.tscn" id="26_6gksm"]
+[ext_resource type="Script" path="res://ui/common/world_crisp_text_layer.gd" id="27_crisp_text"]
+[ext_resource type="Texture2D" path="res://stages/hub/h5_underchannel_v6/assets/h5_brushed_ground_l1_1280x720.png" id="28_brushed_gnd"]
+[ext_resource type="Texture2D" path="res://stages/hub/h5_underchannel_v6/assets/h5_modular_walls_frame_1280x720.png" id="28_mod_walls"]
+[ext_resource type="Texture2D" path="res://stages/hub/h5_underchannel_v6/assets/canal_water_depth_overlay_1280x720.png" id="28_water_ov"]
+[ext_resource type="Shader" path="res://assets/shaders/harbor_twilight_water.gdshader" id="29_water_sh"]
+[ext_resource type="Texture2D" path="res://stages/common/world/grounds/w0_harbor_sea_water_2x2_atlas.png" id="29_sea_tex"]
+[ext_resource type="Texture2D" path="res://stages/common/world/grounds/w0_harbor_shallow_water_2x2_atlas.png" id="29_shal_tex"]
+[ext_resource type="PackedScene" path="res://stages/hub/h5_underchannel_v6/props/prop_moya_intel_desk.tscn" id="30_cl_moya"]
+[ext_resource type="PackedScene" path="res://stages/hub/h5_underchannel_v6/props/prop_pact_candle_stele.tscn" id="31_cl_stele"]
+[ext_resource type="PackedScene" path="res://stages/hub/h5_underchannel_v6/props/prop_paper_blueprints_stall.tscn" id="32_cl_paper"]
+[ext_resource type="PackedScene" path="res://stages/hub/h5_underchannel_v6/props/prop_apothecary_booth.tscn" id="33_cl_apoth"]
+[ext_resource type="PackedScene" path="res://stages/hub/h5_underchannel_v6/props/prop_contraband_bench.tscn" id="34_cl_contra"]
+[ext_resource type="Texture2D" path="res://stages/branch_regions/assets/vfx_light_pool_white_224x168.png" id="35_pool_sm"]
+[ext_resource type="Texture2D" path="res://stages/branch_regions/assets/vfx_light_pool_white_320x240.png" id="36_pool_lg"]
+
+[sub_resource type="CanvasItemMaterial" id="CIM_h5_add"]
+blend_mode = 1
+light_mode = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_h5_water"]
+shader = ExtResource("29_water_sh")
+shader_parameter/shallow_tex = ExtResource("29_shal_tex")
+shader_parameter/use_shallow_blend = 1.0
+shader_parameter/shallow_start_y = 0.22
+shader_parameter/shallow_end_y = 0.40
+shader_parameter/tile_size_px = Vector2(256, 256)
+shader_parameter/world_size_px = Vector2(1280, 720)
+shader_parameter/pixel_snap = 1.0
+shader_parameter/flow_speed_a = Vector2(4.2, 0.30)
+shader_parameter/flow_speed_b = Vector2(-2.2, 0.45)
+shader_parameter/layer_blend_weight = 0.24
+shader_parameter/deep_tint = Vector3(0.18, 0.34, 0.40)
+shader_parameter/mid_tint = Vector3(0.24, 0.42, 0.48)
+shader_parameter/shallow_tint = Vector3(0.30, 0.49, 0.55)
+shader_parameter/shimmer_strength = 0.06
+
+[node name="UnderchannelMarket" type="Control" unique_id=1222962053]
+layout_mode = 3
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource("1_sdqcm")
+script = ExtResource("2_kk381")
+
+[node name="WorldViewportContainer" type="SubViewportContainer" parent="." unique_id=420906616]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+stretch = true
+
+[node name="WorldSubViewport" type="SubViewport" parent="WorldViewportContainer" unique_id=1086660635]
+handle_input_locally = false
+canvas_item_default_texture_filter = 0
+size = Vector2i(1280, 720)
+render_target_update_mode = 4
+
+[node name="HubWorld" type="Node2D" parent="WorldViewportContainer/WorldSubViewport" unique_id=272780339]
+y_sort_enabled = true
+
+[node name="AmbientModulate" type="CanvasModulate" parent="WorldViewportContainer/WorldSubViewport/HubWorld" unique_id=2095631779]
+color = Color(0.84, 0.88, 0.96, 1)
+
+[node name="CanalWaterBase" type="TextureRect" parent="WorldViewportContainer/WorldSubViewport/HubWorld"]
+z_index = -10
+texture_filter = 1
+texture_repeat = 2
+material = SubResource("ShaderMaterial_h5_water")
+offset_left = 60.0
+offset_top = 156.0
+offset_right = 1220.0
+offset_bottom = 292.0
+mouse_filter = 2
+texture = ExtResource("29_sea_tex")
+stretch_mode = 1
+
+[node name="CanalWaterDepthOverlay" type="Sprite2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld"]
+z_index = -9
+texture_filter = 1
+centered = false
+texture = ExtResource("28_water_ov")
+
+[node name="BrushedGroundL1" type="Sprite2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld"]
+z_index = -8
+texture_filter = 1
+centered = false
+texture = ExtResource("28_brushed_gnd")
+
+[node name="ModularWallsFrame" type="Sprite2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld"]
+z_index = -7
+texture_filter = 1
+centered = false
+texture = ExtResource("28_mod_walls")
+
+[node name="L0TerrainCollision" type="StaticBody2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld"]
+
+[node name="Col_north_canal_and_parapet" type="CollisionPolygon2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld/L0TerrainCollision"]
+polygon = PackedVector2Array(0, 0, 1280, 0, 1280, 320, 0, 320)
+[node name="Col_west_wall_upper" type="CollisionPolygon2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld/L0TerrainCollision"]
+polygon = PackedVector2Array(0, 320, 64, 320, 64, 448, 0, 448)
+[node name="Col_west_wall_lower" type="CollisionPolygon2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld/L0TerrainCollision"]
+polygon = PackedVector2Array(0, 512, 64, 512, 64, 720, 0, 720)
+[node name="Col_east_wall" type="CollisionPolygon2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld/L0TerrainCollision"]
+polygon = PackedVector2Array(1216, 320, 1280, 320, 1280, 720, 1216, 720)
+[node name="Col_south_wall" type="CollisionPolygon2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld/L0TerrainCollision"]
+polygon = PackedVector2Array(0, 672, 1280, 672, 1280, 720, 0, 720)
+
+[node name="UnderchannelWarmPools" type="Node2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld"]
+z_index = -5
+
+[node name="PoolMoyaCluster" type="Sprite2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld/UnderchannelWarmPools"]
+modulate = Color(1, 0.78, 0.42, 0.24)
+material = SubResource("CIM_h5_add")
+position = Vector2(288, 356)
+texture = ExtResource("35_pool_sm")
+
+[node name="PoolSteleGlow" type="Sprite2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld/UnderchannelWarmPools"]
+modulate = Color(1, 0.82, 0.46, 0.28)
+material = SubResource("CIM_h5_add")
+position = Vector2(640, 356)
+texture = ExtResource("35_pool_sm")
+
+[node name="PoolPaperCluster" type="Sprite2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld/UnderchannelWarmPools"]
+modulate = Color(1, 0.78, 0.44, 0.24)
+material = SubResource("CIM_h5_add")
+position = Vector2(992, 356)
+texture = ExtResource("35_pool_sm")
+
+[node name="PoolApothecaryCluster" type="Sprite2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld/UnderchannelWarmPools"]
+modulate = Color(1, 0.80, 0.44, 0.36)
+material = SubResource("CIM_h5_add")
+position = Vector2(368, 608)
+texture = ExtResource("36_pool_lg")
+
+[node name="PoolContrabandCluster" type="Sprite2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld/UnderchannelWarmPools"]
+modulate = Color(1, 0.78, 0.42, 0.34)
+material = SubResource("CIM_h5_add")
+position = Vector2(912, 608)
+texture = ExtResource("36_pool_lg")
+
+[node name="PoolWestExitBeacon" type="Sprite2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld/UnderchannelWarmPools"]
+modulate = Color(0.42, 0.86, 0.82, 0.24)
+material = SubResource("CIM_h5_add")
+position = Vector2(92, 480)
+texture = ExtResource("36_pool_lg")
+
+[node name="NormalLighting" type="Node2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld" unique_id=59167722]
+
+[node name="AltarLight" type="PointLight2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld/NormalLighting" unique_id=1339094609]
+position = Vector2(640, 356)
+color = Color(1, 0.82, 0.48, 1)
+energy = 0.38
+texture = ExtResource("4_3rqe3")
+texture_scale = 1.6
+
+[node name="MoyaLight" type="PointLight2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld/NormalLighting" unique_id=296185038]
+position = Vector2(288, 356)
+color = Color(1, 0.80, 0.46, 1)
+energy = 0.34
+texture = ExtResource("4_3rqe3")
+texture_scale = 1.4
+
+[node name="BlueprintLight" type="PointLight2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld/NormalLighting" unique_id=1843544974]
+position = Vector2(992, 356)
+color = Color(0.98, 0.82, 0.50, 1)
+energy = 0.34
+texture = ExtResource("4_3rqe3")
+texture_scale = 1.4
+
+[node name="GrateLight" type="PointLight2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld/NormalLighting" unique_id=1159438914]
+position = Vector2(92, 488)
+color = Color(0.46, 0.86, 0.80, 1)
+energy = 0.32
+texture = ExtResource("4_3rqe3")
+texture_scale = 1.3
+
+[node name="SpawnAnchors" type="Node2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld" unique_id=239544810]
+
+[node name="from_harbor" type="Marker2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld/SpawnAnchors" unique_id=261291865]
+position = Vector2(200, 480)
+
+[node name="Portals" type="Node2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld" unique_id=682915837]
+
+[node name="UnderchannelToHarborPortal" parent="WorldViewportContainer/WorldSubViewport/HubWorld/Portals" unique_id=1463277584 instance=ExtResource("5_5smo5")]
+position = Vector2(92, 480)
+portal_id = &"underchannel_to_harbor"
+interaction_radius = 50.0
+show_direction_arrow = true
+arrow_rotation_deg = 90.0
+arrow_offset = Vector2(34, 0)
+
+[node name="MoyaIntelDesk" parent="WorldViewportContainer/WorldSubViewport/HubWorld" instance=ExtResource("30_cl_moya")]
+position = Vector2(288.0, 340.5)
+[node name="MoyaIntelZone" parent="WorldViewportContainer/WorldSubViewport/HubWorld/MoyaIntelDesk" instance=ExtResource("11_foaa8")]
+position = Vector2(0.0, 51.5)
+zone_id = &"moya_intel"
+prompt_text = "[E] 墨鸦潮汐情报桌"
+interaction_radius = 78.0
+[node name="PactCandleStele" parent="WorldViewportContainer/WorldSubViewport/HubWorld" instance=ExtResource("31_cl_stele")]
+position = Vector2(640.0, 340.5)
+[node name="PactAltarZone" parent="WorldViewportContainer/WorldSubViewport/HubWorld/PactCandleStele" instance=ExtResource("11_foaa8")]
+position = Vector2(0.0, 51.5)
+zone_id = &"pact_altar"
+prompt_text = "[E] 暗渠祈夜烛碑 (24 契约)"
+interaction_radius = 78.0
+[node name="PaperBlueprintsStall" parent="WorldViewportContainer/WorldSubViewport/HubWorld" instance=ExtResource("32_cl_paper")]
+position = Vector2(992.0, 340.5)
+[node name="PaperBlueprintsZone" parent="WorldViewportContainer/WorldSubViewport/HubWorld/PaperBlueprintsStall" instance=ExtResource("11_foaa8")]
+position = Vector2(0.0, 51.5)
+zone_id = &"paper_blueprints"
+prompt_text = "[E] 无核纸谱摊"
+interaction_radius = 78.0
+[node name="ApothecaryBoothSW" parent="WorldViewportContainer/WorldSubViewport/HubWorld" instance=ExtResource("33_cl_apoth")]
+position = Vector2(368.0, 651.5)
+[node name="ContrabandBoothSE" parent="WorldViewportContainer/WorldSubViewport/HubWorld" instance=ExtResource("34_cl_contra")]
+position = Vector2(912.0, 651.5)
+
+[node name="HubNpcRoster" parent="WorldViewportContainer/WorldSubViewport/HubWorld" unique_id=2009561264 instance=ExtResource("17_w854r")]
+hub_id = "h5_underchannel_market"
+excluded_npc_ids = PackedStringArray()
+
+[node name="Player" parent="WorldViewportContainer/WorldSubViewport/HubWorld" unique_id=971268938 instance=ExtResource("18_mxcqx")]
+position = Vector2(200, 480)
+
+[node name="CrispUILayer" type="CanvasLayer" parent="." unique_id=1972979886]
+layer = 10
+
+[node name="WorldCrispTextLayer" type="Control" parent="CrispUILayer"]
+texture_filter = 2
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("27_crisp_text")
+viewport_container_path = NodePath("../../WorldViewportContainer")
+sub_viewport_path = NodePath("../../WorldViewportContainer/WorldSubViewport")
+
+[node name="HubProfileHud" parent="CrispUILayer" unique_id=1230017788 instance=ExtResource("19_wc51x")]
+
+[node name="HubGuideHud" parent="CrispUILayer" unique_id=1813080276 instance=ExtResource("20_xquxu")]
+
+[node name="BackMenuBtn" type="Button" parent="CrispUILayer" unique_id=1421690868]
+texture_filter = 2
+offset_left = 1172.0
+offset_top = 14.0
+offset_right = 1264.0
+offset_bottom = 48.0
+text = "菜单"
+
+[node name="PixelTooltip" parent="CrispUILayer" unique_id=1339844356 instance=ExtResource("21_m4rbx")]
+visible = false
+
+[node name="AreaArrivalBanner" parent="CrispUILayer" unique_id=1367590336 instance=ExtResource("22_t21fh")]
+visible = false
+
+[node name="BeltSatchelOverlay" parent="CrispUILayer" unique_id=1213140606 instance=ExtResource("23_wk80j")]
+
+[node name="TransitionFade" type="ColorRect" parent="CrispUILayer" unique_id=1549317452]
+visible = false
+material = ExtResource("24_kvgfr")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.03, 0.03, 0.06, 1)
+
+[node name="PactBanDrawer" parent="CrispUILayer" unique_id=449623794 instance=ExtResource("25_orb36")]
+visible = false
+
+[node name="DialogueOverlay" parent="CrispUILayer" unique_id=1580828928 instance=ExtResource("26_6gksm")]
+visible = false
+
+[connection signal="interacted" from="WorldViewportContainer/WorldSubViewport/HubWorld/MoyaIntelDesk/MoyaIntelZone" to="." method="_on_moya_intel_interacted"]
+[connection signal="interacted" from="WorldViewportContainer/WorldSubViewport/HubWorld/PactCandleStele/PactAltarZone" to="." method="_on_pact_altar_interacted"]
+[connection signal="interacted" from="WorldViewportContainer/WorldSubViewport/HubWorld/PaperBlueprintsStall/PaperBlueprintsZone" to="." method="_on_paper_blueprints_interacted"]
+[connection signal="npc_interacted" from="WorldViewportContainer/WorldSubViewport/HubWorld/HubNpcRoster" to="." method="_on_roster_npc_interacted"]

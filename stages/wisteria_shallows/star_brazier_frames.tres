@@ -1,0 +1,110 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://stages/wisteria_shallows/assets/prop_star_brazier_unlit_80x112.png" id="1_unlit"]
+[ext_resource type="Texture2D" path="res://stages/wisteria_shallows/assets/prop_star_brazier_ignite_f0.png" id="2_i0"]
+[ext_resource type="Texture2D" path="res://stages/wisteria_shallows/assets/prop_star_brazier_ignite_f1.png" id="3_i1"]
+[ext_resource type="Texture2D" path="res://stages/wisteria_shallows/assets/prop_star_brazier_ignite_f2.png" id="4_i2"]
+[ext_resource type="Texture2D" path="res://stages/wisteria_shallows/assets/prop_star_brazier_ignite_f3.png" id="5_i3"]
+[ext_resource type="Texture2D" path="res://stages/wisteria_shallows/assets/prop_star_brazier_ignite_f4.png" id="6_i4"]
+[ext_resource type="Texture2D" path="res://stages/wisteria_shallows/assets/prop_star_brazier_ignite_f5.png" id="7_i5"]
+[ext_resource type="Texture2D" path="res://stages/wisteria_shallows/assets/prop_star_brazier_ignite_f6.png" id="8_i6"]
+[ext_resource type="Texture2D" path="res://stages/wisteria_shallows/assets/prop_star_brazier_lit_f0.png" id="9_l0"]
+[ext_resource type="Texture2D" path="res://stages/wisteria_shallows/assets/prop_star_brazier_lit_f1.png" id="10_l1"]
+[ext_resource type="Texture2D" path="res://stages/wisteria_shallows/assets/prop_star_brazier_lit_f2.png" id="11_l2"]
+[ext_resource type="Texture2D" path="res://stages/wisteria_shallows/assets/prop_star_brazier_lit_f3.png" id="12_l3"]
+[ext_resource type="Texture2D" path="res://stages/wisteria_shallows/assets/prop_star_brazier_lit_f4.png" id="13_l4"]
+[ext_resource type="Texture2D" path="res://stages/wisteria_shallows/assets/prop_star_brazier_lit_f5.png" id="14_l5"]
+[ext_resource type="Texture2D" path="res://stages/wisteria_shallows/assets/prop_star_brazier_lit_f6.png" id="15_l6"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_unlit")
+}],
+"loop": true,
+"name": &"unlit",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_i0")
+}],
+"loop": true,
+"name": &"stage_1",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_i1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_i2")
+}],
+"loop": true,
+"name": &"stage_2",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_i3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_i4")
+}],
+"loop": true,
+"name": &"stage_3",
+"speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_i0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_i1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_i2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_i3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_i4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_i5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_i6")
+}],
+"loop": false,
+"name": &"ignite_burst",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9_l0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_l1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_l2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_l3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_l4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_l5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_l6")
+}],
+"loop": true,
+"name": &"lit_loop",
+"speed": 9.0
+}]

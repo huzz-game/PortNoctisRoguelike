@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/ground_macro_perturb.gdshader" id="1_macro"]
+
+[resource]
+shader = ExtResource("1_macro")
+shader_parameter/macro_strength = 0.042
+shader_parameter/cool_moisture_shift = Vector3(0.95, 0.98, 1.03)
+shader_parameter/warm_moss_shift = Vector3(1.03, 1.01, 0.96)

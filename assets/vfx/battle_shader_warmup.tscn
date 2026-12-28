@@ -1,0 +1,339 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://assets/vfx/shader_warmup.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/vfx/pixel_spark_8x8.png" id="2_spark"]
+[ext_resource type="TileSet" path="res://stages/wisteria_shallows/wisteria_tileset.tres" id="3_tileset"]
+[ext_resource type="Material" path="res://assets/shaders/mat_ground_macro_perturb.tres" id="4_ground"]
+[ext_resource type="Material" path="res://entities/projectiles/mat_trail_friendly_gold.tres" id="5_tgold"]
+[ext_resource type="Material" path="res://entities/projectiles/mat_trail_friendly_prism.tres" id="6_tprism"]
+[ext_resource type="Material" path="res://entities/projectiles/mat_trail_enemy_void.tres" id="7_tevoid"]
+[ext_resource type="Material" path="res://assets/shaders/mat_wedge_zone_shadow.tres" id="8_wpoly"]
+[ext_resource type="Material" path="res://entities/player/mat_player_xray_silhouette.tres" id="9_xray"]
+[ext_resource type="Material" path="res://entities/enemies/mat_enemy_readable.tres" id="10_eread"]
+[ext_resource type="Material" path="res://entities/enemies/mat_enemy_horde_readable.tres" id="11_ehorde"]
+[ext_resource type="Material" path="res://entities/enemies/mat_enemy_melee_telegraph.tres" id="12_etele"]
+[ext_resource type="Material" path="res://entities/projectiles/mat_proj_head_friendly.tres" id="13_pheadf"]
+[ext_resource type="Material" path="res://entities/projectiles/mat_proj_head_prism.tres" id="14_pheadp"]
+[ext_resource type="Material" path="res://entities/projectiles/mat_proj_head_enemy.tres" id="15_pheade"]
+[ext_resource type="Material" path="res://entities/projectiles/mat_orbit_flame.tres" id="16_orbit"]
+[ext_resource type="Material" path="res://weapons/w03_meteor_rain/mat_meteor_crater.tres" id="17_meteor"]
+[ext_resource type="Material" path="res://assets/shaders/mat_thunder_zone_field.tres" id="18_tzone"]
+[ext_resource type="Material" path="res://assets/shaders/mat_thunder_sky_strike.tres" id="19_tstrike"]
+[ext_resource type="Material" path="res://assets/shaders/mat_thunder_burst_fx.tres" id="20_tburst"]
+[ext_resource type="Material" path="res://assets/shaders/mat_oil_fire_pool.tres" id="21_oil"]
+[ext_resource type="Material" path="res://weapons/w15_echo_bell/mat_echo_bell_wave.tres" id="22_bwave"]
+[ext_resource type="Material" path="res://weapons/w15_echo_bell/mat_echo_bell_spirit.tres" id="23_bspirit"]
+[ext_resource type="Material" path="res://assets/shaders/mat_spatial_vortex.tres" id="24_vortex"]
+[ext_resource type="Material" path="res://assets/shaders/mat_shrine_zone_array.tres" id="25_szone"]
+[ext_resource type="Material" path="res://assets/shaders/mat_shrine_cd_arc.tres" id="26_scd"]
+[ext_resource type="Material" path="res://assets/shaders/mat_recall_beacon_beam.tres" id="27_bbeam"]
+[ext_resource type="Material" path="res://assets/shaders/mat_recall_beacon_sector.tres" id="28_bsec"]
+[ext_resource type="Material" path="res://assets/shaders/mat_card_reveal.tres" id="29_card"]
+[ext_resource type="Material" path="res://assets/shaders/mat_star_leap_ready_fx.tres" id="30_leapfx"]
+[ext_resource type="Material" path="res://assets/shaders/mat_overload_burn_fx.tres" id="31_overfx"]
+[ext_resource type="Shader" path="res://assets/shaders/ring_arc.gdshader" id="32_ring_sh"]
+[ext_resource type="Shader" path="res://assets/shaders/hit_vignette.gdshader" id="33_vig_sh"]
+[ext_resource type="Shader" path="res://assets/shaders/level_up_pillar.gdshader" id="34_pillar_sh"]
+[ext_resource type="Material" path="res://assets/shaders/mat_level_up_crest.tres" id="35_crest"]
+[ext_resource type="Material" path="res://assets/shaders/mat_world_charge_ring.tres" id="36_cring"]
+[ext_resource type="Material" path="res://assets/shaders/mat_empower_buff_ring.tres" id="37_ebuff"]
+[ext_resource type="Material" path="res://entities/player/mat_player_hit_flash.tres" id="38_phit"]
+[ext_resource type="Material" path="res://assets/shaders/mat_boss_hp_bar.tres" id="39_bosshp"]
+
+[sub_resource type="ShaderMaterial" id="Mat_ring_arc_w"]
+shader = ExtResource("32_ring_sh")
+
+[sub_resource type="ShaderMaterial" id="Mat_hit_vig_w"]
+shader = ExtResource("33_vig_sh")
+
+[sub_resource type="ShaderMaterial" id="Mat_pillar_w"]
+shader = ExtResource("34_pillar_sh")
+shader_parameter/progress = 0.45
+
+[node name="BattleWarmup" type="Control"]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 8.0
+offset_bottom = 8.0
+mouse_filter = 2
+script = ExtResource("1_script")
+warmup_group = &"battle"
+initial_wait_frames = 0
+auto_run = false
+
+[node name="SwTileMapMacro" type="TileMapLayer" parent="."]
+visible = false
+material = ExtResource("4_ground")
+scale = Vector2(0.125, 0.125)
+tile_set = ExtResource("3_tileset")
+
+[node name="SwTrailFriendlyGold" type="Line2D" parent="."]
+visible = false
+material = ExtResource("5_tgold")
+points = PackedVector2Array(0, 0, 6, 4)
+width = 2.0
+texture = ExtResource("2_spark")
+texture_mode = 2
+
+[node name="SwTrailFriendlyPrism" type="Line2D" parent="."]
+visible = false
+material = ExtResource("6_tprism")
+points = PackedVector2Array(0, 0, 6, 4)
+width = 2.0
+texture = ExtResource("2_spark")
+texture_mode = 2
+
+[node name="SwTrailEnemyVoid" type="Line2D" parent="."]
+visible = false
+material = ExtResource("7_tevoid")
+points = PackedVector2Array(0, 0, 6, 4)
+width = 2.0
+texture = ExtResource("2_spark")
+texture_mode = 2
+
+[node name="SwWedgeZonePoly" type="Polygon2D" parent="."]
+visible = false
+material = ExtResource("8_wpoly")
+polygon = PackedVector2Array(0, 0, 4, 0, 2, 4)
+
+[node name="SwPlayerHit" type="Sprite2D" parent="."]
+visible = false
+material = ExtResource("38_phit")
+position = Vector2(2, 2)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_spark")
+
+[node name="SwPlayerXRay" type="Sprite2D" parent="."]
+visible = false
+material = ExtResource("9_xray")
+position = Vector2(2, 2)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_spark")
+
+[node name="SwEnemyReadable" type="Sprite2D" parent="."]
+visible = false
+material = ExtResource("10_eread")
+position = Vector2(2, 2)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_spark")
+
+[node name="SwEnemyHordeReadable" type="Sprite2D" parent="."]
+visible = false
+material = ExtResource("11_ehorde")
+position = Vector2(2, 2)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_spark")
+
+[node name="SwEnemyTelegraph" type="ColorRect" parent="."]
+visible = false
+material = ExtResource("12_etele")
+layout_mode = 0
+offset_right = 4.0
+offset_bottom = 4.0
+mouse_filter = 2
+
+[node name="SwProjHeadFriendly" type="Sprite2D" parent="."]
+visible = false
+material = ExtResource("13_pheadf")
+position = Vector2(2, 2)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_spark")
+
+[node name="SwProjHeadPrism" type="Sprite2D" parent="."]
+visible = false
+material = ExtResource("14_pheadp")
+position = Vector2(2, 2)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_spark")
+
+[node name="SwProjHeadEnemy" type="Sprite2D" parent="."]
+visible = false
+material = ExtResource("15_pheade")
+position = Vector2(2, 2)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_spark")
+
+[node name="SwOrbitFlame" type="Sprite2D" parent="."]
+visible = false
+material = ExtResource("16_orbit")
+position = Vector2(2, 2)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_spark")
+
+[node name="SwMeteorCrater" type="Sprite2D" parent="."]
+visible = false
+material = ExtResource("17_meteor")
+position = Vector2(2, 2)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_spark")
+
+[node name="SwThunderZone" type="ColorRect" parent="."]
+visible = false
+material = ExtResource("18_tzone")
+layout_mode = 0
+offset_right = 4.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(1, 0.00392157, 0, 1)
+
+[node name="SwThunderStrike" type="ColorRect" parent="."]
+visible = false
+material = ExtResource("19_tstrike")
+layout_mode = 0
+offset_right = 4.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(1, 0.00392157, 0, 1)
+
+[node name="SwThunderBurst" type="ColorRect" parent="."]
+visible = false
+material = ExtResource("20_tburst")
+layout_mode = 0
+offset_right = 4.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(1, 0.00784314, 0, 1)
+
+[node name="SwOilFirePool" type="Sprite2D" parent="."]
+visible = false
+modulate = Color(1, 0.00392157, 0, 1)
+material = ExtResource("21_oil")
+position = Vector2(2, 2)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_spark")
+
+[node name="SwEchoBellWave" type="ColorRect" parent="."]
+visible = false
+material = ExtResource("22_bwave")
+layout_mode = 0
+offset_right = 4.0
+offset_bottom = 4.0
+mouse_filter = 2
+
+[node name="SwEchoBellSpirit" type="Sprite2D" parent="."]
+visible = false
+material = ExtResource("23_bspirit")
+position = Vector2(2, 2)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_spark")
+
+[node name="SwSpatialVortex" type="ColorRect" parent="."]
+visible = false
+material = ExtResource("24_vortex")
+layout_mode = 0
+offset_right = 4.0
+offset_bottom = 4.0
+mouse_filter = 2
+
+[node name="SwShrineZone" type="ColorRect" parent="."]
+visible = false
+material = ExtResource("25_szone")
+layout_mode = 0
+offset_right = 4.0
+offset_bottom = 4.0
+mouse_filter = 2
+
+[node name="SwShrineCdArc" type="ColorRect" parent="."]
+visible = false
+material = ExtResource("26_scd")
+layout_mode = 0
+offset_right = 4.0
+offset_bottom = 4.0
+mouse_filter = 2
+
+[node name="SwBeaconBeam" type="ColorRect" parent="."]
+visible = false
+material = ExtResource("27_bbeam")
+layout_mode = 0
+offset_right = 4.0
+offset_bottom = 4.0
+mouse_filter = 2
+
+[node name="SwBeaconSector" type="ColorRect" parent="."]
+visible = false
+material = ExtResource("28_bsec")
+layout_mode = 0
+offset_right = 4.0
+offset_bottom = 4.0
+mouse_filter = 2
+
+[node name="SwCardReveal" type="ColorRect" parent="."]
+visible = false
+material = ExtResource("29_card")
+layout_mode = 0
+offset_right = 4.0
+offset_bottom = 4.0
+mouse_filter = 2
+
+[node name="SwStarLeapReady" type="ColorRect" parent="."]
+visible = false
+material = ExtResource("30_leapfx")
+layout_mode = 0
+offset_right = 4.0
+offset_bottom = 4.0
+mouse_filter = 2
+
+[node name="SwOverloadBurn" type="ColorRect" parent="."]
+visible = false
+material = ExtResource("31_overfx")
+layout_mode = 0
+offset_right = 4.0
+offset_bottom = 4.0
+mouse_filter = 2
+
+[node name="SwRingArc" type="ColorRect" parent="."]
+visible = false
+material = SubResource("Mat_ring_arc_w")
+layout_mode = 0
+offset_right = 4.0
+offset_bottom = 4.0
+mouse_filter = 2
+
+[node name="SwHitVignette" type="ColorRect" parent="."]
+visible = false
+material = SubResource("Mat_hit_vig_w")
+layout_mode = 0
+offset_right = 4.0
+offset_bottom = 4.0
+mouse_filter = 2
+
+[node name="SwLevelUpPillar" type="ColorRect" parent="."]
+visible = false
+material = SubResource("Mat_pillar_w")
+layout_mode = 0
+offset_right = 4.0
+offset_bottom = 4.0
+mouse_filter = 2
+
+[node name="SwLevelUpCrest" type="ColorRect" parent="."]
+visible = false
+material = ExtResource("35_crest")
+layout_mode = 0
+offset_right = 4.0
+offset_bottom = 4.0
+mouse_filter = 2
+
+[node name="SwChargeRing" type="ColorRect" parent="."]
+visible = false
+material = ExtResource("36_cring")
+layout_mode = 0
+offset_right = 4.0
+offset_bottom = 4.0
+mouse_filter = 2
+
+[node name="SwEmpowerRing" type="ColorRect" parent="."]
+visible = false
+material = ExtResource("37_ebuff")
+layout_mode = 0
+offset_right = 4.0
+offset_bottom = 4.0
+mouse_filter = 2
+
+[node name="SwBossHpBar" type="ColorRect" parent="."]
+visible = false
+material = ExtResource("39_bosshp")
+layout_mode = 0
+offset_right = 4.0
+offset_bottom = 4.0
+mouse_filter = 2

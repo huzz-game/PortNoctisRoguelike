@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3]
+
+[ext_resource type="Script" path="res://core/data/character_data.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/portraits/portrait_klo_128x128.png" id="2_portrait"]
+[ext_resource type="SpriteFrames" path="res://entities/player/klo_frames.tres" id="3_frames"]
+
+[resource]
+script = ExtResource("1_script")
+character_id = &"klo"
+is_playable = false
+display_name = "克洛"
+role_label = "酒馆同伴 · 司时官"
+title = "停摆司时官"
+artifact_name = "双盘时砂怀表"
+school_name = "占星晶格"
+signature_weapon_name = "时砂锯轮"
+bio_quote = "城里的日子在走，可城外那枚星印精准卡死十五分钟绝不是自然现象……主核深处，有人把最后一分钟活生生冻住了。"
+portrait_texture = ExtResource("2_portrait")
+custom_sprite_frames = ExtResource("3_frames")
+base_max_hp = 96.0
+base_attack = 19.0
+base_armor = 4.0
+base_move_speed = 148.0
+base_light_radius = 250.0
+dash_distance = 148.0
+dash_duration = 0.17
+charge_passive_mult = 1.15
+overload_duration_sec = 5.0
+overload_atk_spd_mult = 1.5
+overload_light_mult = 1.35
+innate_weapon_id = &"w13_timesand_saw"
+starting_stat_modifiers = [{"stat": "cooldown_reduction", "op": "flat", "value": 0.08}]
+transition_style = &"prism_refract"
+sprite_tint = Color(1, 1, 1, 1)
+passive_name = "错拍时隙"
+passive_desc = "每次星跃在起点留下 2 秒时间残影，到期引发时隙爆破。"
+overload_name = "怀表停摆"
+overload_desc = "凝滞全场流速，令敌方潮兽与弹幕减速 75% 持续 5 秒。"

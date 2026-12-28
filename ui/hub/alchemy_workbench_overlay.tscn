@@ -1,0 +1,464 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://ui/hub/alchemy_workbench_overlay.gd" id="1_script"]
+[ext_resource type="Theme" path="res://ui/theme/main_theme.tres" id="2_theme"]
+[ext_resource type="Texture2D" path="res://ui/theme/textures/diegetic/panel_oak_desk_9slice_64x64.png" id="3_oak"]
+[ext_resource type="Texture2D" path="res://ui/theme/textures/diegetic/panel_parchment_scroll_9slice_64x64.png" id="4_parchment"]
+[ext_resource type="Texture2D" path="res://ui/theme/textures/diegetic/ui_brass_crucible_64x64.png" id="5_crucible"]
+[ext_resource type="Texture2D" path="res://ui/theme/textures/ui_icon_close_24x24.png" id="6_close"]
+
+[sub_resource type="StyleBoxTexture" id="SB_oak_desk"]
+texture = ExtResource("3_oak")
+texture_margin_left = 20.0
+texture_margin_top = 20.0
+texture_margin_right = 20.0
+texture_margin_bottom = 20.0
+content_margin_left = 18.0
+content_margin_top = 14.0
+content_margin_right = 18.0
+content_margin_bottom = 14.0
+
+[sub_resource type="StyleBoxTexture" id="SB_parchment"]
+texture = ExtResource("4_parchment")
+texture_margin_left = 20.0
+texture_margin_top = 20.0
+texture_margin_right = 20.0
+texture_margin_bottom = 20.0
+content_margin_left = 14.0
+content_margin_top = 10.0
+content_margin_right = 14.0
+content_margin_bottom = 10.0
+
+[sub_resource type="StyleBoxFlat" id="SB_ing_slot"]
+content_margin_left = 8.0
+content_margin_top = 6.0
+content_margin_right = 8.0
+content_margin_bottom = 6.0
+bg_color = Color(0.14, 0.10, 0.09, 0.92)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.84, 0.66, 0.34, 0.85)
+anti_aliasing = false
+
+[node name="AlchemyWorkbenchOverlay" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_script")
+
+[node name="BackdropDim" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.04, 0.04, 0.08, 0.52)
+
+[node name="DeskCenter" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="OakDeskPanel" type="PanelContainer" parent="DeskCenter"]
+custom_minimum_size = Vector2(980, 588)
+layout_mode = 2
+theme_override_styles/panel = SubResource("SB_oak_desk")
+
+[node name="DeskVBox" type="VBoxContainer" parent="DeskCenter/OakDeskPanel"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="TopHeader" type="HBoxContainer" parent="DeskCenter/OakDeskPanel/DeskVBox"]
+layout_mode = 2
+
+[node name="TitleLabel" type="Label" parent="DeskCenter/OakDeskPanel/DeskVBox/TopHeader"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1.0, 0.88, 0.48, 1)
+theme_override_font_sizes/font_size = 22
+text = "琉璃蒸馏桌面"
+
+[node name="HeaderSpacer" type="Control" parent="DeskCenter/OakDeskPanel/DeskVBox/TopHeader"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="RibbonRow" type="HBoxContainer" parent="DeskCenter/OakDeskPanel/DeskVBox/TopHeader"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="RibbonToolsBtn" type="Button" parent="DeskCenter/OakDeskPanel/DeskVBox/TopHeader/RibbonRow"]
+custom_minimum_size = Vector2(180, 34)
+layout_mode = 2
+text = "◆ 探险破局工具 (10)"
+
+[node name="RibbonPotionsBtn" type="Button" parent="DeskCenter/OakDeskPanel/DeskVBox/TopHeader/RibbonRow"]
+custom_minimum_size = Vector2(180, 34)
+layout_mode = 2
+text = "◆ 战术便携药剂 (8)"
+
+[node name="CloseBtn" type="Button" parent="DeskCenter/OakDeskPanel/DeskVBox/TopHeader"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+theme_type_variation = &"CloseIconButton"
+icon = ExtResource("6_close")
+flat = true
+
+[node name="LedgerScrollPanel" type="PanelContainer" parent="DeskCenter/OakDeskPanel/DeskVBox"]
+custom_minimum_size = Vector2(0, 176)
+layout_mode = 2
+theme_override_styles/panel = SubResource("SB_parchment")
+
+[node name="LedgerVBox" type="VBoxContainer" parent="DeskCenter/OakDeskPanel/DeskVBox/LedgerScrollPanel"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="LedgerHint" type="Label" parent="DeskCenter/OakDeskPanel/DeskVBox/LedgerScrollPanel/LedgerVBox"]
+layout_mode = 2
+theme_type_variation = &"ParchmentInkLabel"
+theme_override_colors/font_color = Color(0.22, 0.14, 0.09, 1)
+theme_override_font_sizes/font_size = 13
+text = "手绘双页手札 · 悬停或聚焦草图直看批注，选中投料入黄铜坩埚"
+
+[node name="ToolsGrid" type="GridContainer" parent="DeskCenter/OakDeskPanel/DeskVBox/LedgerScrollPanel/LedgerVBox"]
+layout_mode = 2
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 8
+columns = 5
+
+[node name="ToolSlot0" type="Button" parent="DeskCenter/OakDeskPanel/DeskVBox/LedgerScrollPanel/LedgerVBox/ToolsGrid"]
+custom_minimum_size = Vector2(170, 52)
+layout_mode = 2
+text = "蚀锈星油罐"
+
+[node name="ToolSlot1" type="Button" parent="DeskCenter/OakDeskPanel/DeskVBox/LedgerScrollPanel/LedgerVBox/ToolsGrid"]
+custom_minimum_size = Vector2(170, 52)
+layout_mode = 2
+text = "古港长明芯"
+
+[node name="ToolSlot2" type="Button" parent="DeskCenter/OakDeskPanel/DeskVBox/LedgerScrollPanel/LedgerVBox/ToolsGrid"]
+custom_minimum_size = Vector2(170, 52)
+layout_mode = 2
+text = "测潮铜哨"
+
+[node name="ToolSlot3" type="Button" parent="DeskCenter/OakDeskPanel/DeskVBox/LedgerScrollPanel/LedgerVBox/ToolsGrid"]
+custom_minimum_size = Vector2(170, 52)
+layout_mode = 2
+text = "老锚隔光钳"
+
+[node name="ToolSlot4" type="Button" parent="DeskCenter/OakDeskPanel/DeskVBox/LedgerScrollPanel/LedgerVBox/ToolsGrid"]
+custom_minimum_size = Vector2(170, 52)
+layout_mode = 2
+text = "秘焰封舱焊剂"
+
+[node name="ToolSlot5" type="Button" parent="DeskCenter/OakDeskPanel/DeskVBox/LedgerScrollPanel/LedgerVBox/ToolsGrid"]
+custom_minimum_size = Vector2(170, 52)
+layout_mode = 2
+text = "司钟共鸣音叉"
+
+[node name="ToolSlot6" type="Button" parent="DeskCenter/OakDeskPanel/DeskVBox/LedgerScrollPanel/LedgerVBox/ToolsGrid"]
+custom_minimum_size = Vector2(170, 52)
+layout_mode = 2
+text = "远征军信号弹"
+
+[node name="ToolSlot7" type="Button" parent="DeskCenter/OakDeskPanel/DeskVBox/LedgerScrollPanel/LedgerVBox/ToolsGrid"]
+custom_minimum_size = Vector2(170, 52)
+layout_mode = 2
+text = "折射校光镜"
+
+[node name="ToolSlot8" type="Button" parent="DeskCenter/OakDeskPanel/DeskVBox/LedgerScrollPanel/LedgerVBox/ToolsGrid"]
+custom_minimum_size = Vector2(170, 52)
+layout_mode = 2
+text = "逆时稳压游丝"
+
+[node name="ToolSlot9" type="Button" parent="DeskCenter/OakDeskPanel/DeskVBox/LedgerScrollPanel/LedgerVBox/ToolsGrid"]
+custom_minimum_size = Vector2(170, 52)
+layout_mode = 2
+text = "议会暗印拓模"
+
+[node name="PotionsGrid" type="GridContainer" parent="DeskCenter/OakDeskPanel/DeskVBox/LedgerScrollPanel/LedgerVBox"]
+visible = false
+layout_mode = 2
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 8
+columns = 4
+
+[node name="PotionSlot0" type="Button" parent="DeskCenter/OakDeskPanel/DeskVBox/LedgerScrollPanel/LedgerVBox/PotionsGrid"]
+custom_minimum_size = Vector2(212, 52)
+layout_mode = 2
+text = "稳光松脂膏"
+
+[node name="PotionSlot1" type="Button" parent="DeskCenter/OakDeskPanel/DeskVBox/LedgerScrollPanel/LedgerVBox/PotionsGrid"]
+custom_minimum_size = Vector2(212, 52)
+layout_mode = 2
+text = "破雾照明弹"
+
+[node name="PotionSlot2" type="Button" parent="DeskCenter/OakDeskPanel/DeskVBox/LedgerScrollPanel/LedgerVBox/PotionsGrid"]
+custom_minimum_size = Vector2(212, 52)
+layout_mode = 2
+text = "爆燃星粉瓶"
+
+[node name="PotionSlot3" type="Button" parent="DeskCenter/OakDeskPanel/DeskVBox/LedgerScrollPanel/LedgerVBox/PotionsGrid"]
+custom_minimum_size = Vector2(212, 52)
+layout_mode = 2
+text = "静心定力露"
+
+[node name="PotionSlot4" type="Button" parent="DeskCenter/OakDeskPanel/DeskVBox/LedgerScrollPanel/LedgerVBox/PotionsGrid"]
+custom_minimum_size = Vector2(212, 52)
+layout_mode = 2
+text = "贪婪诱潮香"
+
+[node name="PotionSlot5" type="Button" parent="DeskCenter/OakDeskPanel/DeskVBox/LedgerScrollPanel/LedgerVBox/PotionsGrid"]
+custom_minimum_size = Vector2(212, 52)
+layout_mode = 2
+text = "瞬充星环液"
+
+[node name="PotionSlot6" type="Button" parent="DeskCenter/OakDeskPanel/DeskVBox/LedgerScrollPanel/LedgerVBox/PotionsGrid"]
+custom_minimum_size = Vector2(212, 52)
+layout_mode = 2
+text = "缓时砂漏剂"
+
+[node name="PotionSlot7" type="Button" parent="DeskCenter/OakDeskPanel/DeskVBox/LedgerScrollPanel/LedgerVBox/PotionsGrid"]
+custom_minimum_size = Vector2(212, 52)
+layout_mode = 2
+text = "仿刻星印"
+
+[node name="BottomDeskRow" type="HBoxContainer" parent="DeskCenter/OakDeskPanel/DeskVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 14
+
+[node name="CrucibleCol" type="VBoxContainer" parent="DeskCenter/OakDeskPanel/DeskVBox/BottomDeskRow"]
+custom_minimum_size = Vector2(490, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="RecipeTitle" type="Label" parent="DeskCenter/OakDeskPanel/DeskVBox/BottomDeskRow/CrucibleCol"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1.0, 0.88, 0.50, 1)
+theme_override_font_sizes/font_size = 16
+text = "蚀锈星油罐"
+
+[node name="RecipeDesc" type="Label" parent="DeskCenter/OakDeskPanel/DeskVBox/BottomDeskRow/CrucibleCol"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "靠近锈死灯闸按 E 自动浇油除锈。"
+autowrap_mode = 3
+
+[node name="CrucibleRow" type="HBoxContainer" parent="DeskCenter/OakDeskPanel/DeskVBox/BottomDeskRow/CrucibleCol"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="CrucibleIcon" type="TextureRect" parent="DeskCenter/OakDeskPanel/DeskVBox/BottomDeskRow/CrucibleCol/CrucibleRow"]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+texture_filter = 1
+texture = ExtResource("5_crucible")
+stretch_mode = 5
+
+[node name="IngredientsRow" type="HBoxContainer" parent="DeskCenter/OakDeskPanel/DeskVBox/BottomDeskRow/CrucibleCol/CrucibleRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="IngSlot0" type="PanelContainer" parent="DeskCenter/OakDeskPanel/DeskVBox/BottomDeskRow/CrucibleCol/CrucibleRow/IngredientsRow"]
+custom_minimum_size = Vector2(114, 74)
+layout_mode = 2
+theme_override_styles/panel = SubResource("SB_ing_slot")
+
+[node name="IngVBox" type="VBoxContainer" parent="DeskCenter/OakDeskPanel/DeskVBox/BottomDeskRow/CrucibleCol/CrucibleRow/IngredientsRow/IngSlot0"]
+layout_mode = 2
+theme_override_constants/separation = 3
+alignment = 1
+
+[node name="IngIcon" type="TextureRect" parent="DeskCenter/OakDeskPanel/DeskVBox/BottomDeskRow/CrucibleCol/CrucibleRow/IngredientsRow/IngSlot0/IngVBox"]
+texture_filter = 1
+custom_minimum_size = Vector2(26, 26)
+layout_mode = 2
+size_flags_horizontal = 4
+expand_mode = 1
+stretch_mode = 5
+
+[node name="IngLabel" type="Label" parent="DeskCenter/OakDeskPanel/DeskVBox/BottomDeskRow/CrucibleCol/CrucibleRow/IngredientsRow/IngSlot0/IngVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "浅滩暗磷粉"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="IngSlot1" type="PanelContainer" parent="DeskCenter/OakDeskPanel/DeskVBox/BottomDeskRow/CrucibleCol/CrucibleRow/IngredientsRow"]
+custom_minimum_size = Vector2(114, 74)
+layout_mode = 2
+theme_override_styles/panel = SubResource("SB_ing_slot")
+
+[node name="IngVBox" type="VBoxContainer" parent="DeskCenter/OakDeskPanel/DeskVBox/BottomDeskRow/CrucibleCol/CrucibleRow/IngredientsRow/IngSlot1"]
+layout_mode = 2
+theme_override_constants/separation = 3
+alignment = 1
+
+[node name="IngIcon" type="TextureRect" parent="DeskCenter/OakDeskPanel/DeskVBox/BottomDeskRow/CrucibleCol/CrucibleRow/IngredientsRow/IngSlot1/IngVBox"]
+texture_filter = 1
+custom_minimum_size = Vector2(26, 26)
+layout_mode = 2
+size_flags_horizontal = 4
+expand_mode = 1
+stretch_mode = 5
+
+[node name="IngLabel" type="Label" parent="DeskCenter/OakDeskPanel/DeskVBox/BottomDeskRow/CrucibleCol/CrucibleRow/IngredientsRow/IngSlot1/IngVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "荧光紫藤脂"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="IngSlot2" type="PanelContainer" parent="DeskCenter/OakDeskPanel/DeskVBox/BottomDeskRow/CrucibleCol/CrucibleRow/IngredientsRow"]
+visible = false
+custom_minimum_size = Vector2(114, 74)
+layout_mode = 2
+theme_override_styles/panel = SubResource("SB_ing_slot")
+
+[node name="IngVBox" type="VBoxContainer" parent="DeskCenter/OakDeskPanel/DeskVBox/BottomDeskRow/CrucibleCol/CrucibleRow/IngredientsRow/IngSlot2"]
+layout_mode = 2
+theme_override_constants/separation = 3
+alignment = 1
+
+[node name="IngIcon" type="TextureRect" parent="DeskCenter/OakDeskPanel/DeskVBox/BottomDeskRow/CrucibleCol/CrucibleRow/IngredientsRow/IngSlot2/IngVBox"]
+texture_filter = 1
+custom_minimum_size = Vector2(26, 26)
+layout_mode = 2
+size_flags_horizontal = 4
+expand_mode = 1
+stretch_mode = 5
+
+[node name="IngLabel" type="Label" parent="DeskCenter/OakDeskPanel/DeskVBox/BottomDeskRow/CrucibleCol/CrucibleRow/IngredientsRow/IngSlot2/IngVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "星核"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="IgniteLeverBtn" type="Button" parent="DeskCenter/OakDeskPanel/DeskVBox/BottomDeskRow/CrucibleCol/CrucibleRow"]
+custom_minimum_size = Vector2(118, 74)
+layout_mode = 2
+text = "点燃酒精灯"
+
+[node name="StatusLabel" type="Label" parent="DeskCenter/OakDeskPanel/DeskVBox/BottomDeskRow/CrucibleCol"]
+custom_minimum_size = Vector2(0, 26)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.56, 0.92, 0.96, 1)
+theme_override_font_sizes/font_size = 13
+text = "选定配方后拨动黄铜拉杆点燃酒精灯（支持连点跳过）"
+
+[node name="JarsCol" type="VBoxContainer" parent="DeskCenter/OakDeskPanel/DeskVBox/BottomDeskRow"]
+custom_minimum_size = Vector2(420, 0)
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="JarsHeader" type="Label" parent="DeskCenter/OakDeskPanel/DeskVBox/BottomDeskRow/JarsCol"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.55, 0.90, 0.94, 1)
+theme_override_font_sizes/font_size = 13
+text = "十二格海域料罐架（悬停查产地与用途）"
+
+[node name="JarsGrid" type="GridContainer" parent="DeskCenter/OakDeskPanel/DeskVBox/BottomDeskRow/JarsCol"]
+layout_mode = 2
+theme_override_constants/h_separation = 6
+theme_override_constants/v_separation = 6
+columns = 4
+
+[node name="MatJar0" type="Button" parent="DeskCenter/OakDeskPanel/DeskVBox/BottomDeskRow/JarsCol/JarsGrid"]
+custom_minimum_size = Vector2(98, 44)
+layout_mode = 2
+text = "暗磷粉\n×0"
+
+[node name="MatJar1" type="Button" parent="DeskCenter/OakDeskPanel/DeskVBox/BottomDeskRow/JarsCol/JarsGrid"]
+custom_minimum_size = Vector2(98, 44)
+layout_mode = 2
+text = "紫藤脂\n×0"
+
+[node name="MatJar2" type="Button" parent="DeskCenter/OakDeskPanel/DeskVBox/BottomDeskRow/JarsCol/JarsGrid"]
+custom_minimum_size = Vector2(98, 44)
+layout_mode = 2
+text = "青铜片\n×0"
+
+[node name="MatJar3" type="Button" parent="DeskCenter/OakDeskPanel/DeskVBox/BottomDeskRow/JarsCol/JarsGrid"]
+custom_minimum_size = Vector2(98, 44)
+layout_mode = 2
+text = "蚀铁灰\n×0"
+
+[node name="MatJar4" type="Button" parent="DeskCenter/OakDeskPanel/DeskVBox/BottomDeskRow/JarsCol/JarsGrid"]
+custom_minimum_size = Vector2(98, 44)
+layout_mode = 2
+text = "焦油块\n×0"
+
+[node name="MatJar5" type="Button" parent="DeskCenter/OakDeskPanel/DeskVBox/BottomDeskRow/JarsCol/JarsGrid"]
+custom_minimum_size = Vector2(98, 44)
+layout_mode = 2
+text = "秘银铆\n×0"
+
+[node name="MatJar6" type="Button" parent="DeskCenter/OakDeskPanel/DeskVBox/BottomDeskRow/JarsCol/JarsGrid"]
+custom_minimum_size = Vector2(98, 44)
+layout_mode = 2
+text = "钟鸣砂\n×0"
+
+[node name="MatJar7" type="Button" parent="DeskCenter/OakDeskPanel/DeskVBox/BottomDeskRow/JarsCol/JarsGrid"]
+custom_minimum_size = Vector2(98, 44)
+layout_mode = 2
+text = "鲸脂核\n×0"
+
+[node name="MatJar8" type="Button" parent="DeskCenter/OakDeskPanel/DeskVBox/BottomDeskRow/JarsCol/JarsGrid"]
+custom_minimum_size = Vector2(98, 44)
+layout_mode = 2
+text = "逆时砂\n×0"
+
+[node name="MatJar9" type="Button" parent="DeskCenter/OakDeskPanel/DeskVBox/BottomDeskRow/JarsCol/JarsGrid"]
+custom_minimum_size = Vector2(98, 44)
+layout_mode = 2
+text = "黑曜片\n×0"
+
+[node name="MatJar10" type="Button" parent="DeskCenter/OakDeskPanel/DeskVBox/BottomDeskRow/JarsCol/JarsGrid"]
+custom_minimum_size = Vector2(98, 44)
+layout_mode = 2
+text = "导雷芯\n×0"
+
+[node name="MatJar11" type="Button" parent="DeskCenter/OakDeskPanel/DeskVBox/BottomDeskRow/JarsCol/JarsGrid"]
+custom_minimum_size = Vector2(98, 44)
+layout_mode = 2
+text = "炽金灰\n×0"
+
+[node name="PaperNotePanel" type="PanelContainer" parent="DeskCenter/OakDeskPanel/DeskVBox/BottomDeskRow/JarsCol"]
+custom_minimum_size = Vector2(0, 96)
+layout_mode = 2
+theme_override_styles/panel = SubResource("SB_parchment")
+
+[node name="NoteVBox" type="VBoxContainer" parent="DeskCenter/OakDeskPanel/DeskVBox/BottomDeskRow/JarsCol/PaperNotePanel"]
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="NoteTitle" type="Label" parent="DeskCenter/OakDeskPanel/DeskVBox/BottomDeskRow/JarsCol/PaperNotePanel/NoteVBox"]
+layout_mode = 2
+theme_type_variation = &"ParchmentInkLabel"
+theme_override_colors/font_color = Color(0.20, 0.12, 0.07, 1)
+theme_override_font_sizes/font_size = 13
+text = "手札便签"
+
+[node name="NoteBody" type="Label" parent="DeskCenter/OakDeskPanel/DeskVBox/BottomDeskRow/JarsCol/PaperNotePanel/NoteVBox"]
+layout_mode = 2
+theme_type_variation = &"ParchmentInkLabel"
+theme_override_colors/font_color = Color(0.22, 0.16, 0.12, 1)
+theme_override_font_sizes/font_size = 12
+text = "鼠标悬停或手柄聚焦任一料罐即显产地。"
+autowrap_mode = 3

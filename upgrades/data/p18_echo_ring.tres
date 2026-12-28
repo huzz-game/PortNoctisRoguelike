@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="WickData" format=3]
+
+[ext_resource type="Script" path="res://core/data/wick_data.gd" id="1_s"]
+[ext_resource type="Texture2D" path="res://assets/icons/icon_p18_star_halo_64x64.png" id="2_i"]
+
+[resource]
+script = ExtResource("1_s")
+wick_id = &"p18_echo_ring"
+display_name = "复影金环"
+short_desc = "增加飞弹与造物数量"
+icon = ExtResource("2_i")
+max_level = 2
+required_scaling_tag = 1
+affinity_scaling_tags = 1
+extra_proj_per_lvl = 1

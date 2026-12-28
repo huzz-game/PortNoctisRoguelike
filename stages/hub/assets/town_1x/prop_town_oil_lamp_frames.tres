@@ -1,0 +1,31 @@
+[gd_resource type="SpriteFrames" load_steps=5 format=3]
+
+[ext_resource type="Texture2D" path="res://stages/hub/assets/town_1x/oil_lamp/burn_f0_canvas.tres" id="1_f"]
+[ext_resource type="Texture2D" path="res://stages/hub/assets/town_1x/oil_lamp/burn_f1_canvas.tres" id="2_f"]
+[ext_resource type="Texture2D" path="res://stages/hub/assets/town_1x/oil_lamp/burn_f2_canvas.tres" id="3_f"]
+[ext_resource type="Texture2D" path="res://stages/hub/assets/town_1x/oil_lamp/burn_f3_canvas.tres" id="4_f"]
+
+[resource]
+animations = [{
+"frames": [
+{
+"duration": 1.0,
+"texture": ExtResource("1_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("2_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("3_f")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("4_f")
+}
+],
+"loop": true,
+"name": &"burn",
+"speed": 5.0
+}]

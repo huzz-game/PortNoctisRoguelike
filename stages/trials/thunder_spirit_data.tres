@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://core/data/enemy_data.gd" id="1_s"]
+[ext_resource type="Texture2D" path="res://stages/trials/assets/sprite_thunder_spirit_64x64.png" id="2_tex"]
+
+[resource]
+script = ExtResource("1_s")
+enemy_id = &"thunder_spirit"
+display_name = "挟雷星灵"
+tier = 1
+sprite_texture = ExtResource("2_tex")
+anim_fps = 8.0
+sprite_offset_y = -28.0
+foot_radius = 13.0
+hurtbox_radius = 20.0
+hurtbox_height = 44.0
+hurtbox_offset_y = -26.0
+max_hp = 155.0
+move_speed = 136.0
+contact_damage = 0.0
+knockback_resist = 0.55
+xp_drops = 0
+star_core_drops = 0

@@ -1,0 +1,733 @@
+[gd_scene format=4]
+
+[ext_resource type="Theme" path="res://ui/theme/main_theme.tres" id="1_i2oyt"]
+[ext_resource type="Script" path="res://stages/hub/tavern_cellar.gd" id="2_cvf5a"]
+[ext_resource type="TileSet" path="res://stages/hub/assets/harbor_city_tileset.tres" id="3_b8srx"]
+[ext_resource type="Texture2D" path="res://stages/hub/assets/tavern_v3/point_light_soft_256.png" id="4_q8i4a"]
+[ext_resource type="PackedScene" path="res://components/interactable/seamless_portal.tscn" id="5_wpvgm"]
+[ext_resource type="Texture2D" path="res://stages/hub/assets/tavern_1x/prop_exit_arrow_32x24.png" id="6_cy52v"]
+[ext_resource type="Texture2D" path="res://assets/vfx/contact_shadow_32x16.png" id="7_ayd2i"]
+[ext_resource type="Texture2D" path="res://stages/hub/assets/tavern_1x/prop_cellar_trapdoor_canvas.tres" id="8_j7ncu"]
+[ext_resource type="Texture2D" path="res://stages/hub/assets/h9_cellar/prop_clue_wall_192x96.png" id="9_sj5ft"]
+[ext_resource type="PackedScene" path="res://components/interactable/interactable.tscn" id="10_pgr8p"]
+[ext_resource type="Texture2D" path="res://stages/hub/assets/h9_cellar/prop_vault_archive_desk_128x80.png" id="11_buiyt"]
+[ext_resource type="Texture2D" path="res://stages/hub/assets/h9_cellar/prop_oath_pedestal_96x96.png" id="12_6or43"]
+[ext_resource type="Texture2D" path="res://stages/hub/assets/tavern_v3/props/prop_barrel_canvas.tres" id="13_i7dwl"]
+[ext_resource type="Texture2D" path="res://stages/hub/assets/harbor_v2/prop_crate_32x32.png" id="14_5jy56"]
+[ext_resource type="PackedScene" path="res://stages/hub/hub_npc_roster.tscn" id="15_je267"]
+[ext_resource type="PackedScene" path="res://entities/player/player.tscn" id="16_kry0w"]
+[ext_resource type="PackedScene" path="res://ui/hub/hub_profile_hud.tscn" id="17_8yti2"]
+[ext_resource type="PackedScene" path="res://ui/hub/hub_guide_hud.tscn" id="18_io8gn"]
+[ext_resource type="PackedScene" path="res://ui/common/pixel_tooltip.tscn" id="19_mum0o"]
+[ext_resource type="PackedScene" path="res://ui/common/area_arrival_banner.tscn" id="20_6yl0v"]
+[ext_resource type="PackedScene" path="res://ui/hub/belt_satchel_overlay.tscn" id="21_6aecn"]
+[ext_resource type="Material" path="res://assets/shaders/mat_screen_transition.tres" id="22_yf4mk"]
+[ext_resource type="PackedScene" path="res://ui/story/clue_web_overlay.tscn" id="23_vsiwj"]
+[ext_resource type="PackedScene" path="res://ui/hub/dialogue_overlay.tscn" id="24_qkqjt"]
+[ext_resource type="Script" path="res://ui/common/world_crisp_text_layer.gd" id="25_crisp_text"]
+[ext_resource type="Texture2D" path="res://stages/hub/assets/h9_cellar/bg_tavern_cellar_1280x720.png" id="26_h9_shell"]
+[ext_resource type="Texture2D" path="res://stages/hub/assets/h9_cellar/prop_cellar_stairs_96x96.png" id="27_h9_stairs"]
+[ext_resource type="Texture2D" path="res://stages/hub/assets/h9_cellar/prop_cellar_wine_rack_128x80.png" id="28_h9_rack"]
+[ext_resource type="Texture2D" path="res://assets/vfx/warm_lamp_pool_256.png" id="29_pool_lg"]
+[ext_resource type="Texture2D" path="res://assets/vfx/warm_lamp_pool_192.png" id="30_pool_sm"]
+[ext_resource type="Texture2D" path="res://stages/hub/assets/h9_cellar/prop_clue_wall_192x96_shadow.png" id="31_clue_sh"]
+[ext_resource type="Texture2D" path="res://stages/hub/assets/h9_cellar/prop_vault_archive_desk_128x80_shadow.png" id="32_desk_sh"]
+[ext_resource type="Texture2D" path="res://stages/hub/assets/h9_cellar/prop_oath_pedestal_96x96_shadow.png" id="33_oath_sh"]
+
+[sub_resource type="CanvasItemMaterial" id="CIM_h9_add"]
+blend_mode = 1
+light_mode = 1
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_blsso"]
+size = Vector2(160, 28)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ws0r3"]
+size = Vector2(64, 30)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6m4h8"]
+size = Vector2(44, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_16voc"]
+size = Vector2(24, 18)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rr7qp"]
+size = Vector2(24, 18)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sk53m"]
+size = Vector2(24, 18)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bdnve"]
+size = Vector2(24, 18)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rwc0l"]
+size = Vector2(24, 18)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u38ng"]
+size = Vector2(24, 18)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_84dp2"]
+size = Vector2(24, 18)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4n615"]
+size = Vector2(24, 18)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kscwn"]
+size = Vector2(24, 18)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_w0y4u"]
+size = Vector2(24, 18)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5x4nr"]
+size = Vector2(24, 18)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kgw87"]
+size = Vector2(24, 18)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tyijr"]
+size = Vector2(24, 18)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uvcnx"]
+size = Vector2(24, 18)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cq75v"]
+size = Vector2(24, 18)
+
+[node name="TavernCellar" type="Control" unique_id=28696009]
+layout_mode = 3
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource("1_i2oyt")
+script = ExtResource("2_cvf5a")
+
+[node name="WorldViewportContainer" type="SubViewportContainer" parent="." unique_id=1526500152]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+stretch = true
+
+[node name="WorldSubViewport" type="SubViewport" parent="WorldViewportContainer" unique_id=1437168899]
+handle_input_locally = false
+canvas_item_default_texture_filter = 0
+size = Vector2i(1280, 720)
+render_target_update_mode = 4
+
+[node name="HubWorld" type="Node2D" parent="WorldViewportContainer/WorldSubViewport" unique_id=15154463]
+y_sort_enabled = true
+
+[node name="AmbientModulate" type="CanvasModulate" parent="WorldViewportContainer/WorldSubViewport/HubWorld" unique_id=1105661872]
+color = Color(0.76, 0.80, 0.90, 1)
+
+[node name="CellarShellBg" type="Sprite2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld"]
+z_index = -9
+texture_filter = 1
+centered = false
+texture = ExtResource("26_h9_shell")
+
+[node name="CellarWarmPools" type="Node2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld"]
+z_index = -5
+
+[node name="PoolStairs" type="Sprite2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld/CellarWarmPools"]
+modulate = Color(1, 0.82, 0.48, 0.34)
+material = SubResource("CIM_h9_add")
+position = Vector2(128, 428)
+texture = ExtResource("30_pool_sm")
+
+[node name="PoolClueWall" type="Sprite2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld/CellarWarmPools"]
+modulate = Color(1, 0.84, 0.50, 0.32)
+material = SubResource("CIM_h9_add")
+position = Vector2(640, 200)
+texture = ExtResource("29_pool_lg")
+
+[node name="PoolDesk" type="Sprite2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld/CellarWarmPools"]
+modulate = Color(1, 0.82, 0.46, 0.30)
+material = SubResource("CIM_h9_add")
+position = Vector2(1018, 326)
+texture = ExtResource("30_pool_sm")
+
+[node name="PoolAstrolabe" type="Sprite2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld/CellarWarmPools"]
+modulate = Color(0.50, 0.86, 0.96, 0.26)
+material = SubResource("CIM_h9_add")
+position = Vector2(640, 440)
+texture = ExtResource("30_pool_sm")
+
+[node name="PoolSconceW" type="Sprite2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld/CellarWarmPools"]
+modulate = Color(1, 0.80, 0.44, 0.28)
+material = SubResource("CIM_h9_add")
+position = Vector2(506, 160)
+texture = ExtResource("30_pool_sm")
+
+[node name="PoolSconceE" type="Sprite2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld/CellarWarmPools"]
+modulate = Color(1, 0.80, 0.44, 0.28)
+material = SubResource("CIM_h9_add")
+position = Vector2(774, 160)
+texture = ExtResource("30_pool_sm")
+
+[node name="OldSchoolsTrustedScrollGlow" type="Node2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld"]
+visible = false
+z_index = -4
+
+[node name="ClueAura" type="Sprite2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld/OldSchoolsTrustedScrollGlow"]
+modulate = Color(1, 0.86, 0.44, 0.42)
+material = SubResource("CIM_h9_add")
+position = Vector2(640, 194)
+texture = ExtResource("29_pool_lg")
+
+[node name="DeskAura" type="Sprite2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld/OldSchoolsTrustedScrollGlow"]
+modulate = Color(1, 0.86, 0.44, 0.36)
+material = SubResource("CIM_h9_add")
+position = Vector2(992, 344)
+texture = ExtResource("30_pool_sm")
+
+[node name="OldSchoolsAlliedAstrolabeRings" type="Node2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld"]
+visible = false
+z_index = -3
+
+[node name="AstrolabeHalo" type="Sprite2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld/OldSchoolsAlliedAstrolabeRings"]
+modulate = Color(0.56, 0.94, 1, 0.48)
+material = SubResource("CIM_h9_add")
+position = Vector2(640, 440)
+texture = ExtResource("29_pool_lg")
+
+[node name="WineRackNW" type="Node2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld"]
+visible = false
+position = Vector2(216, 206)
+
+[node name="Shadow" type="Sprite2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld/WineRackNW"]
+modulate = Color(1, 1, 1, 0.72)
+texture_filter = 1
+position = Vector2(0, 28)
+texture = ExtResource("7_ayd2i")
+
+[node name="Sprite2D" type="Sprite2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld/WineRackNW"]
+texture_filter = 1
+texture = ExtResource("28_h9_rack")
+
+[node name="WineRackNE" type="Node2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld"]
+position = Vector2(1076, 240)
+
+[node name="Shadow" type="Sprite2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld/WineRackNE"]
+modulate = Color(1, 1, 1, 0.72)
+texture_filter = 1
+position = Vector2(0, 28)
+texture = ExtResource("7_ayd2i")
+
+[node name="Sprite2D" type="Sprite2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld/WineRackNE"]
+texture_filter = 1
+texture = ExtResource("28_h9_rack")
+
+[node name="WineRackSW" type="Node2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld"]
+position = Vector2(216, 580)
+
+[node name="Shadow" type="Sprite2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld/WineRackSW"]
+modulate = Color(1, 1, 1, 0.72)
+texture_filter = 1
+position = Vector2(0, 28)
+texture = ExtResource("7_ayd2i")
+
+[node name="Sprite2D" type="Sprite2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld/WineRackSW"]
+texture_filter = 1
+texture = ExtResource("28_h9_rack")
+
+[node name="WineRackSE" type="Node2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld"]
+visible = false
+position = Vector2(1024, 584)
+
+[node name="Shadow" type="Sprite2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld/WineRackSE"]
+modulate = Color(1, 1, 1, 0.72)
+texture_filter = 1
+position = Vector2(0, 28)
+texture = ExtResource("7_ayd2i")
+
+[node name="Sprite2D" type="Sprite2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld/WineRackSE"]
+texture_filter = 1
+texture = ExtResource("28_h9_rack")
+
+[node name="FloorLayer" type="TileMapLayer" parent="WorldViewportContainer/WorldSubViewport/HubWorld" unique_id=1372216522]
+self_modulate = Color(1, 1, 1, 0)
+z_index = -10
+texture_filter = 1
+tile_map_data = PackedByteArray("AAACAAUABAADAAEAAAADAAUABAACAAEAAAAEAAUABAABAAEAAAAFAAUABAAAAAEAAAAGAAUABAADAAEAAAAHAAUABAACAAEAAAAIAAUABAABAAEAAAAJAAUABAAAAAEAAAAKAAUABAADAAEAAAALAAUABAACAAEAAAAMAAUABAABAAEAAAANAAUABAAAAAEAAAAOAAUABAADAAEAAAAPAAUABAACAAEAAAAQAAUABAABAAEAAAARAAUABAAAAAEAAAASAAUABAADAAEAAAATAAUABAACAAEAAAAUAAUABAABAAEAAAAVAAUABAAAAAEAAAAWAAUABAADAAEAAAAXAAUABAACAAEAAAAYAAUABAABAAEAAAAZAAUABAAAAAEAAAAaAAUABAADAAEAAAAbAAUABAACAAEAAAAcAAUABAABAAEAAAAdAAUABAAAAAEAAAAeAAUABAADAAEAAAAfAAUABAACAAEAAAAgAAUABAABAAEAAAAhAAUABAAAAAEAAAAiAAUABAADAAEAAAAjAAUABAACAAEAAAAkAAUABAABAAEAAAAlAAUABAAAAAEAAAACAAYABAAAAAEAAAADAAYABAADAAEAAAAEAAYABAACAAEAAAAFAAYABAABAAEAAAAGAAYABAAAAAEAAAAHAAYABAADAAEAAAAIAAYABAACAAEAAAAJAAYABAABAAEAAAAKAAYABAAAAAEAAAALAAYABAADAAEAAAAMAAYABAACAAEAAAANAAYABAABAAEAAAAOAAYABAAAAAEAAAAPAAYABAADAAEAAAAQAAYABAACAAEAAAARAAYABAABAAEAAAASAAYABAAAAAEAAAATAAYABAADAAEAAAAUAAYABAACAAEAAAAVAAYABAABAAEAAAAWAAYABAAAAAEAAAAXAAYABAADAAEAAAAYAAYABAACAAEAAAAZAAYABAABAAEAAAAaAAYABAAAAAEAAAAbAAYABAADAAEAAAAcAAYABAACAAEAAAAdAAYABAABAAEAAAAeAAYABAAAAAEAAAAfAAYABAADAAEAAAAgAAYABAACAAEAAAAhAAYABAABAAEAAAAiAAYABAAAAAEAAAAjAAYABAADAAEAAAAkAAYABAACAAEAAAAlAAYABAABAAEAAAACAAcABAABAAEAAAADAAcABAAAAAEAAAAEAAcABAADAAEAAAAFAAcABAACAAEAAAAGAAcABAABAAEAAAAHAAcABAAAAAEAAAAIAAcABAADAAEAAAAJAAcABAACAAEAAAAKAAcABAABAAEAAAALAAcABAAAAAEAAAAMAAcABAADAAEAAAANAAcABAACAAEAAAAOAAcABAABAAEAAAAPAAcABAAAAAEAAAAQAAcABAADAAEAAAARAAcABAACAAEAAAASAAcABAABAAEAAAATAAcABAAAAAEAAAAUAAcABAADAAEAAAAVAAcABAACAAEAAAAWAAcABAABAAEAAAAXAAcABAAAAAEAAAAYAAcABAADAAEAAAAZAAcABAACAAEAAAAaAAcABAABAAEAAAAbAAcABAAAAAEAAAAcAAcABAADAAEAAAAdAAcABAACAAEAAAAeAAcABAABAAEAAAAfAAcABAAAAAEAAAAgAAcABAADAAEAAAAhAAcABAACAAEAAAAiAAcABAABAAEAAAAjAAcABAAAAAEAAAAkAAcABAADAAEAAAAlAAcABAACAAEAAAACAAgABAACAAEAAAADAAgABAABAAEAAAAEAAgABAAAAAEAAAAFAAgABAADAAEAAAAGAAgABAACAAEAAAAHAAgABAABAAEAAAAIAAgABAAAAAEAAAAJAAgABAADAAEAAAAKAAgABAACAAEAAAALAAgABAABAAEAAAAMAAgABAAAAAEAAAANAAgABAADAAEAAAAOAAgABAACAAEAAAAPAAgABAABAAEAAAAQAAgABAAAAAEAAAARAAgABAADAAEAAAASAAgABAACAAEAAAATAAgABAABAAEAAAAUAAgABAAAAAEAAAAVAAgABAADAAEAAAAWAAgABAACAAEAAAAXAAgABAABAAEAAAAYAAgABAAAAAEAAAAZAAgABAADAAEAAAAaAAgABAACAAEAAAAbAAgABAABAAEAAAAcAAgABAAAAAEAAAAdAAgABAADAAEAAAAeAAgABAACAAEAAAAfAAgABAABAAEAAAAgAAgABAAAAAEAAAAhAAgABAADAAEAAAAiAAgABAACAAEAAAAjAAgABAABAAEAAAAkAAgABAAAAAEAAAAlAAgABAADAAEAAAACAAkABAADAAEAAAADAAkABAACAAEAAAAEAAkABAABAAEAAAAFAAkABAAAAAEAAAAGAAkABAADAAEAAAAHAAkABAACAAEAAAAIAAkABAABAAEAAAAJAAkABAAAAAEAAAAKAAkABAADAAEAAAALAAkABAACAAEAAAAMAAkABAABAAEAAAANAAkABAAAAAEAAAAOAAkABAADAAEAAAAPAAkABAACAAEAAAAQAAkABAABAAEAAAARAAkABAAAAAEAAAASAAkABAADAAEAAAATAAkABAACAAEAAAAUAAkABAABAAEAAAAVAAkABAAAAAEAAAAWAAkABAADAAEAAAAXAAkABAACAAEAAAAYAAkABAABAAEAAAAZAAkABAAAAAEAAAAaAAkABAADAAEAAAAbAAkABAACAAEAAAAcAAkABAABAAEAAAAdAAkABAAAAAEAAAAeAAkABAADAAEAAAAfAAkABAACAAEAAAAgAAkABAABAAEAAAAhAAkABAAAAAEAAAAiAAkABAADAAEAAAAjAAkABAACAAEAAAAkAAkABAABAAEAAAAlAAkABAAAAAEAAAABAAoABAABAAEAAAACAAoAAQAEAAEAAAADAAoAAQAEAAEAAAAEAAoABAACAAEAAAAFAAoABAABAAEAAAAGAAoABAAAAAEAAAAHAAoABAADAAEAAAAIAAoABAACAAEAAAAJAAoABAABAAEAAAAKAAoABAAAAAEAAAALAAoABAADAAEAAAAMAAoABAACAAEAAAANAAoABAABAAEAAAAOAAoABAAAAAEAAAAPAAoABAADAAEAAAAQAAoABAACAAEAAAARAAoABAABAAEAAAASAAoABAAAAAEAAAATAAoABAADAAEAAAAUAAoABAACAAEAAAAVAAoABAABAAEAAAAWAAoABAAAAAEAAAAXAAoABAADAAEAAAAYAAoABAACAAEAAAAZAAoABAABAAEAAAAaAAoABAAAAAEAAAAbAAoABAADAAEAAAAcAAoABAACAAEAAAAdAAoABAABAAEAAAAeAAoABAAAAAEAAAAfAAoABAADAAEAAAAgAAoABAACAAEAAAAhAAoABAABAAEAAAAiAAoABAAAAAEAAAAjAAoABAADAAEAAAAkAAoABAACAAEAAAAlAAoABAABAAEAAAABAAsABAACAAEAAAACAAsAAQAEAAEAAAADAAsAAQAEAAEAAAAEAAsABAADAAEAAAAFAAsABAACAAEAAAAGAAsABAABAAEAAAAHAAsABAAAAAEAAAAIAAsABAADAAEAAAAJAAsABAACAAEAAAAKAAsABAABAAEAAAALAAsABAAAAAEAAAAMAAsABAADAAEAAAANAAsABAACAAEAAAAOAAsABAABAAEAAAAPAAsABAAAAAEAAAAQAAsABAADAAEAAAARAAsABAACAAEAAAASAAsABAABAAEAAAATAAsABAAAAAEAAAAUAAsABAADAAEAAAAVAAsABAACAAEAAAAWAAsABAABAAEAAAAXAAsABAAAAAEAAAAYAAsABAADAAEAAAAZAAsABAACAAEAAAAaAAsABAABAAEAAAAbAAsABAAAAAEAAAAcAAsABAADAAEAAAAdAAsABAACAAEAAAAeAAsABAABAAEAAAAfAAsABAAAAAEAAAAgAAsABAADAAEAAAAhAAsABAACAAEAAAAiAAsABAABAAEAAAAjAAsABAAAAAEAAAAkAAsABAADAAEAAAAlAAsABAACAAEAAAABAAwABAADAAEAAAACAAwAAQAEAAEAAAADAAwAAQAEAAEAAAAEAAwABAAAAAEAAAAFAAwABAADAAEAAAAGAAwABAACAAEAAAAHAAwABAABAAEAAAAIAAwABAAAAAEAAAAJAAwABAADAAEAAAAKAAwABAACAAEAAAALAAwABAABAAEAAAAMAAwABAAAAAEAAAANAAwABAADAAEAAAAOAAwABAACAAEAAAAPAAwABAABAAEAAAAQAAwABAAAAAEAAAARAAwABAADAAEAAAASAAwABAACAAEAAAATAAwABAABAAEAAAAUAAwABAAAAAEAAAAVAAwABAADAAEAAAAWAAwABAACAAEAAAAXAAwABAABAAEAAAAYAAwABAAAAAEAAAAZAAwABAADAAEAAAAaAAwABAACAAEAAAAbAAwABAABAAEAAAAcAAwABAAAAAEAAAAdAAwABAADAAEAAAAeAAwABAACAAEAAAAfAAwABAABAAEAAAAgAAwABAAAAAEAAAAhAAwABAADAAEAAAAiAAwABAACAAEAAAAjAAwABAABAAEAAAAkAAwABAAAAAEAAAAlAAwABAADAAEAAAABAA0ABAAAAAEAAAACAA0AAQAEAAEAAAADAA0AAQAEAAEAAAAEAA0ABAABAAEAAAAFAA0ABAAAAAEAAAAGAA0ABAADAAEAAAAHAA0ABAACAAEAAAAIAA0ABAABAAEAAAAJAA0ABAAAAAEAAAAKAA0ABAADAAEAAAALAA0ABAACAAEAAAAMAA0ABAABAAEAAAANAA0ABAAAAAEAAAAOAA0ABAADAAEAAAAPAA0ABAACAAEAAAAQAA0ABAABAAEAAAARAA0ABAAAAAEAAAASAA0ABAADAAEAAAATAA0ABAACAAEAAAAUAA0ABAABAAEAAAAVAA0ABAAAAAEAAAAWAA0ABAADAAEAAAAXAA0ABAACAAEAAAAYAA0ABAABAAEAAAAZAA0ABAAAAAEAAAAaAA0ABAADAAEAAAAbAA0ABAACAAEAAAAcAA0ABAABAAEAAAAdAA0ABAAAAAEAAAAeAA0ABAADAAEAAAAfAA0ABAACAAEAAAAgAA0ABAABAAEAAAAhAA0ABAAAAAEAAAAiAA0ABAADAAEAAAAjAA0ABAACAAEAAAAkAA0ABAABAAEAAAAlAA0ABAAAAAEAAAACAA4ABAAAAAEAAAADAA4ABAADAAEAAAAEAA4ABAACAAEAAAAFAA4ABAABAAEAAAAGAA4ABAAAAAEAAAAHAA4ABAADAAEAAAAIAA4ABAACAAEAAAAJAA4ABAABAAEAAAAKAA4ABAAAAAEAAAALAA4ABAADAAEAAAAMAA4ABAACAAEAAAANAA4ABAABAAEAAAAOAA4ABAAAAAEAAAAPAA4ABAADAAEAAAAQAA4ABAACAAEAAAARAA4ABAABAAEAAAASAA4ABAAAAAEAAAATAA4ABAADAAEAAAAUAA4ABAACAAEAAAAVAA4ABAABAAEAAAAWAA4ABAAAAAEAAAAXAA4ABAADAAEAAAAYAA4ABAACAAEAAAAZAA4ABAABAAEAAAAaAA4ABAAAAAEAAAAbAA4ABAADAAEAAAAcAA4ABAACAAEAAAAdAA4ABAABAAEAAAAeAA4ABAAAAAEAAAAfAA4ABAADAAEAAAAgAA4ABAACAAEAAAAhAA4ABAABAAEAAAAiAA4ABAAAAAEAAAAjAA4ABAADAAEAAAAkAA4ABAACAAEAAAAlAA4ABAABAAEAAAACAA8ABAABAAEAAAADAA8ABAAAAAEAAAAEAA8ABAADAAEAAAAFAA8ABAACAAEAAAAGAA8ABAABAAEAAAAHAA8ABAAAAAEAAAAIAA8ABAADAAEAAAAJAA8ABAACAAEAAAAKAA8ABAABAAEAAAALAA8ABAAAAAEAAAAMAA8ABAADAAEAAAANAA8ABAACAAEAAAAOAA8ABAABAAEAAAAPAA8ABAAAAAEAAAAQAA8ABAADAAEAAAARAA8ABAACAAEAAAASAA8ABAABAAEAAAATAA8ABAAAAAEAAAAUAA8ABAADAAEAAAAVAA8ABAACAAEAAAAWAA8ABAABAAEAAAAXAA8ABAAAAAEAAAAYAA8ABAADAAEAAAAZAA8ABAACAAEAAAAaAA8ABAABAAEAAAAbAA8ABAAAAAEAAAAcAA8ABAADAAEAAAAdAA8ABAACAAEAAAAeAA8ABAABAAEAAAAfAA8ABAAAAAEAAAAgAA8ABAADAAEAAAAhAA8ABAACAAEAAAAiAA8ABAABAAEAAAAjAA8ABAAAAAEAAAAkAA8ABAADAAEAAAAlAA8ABAACAAEAAAACABAABAACAAEAAAADABAABAABAAEAAAAEABAABAAAAAEAAAAFABAABAADAAEAAAAGABAABAACAAEAAAAHABAABAABAAEAAAAIABAABAAAAAEAAAAJABAABAADAAEAAAAKABAABAACAAEAAAALABAABAABAAEAAAAMABAABAAAAAEAAAANABAABAADAAEAAAAOABAABAACAAEAAAAPABAABAABAAEAAAAQABAABAAAAAEAAAARABAABAADAAEAAAASABAABAACAAEAAAATABAABAABAAEAAAAUABAABAAAAAEAAAAVABAABAADAAEAAAAWABAABAACAAEAAAAXABAABAABAAEAAAAYABAABAAAAAEAAAAZABAABAADAAEAAAAaABAABAACAAEAAAAbABAABAABAAEAAAAcABAABAAAAAEAAAAdABAABAADAAEAAAAeABAABAACAAEAAAAfABAABAABAAEAAAAgABAABAAAAAEAAAAhABAABAADAAEAAAAiABAABAACAAEAAAAjABAABAABAAEAAAAkABAABAAAAAEAAAAlABAABAADAAEAAAACABEABAADAAEAAAADABEABAACAAEAAAAEABEABAABAAEAAAAFABEABAAAAAEAAAAGABEABAADAAEAAAAHABEABAACAAEAAAAIABEABAABAAEAAAAJABEABAAAAAEAAAAKABEABAADAAEAAAALABEABAACAAEAAAAMABEABAABAAEAAAANABEABAAAAAEAAAAOABEABAADAAEAAAAPABEABAACAAEAAAAQABEABAABAAEAAAARABEABAAAAAEAAAASABEABAADAAEAAAATABEABAACAAEAAAAUABEABAABAAEAAAAVABEABAAAAAEAAAAWABEABAADAAEAAAAXABEABAACAAEAAAAYABEABAABAAEAAAAZABEABAAAAAEAAAAaABEABAADAAEAAAAbABEABAACAAEAAAAcABEABAABAAEAAAAdABEABAAAAAEAAAAeABEABAADAAEAAAAfABEABAACAAEAAAAgABEABAABAAEAAAAhABEABAAAAAEAAAAiABEABAADAAEAAAAjABEABAACAAEAAAAkABEABAABAAEAAAAlABEABAAAAAEAAAACABIABAAAAAEAAAADABIABAADAAEAAAAEABIABAACAAEAAAAFABIABAABAAEAAAAGABIABAAAAAEAAAAHABIABAADAAEAAAAIABIABAACAAEAAAAJABIABAABAAEAAAAKABIABAAAAAEAAAALABIABAADAAEAAAAMABIABAACAAEAAAANABIABAABAAEAAAAOABIABAAAAAEAAAAPABIABAADAAEAAAAQABIABAACAAEAAAARABIABAABAAEAAAASABIABAAAAAEAAAATABIABAADAAEAAAAUABIABAACAAEAAAAVABIABAABAAEAAAAWABIABAAAAAEAAAAXABIABAADAAEAAAAYABIABAACAAEAAAAZABIABAABAAEAAAAaABIABAAAAAEAAAAbABIABAADAAEAAAAcABIABAACAAEAAAAdABIABAABAAEAAAAeABIABAAAAAEAAAAfABIABAADAAEAAAAgABIABAACAAEAAAAhABIABAABAAEAAAAiABIABAAAAAEAAAAjABIABAADAAEAAAAkABIABAACAAEAAAAlABIABAABAAEAAAACABMABAABAAEAAAADABMABAAAAAEAAAAEABMABAADAAEAAAAFABMABAACAAEAAAAGABMABAABAAEAAAAHABMABAAAAAEAAAAIABMABAADAAEAAAAJABMABAACAAEAAAAKABMABAABAAEAAAALABMABAAAAAEAAAAMABMABAADAAEAAAANABMABAACAAEAAAAOABMABAABAAEAAAAPABMABAAAAAEAAAAQABMABAADAAEAAAARABMABAACAAEAAAASABMABAABAAEAAAATABMABAAAAAEAAAAUABMABAADAAEAAAAVABMABAACAAEAAAAWABMABAABAAEAAAAXABMABAAAAAEAAAAYABMABAADAAEAAAAZABMABAACAAEAAAAaABMABAABAAEAAAAbABMABAAAAAEAAAAcABMABAADAAEAAAAdABMABAACAAEAAAAeABMABAABAAEAAAAfABMABAAAAAEAAAAgABMABAADAAEAAAAhABMABAACAAEAAAAiABMABAABAAEAAAAjABMABAAAAAEAAAAkABMABAADAAEAAAAlABMABAACAAEAAAACABQABAACAAEAAAADABQABAABAAEAAAAEABQABAAAAAEAAAAFABQABAADAAEAAAAGABQABAACAAEAAAAHABQABAABAAEAAAAIABQABAAAAAEAAAAJABQABAADAAEAAAAKABQABAACAAEAAAALABQABAABAAEAAAAMABQABAAAAAEAAAANABQABAADAAEAAAAOABQABAACAAEAAAAPABQABAABAAEAAAAQABQABAAAAAEAAAARABQABAADAAEAAAASABQABAACAAEAAAATABQABAABAAEAAAAUABQABAAAAAEAAAAVABQABAADAAEAAAAWABQABAACAAEAAAAXABQABAABAAEAAAAYABQABAAAAAEAAAAZABQABAADAAEAAAAaABQABAACAAEAAAAbABQABAABAAEAAAAcABQABAAAAAEAAAAdABQABAADAAEAAAAeABQABAACAAEAAAAfABQABAABAAEAAAAgABQABAAAAAEAAAAhABQABAADAAEAAAAiABQABAACAAEAAAAjABQABAABAAEAAAAkABQABAAAAAEAAAAlABQABAADAAEAAAA=")
+tile_set = ExtResource("3_b8srx")
+
+[node name="WallLayer" type="TileMapLayer" parent="WorldViewportContainer/WorldSubViewport/HubWorld" unique_id=136538960]
+self_modulate = Color(1, 1, 1, 0)
+z_index = -6
+texture_filter = 1
+tile_map_data = PackedByteArray("AAAAAAAABAAEAAEAAAABAAAABAAEAAEAAAACAAAABAAEAAEAAAADAAAABAAEAAEAAAAEAAAABAAEAAEAAAAFAAAABAAEAAEAAAAGAAAABAAEAAEAAAAHAAAABAAEAAEAAAAIAAAABAAEAAEAAAAJAAAABAAEAAEAAAAKAAAABAAEAAEAAAALAAAABAAEAAEAAAAMAAAABAAEAAEAAAANAAAABAAEAAEAAAAOAAAABAAEAAEAAAAPAAAABAAEAAEAAAAQAAAABAAEAAEAAAARAAAABAAEAAEAAAASAAAABAAEAAEAAAATAAAABAAEAAEAAAAUAAAABAAEAAEAAAAVAAAABAAEAAEAAAAWAAAABAAEAAEAAAAXAAAABAAEAAEAAAAYAAAABAAEAAEAAAAZAAAABAAEAAEAAAAaAAAABAAEAAEAAAAbAAAABAAEAAEAAAAcAAAABAAEAAEAAAAdAAAABAAEAAEAAAAeAAAABAAEAAEAAAAfAAAABAAEAAEAAAAgAAAABAAEAAEAAAAhAAAABAAEAAEAAAAiAAAABAAEAAEAAAAjAAAABAAEAAEAAAAkAAAABAAEAAEAAAAlAAAABAAEAAEAAAAmAAAABAAEAAEAAAAnAAAABAAEAAEAAAAAAAEABAAEAAEAAAABAAEABAAEAAEAAAACAAEABAAEAAEAAAADAAEABAAEAAEAAAAEAAEABAAEAAEAAAAFAAEABAAEAAEAAAAGAAEABAAEAAEAAAAHAAEABAAEAAEAAAAIAAEABAAEAAEAAAAJAAEABAAEAAEAAAAKAAEABAAEAAEAAAALAAEABAAEAAEAAAAMAAEABAAEAAEAAAANAAEABAAEAAEAAAAOAAEABAAEAAEAAAAPAAEABAAEAAEAAAAQAAEABAAEAAEAAAARAAEABAAEAAEAAAASAAEABAAEAAEAAAATAAEABAAEAAEAAAAUAAEABAAEAAEAAAAVAAEABAAEAAEAAAAWAAEABAAEAAEAAAAXAAEABAAEAAEAAAAYAAEABAAEAAEAAAAZAAEABAAEAAEAAAAaAAEABAAEAAEAAAAbAAEABAAEAAEAAAAcAAEABAAEAAEAAAAdAAEABAAEAAEAAAAeAAEABAAEAAEAAAAfAAEABAAEAAEAAAAgAAEABAAEAAEAAAAhAAEABAAEAAEAAAAiAAEABAAEAAEAAAAjAAEABAAEAAEAAAAkAAEABAAEAAEAAAAlAAEABAAEAAEAAAAmAAEABAAEAAEAAAAnAAEABAAEAAEAAAAAAAIABAAEAAEAAAABAAIABAAEAAEAAAACAAIABAAEAAEAAAADAAIABAAEAAEAAAAEAAIABAAEAAEAAAAFAAIABAAEAAEAAAAGAAIABAAEAAEAAAAHAAIABAAEAAEAAAAIAAIABAAEAAEAAAAJAAIABAAEAAEAAAAKAAIABAAEAAEAAAALAAIABAAEAAEAAAAMAAIABAAEAAEAAAANAAIABAAEAAEAAAAOAAIABAAEAAEAAAAPAAIABAAEAAEAAAAQAAIABAAEAAEAAAARAAIABAAEAAEAAAASAAIABAAEAAEAAAATAAIABAAEAAEAAAAUAAIABAAEAAEAAAAVAAIABAAEAAEAAAAWAAIABAAEAAEAAAAXAAIABAAEAAEAAAAYAAIABAAEAAEAAAAZAAIABAAEAAEAAAAaAAIABAAEAAEAAAAbAAIABAAEAAEAAAAcAAIABAAEAAEAAAAdAAIABAAEAAEAAAAeAAIABAAEAAEAAAAfAAIABAAEAAEAAAAgAAIABAAEAAEAAAAhAAIABAAEAAEAAAAiAAIABAAEAAEAAAAjAAIABAAEAAEAAAAkAAIABAAEAAEAAAAlAAIABAAEAAEAAAAmAAIABAAEAAEAAAAnAAIABAAEAAEAAAAAAAMABAAEAAEAAAABAAMABAAEAAEAAAACAAMABAAEAAEAAAADAAMABAAEAAEAAAAEAAMABAAEAAEAAAAFAAMABAAEAAEAAAAGAAMABAAEAAEAAAAHAAMABAAEAAEAAAAIAAMABAAEAAEAAAAJAAMABAAEAAEAAAAKAAMABAAEAAEAAAALAAMABAAEAAEAAAAMAAMABAAEAAEAAAANAAMABAAEAAEAAAAOAAMABAAEAAEAAAAPAAMABAAEAAEAAAAQAAMABAAEAAEAAAARAAMABAAEAAEAAAASAAMABAAEAAEAAAATAAMABAAEAAEAAAAUAAMABAAEAAEAAAAVAAMABAAEAAEAAAAWAAMABAAEAAEAAAAXAAMABAAEAAEAAAAYAAMABAAEAAEAAAAZAAMABAAEAAEAAAAaAAMABAAEAAEAAAAbAAMABAAEAAEAAAAcAAMABAAEAAEAAAAdAAMABAAEAAEAAAAeAAMABAAEAAEAAAAfAAMABAAEAAEAAAAgAAMABAAEAAEAAAAhAAMABAAEAAEAAAAiAAMABAAEAAEAAAAjAAMABAAEAAEAAAAkAAMABAAEAAEAAAAlAAMABAAEAAEAAAAmAAMABAAEAAEAAAAnAAMABAAEAAEAAAAAAAQABAAEAAEAAAABAAQABAAEAAEAAAACAAQABAAFAAEAAAADAAQABAAEAAEAAAAEAAQABAAEAAEAAAAFAAQABAAEAAEAAAAGAAQABAAEAAEAAAAHAAQABAAFAAEAAAAIAAQABAAEAAEAAAAJAAQABAAEAAEAAAAKAAQABAAEAAEAAAALAAQABAAEAAEAAAAMAAQABAAFAAEAAAANAAQABAAEAAEAAAAOAAQABAAEAAEAAAAPAAQABAAEAAEAAAAQAAQABAAEAAEAAAARAAQABAAFAAEAAAASAAQABAAEAAEAAAATAAQABAAEAAEAAAAUAAQABAAEAAEAAAAVAAQABAAEAAEAAAAWAAQABAAFAAEAAAAXAAQABAAEAAEAAAAYAAQABAAEAAEAAAAZAAQABAAEAAEAAAAaAAQABAAEAAEAAAAbAAQABAAFAAEAAAAcAAQABAAEAAEAAAAdAAQABAAEAAEAAAAeAAQABAAEAAEAAAAfAAQABAAEAAEAAAAgAAQABAAFAAEAAAAhAAQABAAEAAEAAAAiAAQABAAEAAEAAAAjAAQABAAEAAEAAAAkAAQABAAEAAEAAAAlAAQABAAFAAEAAAAmAAQABAAEAAEAAAAnAAQABAAEAAEAAAAAAAUABAAEAAEAAAABAAUABAAEAAEAAAAmAAUABAAEAAEAAAAnAAUABAAEAAEAAAAAAAYABAAEAAEAAAABAAYABAAEAAEAAAAmAAYABAAEAAEAAAAnAAYABAAEAAEAAAAAAAcABAAEAAEAAAABAAcABAAEAAEAAAAmAAcABAAEAAEAAAAnAAcABAAEAAEAAAAAAAgABAAEAAEAAAABAAgABAAEAAEAAAAmAAgABAAEAAEAAAAnAAgABAAEAAEAAAAAAAkABAAEAAEAAAABAAkABAAEAAEAAAAmAAkABAAEAAEAAAAnAAkABAAEAAEAAAAAAAoABAAEAAEAAAAmAAoABAAEAAEAAAAnAAoABAAEAAEAAAAAAAsABAAEAAEAAAAmAAsABAAEAAEAAAAnAAsABAAEAAEAAAAAAAwABAAEAAEAAAAmAAwABAAEAAEAAAAnAAwABAAEAAEAAAAAAA0ABAAEAAEAAAAmAA0ABAAEAAEAAAAnAA0ABAAEAAEAAAAAAA4ABAAEAAEAAAABAA4ABAAEAAEAAAAmAA4ABAAEAAEAAAAnAA4ABAAEAAEAAAAAAA8ABAAEAAEAAAABAA8ABAAEAAEAAAAmAA8ABAAEAAEAAAAnAA8ABAAEAAEAAAAAABAABAAEAAEAAAABABAABAAEAAEAAAAmABAABAAEAAEAAAAnABAABAAEAAEAAAAAABEABAAEAAEAAAABABEABAAEAAEAAAAmABEABAAEAAEAAAAnABEABAAEAAEAAAAAABIABAAEAAEAAAABABIABAAEAAEAAAAmABIABAAEAAEAAAAnABIABAAEAAEAAAAAABMABAAEAAEAAAABABMABAAEAAEAAAAmABMABAAEAAEAAAAnABMABAAEAAEAAAAAABQABAAEAAEAAAABABQABAAEAAEAAAAmABQABAAEAAEAAAAnABQABAAEAAEAAAAAABUABAAEAAEAAAABABUABAAEAAEAAAACABUABAAEAAEAAAADABUABAAEAAEAAAAEABUABAAEAAEAAAAFABUABAAEAAEAAAAGABUABAAEAAEAAAAHABUABAAEAAEAAAAIABUABAAEAAEAAAAJABUABAAEAAEAAAAKABUABAAEAAEAAAALABUABAAEAAEAAAAMABUABAAEAAEAAAANABUABAAEAAEAAAAOABUABAAEAAEAAAAPABUABAAEAAEAAAAQABUABAAEAAEAAAARABUABAAEAAEAAAASABUABAAEAAEAAAATABUABAAEAAEAAAAUABUABAAEAAEAAAAVABUABAAEAAEAAAAWABUABAAEAAEAAAAXABUABAAEAAEAAAAYABUABAAEAAEAAAAZABUABAAEAAEAAAAaABUABAAEAAEAAAAbABUABAAEAAEAAAAcABUABAAEAAEAAAAdABUABAAEAAEAAAAeABUABAAEAAEAAAAfABUABAAEAAEAAAAgABUABAAEAAEAAAAhABUABAAEAAEAAAAiABUABAAEAAEAAAAjABUABAAEAAEAAAAkABUABAAEAAEAAAAlABUABAAEAAEAAAAmABUABAAEAAEAAAAnABUABAAEAAEAAAAAABYABAAEAAEAAAABABYABAAEAAEAAAACABYABAAEAAEAAAADABYABAAEAAEAAAAEABYABAAEAAEAAAAFABYABAAEAAEAAAAGABYABAAEAAEAAAAHABYABAAEAAEAAAAIABYABAAEAAEAAAAJABYABAAEAAEAAAAKABYABAAEAAEAAAALABYABAAEAAEAAAAMABYABAAEAAEAAAANABYABAAEAAEAAAAOABYABAAEAAEAAAAPABYABAAEAAEAAAAQABYABAAEAAEAAAARABYABAAEAAEAAAASABYABAAEAAEAAAATABYABAAEAAEAAAAUABYABAAEAAEAAAAVABYABAAEAAEAAAAWABYABAAEAAEAAAAXABYABAAEAAEAAAAYABYABAAEAAEAAAAZABYABAAEAAEAAAAaABYABAAEAAEAAAAbABYABAAEAAEAAAAcABYABAAEAAEAAAAdABYABAAEAAEAAAAeABYABAAEAAEAAAAfABYABAAEAAEAAAAgABYABAAEAAEAAAAhABYABAAEAAEAAAAiABYABAAEAAEAAAAjABYABAAEAAEAAAAkABYABAAEAAEAAAAlABYABAAEAAEAAAAmABYABAAEAAEAAAAnABYABAAEAAEAAAA=")
+tile_set = ExtResource("3_b8srx")
+
+[node name="NormalLighting" type="Node2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld" unique_id=158931563]
+
+[node name="ClueWallLight" type="PointLight2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld/NormalLighting" unique_id=415002541]
+position = Vector2(640, 194)
+color = Color(1, 0.84, 0.52, 1)
+energy = 0.48
+texture = ExtResource("4_q8i4a")
+texture_scale = 1.9
+
+[node name="DeskLight" type="PointLight2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld/NormalLighting" unique_id=1161699361]
+position = Vector2(1018, 326)
+color = Color(1, 0.80, 0.46, 1)
+energy = 0.45
+texture = ExtResource("4_q8i4a")
+texture_scale = 1.5
+
+[node name="OathLight" type="PointLight2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld/NormalLighting" unique_id=1573512965]
+position = Vector2(640, 440)
+color = Color(0.58, 0.88, 0.98, 1)
+energy = 0.42
+texture = ExtResource("4_q8i4a")
+texture_scale = 1.6
+
+[node name="SpawnAnchors" type="Node2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld" unique_id=164477807]
+
+[node name="from_tavern" type="Marker2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld/SpawnAnchors" unique_id=834664300]
+position = Vector2(196, 428)
+
+[node name="Portals" type="Node2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld" unique_id=738455223]
+
+[node name="CellarToTavernPortal" parent="WorldViewportContainer/WorldSubViewport/HubWorld/Portals" unique_id=674573048 instance=ExtResource("5_wpvgm")]
+position = Vector2(104, 428)
+portal_id = &"cellar_to_tavern"
+interaction_radius = 56.0
+show_direction_arrow = true
+arrow_rotation_deg = 90.0
+arrow_offset = Vector2(0, 0)
+
+[node name="WestStairArrow" type="Sprite2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld" unique_id=2132405378]
+visible = false
+z_index = -1
+texture_filter = 1
+position = Vector2(144, 428)
+rotation = 1.5707964
+texture = ExtResource("6_cy52v")
+
+[node name="CellarTrapdoor" type="Node2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld" unique_id=1570135045]
+visible = false
+position = Vector2(118, 376)
+
+[node name="Shadow" type="Sprite2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld/CellarTrapdoor" unique_id=837436204]
+modulate = Color(1, 1, 1, 0.65)
+texture_filter = 1
+position = Vector2(0, 12)
+texture = ExtResource("7_ayd2i")
+
+[node name="Sprite2D" type="Sprite2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld/CellarTrapdoor" unique_id=561094919]
+texture_filter = 1
+texture = ExtResource("27_h9_stairs")
+
+[node name="ClueStarWall" type="Node2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld" unique_id=1386032293]
+position = Vector2(640, 188)
+
+[node name="Shadow" type="Sprite2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld/ClueStarWall" unique_id=1930397810]
+texture_filter = 1
+texture = ExtResource("31_clue_sh")
+
+[node name="Sprite2D" type="Sprite2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld/ClueStarWall" unique_id=1570818196]
+texture_filter = 1
+texture = ExtResource("9_sj5ft")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld/ClueStarWall" unique_id=1252044243]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld/ClueStarWall/StaticBody2D" unique_id=1688564523]
+position = Vector2(0, 36)
+shape = SubResource("RectangleShape2D_blsso")
+
+[node name="ClueWallZone" parent="WorldViewportContainer/WorldSubViewport/HubWorld/ClueStarWall" unique_id=1489618170 instance=ExtResource("10_pgr8p")]
+position = Vector2(0, 56)
+zone_id = &"clue_wall"
+prompt_text = "[E] 查阅真相星图墙"
+interaction_radius = 96.0
+
+[node name="VaultArchiveDesk" type="Node2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld" unique_id=39721832]
+position = Vector2(992, 344)
+
+[node name="Shadow" type="Sprite2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld/VaultArchiveDesk" unique_id=1972307001]
+texture_filter = 1
+texture = ExtResource("32_desk_sh")
+
+[node name="Sprite2D" type="Sprite2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld/VaultArchiveDesk" unique_id=619765882]
+texture_filter = 1
+texture = ExtResource("11_buiyt")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld/VaultArchiveDesk" unique_id=1189845237]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld/VaultArchiveDesk/StaticBody2D" unique_id=1879470700]
+position = Vector2(0, 16)
+shape = SubResource("RectangleShape2D_ws0r3")
+
+[node name="VaultDeskZone" parent="WorldViewportContainer/WorldSubViewport/HubWorld/VaultArchiveDesk" unique_id=396200828 instance=ExtResource("10_pgr8p")]
+zone_id = &"vault_desk"
+prompt_text = "[E] 密室档案桌"
+interaction_radius = 84.0
+
+[node name="CompanionOathAstrolabe" type="Node2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld" unique_id=1496307320]
+position = Vector2(640, 440)
+
+[node name="Shadow" type="Sprite2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld/CompanionOathAstrolabe" unique_id=1610535101]
+texture_filter = 1
+texture = ExtResource("33_oath_sh")
+
+[node name="Sprite2D" type="Sprite2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld/CompanionOathAstrolabe" unique_id=929381825]
+texture_filter = 1
+texture = ExtResource("12_6or43")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld/CompanionOathAstrolabe" unique_id=637987149]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld/CompanionOathAstrolabe/StaticBody2D" unique_id=268994996]
+position = Vector2(0, 16)
+shape = SubResource("RectangleShape2D_6m4h8")
+
+[node name="OathPedestalZone" parent="WorldViewportContainer/WorldSubViewport/HubWorld/CompanionOathAstrolabe" unique_id=1465105063 instance=ExtResource("10_pgr8p")]
+zone_id = &"oath_pedestal"
+prompt_text = "[E] 同伴誓约星盘"
+interaction_radius = 84.0
+
+[node name="CellarBarrel0" type="Node2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld" unique_id=1566385157]
+position = Vector2(176, 212)
+
+[node name="Shadow" type="Sprite2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld/CellarBarrel0" unique_id=601624714]
+modulate = Color(1, 1, 1, 0.65)
+texture_filter = 1
+position = Vector2(0, 12)
+texture = ExtResource("7_ayd2i")
+
+[node name="Sprite2D" type="Sprite2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld/CellarBarrel0" unique_id=1117855361]
+texture_filter = 1
+texture = ExtResource("13_i7dwl")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld/CellarBarrel0" unique_id=54978239]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld/CellarBarrel0/StaticBody2D" unique_id=165080931]
+position = Vector2(0, 8)
+shape = SubResource("RectangleShape2D_16voc")
+
+[node name="CellarBarrel1" type="Node2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld" unique_id=43367748]
+position = Vector2(220, 212)
+
+[node name="Shadow" type="Sprite2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld/CellarBarrel1" unique_id=1195880554]
+modulate = Color(1, 1, 1, 0.65)
+texture_filter = 1
+position = Vector2(0, 12)
+texture = ExtResource("7_ayd2i")
+
+[node name="Sprite2D" type="Sprite2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld/CellarBarrel1" unique_id=1106254565]
+texture_filter = 1
+texture = ExtResource("13_i7dwl")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld/CellarBarrel1" unique_id=2095355503]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld/CellarBarrel1/StaticBody2D" unique_id=1645901728]
+position = Vector2(0, 8)
+shape = SubResource("RectangleShape2D_rr7qp")
+
+[node name="CellarBarrel2" type="Node2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld" unique_id=938466214]
+position = Vector2(264, 212)
+
+[node name="Shadow" type="Sprite2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld/CellarBarrel2" unique_id=263122701]
+modulate = Color(1, 1, 1, 0.65)
+texture_filter = 1
+position = Vector2(0, 12)
+texture = ExtResource("7_ayd2i")
+
+[node name="Sprite2D" type="Sprite2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld/CellarBarrel2" unique_id=429348610]
+texture_filter = 1
+texture = ExtResource("13_i7dwl")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld/CellarBarrel2" unique_id=2128644206]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld/CellarBarrel2/StaticBody2D" unique_id=556124360]
+position = Vector2(0, 8)
+shape = SubResource("RectangleShape2D_sk53m")
+
+[node name="CellarBarrel3" type="Node2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld" unique_id=872804781]
+position = Vector2(1024, 212)
+
+[node name="Shadow" type="Sprite2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld/CellarBarrel3" unique_id=163984752]
+modulate = Color(1, 1, 1, 0.65)
+texture_filter = 1
+position = Vector2(0, 12)
+texture = ExtResource("7_ayd2i")
+
+[node name="Sprite2D" type="Sprite2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld/CellarBarrel3" unique_id=522048162]
+texture_filter = 1
+texture = ExtResource("13_i7dwl")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld/CellarBarrel3" unique_id=2142471753]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld/CellarBarrel3/StaticBody2D" unique_id=1421724319]
+position = Vector2(0, 8)
+shape = SubResource("RectangleShape2D_bdnve")
+
+[node name="CellarBarrel4" type="Node2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld" unique_id=1133232985]
+position = Vector2(1072, 212)
+
+[node name="Shadow" type="Sprite2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld/CellarBarrel4" unique_id=456308895]
+modulate = Color(1, 1, 1, 0.65)
+texture_filter = 1
+position = Vector2(0, 12)
+texture = ExtResource("7_ayd2i")
+
+[node name="Sprite2D" type="Sprite2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld/CellarBarrel4" unique_id=190074992]
+texture_filter = 1
+texture = ExtResource("13_i7dwl")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld/CellarBarrel4" unique_id=34491363]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld/CellarBarrel4/StaticBody2D" unique_id=1480098718]
+position = Vector2(0, 8)
+shape = SubResource("RectangleShape2D_rwc0l")
+
+[node name="CellarBarrel5" type="Node2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld" unique_id=1885264435]
+position = Vector2(1120, 224)
+
+[node name="Shadow" type="Sprite2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld/CellarBarrel5" unique_id=768946482]
+modulate = Color(1, 1, 1, 0.65)
+texture_filter = 1
+position = Vector2(0, 12)
+texture = ExtResource("7_ayd2i")
+
+[node name="Sprite2D" type="Sprite2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld/CellarBarrel5" unique_id=1200575392]
+texture_filter = 1
+texture = ExtResource("13_i7dwl")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld/CellarBarrel5" unique_id=339968636]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld/CellarBarrel5/StaticBody2D" unique_id=1958565321]
+position = Vector2(0, 8)
+shape = SubResource("RectangleShape2D_u38ng")
+
+[node name="CellarBarrel6" type="Node2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld" unique_id=325294611]
+position = Vector2(1120, 560)
+
+[node name="Shadow" type="Sprite2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld/CellarBarrel6" unique_id=1109450410]
+modulate = Color(1, 1, 1, 0.65)
+texture_filter = 1
+position = Vector2(0, 12)
+texture = ExtResource("7_ayd2i")
+
+[node name="Sprite2D" type="Sprite2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld/CellarBarrel6" unique_id=105789504]
+texture_filter = 1
+texture = ExtResource("13_i7dwl")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld/CellarBarrel6" unique_id=1336281499]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld/CellarBarrel6/StaticBody2D" unique_id=1541651985]
+position = Vector2(0, 8)
+shape = SubResource("RectangleShape2D_84dp2")
+
+[node name="CellarBarrel7" type="Node2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld" unique_id=645913352]
+position = Vector2(1072, 592)
+
+[node name="Shadow" type="Sprite2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld/CellarBarrel7" unique_id=354618653]
+modulate = Color(1, 1, 1, 0.65)
+texture_filter = 1
+position = Vector2(0, 12)
+texture = ExtResource("7_ayd2i")
+
+[node name="Sprite2D" type="Sprite2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld/CellarBarrel7" unique_id=1324981757]
+texture_filter = 1
+texture = ExtResource("13_i7dwl")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld/CellarBarrel7" unique_id=1495414780]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld/CellarBarrel7/StaticBody2D" unique_id=1133234775]
+position = Vector2(0, 8)
+shape = SubResource("RectangleShape2D_4n615")
+
+[node name="CellarBarrel8" type="Node2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld" unique_id=1781550468]
+position = Vector2(208, 592)
+
+[node name="Shadow" type="Sprite2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld/CellarBarrel8" unique_id=1837869678]
+modulate = Color(1, 1, 1, 0.65)
+texture_filter = 1
+position = Vector2(0, 12)
+texture = ExtResource("7_ayd2i")
+
+[node name="Sprite2D" type="Sprite2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld/CellarBarrel8" unique_id=401064359]
+texture_filter = 1
+texture = ExtResource("13_i7dwl")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld/CellarBarrel8" unique_id=1340506620]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld/CellarBarrel8/StaticBody2D" unique_id=857456113]
+position = Vector2(0, 8)
+shape = SubResource("RectangleShape2D_kscwn")
+
+[node name="CellarCrate0" type="Node2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld" unique_id=818364065]
+position = Vector2(336, 212)
+
+[node name="Shadow" type="Sprite2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld/CellarCrate0" unique_id=255586366]
+modulate = Color(1, 1, 1, 0.65)
+texture_filter = 1
+position = Vector2(0, 12)
+texture = ExtResource("7_ayd2i")
+
+[node name="Sprite2D" type="Sprite2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld/CellarCrate0" unique_id=1970533133]
+texture_filter = 1
+texture = ExtResource("14_5jy56")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld/CellarCrate0" unique_id=1852981278]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld/CellarCrate0/StaticBody2D" unique_id=2033493790]
+position = Vector2(0, 8)
+shape = SubResource("RectangleShape2D_w0y4u")
+
+[node name="CellarCrate1" type="Node2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld" unique_id=934177133]
+position = Vector2(960, 212)
+
+[node name="Shadow" type="Sprite2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld/CellarCrate1" unique_id=614759543]
+modulate = Color(1, 1, 1, 0.65)
+texture_filter = 1
+position = Vector2(0, 12)
+texture = ExtResource("7_ayd2i")
+
+[node name="Sprite2D" type="Sprite2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld/CellarCrate1" unique_id=151739294]
+texture_filter = 1
+texture = ExtResource("14_5jy56")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld/CellarCrate1" unique_id=513878385]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld/CellarCrate1/StaticBody2D" unique_id=462065827]
+position = Vector2(0, 8)
+shape = SubResource("RectangleShape2D_5x4nr")
+
+[node name="CellarCrate2" type="Node2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld" unique_id=526157258]
+position = Vector2(1152, 340)
+
+[node name="Shadow" type="Sprite2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld/CellarCrate2" unique_id=817808158]
+modulate = Color(1, 1, 1, 0.65)
+texture_filter = 1
+position = Vector2(0, 12)
+texture = ExtResource("7_ayd2i")
+
+[node name="Sprite2D" type="Sprite2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld/CellarCrate2" unique_id=1434418594]
+texture_filter = 1
+texture = ExtResource("14_5jy56")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld/CellarCrate2" unique_id=1627939841]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld/CellarCrate2/StaticBody2D" unique_id=1252765748]
+position = Vector2(0, 8)
+shape = SubResource("RectangleShape2D_kgw87")
+
+[node name="CellarCrate3" type="Node2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld" unique_id=1950542712]
+position = Vector2(1152, 496)
+
+[node name="Shadow" type="Sprite2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld/CellarCrate3" unique_id=535537978]
+modulate = Color(1, 1, 1, 0.65)
+texture_filter = 1
+position = Vector2(0, 12)
+texture = ExtResource("7_ayd2i")
+
+[node name="Sprite2D" type="Sprite2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld/CellarCrate3" unique_id=1693823083]
+texture_filter = 1
+texture = ExtResource("14_5jy56")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld/CellarCrate3" unique_id=833149922]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld/CellarCrate3/StaticBody2D" unique_id=1865106213]
+position = Vector2(0, 8)
+shape = SubResource("RectangleShape2D_tyijr")
+
+[node name="CellarCrate4" type="Node2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld" unique_id=1000547096]
+position = Vector2(272, 608)
+
+[node name="Shadow" type="Sprite2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld/CellarCrate4" unique_id=625368358]
+modulate = Color(1, 1, 1, 0.65)
+texture_filter = 1
+position = Vector2(0, 12)
+texture = ExtResource("7_ayd2i")
+
+[node name="Sprite2D" type="Sprite2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld/CellarCrate4" unique_id=168263855]
+texture_filter = 1
+texture = ExtResource("14_5jy56")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld/CellarCrate4" unique_id=1326775815]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld/CellarCrate4/StaticBody2D" unique_id=1957195169]
+position = Vector2(0, 8)
+shape = SubResource("RectangleShape2D_uvcnx")
+
+[node name="CellarCrate5" type="Node2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld" unique_id=1291794704]
+position = Vector2(992, 608)
+
+[node name="Shadow" type="Sprite2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld/CellarCrate5" unique_id=121480958]
+modulate = Color(1, 1, 1, 0.65)
+texture_filter = 1
+position = Vector2(0, 12)
+texture = ExtResource("7_ayd2i")
+
+[node name="Sprite2D" type="Sprite2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld/CellarCrate5" unique_id=1467436207]
+texture_filter = 1
+texture = ExtResource("14_5jy56")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld/CellarCrate5" unique_id=1577850122]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldViewportContainer/WorldSubViewport/HubWorld/CellarCrate5/StaticBody2D" unique_id=658841577]
+position = Vector2(0, 8)
+shape = SubResource("RectangleShape2D_cq75v")
+
+[node name="HubNpcRoster" parent="WorldViewportContainer/WorldSubViewport/HubWorld" unique_id=1363460312 instance=ExtResource("15_je267")]
+hub_id = "h9_tavern_cellar"
+excluded_npc_ids = PackedStringArray()
+
+[node name="Player" parent="WorldViewportContainer/WorldSubViewport/HubWorld" unique_id=522598920 instance=ExtResource("16_kry0w")]
+position = Vector2(316, 428)
+
+[node name="CrispUILayer" type="CanvasLayer" parent="." unique_id=347842014]
+layer = 10
+
+[node name="WorldCrispTextLayer" type="Control" parent="CrispUILayer"]
+texture_filter = 2
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("25_crisp_text")
+viewport_container_path = NodePath("../../WorldViewportContainer")
+sub_viewport_path = NodePath("../../WorldViewportContainer/WorldSubViewport")
+
+[node name="HubProfileHud" parent="CrispUILayer" unique_id=25516930 instance=ExtResource("17_8yti2")]
+
+[node name="HubGuideHud" parent="CrispUILayer" unique_id=71288923 instance=ExtResource("18_io8gn")]
+
+[node name="BackMenuBtn" type="Button" parent="CrispUILayer" unique_id=1852745549]
+texture_filter = 2
+offset_left = 1172.0
+offset_top = 14.0
+offset_right = 1264.0
+offset_bottom = 48.0
+text = "菜单"
+
+[node name="PixelTooltip" parent="CrispUILayer" unique_id=745734454 instance=ExtResource("19_mum0o")]
+visible = false
+
+[node name="AreaArrivalBanner" parent="CrispUILayer" unique_id=1871032593 instance=ExtResource("20_6yl0v")]
+visible = false
+
+[node name="BeltSatchelOverlay" parent="CrispUILayer" unique_id=372331401 instance=ExtResource("21_6aecn")]
+
+[node name="TransitionFade" type="ColorRect" parent="CrispUILayer" unique_id=786766456]
+visible = false
+material = ExtResource("22_yf4mk")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.03, 0.03, 0.06, 1)
+
+[node name="ClueWebOverlay" parent="CrispUILayer" unique_id=588843053 instance=ExtResource("23_vsiwj")]
+visible = false
+
+[node name="DialogueOverlay" parent="CrispUILayer" unique_id=127423292 instance=ExtResource("24_qkqjt")]
+visible = false
+
+[connection signal="interacted" from="WorldViewportContainer/WorldSubViewport/HubWorld/ClueStarWall/ClueWallZone" to="." method="_on_clue_wall_interacted"]
+[connection signal="interacted" from="WorldViewportContainer/WorldSubViewport/HubWorld/VaultArchiveDesk/VaultDeskZone" to="." method="_on_vault_desk_interacted"]
+[connection signal="interacted" from="WorldViewportContainer/WorldSubViewport/HubWorld/CompanionOathAstrolabe/OathPedestalZone" to="." method="_on_oath_pedestal_interacted"]
+[connection signal="npc_interacted" from="WorldViewportContainer/WorldSubViewport/HubWorld/HubNpcRoster" to="." method="_on_roster_npc_interacted"]

@@ -1,0 +1,146 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/menus/options/options_overlay.gd" id="1_script"]
+[ext_resource type="Theme" path="res://ui/theme/main_theme.tres" id="2_theme"]
+
+[node name="OptionsOverlay" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_script")
+
+[node name="DimBackdrop" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.02, 0.027, 0.063, 0.72)
+
+[node name="CenterBox" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="OptionsPanel" type="PanelContainer" parent="CenterBox"]
+custom_minimum_size = Vector2(460, 460)
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="CenterBox/OptionsPanel"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Header" type="Label" parent="CenterBox/OptionsPanel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.941, 0.659, 1)
+theme_override_font_sizes/font_size = 24
+text = "系统设置"
+horizontal_alignment = 1
+
+[node name="LanguageRow" type="HBoxContainer" parent="CenterBox/OptionsPanel/VBox"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CenterBox/OptionsPanel/VBox/LanguageRow"]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+text = "界面语言"
+
+[node name="LanguageBtn" type="Button" parent="CenterBox/OptionsPanel/VBox/LanguageRow"]
+custom_minimum_size = Vector2(0, 34)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "简体中文"
+
+[node name="MasterRow" type="HBoxContainer" parent="CenterBox/OptionsPanel/VBox"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CenterBox/OptionsPanel/VBox/MasterRow"]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+text = "主音量"
+
+[node name="MasterSlider" type="HSlider" parent="CenterBox/OptionsPanel/VBox/MasterRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 1.0
+step = 0.05
+value = 0.85
+
+[node name="MusicRow" type="HBoxContainer" parent="CenterBox/OptionsPanel/VBox"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CenterBox/OptionsPanel/VBox/MusicRow"]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+text = "音乐音量"
+
+[node name="MusicSlider" type="HSlider" parent="CenterBox/OptionsPanel/VBox/MusicRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 1.0
+step = 0.05
+value = 0.75
+
+[node name="SfxRow" type="HBoxContainer" parent="CenterBox/OptionsPanel/VBox"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CenterBox/OptionsPanel/VBox/SfxRow"]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+text = "音效音量"
+
+[node name="SfxSlider" type="HSlider" parent="CenterBox/OptionsPanel/VBox/SfxRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 1.0
+step = 0.05
+value = 0.85
+
+[node name="FullscreenCheck" type="CheckButton" parent="CenterBox/OptionsPanel/VBox"]
+layout_mode = 2
+text = "全屏显示"
+
+[node name="ShakeCheck" type="CheckButton" parent="CenterBox/OptionsPanel/VBox"]
+layout_mode = 2
+button_pressed = true
+text = "画面震动"
+
+[node name="TouchCheck" type="CheckButton" parent="CenterBox/OptionsPanel/VBox"]
+layout_mode = 2
+text = "强制显示触屏摇杆"
+
+[node name="ModBadgeCheck" type="CheckButton" parent="CenterBox/OptionsPanel/VBox"]
+layout_mode = 2
+button_pressed = true
+text = "显示模组来源标记"
+
+[node name="ModsEnableCheck" type="CheckButton" parent="CenterBox/OptionsPanel/VBox"]
+layout_mode = 2
+button_pressed = true
+text = "启用外部模组加载"
+
+[node name="ModStatusLabel" type="Label" parent="CenterBox/OptionsPanel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.76, 0.84, 0.96, 0.92)
+theme_override_font_sizes/font_size = 13
+text = "当前运行：原版模式（原版存档）"
+horizontal_alignment = 1
+
+[node name="CloseButton" type="Button" parent="CenterBox/OptionsPanel/VBox"]
+custom_minimum_size = Vector2(180, 42)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "保存并返回"
+
+[connection signal="pressed" from="CenterBox/OptionsPanel/VBox/LanguageRow/LanguageBtn" to="." method="_on_language_btn_pressed"]
+[connection signal="toggled" from="CenterBox/OptionsPanel/VBox/ModsEnableCheck" to="." method="_on_mods_enable_toggled"]
+[connection signal="pressed" from="CenterBox/OptionsPanel/VBox/CloseButton" to="." method="_on_close_pressed"]

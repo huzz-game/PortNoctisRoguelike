@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="RegionData" format=3]
+
+[ext_resource type="Script" path="res://core/data/region_data.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://ui/theme/textures/ui_region_wisteria_192x96.png" id="2_vista"]
+[ext_resource type="SpriteFrames" path="res://ui/theme/textures/region_loops/wisteria_shallows_vista_frames.tres" id="3_vista_frames"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/region_preview_wisteria_shallows.mp3" id="4_preview_bgm"]
+
+[resource]
+script = ExtResource("1_script")
+region_id = &"wisteria_shallows"
+roman_numeral = "Ⅰ"
+display_name = "紫霜浅滩"
+subtitle = "近岸紫藤台地与旧港古道"
+required_bounty_rank = 10
+prerequisite_region_id = &""
+unlock_hint = ""
+stage_scene_path = "res://stages/wisteria_shallows/wisteria_shallows.tscn"
+vista_texture = ExtResource("2_vista")
+vista_frames = ExtResource("3_vista_frames")
+preview_bgm = ExtResource("4_preview_bgm")
+boss_icon_id = &"haishi"
+boss_name = "深潮拟态·海市"
+boss_hint = "倒计时 02:00 降临 · 巨瞳弹幕与手绘荆棘法阵"
+trait_icon_id = &"lantern"
+trait_title = "旧港星火台"
+trait_desc = "视野开阔的紫藤台地；重燃熄灭的旧港星火台可立起永久暖金安全光岛。"
+ambient_night_color = Color(0.055, 0.07, 0.165, 0)

@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://core/data/weapon_data.gd" id="1_s"]
+[ext_resource type="Texture2D" path="res://assets/icons/icon_w05_thunder_spire_64x64.png" id="2_i"]
+
+[resource]
+script = ExtResource("1_s")
+weapon_id = &"w05_thunder_spire"
+display_name = "落雷星针"
+short_desc = "天降星针铺雷域 · 附带麻痹"
+school_name = "寻星流焰"
+icon = ExtResource("2_i")
+pattern = 9
+scaling_tags = 47
+awakened_scaling_tags = 0
+awakened_name = "天穹雷狱"
+awakened_desc = "巨幅雷狱 · 收网内吸 · 半球过载爆"
+base_damage_mult = 0.9
+damage_mult_per_level = 0.18
+base_cooldown = 4.2
+cooldown_reduction_per_level = 0.2
+base_projectiles = 1
+projectile_speed = 0.0
+base_pierce = 99
+base_range = 420.0
+base_radius = 78.0
+knockback = 0.0
+cuts_enemy_light_orbs = false

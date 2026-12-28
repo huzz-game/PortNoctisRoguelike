@@ -1,0 +1,108 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://entities/npcs/hub_npc.gd" id="1_npc"]
+[ext_resource type="Texture2D" path="res://assets/vfx/contact_shadow_32x16.png" id="2_shadow"]
+[ext_resource type="PackedScene" path="res://components/interactable/interactable.tscn" id="3_interact"]
+[ext_resource type="Theme" path="res://ui/theme/main_theme.tres" id="4_theme"]
+[ext_resource type="Texture2D" path="res://ui/theme/textures/ui_quest_exclaim_anim_24x36.png" id="5_exclaim"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_foot"]
+radius = 10.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_yield"]
+radius = 28.0
+
+[sub_resource type="CanvasItemMaterial" id="CIM_quest_unshaded"]
+light_mode = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_bark"]
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 8.0
+content_margin_bottom = 4.0
+bg_color = Color(0.11, 0.12, 0.19, 0.92)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.84, 0.69, 0.36, 0.85)
+anti_aliasing = false
+
+[node name="HubNpc" type="CharacterBody2D"]
+collision_layer = 0
+collision_mask = 1
+script = ExtResource("1_npc")
+
+[node name="ShadowSprite" type="Sprite2D" parent="."]
+modulate = Color(0.05, 0.07, 0.14, 0.78)
+z_index = -1
+texture_filter = 1
+position = Vector2(0, 4)
+scale = Vector2(0.88, 0.65)
+texture = ExtResource("2_shadow")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(0, -24)
+
+[node name="FootCollision" type="CollisionShape2D" parent="."]
+position = Vector2(0, -4)
+shape = SubResource("CircleShape2D_foot")
+
+[node name="PlayerSenseArea" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="YieldShape" type="CollisionShape2D" parent="PlayerSenseArea"]
+position = Vector2(0, -8)
+shape = SubResource("CircleShape2D_yield")
+
+[node name="NameLabel" type="Label" parent="."]
+z_index = 2
+offset_left = -76.0
+offset_top = 8.0
+offset_right = 76.0
+offset_bottom = 26.0
+theme = ExtResource("4_theme")
+theme_override_colors/font_color = Color(0.95, 0.94, 0.88, 0.96)
+theme_override_colors/font_outline_color = Color(0.05, 0.06, 0.12, 0.95)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 12
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="InteractZone" parent="." instance=ExtResource("3_interact")]
+zone_id = &"npc"
+prompt_text = "[E] 交谈"
+prompt_offset_y = -88.0
+interaction_radius = 46.0
+
+[node name="BarkBubble" type="PanelContainer" parent="."]
+visible = false
+z_index = 34
+material = SubResource("CIM_quest_unshaded")
+offset_left = -104.0
+offset_top = -112.0
+offset_right = 104.0
+offset_bottom = -82.0
+theme = ExtResource("4_theme")
+theme_override_styles/panel = SubResource("StyleBox_bark")
+
+[node name="BarkLabel" type="Label" parent="BarkBubble"]
+layout_mode = 2
+theme = ExtResource("4_theme")
+theme_override_colors/font_color = Color(0.98, 0.94, 0.82, 1)
+theme_override_font_sizes/font_size = 12
+text = "今夜海风清透。"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="QuestMarker" type="Sprite2D" parent="."]
+visible = false
+z_index = 36
+texture_filter = 1
+material = SubResource("CIM_quest_unshaded")
+position = Vector2(0, -78)
+texture = ExtResource("5_exclaim")
+hframes = 12

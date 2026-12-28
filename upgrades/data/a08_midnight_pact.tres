@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="AceSealData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://core/data/ace_seal_data.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/icons/icon_a08_midnight_pact_64x64.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_script")
+ace_id = &"a08_midnight_pact"
+display_name = "零点星契"
+mentor_label = "午夜勇者"
+min_level = 6
+icon = ExtResource("2_icon")
+short_desc = "每累计55星核全伤+5%/移速+2%(8层) · 午夜后升至+9%/+3%"
+delta_summary = "每55星核 +5%伤/+2%速 (8层)\n00:00后升至 +9%伤/+3%速"

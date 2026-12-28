@@ -1,0 +1,81 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/touch_controls/touch_controls.gd" id="1_tc"]
+[ext_resource type="Theme" path="res://ui/theme/main_theme.tres" id="2_theme"]
+
+[node name="TouchControls" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_tc")
+
+[node name="StickBase" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 68.0
+offset_top = -190.0
+offset_right = 180.0
+offset_bottom = -78.0
+grow_vertical = 0
+mouse_filter = 2
+color = Color(0.11, 0.14, 0.24, 0.48)
+
+[node name="StickKnob" type="ColorRect" parent="StickBase"]
+layout_mode = 0
+offset_left = 36.0
+offset_top = 36.0
+offset_right = 76.0
+offset_bottom = 76.0
+mouse_filter = 2
+color = Color(1, 0.843, 0.388, 0.72)
+
+[node name="ActionRow" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -380.0
+offset_top = -132.0
+offset_right = -24.0
+offset_bottom = -64.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_constants/separation = 12
+
+[node name="AssistBtn" type="Button" parent="ActionRow"]
+custom_minimum_size = Vector2(78, 56)
+layout_mode = 2
+text = "助战"
+
+[node name="DashBtn" type="Button" parent="ActionRow"]
+custom_minimum_size = Vector2(78, 56)
+layout_mode = 2
+text = "星跃"
+
+[node name="UltBtn" type="Button" parent="ActionRow"]
+custom_minimum_size = Vector2(78, 56)
+layout_mode = 2
+text = "超载"
+
+[node name="InteractBtn" type="Button" parent="ActionRow"]
+custom_minimum_size = Vector2(78, 56)
+layout_mode = 2
+text = "交互"
+
+[connection signal="button_down" from="ActionRow/AssistBtn" to="." method="_on_assist_down"]
+[connection signal="button_up" from="ActionRow/AssistBtn" to="." method="_on_assist_up"]
+[connection signal="button_down" from="ActionRow/DashBtn" to="." method="_on_dash_down"]
+[connection signal="button_up" from="ActionRow/DashBtn" to="." method="_on_dash_up"]
+[connection signal="button_down" from="ActionRow/UltBtn" to="." method="_on_ult_down"]
+[connection signal="button_up" from="ActionRow/UltBtn" to="." method="_on_ult_up"]
+[connection signal="button_down" from="ActionRow/InteractBtn" to="." method="_on_interact_down"]
+[connection signal="button_up" from="ActionRow/InteractBtn" to="." method="_on_interact_up"]

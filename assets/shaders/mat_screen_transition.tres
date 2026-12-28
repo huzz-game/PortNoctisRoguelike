@@ -1,0 +1,14 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/screen_transition.gdshader" id="1_sh"]
+
+[resource]
+shader = ExtResource("1_sh")
+shader_parameter/mode = 2
+shader_parameter/progress = 0.0
+shader_parameter/invert_dir = 0.0
+shader_parameter/center_uv = Vector2(0.5, 0.5)
+shader_parameter/void_color = Color(0.031, 0.027, 0.063, 1)
+shader_parameter/rim_color = Color(1, 0.843, 0.388, 1)
+shader_parameter/sub_rim_color = Color(0.34, 0.26, 0.64, 1)
+shader_parameter/pixel_scale = 4.0

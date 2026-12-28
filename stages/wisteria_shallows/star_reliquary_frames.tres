@@ -1,0 +1,47 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://stages/wisteria_shallows/assets/prop_star_reliquary_48x48.png" id="1_idle"]
+[ext_resource type="Texture2D" path="res://stages/wisteria_shallows/assets/prop_star_reliquary_open_f0.png" id="2_o0"]
+[ext_resource type="Texture2D" path="res://stages/wisteria_shallows/assets/prop_star_reliquary_open_f1.png" id="3_o1"]
+[ext_resource type="Texture2D" path="res://stages/wisteria_shallows/assets/prop_star_reliquary_open_f2.png" id="4_o2"]
+[ext_resource type="Texture2D" path="res://stages/wisteria_shallows/assets/prop_star_reliquary_open_f3.png" id="5_o3"]
+[ext_resource type="Texture2D" path="res://stages/wisteria_shallows/assets/prop_star_reliquary_open_f4.png" id="6_o4"]
+[ext_resource type="Texture2D" path="res://stages/wisteria_shallows/assets/prop_star_reliquary_open_f5.png" id="7_o5"]
+[ext_resource type="Texture2D" path="res://stages/wisteria_shallows/assets/prop_star_reliquary_open_f6.png" id="8_o6"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_idle")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_o0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_o1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_o2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_o3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_o4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_o5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_o6")
+}],
+"loop": false,
+"name": &"open",
+"speed": 14.0
+}]

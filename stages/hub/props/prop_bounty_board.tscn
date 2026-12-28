@@ -1,0 +1,48 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://stages/hub/assets/prop_bounty_board_96x96.png" id="1_tex"]
+[ext_resource type="Script" path="res://components/world_prop/world_prop_25d.gd" id="2_prop"]
+
+[node name="BountyBoard" type="Node2D"]
+script = ExtResource("2_prop")
+prop_id = &"bounty_board"
+blocks_movement = true
+blocks_projectiles = true
+blocks_sight = true
+supports_xray_occlusion = true
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture_filter = 1
+texture = ExtResource("1_tex")
+centered = false
+offset = Vector2(-46, -81)
+
+[node name="Move_L0" type="StaticBody2D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape_0" type="CollisionPolygon2D" parent="Move_L0"]
+build_mode = 0
+polygon = PackedVector2Array(-43.00, -5.00, 44.00, -5.00, 44.00, 5.00, -43.00, 5.00)
+
+[node name="Projectile" type="StaticBody2D" parent="."]
+collision_layer = 512
+collision_mask = 0
+
+[node name="Shape_0" type="CollisionPolygon2D" parent="Projectile"]
+polygon = PackedVector2Array(-43.00, -5.00, 44.00, -5.00, 44.00, 5.00, -43.00, 5.00)
+
+[node name="Sight" type="StaticBody2D" parent="."]
+collision_layer = 2048
+collision_mask = 0
+
+[node name="Shape_0" type="CollisionPolygon2D" parent="Sight"]
+polygon = PackedVector2Array(-43.00, -5.00, 44.00, -5.00, 44.00, 5.00, -43.00, 5.00)
+
+[node name="XRayOccludeArea" type="Area2D" parent="." groups=["xray_occlude_y_sort"]]
+collision_layer = 1
+collision_mask = 0
+monitoring = false
+
+[node name="OccludePoly" type="CollisionPolygon2D" parent="XRayOccludeArea"]
+polygon = PackedVector2Array(-15.00, -78.00, -10.00, -71.00, -5.00, -70.00, -1.00, -66.00, 1.00, -67.00, 4.00, -62.00, 7.00, -61.00, 11.00, -67.00, 15.00, -66.00, 15.00, 4.00, 10.00, 4.00, 8.00, 2.00, 9.00, -3.00, 7.00, -12.00, -35.00, -12.00, -36.00, 4.00, -42.00, 4.00, -43.00, -63.00, -41.00, -64.00, -41.00, -67.00, -38.00, -67.00, -35.00, -61.00, -32.00, -62.00, -29.00, -67.00, -27.00, -66.00, -23.00, -70.00, -18.00, -71.00)

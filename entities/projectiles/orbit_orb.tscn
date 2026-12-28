@@ -1,0 +1,39 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://entities/projectiles/orbit_orb.gd" id="1_orb"]
+[ext_resource type="ShaderMaterial" path="res://entities/projectiles/mat_orbit_flame.tres" id="2_mat"]
+[ext_resource type="SpriteFrames" path="res://assets/vfx/pixelfx/projectile_fx_frames.tres" id="4_frames"]
+
+[node name="OrbitOrb" type="Node2D"]
+script = ExtResource("1_orb")
+
+[node name="Echo2" type="AnimatedSprite2D" parent="."]
+top_level = true
+visible = false
+modulate = Color(1, 0.52, 0.14, 0.24)
+texture_filter = 1
+material = ExtResource("2_mat")
+sprite_frames = ExtResource("4_frames")
+animation = &"orbit_flame"
+autoplay = "orbit_flame"
+offset = Vector2(0, -10)
+
+[node name="Echo1" type="AnimatedSprite2D" parent="."]
+top_level = true
+visible = false
+modulate = Color(1, 0.72, 0.28, 0.46)
+texture_filter = 1
+material = ExtResource("2_mat")
+sprite_frames = ExtResource("4_frames")
+animation = &"orbit_flame"
+autoplay = "orbit_flame"
+offset = Vector2(0, -10)
+
+[node name="FlameSprite" type="AnimatedSprite2D" parent="."]
+modulate = Color(1, 0.96, 0.82, 0.98)
+texture_filter = 1
+material = ExtResource("2_mat")
+sprite_frames = ExtResource("4_frames")
+animation = &"orbit_flame"
+autoplay = "orbit_flame"
+offset = Vector2(0, -10)

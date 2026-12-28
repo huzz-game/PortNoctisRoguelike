@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://stages/common/salvage_vortex.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://components/interactable/interactable.tscn" id="2_iz"]
+[ext_resource type="Texture2D" path="res://stages/hub/assets/prop_old_star_disk_64x64.png" id="3_tex"]
+
+[node name="SalvageVortex" type="Node2D"]
+z_index = -1
+script = ExtResource("1_script")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+modulate = Color(0.65, 0.92, 1, 0.9)
+texture_filter = 1
+texture = ExtResource("3_tex")
+
+[node name="InteractZone" parent="." instance=ExtResource("2_iz")]
+zone_id = &"salvage_vortex"
+prompt_text = "[E] 星辉磁钩打捞沉物"
+prompt_offset_y = -68.0
+interaction_radius = 78.0

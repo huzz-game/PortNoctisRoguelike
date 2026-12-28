@@ -1,0 +1,274 @@
+[gd_scene format=3 uid="uid://53qs1tg0n52y"]
+
+[ext_resource type="Script" path="res://ui/menus/main_menu/main_menu.gd" id="1_script"]
+[ext_resource type="Theme" path="res://ui/theme/main_theme.tres" id="2_theme"]
+[ext_resource type="Texture2D" path="res://ui/menus/main_menu/assets/title_harbor_bg_1280x720.png" id="3_harbor_bg"]
+[ext_resource type="Texture2D" path="res://ui/menus/main_menu/assets/title_watch_divider.png" id="4_watch_div"]
+[ext_resource type="Shader" path="res://ui/menus/main_menu/title_harbor_live.gdshader" id="5_live_shader"]
+[ext_resource type="Texture2D" path="res://ui/menus/main_menu/assets/title_logo_zh.png" id="6_logo_zh"]
+[ext_resource type="PackedScene" path="res://ui/menus/options/options_overlay.tscn" id="7_options"]
+[ext_resource type="Material" path="res://assets/shaders/mat_screen_transition.tres" id="8_trans"]
+[ext_resource type="PackedScene" path="res://ui/story/story_chronicle_overlay.tscn" id="9_story"]
+
+[sub_resource type="ShaderMaterial" id="Mat_harbor_live"]
+shader = ExtResource("5_live_shader")
+shader_parameter/u_time = 0.0
+shader_parameter/u_ending_mode = 0
+
+[sub_resource type="Gradient" id="Grad_fireflies"]
+offsets = PackedFloat32Array(0, 0.2, 0.8, 1)
+colors = PackedColorArray(1, 0.9, 0.5, 0, 1, 0.87, 0.44, 0.82, 1, 0.84, 0.38, 0.72, 1, 0.8, 0.34, 0)
+
+[sub_resource type="StyleBoxEmpty" id="SB_menu_empty"]
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_script")
+
+[node name="HarborBg" type="TextureRect" parent="."]
+texture_filter = 1
+material = SubResource("Mat_harbor_live")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("3_harbor_bg")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="PixelFireflies" type="CPUParticles2D" parent="."]
+texture_filter = 1
+position = Vector2(460, 560)
+amount = 28
+lifetime = 6.5
+preprocess = 3.0
+emission_shape = 3
+emission_rect_extents = Vector2(440, 140)
+direction = Vector2(0.15, -1)
+spread = 32.0
+gravity = Vector2(0, -3)
+initial_velocity_min = 6.0
+initial_velocity_max = 18.0
+scale_amount_min = 2.0
+scale_amount_max = 4.0
+color = Color(1, 0.855, 0.42, 0.78)
+color_ramp = SubResource("Grad_fireflies")
+
+[node name="CoreSparks" type="CPUParticles2D" parent="."]
+position = Vector2(184, 72)
+amount = 18
+lifetime = 2.8
+preprocess = 1.5
+emission_shape = 3
+emission_rect_extents = Vector2(36, 22)
+direction = Vector2(0, -1)
+spread = 28.0
+gravity = Vector2(0, -6)
+initial_velocity_min = 8.0
+initial_velocity_max = 22.0
+scale_amount_min = 1.5
+scale_amount_max = 3.2
+color = Color(1, 0.93, 0.62, 0.82)
+
+[node name="CatHotspot" type="Button" parent="."]
+layout_mode = 0
+offset_left = 408.0
+offset_top = 584.0
+offset_right = 446.0
+offset_bottom = 636.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("SB_menu_empty")
+theme_override_styles/pressed = SubResource("SB_menu_empty")
+theme_override_styles/hover = SubResource("SB_menu_empty")
+theme_override_styles/focus = SubResource("SB_menu_empty")
+flat = true
+
+[node name="ZeroMarkHotspot" type="Button" parent="."]
+layout_mode = 0
+offset_left = 510.0
+offset_top = 636.0
+offset_right = 560.0
+offset_bottom = 674.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("SB_menu_empty")
+theme_override_styles/pressed = SubResource("SB_menu_empty")
+theme_override_styles/hover = SubResource("SB_menu_empty")
+theme_override_styles/focus = SubResource("SB_menu_empty")
+flat = true
+
+[node name="CatWhisper" type="Label" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 398.0
+offset_top = 560.0
+offset_right = 468.0
+offset_bottom = 584.0
+theme_override_colors/font_color = Color(1, 0.941, 0.659, 0.95)
+theme_override_colors/font_outline_color = Color(0.05, 0.06, 0.12, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 15
+text = "喵…"
+horizontal_alignment = 1
+
+[node name="RightColumn" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.655
+anchor_top = 0.08
+anchor_right = 0.985
+anchor_bottom = 0.94
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 0
+
+[node name="TitleBlock" type="VBoxContainer" parent="RightColumn"]
+layout_mode = 2
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="TitleLogo" type="TextureRect" parent="RightColumn/TitleBlock"]
+texture_filter = 1
+custom_minimum_size = Vector2(288, 90)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+texture = ExtResource("6_logo_zh")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="WatchDivider" type="TextureRect" parent="RightColumn/TitleBlock"]
+texture_filter = 1
+custom_minimum_size = Vector2(296, 70)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+texture = ExtResource("4_watch_div")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Subtitle" type="Label" parent="RightColumn/TitleBlock"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.9, 0.74, 0.96)
+theme_override_colors/font_outline_color = Color(0.05, 0.06, 0.13, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 19
+text = "P O R T   N O C T I S"
+horizontal_alignment = 1
+
+[node name="MiddleSpacer" type="Control" parent="RightColumn"]
+custom_minimum_size = Vector2(0, 38)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="MenuList" type="VBoxContainer" parent="RightColumn"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="DepartButton" type="Button" parent="RightColumn/MenuList"]
+custom_minimum_size = Vector2(244, 48)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_default_cursor_shape = 2
+theme_type_variation = &"TitleMenuButtonSelected"
+text = "入潮出发"
+
+[node name="EnchantButton" type="Button" parent="RightColumn/MenuList"]
+custom_minimum_size = Vector2(244, 48)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_default_cursor_shape = 2
+theme_type_variation = &"TitleMenuButton"
+text = "星核附魔"
+
+[node name="ReplayPrologueButton" type="Button" parent="RightColumn/MenuList"]
+custom_minimum_size = Vector2(244, 48)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_default_cursor_shape = 2
+theme_type_variation = &"TitleMenuButton"
+text = "重温序章"
+
+[node name="OptionsButton" type="Button" parent="RightColumn/MenuList"]
+custom_minimum_size = Vector2(244, 48)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_default_cursor_shape = 2
+theme_type_variation = &"TitleMenuButton"
+text = "设置"
+
+[node name="QuitButton" type="Button" parent="RightColumn/MenuList"]
+custom_minimum_size = Vector2(244, 48)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_default_cursor_shape = 2
+theme_type_variation = &"TitleMenuButton"
+text = "退出"
+
+[node name="WhisperHint" type="Label" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.66
+anchor_top = 0.92
+anchor_right = 0.98
+anchor_bottom = 0.97
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.96, 0.86, 0.56, 0.88)
+theme_override_colors/font_outline_color = Color(0.05, 0.06, 0.13, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 15
+horizontal_alignment = 1
+
+[node name="OptionsOverlay" parent="." instance=ExtResource("7_options")]
+visible = false
+layout_mode = 1
+
+[node name="StoryChronicleOverlay" parent="." instance=ExtResource("9_story")]
+visible = false
+z_index = 30
+layout_mode = 1
+
+[node name="TransitionFade" type="ColorRect" parent="."]
+visible = false
+z_index = 40
+material = ExtResource("8_trans")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.031, 0.027, 0.063, 1)
+
+[connection signal="pressed" from="CatHotspot" to="." method="_on_cat_clicked"]
+[connection signal="pressed" from="ZeroMarkHotspot" to="." method="_on_zero_mark_clicked"]
+[connection signal="focus_entered" from="RightColumn/MenuList/DepartButton" to="." method="_on_menu_item_hovered" binds= [0]]
+[connection signal="mouse_entered" from="RightColumn/MenuList/DepartButton" to="." method="_on_menu_item_hovered" binds= [0]]
+[connection signal="pressed" from="RightColumn/MenuList/DepartButton" to="." method="_on_depart_pressed"]
+[connection signal="focus_entered" from="RightColumn/MenuList/EnchantButton" to="." method="_on_menu_item_hovered" binds= [1]]
+[connection signal="mouse_entered" from="RightColumn/MenuList/EnchantButton" to="." method="_on_menu_item_hovered" binds= [1]]
+[connection signal="pressed" from="RightColumn/MenuList/EnchantButton" to="." method="_on_enchant_pressed"]
+[connection signal="focus_entered" from="RightColumn/MenuList/ReplayPrologueButton" to="." method="_on_menu_item_hovered" binds= [2]]
+[connection signal="mouse_entered" from="RightColumn/MenuList/ReplayPrologueButton" to="." method="_on_menu_item_hovered" binds= [2]]
+[connection signal="pressed" from="RightColumn/MenuList/ReplayPrologueButton" to="." method="_on_replay_prologue_pressed"]
+[connection signal="focus_entered" from="RightColumn/MenuList/OptionsButton" to="." method="_on_menu_item_hovered" binds= [3]]
+[connection signal="mouse_entered" from="RightColumn/MenuList/OptionsButton" to="." method="_on_menu_item_hovered" binds= [3]]
+[connection signal="pressed" from="RightColumn/MenuList/OptionsButton" to="." method="_on_options_pressed"]
+[connection signal="focus_entered" from="RightColumn/MenuList/QuitButton" to="." method="_on_menu_item_hovered" binds= [4]]
+[connection signal="mouse_entered" from="RightColumn/MenuList/QuitButton" to="." method="_on_menu_item_hovered" binds= [4]]
+[connection signal="pressed" from="RightColumn/MenuList/QuitButton" to="." method="_on_quit_pressed"]

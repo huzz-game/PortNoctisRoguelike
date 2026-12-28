@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="AceSealData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://core/data/ace_seal_data.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/icons/icon_a04_expedition_oath_64x64.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_script")
+ace_id = &"a04_expedition_oath"
+display_name = "远征斩潮誓"
+mentor_label = "阿兰德亲授"
+min_level = 6
+icon = ExtResource("2_icon")
+short_desc = "对精英/首领易伤+20% · 每斩2精英永久弹道+1(上限+2)且范围/攻+7%"
+delta_summary = "精英/首领易伤 +20%\n斩精英叠弹道+2 · 范围/攻+14%"

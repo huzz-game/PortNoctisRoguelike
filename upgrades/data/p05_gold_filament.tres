@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="WickData" format=3]
+
+[ext_resource type="Script" path="res://core/data/wick_data.gd" id="1_s"]
+[ext_resource type="Texture2D" path="res://assets/icons/icon_p05_gold_filament_64x64.png" id="2_i"]
+
+[resource]
+script = ExtResource("1_s")
+wick_id = &"p05_gold_filament"
+display_name = "灵导金丝"
+short_desc = "缩短技能冷却时间"
+icon = ExtResource("2_i")
+max_level = 3
+affinity_scaling_tags = 8
+cdr_per_lvl = 0.11

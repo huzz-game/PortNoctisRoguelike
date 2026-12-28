@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="MarrowData" format=3]
+
+[ext_resource type="Script" path="res://core/data/marrow_data.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/icons/icon_m01_frost_dew_64x64.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_script")
+marrow_id = &"m01_frost_dew"
+display_name = "紫霜髓"
+awaken_suffix = "霜露"
+status_kind = 0
+trial_title = "寒雾浮桥"
+short_desc = "淬入紫藤寒露，觉醒命中附着【霜露缓速】，迟滞敌潮推进。"
+card_delta_line = "附加霜露缓速 · 移速 -35%"
+icon = ExtResource("2_icon")
+accent_color = Color(0.71, 0.84, 1, 1)
+base_proc_chance = 0.45
+duration_sec = 2.6
+magnitude = 0.35

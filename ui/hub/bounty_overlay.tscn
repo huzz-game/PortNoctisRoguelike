@@ -1,0 +1,114 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/hub/bounty_overlay.gd" id="1_script"]
+[ext_resource type="Theme" path="res://ui/theme/main_theme.tres" id="2_theme"]
+[ext_resource type="Texture2D" path="res://ui/theme/textures/ui_icon_close_24x24.png" id="3_close"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_zeroslip"]
+content_margin_left = 14.0
+content_margin_top = 12.0
+content_margin_right = 14.0
+content_margin_bottom = 12.0
+bg_color = Color(0.11, 0.082, 0.125, 0.95)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.72, 0.36, 0.28, 0.95)
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_subcard"]
+content_margin_left = 12.0
+content_margin_top = 10.0
+content_margin_right = 12.0
+content_margin_bottom = 10.0
+bg_color = Color(0.055, 0.068, 0.155, 0.82)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.68, 0.52, 0.26, 0.85)
+
+[node name="BountyOverlay" type="CenterContainer"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_script")
+
+[node name="BountyPanel" type="PanelContainer" parent="."]
+custom_minimum_size = Vector2(660, 340)
+layout_mode = 2
+
+[node name="RootVBox" type="VBoxContainer" parent="BountyPanel"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="HeaderRow" type="HBoxContainer" parent="BountyPanel/RootVBox"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="BountyPanel/RootVBox/HeaderRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.941, 0.659, 1)
+theme_override_font_sizes/font_size = 22
+text = "潮汐悬赏碑 & 荣誉墙"
+
+[node name="CloseBtn" type="Button" parent="BountyPanel/RootVBox/HeaderRow"]
+texture_filter = 1
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 2
+size_flags_vertical = 4
+focus_mode = 0
+theme_type_variation = &"CloseIconButton"
+icon = ExtResource("3_close")
+icon_alignment = 1
+
+[node name="ZeroSlipBtn" type="Button" parent="BountyPanel/RootVBox"]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBox_zeroslip")
+text = "#0   |   00:00   |   0   |   0   （被利器狠狠刮花的残牌）"
+
+[node name="ZeroSecretLabel" type="Label" parent="BountyPanel/RootVBox"]
+modulate = Color(0.737, 0.78, 0.859, 0.85)
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "点击这块悬赏碑顶端的零阶残牌仔细查探。"
+horizontal_alignment = 1
+
+[node name="CardsRow" type="HBoxContainer" parent="BountyPanel/RootVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 14
+
+[node name="RankCard" type="PanelContainer" parent="BountyPanel/RootVBox/CardsRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"SubPanel"
+
+[node name="RankCardLabel" type="Label" parent="BountyPanel/RootVBox/CardsRow/RankCard"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "悬赏阶位：10 阶「港边新客」
+累计驱散：0   带回星核：0
+升级重随：0 次/局   旧物：0"
+autowrap_mode = 3
+
+[node name="TrophyCard" type="PanelContainer" parent="BountyPanel/RootVBox/CardsRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"SubPanel"
+
+[node name="TrophyCardLabel" type="Label" parent="BountyPanel/RootVBox/CardsRow/TrophyCard"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "◇ 尚未击败紫霜浅滩镇域首领
+· 试招潮兽偶：0 / 100 击
+· 东北悬崖传闻：未查探"
+autowrap_mode = 3
+
+[connection signal="pressed" from="BountyPanel/RootVBox/HeaderRow/CloseBtn" to="." method="_on_close_pressed"]
+[connection signal="pressed" from="BountyPanel/RootVBox/ZeroSlipBtn" to="." method="_on_zero_slip_pressed"]

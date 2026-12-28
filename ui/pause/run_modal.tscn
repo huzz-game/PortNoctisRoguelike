@@ -1,0 +1,937 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/pause/run_modal.gd" id="1_modal"]
+[ext_resource type="Theme" path="res://ui/theme/main_theme.tres" id="2_theme"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/enemy_hydra_f0.png" id="3_kills_icon"]
+[ext_resource type="Texture2D" path="res://entities/pickups/assets/pickup_star_core_16x16.png" id="4_core_icon"]
+[ext_resource type="PackedScene" path="res://ui/pause/build_item_badge.tscn" id="5_badge"]
+[ext_resource type="PackedScene" path="res://ui/pause/damage_row.tscn" id="6_dmgrow"]
+[ext_resource type="PackedScene" path="res://ui/pause/stat_row.tscn" id="7_statrow"]
+[ext_resource type="Texture2D" path="res://assets/icons/stats/icon_stat_max_hp_24x24.png" id="st0"]
+[ext_resource type="Texture2D" path="res://assets/icons/stats/icon_stat_attack_24x24.png" id="st1"]
+[ext_resource type="Texture2D" path="res://assets/icons/stats/icon_stat_armor_24x24.png" id="st2"]
+[ext_resource type="Texture2D" path="res://assets/icons/stats/icon_stat_attack_speed_24x24.png" id="st3"]
+[ext_resource type="Texture2D" path="res://assets/icons/stats/icon_stat_crit_chance_24x24.png" id="st4"]
+[ext_resource type="Texture2D" path="res://assets/icons/stats/icon_stat_crit_damage_24x24.png" id="st5"]
+[ext_resource type="Texture2D" path="res://assets/icons/stats/icon_stat_extra_proj_24x24.png" id="st6"]
+[ext_resource type="Texture2D" path="res://assets/icons/stats/icon_stat_pierce_24x24.png" id="st7"]
+[ext_resource type="Texture2D" path="res://assets/icons/stats/icon_stat_skill_area_24x24.png" id="st8"]
+[ext_resource type="Texture2D" path="res://assets/icons/stats/icon_stat_shield_24x24.png" id="st9"]
+[ext_resource type="Texture2D" path="res://assets/icons/stats/icon_stat_move_speed_24x24.png" id="st10"]
+[ext_resource type="Texture2D" path="res://assets/icons/stats/icon_stat_dodge_24x24.png" id="st11"]
+[ext_resource type="Texture2D" path="res://assets/icons/stats/icon_stat_hp_regen_24x24.png" id="st12"]
+[ext_resource type="Texture2D" path="res://assets/icons/stats/icon_stat_cooldown_24x24.png" id="st13"]
+[ext_resource type="Texture2D" path="res://assets/icons/stats/icon_stat_light_radius_24x24.png" id="st14"]
+[ext_resource type="Texture2D" path="res://assets/icons/stats/icon_stat_charge_rate_24x24.png" id="st15"]
+[ext_resource type="Texture2D" path="res://assets/icons/stats/icon_stat_magnet_24x24.png" id="st16"]
+[ext_resource type="Texture2D" path="res://assets/icons/stats/icon_stat_xp_gain_24x24.png" id="st17"]
+[ext_resource type="PackedScene" path="res://ui/common/pixel_tooltip.tscn" id="8_tooltip"]
+[ext_resource type="Texture2D" path="res://ui/theme/textures/diegetic/panel_loot_tray_9slice_64x64.png" id="9_loot_tray"]
+
+[sub_resource type="StyleBoxTexture" id="SB_loot_tray"]
+content_margin_left = 12.0
+content_margin_top = 8.0
+content_margin_right = 12.0
+content_margin_bottom = 8.0
+texture = ExtResource("9_loot_tray")
+texture_margin_left = 16.0
+texture_margin_top = 16.0
+texture_margin_right = 16.0
+texture_margin_bottom = 16.0
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[node name="RunModal" type="Control"]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_modal")
+
+[node name="Dimmer" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.031, 0.027, 0.063, 0.66)
+
+[node name="CenterBox" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="WindowPanel" type="PanelContainer" parent="CenterBox"]
+custom_minimum_size = Vector2(856, 536)
+layout_mode = 2
+
+[node name="RootVBox" type="VBoxContainer" parent="CenterBox/WindowPanel"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="TitleLabel" type="Label" parent="CenterBox/WindowPanel/RootVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.941, 0.659, 1)
+theme_override_font_sizes/font_size = 22
+text = "游戏暂停"
+horizontal_alignment = 1
+
+[node name="BodyRow" type="HBoxContainer" parent="CenterBox/WindowPanel/RootVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 16
+
+[node name="LeftCol" type="VBoxContainer" parent="CenterBox/WindowPanel/RootVBox/BodyRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.38
+theme_override_constants/separation = 0
+
+[node name="TabRow" type="HBoxContainer" parent="CenterBox/WindowPanel/RootVBox/BodyRow/LeftCol"]
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="StatsTabBtn" type="Button" parent="CenterBox/WindowPanel/RootVBox/BodyRow/LeftCol/TabRow"]
+z_index = 2
+custom_minimum_size = Vector2(124, 36)
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_type_variation = &"FolderTabActive"
+toggle_mode = true
+button_pressed = true
+text = "角色属性"
+
+[node name="ReportTabBtn" type="Button" parent="CenterBox/WindowPanel/RootVBox/BodyRow/LeftCol/TabRow"]
+custom_minimum_size = Vector2(124, 36)
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_type_variation = &"FolderTabInactive"
+toggle_mode = true
+text = "本夜战报"
+
+[node name="BoundedFrame" type="PanelContainer" parent="CenterBox/WindowPanel/RootVBox/BodyRow/LeftCol"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_type_variation = &"FolderPanel"
+
+[node name="StatsScroll" type="ScrollContainer" parent="CenterBox/WindowPanel/RootVBox/BodyRow/LeftCol/BoundedFrame"]
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="StatsGrid" type="GridContainer" parent="CenterBox/WindowPanel/RootVBox/BodyRow/LeftCol/BoundedFrame/StatsScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 5
+columns = 2
+
+[node name="StatRow0" parent="CenterBox/WindowPanel/RootVBox/BodyRow/LeftCol/BoundedFrame/StatsScroll/StatsGrid" instance=ExtResource("7_statrow")]
+layout_mode = 2
+
+[node name="Icon" parent="CenterBox/WindowPanel/RootVBox/BodyRow/LeftCol/BoundedFrame/StatsScroll/StatsGrid/StatRow0/HBox" index="0"]
+texture = ExtResource("st0")
+
+[node name="NameLabel" parent="CenterBox/WindowPanel/RootVBox/BodyRow/LeftCol/BoundedFrame/StatsScroll/StatsGrid/StatRow0/HBox" index="1"]
+text = "最大生命"
+
+[node name="ValueLabel" parent="CenterBox/WindowPanel/RootVBox/BodyRow/LeftCol/BoundedFrame/StatsScroll/StatsGrid/StatRow0/HBox" index="2"]
+text = "100"
+
+[node name="StatRow1" parent="CenterBox/WindowPanel/RootVBox/BodyRow/LeftCol/BoundedFrame/StatsScroll/StatsGrid" instance=ExtResource("7_statrow")]
+layout_mode = 2
+
+[node name="Icon" parent="CenterBox/WindowPanel/RootVBox/BodyRow/LeftCol/BoundedFrame/StatsScroll/StatsGrid/StatRow1/HBox" index="0"]
+texture = ExtResource("st1")
+
+[node name="NameLabel" parent="CenterBox/WindowPanel/RootVBox/BodyRow/LeftCol/BoundedFrame/StatsScroll/StatsGrid/StatRow1/HBox" index="1"]
+text = "基础攻击"
+
+[node name="ValueLabel" parent="CenterBox/WindowPanel/RootVBox/BodyRow/LeftCol/BoundedFrame/StatsScroll/StatsGrid/StatRow1/HBox" index="2"]
+text = "20"
+
+[node name="StatRow2" parent="CenterBox/WindowPanel/RootVBox/BodyRow/LeftCol/BoundedFrame/StatsScroll/StatsGrid" instance=ExtResource("7_statrow")]
+layout_mode = 2
+
+[node name="Icon" parent="CenterBox/WindowPanel/RootVBox/BodyRow/LeftCol/BoundedFrame/StatsScroll/StatsGrid/StatRow2/HBox" index="0"]
+texture = ExtResource("st2")
+
+[node name="NameLabel" parent="CenterBox/WindowPanel/RootVBox/BodyRow/LeftCol/BoundedFrame/StatsScroll/StatsGrid/StatRow2/HBox" index="1"]
+text = "护甲减伤"
+
+[node name="ValueLabel" parent="CenterBox/WindowPanel/RootVBox/BodyRow/LeftCol/BoundedFrame/StatsScroll/StatsGrid/StatRow2/HBox" index="2"]
+text = "5.0 (5%)"
+
+[node name="StatRow3" parent="CenterBox/WindowPanel/RootVBox/BodyRow/LeftCol/BoundedFrame/StatsScroll/StatsGrid" instance=ExtResource("7_statrow")]
+layout_mode = 2
+
+[node name="Icon" parent="CenterBox/WindowPanel/RootVBox/BodyRow/LeftCol/BoundedFrame/StatsScroll/StatsGrid/StatRow3/HBox" index="0"]
+texture = ExtResource("st3")
+
+[node name="NameLabel" parent="CenterBox/WindowPanel/RootVBox/BodyRow/LeftCol/BoundedFrame/StatsScroll/StatsGrid/StatRow3/HBox" index="1"]
+text = "攻击速度"
+
+[node name="ValueLabel" parent="CenterBox/WindowPanel/RootVBox/BodyRow/LeftCol/BoundedFrame/StatsScroll/StatsGrid/StatRow3/HBox" index="2"]
+text = "100%"
+
+[node name="StatRow4" parent="CenterBox/WindowPanel/RootVBox/BodyRow/LeftCol/BoundedFrame/StatsScroll/StatsGrid" instance=ExtResource("7_statrow")]
+layout_mode = 2
+
+[node name="Icon" parent="CenterBox/WindowPanel/RootVBox/BodyRow/LeftCol/BoundedFrame/StatsScroll/StatsGrid/StatRow4/HBox" index="0"]
+texture = ExtResource("st4")
+
+[node name="NameLabel" parent="CenterBox/WindowPanel/RootVBox/BodyRow/LeftCol/BoundedFrame/StatsScroll/StatsGrid/StatRow4/HBox" index="1"]
+text = "暴击率"
+
+[node name="ValueLabel" parent="CenterBox/WindowPanel/RootVBox/BodyRow/LeftCol/BoundedFrame/StatsScroll/StatsGrid/StatRow4/HBox" index="2"]
+text = "5%"
+
+[node name="StatRow5" parent="CenterBox/WindowPanel/RootVBox/BodyRow/LeftCol/BoundedFrame/StatsScroll/StatsGrid" instance=ExtResource("7_statrow")]
+layout_mode = 2
+
+[node name="Icon" parent="CenterBox/WindowPanel/RootVBox/BodyRow/LeftCol/BoundedFrame/StatsScroll/StatsGrid/StatRow5/HBox" index="0"]
+texture = ExtResource("st5")
+
+[node name="NameLabel" parent="CenterBox/WindowPanel/RootVBox/BodyRow/LeftCol/BoundedFrame/StatsScroll/StatsGrid/StatRow5/HBox" index="1"]
+text = "暴击伤害"
+
+[node name="ValueLabel" parent="CenterBox/WindowPanel/RootVBox/BodyRow/LeftCol/BoundedFrame/StatsScroll/StatsGrid/StatRow5/HBox" index="2"]
+text = "150%"
+
+[node name="StatRow6" parent="CenterBox/WindowPanel/RootVBox/BodyRow/LeftCol/BoundedFrame/StatsScroll/StatsGrid" instance=ExtResource("7_statrow")]
+layout_mode = 2
+
+[node name="Icon" parent="CenterBox/WindowPanel/RootVBox/BodyRow/LeftCol/BoundedFrame/StatsScroll/StatsGrid/StatRow6/HBox" index="0"]
+texture = ExtResource("st6")
+
+[node name="NameLabel" parent="CenterBox/WindowPanel/RootVBox/BodyRow/LeftCol/BoundedFrame/StatsScroll/StatsGrid/StatRow6/HBox" index="1"]
+text = "额外弹道"
+
+[node name="ValueLabel" parent="CenterBox/WindowPanel/RootVBox/BodyRow/LeftCol/BoundedFrame/StatsScroll/StatsGrid/StatRow6/HBox" index="2"]
+text = "+0"
+
+[node name="StatRow7" parent="CenterBox/WindowPanel/RootVBox/BodyRow/LeftCol/BoundedFrame/StatsScroll/StatsGrid" instance=ExtResource("7_statrow")]
+layout_mode = 2
+
+[node name="Icon" parent="CenterBox/WindowPanel/RootVBox/BodyRow/LeftCol/BoundedFrame/StatsScroll/StatsGrid/StatRow7/HBox" index="0"]
+texture = ExtResource("st7")
+
+[node name="NameLabel" parent="CenterBox/WindowPanel/RootVBox/BodyRow/LeftCol/BoundedFrame/StatsScroll/StatsGrid/StatRow7/HBox" index="1"]
+text = "弹道穿透"
+
+[node name="ValueLabel" parent="CenterBox/WindowPanel/RootVBox/BodyRow/LeftCol/BoundedFrame/StatsScroll/StatsGrid/StatRow7/HBox" index="2"]
+text = "+0"
+
+[node name="StatRow8" parent="CenterBox/WindowPanel/RootVBox/BodyRow/LeftCol/BoundedFrame/StatsScroll/StatsGrid" instance=ExtResource("7_statrow")]
+layout_mode = 2
+
+[node name="Icon" parent="CenterBox/WindowPanel/RootVBox/BodyRow/LeftCol/BoundedFrame/StatsScroll/StatsGrid/StatRow8/HBox" index="0"]
+texture = ExtResource("st8")
+
+[node name="NameLabel" parent="CenterBox/WindowPanel/RootVBox/BodyRow/LeftCol/BoundedFrame/StatsScroll/StatsGrid/StatRow8/HBox" index="1"]
+text = "技能范围"
+
+[node name="ValueLabel" parent="CenterBox/WindowPanel/RootVBox/BodyRow/LeftCol/BoundedFrame/StatsScroll/StatsGrid/StatRow8/HBox" index="2"]
+text = "100%"
+
+[node name="StatRow9" parent="CenterBox/WindowPanel/RootVBox/BodyRow/LeftCol/BoundedFrame/StatsScroll/StatsGrid" instance=ExtResource("7_statrow")]
+layout_mode = 2
+
+[node name="Icon" parent="CenterBox/WindowPanel/RootVBox/BodyRow/LeftCol/BoundedFrame/StatsScroll/StatsGrid/StatRow9/HBox" index="0"]
+texture = ExtResource("st9")
+
+[node name="NameLabel" parent="CenterBox/WindowPanel/RootVBox/BodyRow/LeftCol/BoundedFrame/StatsScroll/StatsGrid/StatRow9/HBox" index="1"]
+text = "护盾上限"
+
+[node name="ValueLabel" parent="CenterBox/WindowPanel/RootVBox/BodyRow/LeftCol/BoundedFrame/StatsScroll/StatsGrid/StatRow9/HBox" index="2"]
+text = "0"
+
+[node name="StatRow10" parent="CenterBox/WindowPanel/RootVBox/BodyRow/LeftCol/BoundedFrame/StatsScroll/StatsGrid" instance=ExtResource("7_statrow")]
+layout_mode = 2
+
+[node name="Icon" parent="CenterBox/WindowPanel/RootVBox/BodyRow/LeftCol/BoundedFrame/StatsScroll/StatsGrid/StatRow10/HBox" index="0"]
+texture = ExtResource("st10")
+
+[node name="NameLabel" parent="CenterBox/WindowPanel/RootVBox/BodyRow/LeftCol/BoundedFrame/StatsScroll/StatsGrid/StatRow10/HBox" index="1"]
+text = "移动速度"
+
+[node name="ValueLabel" parent="CenterBox/WindowPanel/RootVBox/BodyRow/LeftCol/BoundedFrame/StatsScroll/StatsGrid/StatRow10/HBox" index="2"]
+text = "144"
+
+[node name="StatRow11" parent="CenterBox/WindowPanel/RootVBox/BodyRow/LeftCol/BoundedFrame/StatsScroll/StatsGrid" instance=ExtResource("7_statrow")]
+layout_mode = 2
+
+[node name="Icon" parent="CenterBox/WindowPanel/RootVBox/BodyRow/LeftCol/BoundedFrame/StatsScroll/StatsGrid/StatRow11/HBox" index="0"]
+texture = ExtResource("st11")
+
+[node name="NameLabel" parent="CenterBox/WindowPanel/RootVBox/BodyRow/LeftCol/BoundedFrame/StatsScroll/StatsGrid/StatRow11/HBox" index="1"]
+text = "闪避率"
+
+[node name="ValueLabel" parent="CenterBox/WindowPanel/RootVBox/BodyRow/LeftCol/BoundedFrame/StatsScroll/StatsGrid/StatRow11/HBox" index="2"]
+text = "0%"
+
+[node name="StatRow12" parent="CenterBox/WindowPanel/RootVBox/BodyRow/LeftCol/BoundedFrame/StatsScroll/StatsGrid" instance=ExtResource("7_statrow")]
+layout_mode = 2
+
+[node name="Icon" parent="CenterBox/WindowPanel/RootVBox/BodyRow/LeftCol/BoundedFrame/StatsScroll/StatsGrid/StatRow12/HBox" index="0"]
+texture = ExtResource("st12")
+
+[node name="NameLabel" parent="CenterBox/WindowPanel/RootVBox/BodyRow/LeftCol/BoundedFrame/StatsScroll/StatsGrid/StatRow12/HBox" index="1"]
+text = "生命回复"
+
+[node name="ValueLabel" parent="CenterBox/WindowPanel/RootVBox/BodyRow/LeftCol/BoundedFrame/StatsScroll/StatsGrid/StatRow12/HBox" index="2"]
+text = "0.0/s"
+
+[node name="StatRow13" parent="CenterBox/WindowPanel/RootVBox/BodyRow/LeftCol/BoundedFrame/StatsScroll/StatsGrid" instance=ExtResource("7_statrow")]
+layout_mode = 2
+
+[node name="Icon" parent="CenterBox/WindowPanel/RootVBox/BodyRow/LeftCol/BoundedFrame/StatsScroll/StatsGrid/StatRow13/HBox" index="0"]
+texture = ExtResource("st13")
+
+[node name="NameLabel" parent="CenterBox/WindowPanel/RootVBox/BodyRow/LeftCol/BoundedFrame/StatsScroll/StatsGrid/StatRow13/HBox" index="1"]
+text = "冷却缩减"
+
+[node name="ValueLabel" parent="CenterBox/WindowPanel/RootVBox/BodyRow/LeftCol/BoundedFrame/StatsScroll/StatsGrid/StatRow13/HBox" index="2"]
+text = "0%"
+
+[node name="StatRow14" parent="CenterBox/WindowPanel/RootVBox/BodyRow/LeftCol/BoundedFrame/StatsScroll/StatsGrid" instance=ExtResource("7_statrow")]
+layout_mode = 2
+
+[node name="Icon" parent="CenterBox/WindowPanel/RootVBox/BodyRow/LeftCol/BoundedFrame/StatsScroll/StatsGrid/StatRow14/HBox" index="0"]
+texture = ExtResource("st14")
+
+[node name="NameLabel" parent="CenterBox/WindowPanel/RootVBox/BodyRow/LeftCol/BoundedFrame/StatsScroll/StatsGrid/StatRow14/HBox" index="1"]
+text = "光域半径"
+
+[node name="ValueLabel" parent="CenterBox/WindowPanel/RootVBox/BodyRow/LeftCol/BoundedFrame/StatsScroll/StatsGrid/StatRow14/HBox" index="2"]
+text = "240 px"
+
+[node name="StatRow15" parent="CenterBox/WindowPanel/RootVBox/BodyRow/LeftCol/BoundedFrame/StatsScroll/StatsGrid" instance=ExtResource("7_statrow")]
+layout_mode = 2
+
+[node name="Icon" parent="CenterBox/WindowPanel/RootVBox/BodyRow/LeftCol/BoundedFrame/StatsScroll/StatsGrid/StatRow15/HBox" index="0"]
+texture = ExtResource("st15")
+
+[node name="NameLabel" parent="CenterBox/WindowPanel/RootVBox/BodyRow/LeftCol/BoundedFrame/StatsScroll/StatsGrid/StatRow15/HBox" index="1"]
+text = "蓄能效率"
+
+[node name="ValueLabel" parent="CenterBox/WindowPanel/RootVBox/BodyRow/LeftCol/BoundedFrame/StatsScroll/StatsGrid/StatRow15/HBox" index="2"]
+text = "100%"
+
+[node name="StatRow16" parent="CenterBox/WindowPanel/RootVBox/BodyRow/LeftCol/BoundedFrame/StatsScroll/StatsGrid" instance=ExtResource("7_statrow")]
+layout_mode = 2
+
+[node name="Icon" parent="CenterBox/WindowPanel/RootVBox/BodyRow/LeftCol/BoundedFrame/StatsScroll/StatsGrid/StatRow16/HBox" index="0"]
+texture = ExtResource("st16")
+
+[node name="NameLabel" parent="CenterBox/WindowPanel/RootVBox/BodyRow/LeftCol/BoundedFrame/StatsScroll/StatsGrid/StatRow16/HBox" index="1"]
+text = "拾取磁吸"
+
+[node name="ValueLabel" parent="CenterBox/WindowPanel/RootVBox/BodyRow/LeftCol/BoundedFrame/StatsScroll/StatsGrid/StatRow16/HBox" index="2"]
+text = "96 px"
+
+[node name="StatRow17" parent="CenterBox/WindowPanel/RootVBox/BodyRow/LeftCol/BoundedFrame/StatsScroll/StatsGrid" instance=ExtResource("7_statrow")]
+layout_mode = 2
+
+[node name="Icon" parent="CenterBox/WindowPanel/RootVBox/BodyRow/LeftCol/BoundedFrame/StatsScroll/StatsGrid/StatRow17/HBox" index="0"]
+texture = ExtResource("st17")
+
+[node name="NameLabel" parent="CenterBox/WindowPanel/RootVBox/BodyRow/LeftCol/BoundedFrame/StatsScroll/StatsGrid/StatRow17/HBox" index="1"]
+text = "星核经验"
+
+[node name="ValueLabel" parent="CenterBox/WindowPanel/RootVBox/BodyRow/LeftCol/BoundedFrame/StatsScroll/StatsGrid/StatRow17/HBox" index="2"]
+text = "100%"
+
+[node name="ReportBox" type="VBoxContainer" parent="CenterBox/WindowPanel/RootVBox/BodyRow/LeftCol/BoundedFrame"]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 7
+
+[node name="SummaryRow" type="HBoxContainer" parent="CenterBox/WindowPanel/RootVBox/BodyRow/LeftCol/BoundedFrame/ReportBox"]
+custom_minimum_size = Vector2(0, 38)
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="KillsCard" type="PanelContainer" parent="CenterBox/WindowPanel/RootVBox/BodyRow/LeftCol/BoundedFrame/ReportBox/SummaryRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"ListCard"
+
+[node name="HBox" type="HBoxContainer" parent="CenterBox/WindowPanel/RootVBox/BodyRow/LeftCol/BoundedFrame/ReportBox/SummaryRow/KillsCard"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Icon" type="TextureRect" parent="CenterBox/WindowPanel/RootVBox/BodyRow/LeftCol/BoundedFrame/ReportBox/SummaryRow/KillsCard/HBox"]
+texture_filter = 1
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("3_kills_icon")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Caption" type="Label" parent="CenterBox/WindowPanel/RootVBox/BodyRow/LeftCol/BoundedFrame/ReportBox/SummaryRow/KillsCard/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.84, 0.88, 0.96, 1)
+theme_override_font_sizes/font_size = 13
+text = "驱散潮兽"
+vertical_alignment = 1
+
+[node name="KillsValue" type="Label" parent="CenterBox/WindowPanel/RootVBox/BodyRow/LeftCol/BoundedFrame/ReportBox/SummaryRow/KillsCard/HBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.941, 0.659, 1)
+theme_override_font_sizes/font_size = 15
+text = "0"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="CoresCard" type="PanelContainer" parent="CenterBox/WindowPanel/RootVBox/BodyRow/LeftCol/BoundedFrame/ReportBox/SummaryRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"ListCard"
+
+[node name="HBox" type="HBoxContainer" parent="CenterBox/WindowPanel/RootVBox/BodyRow/LeftCol/BoundedFrame/ReportBox/SummaryRow/CoresCard"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Icon" type="TextureRect" parent="CenterBox/WindowPanel/RootVBox/BodyRow/LeftCol/BoundedFrame/ReportBox/SummaryRow/CoresCard/HBox"]
+texture_filter = 1
+custom_minimum_size = Vector2(22, 22)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("4_core_icon")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Caption" type="Label" parent="CenterBox/WindowPanel/RootVBox/BodyRow/LeftCol/BoundedFrame/ReportBox/SummaryRow/CoresCard/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.84, 0.88, 0.96, 1)
+theme_override_font_sizes/font_size = 13
+text = "带回星核"
+vertical_alignment = 1
+
+[node name="CoresValue" type="Label" parent="CenterBox/WindowPanel/RootVBox/BodyRow/LeftCol/BoundedFrame/ReportBox/SummaryRow/CoresCard/HBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.941, 0.659, 1)
+theme_override_font_sizes/font_size = 15
+text = "0"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="DamageHeaderRow" type="HBoxContainer" parent="CenterBox/WindowPanel/RootVBox/BodyRow/LeftCol/BoundedFrame/ReportBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="DamageHeader" type="Label" parent="CenterBox/WindowPanel/RootVBox/BodyRow/LeftCol/BoundedFrame/ReportBox/DamageHeaderRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"SectionHeading"
+text = "武装输出构成"
+
+[node name="MidnightTag" type="Label" parent="CenterBox/WindowPanel/RootVBox/BodyRow/LeftCol/BoundedFrame/ReportBox/DamageHeaderRow"]
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.42, 0.46, 1)
+theme_override_font_sizes/font_size = 12
+text = "▲ 已跨过 00:00"
+horizontal_alignment = 2
+
+[node name="DamageList" type="VBoxContainer" parent="CenterBox/WindowPanel/RootVBox/BodyRow/LeftCol/BoundedFrame/ReportBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 5
+
+[node name="DamageRow0" parent="CenterBox/WindowPanel/RootVBox/BodyRow/LeftCol/BoundedFrame/ReportBox/DamageList" instance=ExtResource("6_dmgrow")]
+layout_mode = 2
+
+[node name="DamageRow1" parent="CenterBox/WindowPanel/RootVBox/BodyRow/LeftCol/BoundedFrame/ReportBox/DamageList" instance=ExtResource("6_dmgrow")]
+visible = false
+layout_mode = 2
+
+[node name="DamageRow2" parent="CenterBox/WindowPanel/RootVBox/BodyRow/LeftCol/BoundedFrame/ReportBox/DamageList" instance=ExtResource("6_dmgrow")]
+visible = false
+layout_mode = 2
+
+[node name="DamageRow3" parent="CenterBox/WindowPanel/RootVBox/BodyRow/LeftCol/BoundedFrame/ReportBox/DamageList" instance=ExtResource("6_dmgrow")]
+visible = false
+layout_mode = 2
+
+[node name="DamageRow4" parent="CenterBox/WindowPanel/RootVBox/BodyRow/LeftCol/BoundedFrame/ReportBox/DamageList" instance=ExtResource("6_dmgrow")]
+visible = false
+layout_mode = 2
+
+[node name="LootTrayPanel" type="PanelContainer" parent="CenterBox/WindowPanel/RootVBox/BodyRow/LeftCol/BoundedFrame/ReportBox"]
+visible = false
+texture_filter = 1
+custom_minimum_size = Vector2(0, 74)
+layout_mode = 2
+theme_override_styles/panel = SubResource("SB_loot_tray")
+
+[node name="LootVBox" type="VBoxContainer" parent="CenterBox/WindowPanel/RootVBox/BodyRow/LeftCol/BoundedFrame/ReportBox/LootTrayPanel"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="LootHeader" type="Label" parent="CenterBox/WindowPanel/RootVBox/BodyRow/LeftCol/BoundedFrame/ReportBox/LootTrayPanel/LootVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.90, 0.56, 1)
+theme_override_font_sizes/font_size = 12
+text = "战利品木盘 · 本夜带回残材"
+
+[node name="LootItemsLabel" type="Label" parent="CenterBox/WindowPanel/RootVBox/BodyRow/LeftCol/BoundedFrame/ReportBox/LootTrayPanel/LootVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92, 0.94, 0.98, 1)
+theme_override_font_sizes/font_size = 12
+text = "本次航程未采集到炼金残材"
+autowrap_mode = 2
+
+[node name="BerylRecipeNote" type="Label" parent="CenterBox/WindowPanel/RootVBox/BodyRow/LeftCol/BoundedFrame/ReportBox/LootTrayPanel/LootVBox"]
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.58, 0.96, 0.72, 1)
+theme_override_font_sizes/font_size = 12
+text = "★ 贝丽尔便签：回酒馆琉璃蒸馏桌即可炼制新工具！"
+autowrap_mode = 2
+
+[node name="RightCol" type="VBoxContainer" parent="CenterBox/WindowPanel/RootVBox/BodyRow"]
+custom_minimum_size = Vector2(332, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_constants/separation = 0
+
+[node name="BuildHeaderRow" type="HBoxContainer" parent="CenterBox/WindowPanel/RootVBox/BodyRow/RightCol"]
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="LeftRule" type="ColorRect" parent="CenterBox/WindowPanel/RootVBox/BodyRow/RightCol/BuildHeaderRow"]
+custom_minimum_size = Vector2(28, 2)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+color = Color(0.76, 0.56, 0.24, 0.85)
+
+[node name="LeftDiamond" type="Label" parent="CenterBox/WindowPanel/RootVBox/BodyRow/RightCol/BuildHeaderRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.941, 0.659, 0.92)
+theme_override_font_sizes/font_size = 11
+text = "◆"
+vertical_alignment = 1
+
+[node name="BuildHeader" type="Label" parent="CenterBox/WindowPanel/RootVBox/BodyRow/RightCol/BuildHeaderRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.941, 0.659, 1)
+theme_override_font_sizes/font_size = 16
+text = "当前构筑"
+vertical_alignment = 1
+
+[node name="RightDiamond" type="Label" parent="CenterBox/WindowPanel/RootVBox/BodyRow/RightCol/BuildHeaderRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.941, 0.659, 0.92)
+theme_override_font_sizes/font_size = 11
+text = "◆"
+vertical_alignment = 1
+
+[node name="RightRule" type="ColorRect" parent="CenterBox/WindowPanel/RootVBox/BodyRow/RightCol/BuildHeaderRow"]
+custom_minimum_size = Vector2(28, 2)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+color = Color(0.76, 0.56, 0.24, 0.85)
+
+[node name="BuildFrame" type="PanelContainer" parent="CenterBox/WindowPanel/RootVBox/BodyRow/RightCol"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_type_variation = &"FolderPanel"
+
+[node name="BuildScroll" type="ScrollContainer" parent="CenterBox/WindowPanel/RootVBox/BodyRow/RightCol/BuildFrame"]
+layout_mode = 2
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 3
+
+[node name="BuildVBox" type="VBoxContainer" parent="CenterBox/WindowPanel/RootVBox/BodyRow/RightCol/BuildFrame/BuildScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="WeaponsTitle" type="Label" parent="CenterBox/WindowPanel/RootVBox/BodyRow/RightCol/BuildFrame/BuildScroll/BuildVBox"]
+layout_mode = 2
+theme_type_variation = &"SectionHeading"
+text = "已装武装"
+
+[node name="WeaponsList" type="GridContainer" parent="CenterBox/WindowPanel/RootVBox/BodyRow/RightCol/BuildFrame/BuildScroll/BuildVBox"]
+layout_mode = 2
+theme_override_constants/h_separation = 6
+theme_override_constants/v_separation = 6
+columns = 5
+
+[node name="WeaponBadge0" parent="CenterBox/WindowPanel/RootVBox/BodyRow/RightCol/BuildFrame/BuildScroll/BuildVBox/WeaponsList" instance=ExtResource("5_badge")]
+layout_mode = 2
+
+[node name="WeaponBadge1" parent="CenterBox/WindowPanel/RootVBox/BodyRow/RightCol/BuildFrame/BuildScroll/BuildVBox/WeaponsList" instance=ExtResource("5_badge")]
+visible = false
+layout_mode = 2
+
+[node name="WeaponBadge2" parent="CenterBox/WindowPanel/RootVBox/BodyRow/RightCol/BuildFrame/BuildScroll/BuildVBox/WeaponsList" instance=ExtResource("5_badge")]
+visible = false
+layout_mode = 2
+
+[node name="WeaponBadge3" parent="CenterBox/WindowPanel/RootVBox/BodyRow/RightCol/BuildFrame/BuildScroll/BuildVBox/WeaponsList" instance=ExtResource("5_badge")]
+visible = false
+layout_mode = 2
+
+[node name="WeaponBadge4" parent="CenterBox/WindowPanel/RootVBox/BodyRow/RightCol/BuildFrame/BuildScroll/BuildVBox/WeaponsList" instance=ExtResource("5_badge")]
+visible = false
+layout_mode = 2
+
+[node name="WicksTitle" type="Label" parent="CenterBox/WindowPanel/RootVBox/BodyRow/RightCol/BuildFrame/BuildScroll/BuildVBox"]
+layout_mode = 2
+theme_type_variation = &"SectionHeading"
+text = "已获加持"
+
+[node name="WicksList" type="GridContainer" parent="CenterBox/WindowPanel/RootVBox/BodyRow/RightCol/BuildFrame/BuildScroll/BuildVBox"]
+layout_mode = 2
+theme_override_constants/h_separation = 6
+theme_override_constants/v_separation = 6
+columns = 5
+
+[node name="WickBadge0" parent="CenterBox/WindowPanel/RootVBox/BodyRow/RightCol/BuildFrame/BuildScroll/BuildVBox/WicksList" instance=ExtResource("5_badge")]
+layout_mode = 2
+
+[node name="WickBadge1" parent="CenterBox/WindowPanel/RootVBox/BodyRow/RightCol/BuildFrame/BuildScroll/BuildVBox/WicksList" instance=ExtResource("5_badge")]
+visible = false
+layout_mode = 2
+
+[node name="WickBadge2" parent="CenterBox/WindowPanel/RootVBox/BodyRow/RightCol/BuildFrame/BuildScroll/BuildVBox/WicksList" instance=ExtResource("5_badge")]
+visible = false
+layout_mode = 2
+
+[node name="WickBadge3" parent="CenterBox/WindowPanel/RootVBox/BodyRow/RightCol/BuildFrame/BuildScroll/BuildVBox/WicksList" instance=ExtResource("5_badge")]
+visible = false
+layout_mode = 2
+
+[node name="WickBadge4" parent="CenterBox/WindowPanel/RootVBox/BodyRow/RightCol/BuildFrame/BuildScroll/BuildVBox/WicksList" instance=ExtResource("5_badge")]
+visible = false
+layout_mode = 2
+
+[node name="WickBadge5" parent="CenterBox/WindowPanel/RootVBox/BodyRow/RightCol/BuildFrame/BuildScroll/BuildVBox/WicksList" instance=ExtResource("5_badge")]
+visible = false
+layout_mode = 2
+
+[node name="WickBadge6" parent="CenterBox/WindowPanel/RootVBox/BodyRow/RightCol/BuildFrame/BuildScroll/BuildVBox/WicksList" instance=ExtResource("5_badge")]
+visible = false
+layout_mode = 2
+
+[node name="WickBadge7" parent="CenterBox/WindowPanel/RootVBox/BodyRow/RightCol/BuildFrame/BuildScroll/BuildVBox/WicksList" instance=ExtResource("5_badge")]
+visible = false
+layout_mode = 2
+
+[node name="WickBadge8" parent="CenterBox/WindowPanel/RootVBox/BodyRow/RightCol/BuildFrame/BuildScroll/BuildVBox/WicksList" instance=ExtResource("5_badge")]
+visible = false
+layout_mode = 2
+
+[node name="WickBadge9" parent="CenterBox/WindowPanel/RootVBox/BodyRow/RightCol/BuildFrame/BuildScroll/BuildVBox/WicksList" instance=ExtResource("5_badge")]
+visible = false
+layout_mode = 2
+
+[node name="WickBadge10" parent="CenterBox/WindowPanel/RootVBox/BodyRow/RightCol/BuildFrame/BuildScroll/BuildVBox/WicksList" instance=ExtResource("5_badge")]
+visible = false
+layout_mode = 2
+
+[node name="WickBadge11" parent="CenterBox/WindowPanel/RootVBox/BodyRow/RightCol/BuildFrame/BuildScroll/BuildVBox/WicksList" instance=ExtResource("5_badge")]
+visible = false
+layout_mode = 2
+
+[node name="WickBadge12" parent="CenterBox/WindowPanel/RootVBox/BodyRow/RightCol/BuildFrame/BuildScroll/BuildVBox/WicksList" instance=ExtResource("5_badge")]
+visible = false
+layout_mode = 2
+
+[node name="WickBadge13" parent="CenterBox/WindowPanel/RootVBox/BodyRow/RightCol/BuildFrame/BuildScroll/BuildVBox/WicksList" instance=ExtResource("5_badge")]
+visible = false
+layout_mode = 2
+
+[node name="WickBadge14" parent="CenterBox/WindowPanel/RootVBox/BodyRow/RightCol/BuildFrame/BuildScroll/BuildVBox/WicksList" instance=ExtResource("5_badge")]
+visible = false
+layout_mode = 2
+
+[node name="WickBadge15" parent="CenterBox/WindowPanel/RootVBox/BodyRow/RightCol/BuildFrame/BuildScroll/BuildVBox/WicksList" instance=ExtResource("5_badge")]
+visible = false
+layout_mode = 2
+
+[node name="WickBadge16" parent="CenterBox/WindowPanel/RootVBox/BodyRow/RightCol/BuildFrame/BuildScroll/BuildVBox/WicksList" instance=ExtResource("5_badge")]
+visible = false
+layout_mode = 2
+
+[node name="WickBadge17" parent="CenterBox/WindowPanel/RootVBox/BodyRow/RightCol/BuildFrame/BuildScroll/BuildVBox/WicksList" instance=ExtResource("5_badge")]
+visible = false
+layout_mode = 2
+
+[node name="WickBadge18" parent="CenterBox/WindowPanel/RootVBox/BodyRow/RightCol/BuildFrame/BuildScroll/BuildVBox/WicksList" instance=ExtResource("5_badge")]
+visible = false
+layout_mode = 2
+
+[node name="WickBadge19" parent="CenterBox/WindowPanel/RootVBox/BodyRow/RightCol/BuildFrame/BuildScroll/BuildVBox/WicksList" instance=ExtResource("5_badge")]
+visible = false
+layout_mode = 2
+
+[node name="WickBadge20" parent="CenterBox/WindowPanel/RootVBox/BodyRow/RightCol/BuildFrame/BuildScroll/BuildVBox/WicksList" instance=ExtResource("5_badge")]
+visible = false
+layout_mode = 2
+
+[node name="WickBadge21" parent="CenterBox/WindowPanel/RootVBox/BodyRow/RightCol/BuildFrame/BuildScroll/BuildVBox/WicksList" instance=ExtResource("5_badge")]
+visible = false
+layout_mode = 2
+
+[node name="WickBadge22" parent="CenterBox/WindowPanel/RootVBox/BodyRow/RightCol/BuildFrame/BuildScroll/BuildVBox/WicksList" instance=ExtResource("5_badge")]
+visible = false
+layout_mode = 2
+
+[node name="WickBadge23" parent="CenterBox/WindowPanel/RootVBox/BodyRow/RightCol/BuildFrame/BuildScroll/BuildVBox/WicksList" instance=ExtResource("5_badge")]
+visible = false
+layout_mode = 2
+
+[node name="WickBadge24" parent="CenterBox/WindowPanel/RootVBox/BodyRow/RightCol/BuildFrame/BuildScroll/BuildVBox/WicksList" instance=ExtResource("5_badge")]
+visible = false
+layout_mode = 2
+
+[node name="WickBadge25" parent="CenterBox/WindowPanel/RootVBox/BodyRow/RightCol/BuildFrame/BuildScroll/BuildVBox/WicksList" instance=ExtResource("5_badge")]
+visible = false
+layout_mode = 2
+
+[node name="WickBadge26" parent="CenterBox/WindowPanel/RootVBox/BodyRow/RightCol/BuildFrame/BuildScroll/BuildVBox/WicksList" instance=ExtResource("5_badge")]
+visible = false
+layout_mode = 2
+
+[node name="WickBadge27" parent="CenterBox/WindowPanel/RootVBox/BodyRow/RightCol/BuildFrame/BuildScroll/BuildVBox/WicksList" instance=ExtResource("5_badge")]
+visible = false
+layout_mode = 2
+
+[node name="WickBadge28" parent="CenterBox/WindowPanel/RootVBox/BodyRow/RightCol/BuildFrame/BuildScroll/BuildVBox/WicksList" instance=ExtResource("5_badge")]
+visible = false
+layout_mode = 2
+
+[node name="WickBadge29" parent="CenterBox/WindowPanel/RootVBox/BodyRow/RightCol/BuildFrame/BuildScroll/BuildVBox/WicksList" instance=ExtResource("5_badge")]
+visible = false
+layout_mode = 2
+
+[node name="WickBadge30" parent="CenterBox/WindowPanel/RootVBox/BodyRow/RightCol/BuildFrame/BuildScroll/BuildVBox/WicksList" instance=ExtResource("5_badge")]
+visible = false
+layout_mode = 2
+
+[node name="WickBadge31" parent="CenterBox/WindowPanel/RootVBox/BodyRow/RightCol/BuildFrame/BuildScroll/BuildVBox/WicksList" instance=ExtResource("5_badge")]
+visible = false
+layout_mode = 2
+
+[node name="ModRulesTitle" type="Label" parent="CenterBox/WindowPanel/RootVBox/BodyRow/RightCol/BuildFrame/BuildScroll/BuildVBox"]
+visible = false
+layout_mode = 2
+theme_type_variation = &"SectionHeading"
+text = "本局启用的模组规则"
+
+[node name="ModRulesCard" type="PanelContainer" parent="CenterBox/WindowPanel/RootVBox/BodyRow/RightCol/BuildFrame/BuildScroll/BuildVBox"]
+visible = false
+layout_mode = 2
+theme_type_variation = &"ListCard"
+
+[node name="ModRulesLabel" type="Label" parent="CenterBox/WindowPanel/RootVBox/BodyRow/RightCol/BuildFrame/BuildScroll/BuildVBox/ModRulesCard"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.78, 0.9, 0.96, 1)
+theme_override_font_sizes/font_size = 12
+text = ""
+autowrap_mode = 3
+
+[node name="BottomButtons" type="HBoxContainer" parent="CenterBox/WindowPanel/RootVBox"]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="ResumeBtn" type="Button" parent="CenterBox/WindowPanel/RootVBox/BottomButtons"]
+custom_minimum_size = Vector2(156, 40)
+layout_mode = 2
+text = "继续战斗"
+
+[node name="ReturnBtn" type="Button" parent="CenterBox/WindowPanel/RootVBox/BottomButtons"]
+custom_minimum_size = Vector2(156, 40)
+layout_mode = 2
+text = "返回酒馆"
+
+[node name="ConfirmDialog" type="Control" parent="."]
+visible = false
+z_index = 20
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ConfirmDimmer" type="ColorRect" parent="ConfirmDialog"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.02, 0.02, 0.045, 0.72)
+
+[node name="ConfirmCenter" type="CenterContainer" parent="ConfirmDialog"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ConfirmPanel" type="PanelContainer" parent="ConfirmDialog/ConfirmCenter"]
+custom_minimum_size = Vector2(412, 188)
+layout_mode = 2
+
+[node name="ConfirmVBox" type="VBoxContainer" parent="ConfirmDialog/ConfirmCenter/ConfirmPanel"]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="ConfirmTitle" type="Label" parent="ConfirmDialog/ConfirmCenter/ConfirmPanel/ConfirmVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.941, 0.659, 1)
+theme_override_font_sizes/font_size = 20
+text = "返回酒馆"
+horizontal_alignment = 1
+
+[node name="ConfirmDesc" type="Label" parent="ConfirmDialog/ConfirmCenter/ConfirmPanel/ConfirmVBox"]
+custom_minimum_size = Vector2(348, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.88, 0.9, 0.95, 1)
+theme_override_font_sizes/font_size = 14
+text = "当前战斗尚未结束，确定结算并返回酒馆吗？"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="ConfirmButtons" type="HBoxContainer" parent="ConfirmDialog/ConfirmCenter/ConfirmPanel/ConfirmVBox"]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="CancelReturnBtn" type="Button" parent="ConfirmDialog/ConfirmCenter/ConfirmPanel/ConfirmVBox/ConfirmButtons"]
+custom_minimum_size = Vector2(140, 38)
+layout_mode = 2
+text = "取消"
+
+[node name="ConfirmReturnBtn" type="Button" parent="ConfirmDialog/ConfirmCenter/ConfirmPanel/ConfirmVBox/ConfirmButtons"]
+custom_minimum_size = Vector2(140, 38)
+layout_mode = 2
+text = "确认"
+
+[node name="ModalTooltip" parent="." instance=ExtResource("8_tooltip")]
+
+[connection signal="pressed" from="CenterBox/WindowPanel/RootVBox/BodyRow/LeftCol/TabRow/StatsTabBtn" to="." method="_on_stats_tab_pressed"]
+[connection signal="pressed" from="CenterBox/WindowPanel/RootVBox/BodyRow/LeftCol/TabRow/ReportTabBtn" to="." method="_on_report_tab_pressed"]
+[connection signal="pressed" from="CenterBox/WindowPanel/RootVBox/BottomButtons/ResumeBtn" to="." method="_on_resume_pressed"]
+[connection signal="pressed" from="CenterBox/WindowPanel/RootVBox/BottomButtons/ReturnBtn" to="." method="_on_return_tavern_pressed"]
+[connection signal="pressed" from="ConfirmDialog/ConfirmCenter/ConfirmPanel/ConfirmVBox/ConfirmButtons/CancelReturnBtn" to="." method="_on_cancel_return_pressed"]
+[connection signal="pressed" from="ConfirmDialog/ConfirmCenter/ConfirmPanel/ConfirmVBox/ConfirmButtons/ConfirmReturnBtn" to="." method="_on_confirm_return_pressed"]
+[connection signal="mouse_entered" from="CenterBox/WindowPanel/RootVBox/BodyRow/RightCol/BuildFrame/BuildScroll/BuildVBox/WeaponsList/WeaponBadge0" to="." method="_on_weapon_badge_hovered" binds=[0]]
+[connection signal="mouse_exited" from="CenterBox/WindowPanel/RootVBox/BodyRow/RightCol/BuildFrame/BuildScroll/BuildVBox/WeaponsList/WeaponBadge0" to="." method="_on_badge_unhovered"]
+[connection signal="mouse_entered" from="CenterBox/WindowPanel/RootVBox/BodyRow/RightCol/BuildFrame/BuildScroll/BuildVBox/WeaponsList/WeaponBadge1" to="." method="_on_weapon_badge_hovered" binds=[1]]
+[connection signal="mouse_exited" from="CenterBox/WindowPanel/RootVBox/BodyRow/RightCol/BuildFrame/BuildScroll/BuildVBox/WeaponsList/WeaponBadge1" to="." method="_on_badge_unhovered"]
+[connection signal="mouse_entered" from="CenterBox/WindowPanel/RootVBox/BodyRow/RightCol/BuildFrame/BuildScroll/BuildVBox/WeaponsList/WeaponBadge2" to="." method="_on_weapon_badge_hovered" binds=[2]]
+[connection signal="mouse_exited" from="CenterBox/WindowPanel/RootVBox/BodyRow/RightCol/BuildFrame/BuildScroll/BuildVBox/WeaponsList/WeaponBadge2" to="." method="_on_badge_unhovered"]
+[connection signal="mouse_entered" from="CenterBox/WindowPanel/RootVBox/BodyRow/RightCol/BuildFrame/BuildScroll/BuildVBox/WeaponsList/WeaponBadge3" to="." method="_on_weapon_badge_hovered" binds=[3]]
+[connection signal="mouse_exited" from="CenterBox/WindowPanel/RootVBox/BodyRow/RightCol/BuildFrame/BuildScroll/BuildVBox/WeaponsList/WeaponBadge3" to="." method="_on_badge_unhovered"]
+[connection signal="mouse_entered" from="CenterBox/WindowPanel/RootVBox/BodyRow/RightCol/BuildFrame/BuildScroll/BuildVBox/WeaponsList/WeaponBadge4" to="." method="_on_weapon_badge_hovered" binds=[4]]
+[connection signal="mouse_exited" from="CenterBox/WindowPanel/RootVBox/BodyRow/RightCol/BuildFrame/BuildScroll/BuildVBox/WeaponsList/WeaponBadge4" to="." method="_on_badge_unhovered"]
+[connection signal="mouse_entered" from="CenterBox/WindowPanel/RootVBox/BodyRow/RightCol/BuildFrame/BuildScroll/BuildVBox/WicksList/WickBadge0" to="." method="_on_wick_badge_hovered" binds=[0]]
+[connection signal="mouse_exited" from="CenterBox/WindowPanel/RootVBox/BodyRow/RightCol/BuildFrame/BuildScroll/BuildVBox/WicksList/WickBadge0" to="." method="_on_badge_unhovered"]
+[connection signal="mouse_entered" from="CenterBox/WindowPanel/RootVBox/BodyRow/RightCol/BuildFrame/BuildScroll/BuildVBox/WicksList/WickBadge1" to="." method="_on_wick_badge_hovered" binds=[1]]
+[connection signal="mouse_exited" from="CenterBox/WindowPanel/RootVBox/BodyRow/RightCol/BuildFrame/BuildScroll/BuildVBox/WicksList/WickBadge1" to="." method="_on_badge_unhovered"]
+[connection signal="mouse_entered" from="CenterBox/WindowPanel/RootVBox/BodyRow/RightCol/BuildFrame/BuildScroll/BuildVBox/WicksList/WickBadge2" to="." method="_on_wick_badge_hovered" binds=[2]]
+[connection signal="mouse_exited" from="CenterBox/WindowPanel/RootVBox/BodyRow/RightCol/BuildFrame/BuildScroll/BuildVBox/WicksList/WickBadge2" to="." method="_on_badge_unhovered"]
+[connection signal="mouse_entered" from="CenterBox/WindowPanel/RootVBox/BodyRow/RightCol/BuildFrame/BuildScroll/BuildVBox/WicksList/WickBadge3" to="." method="_on_wick_badge_hovered" binds=[3]]
+[connection signal="mouse_exited" from="CenterBox/WindowPanel/RootVBox/BodyRow/RightCol/BuildFrame/BuildScroll/BuildVBox/WicksList/WickBadge3" to="." method="_on_badge_unhovered"]
+[connection signal="mouse_entered" from="CenterBox/WindowPanel/RootVBox/BodyRow/RightCol/BuildFrame/BuildScroll/BuildVBox/WicksList/WickBadge4" to="." method="_on_wick_badge_hovered" binds=[4]]
+[connection signal="mouse_exited" from="CenterBox/WindowPanel/RootVBox/BodyRow/RightCol/BuildFrame/BuildScroll/BuildVBox/WicksList/WickBadge4" to="." method="_on_badge_unhovered"]
+[connection signal="mouse_entered" from="CenterBox/WindowPanel/RootVBox/BodyRow/RightCol/BuildFrame/BuildScroll/BuildVBox/WicksList/WickBadge5" to="." method="_on_wick_badge_hovered" binds=[5]]
+[connection signal="mouse_exited" from="CenterBox/WindowPanel/RootVBox/BodyRow/RightCol/BuildFrame/BuildScroll/BuildVBox/WicksList/WickBadge5" to="." method="_on_badge_unhovered"]
+[connection signal="mouse_entered" from="CenterBox/WindowPanel/RootVBox/BodyRow/RightCol/BuildFrame/BuildScroll/BuildVBox/WicksList/WickBadge6" to="." method="_on_wick_badge_hovered" binds=[6]]
+[connection signal="mouse_exited" from="CenterBox/WindowPanel/RootVBox/BodyRow/RightCol/BuildFrame/BuildScroll/BuildVBox/WicksList/WickBadge6" to="." method="_on_badge_unhovered"]
+[connection signal="mouse_entered" from="CenterBox/WindowPanel/RootVBox/BodyRow/RightCol/BuildFrame/BuildScroll/BuildVBox/WicksList/WickBadge7" to="." method="_on_wick_badge_hovered" binds=[7]]
+[connection signal="mouse_exited" from="CenterBox/WindowPanel/RootVBox/BodyRow/RightCol/BuildFrame/BuildScroll/BuildVBox/WicksList/WickBadge7" to="." method="_on_badge_unhovered"]
+[connection signal="mouse_entered" from="CenterBox/WindowPanel/RootVBox/BodyRow/RightCol/BuildFrame/BuildScroll/BuildVBox/WicksList/WickBadge8" to="." method="_on_wick_badge_hovered" binds=[8]]
+[connection signal="mouse_exited" from="CenterBox/WindowPanel/RootVBox/BodyRow/RightCol/BuildFrame/BuildScroll/BuildVBox/WicksList/WickBadge8" to="." method="_on_badge_unhovered"]
+[connection signal="mouse_entered" from="CenterBox/WindowPanel/RootVBox/BodyRow/RightCol/BuildFrame/BuildScroll/BuildVBox/WicksList/WickBadge9" to="." method="_on_wick_badge_hovered" binds=[9]]
+[connection signal="mouse_exited" from="CenterBox/WindowPanel/RootVBox/BodyRow/RightCol/BuildFrame/BuildScroll/BuildVBox/WicksList/WickBadge9" to="." method="_on_badge_unhovered"]
+[connection signal="mouse_entered" from="CenterBox/WindowPanel/RootVBox/BodyRow/RightCol/BuildFrame/BuildScroll/BuildVBox/WicksList/WickBadge10" to="." method="_on_wick_badge_hovered" binds=[10]]
+[connection signal="mouse_exited" from="CenterBox/WindowPanel/RootVBox/BodyRow/RightCol/BuildFrame/BuildScroll/BuildVBox/WicksList/WickBadge10" to="." method="_on_badge_unhovered"]
+[connection signal="mouse_entered" from="CenterBox/WindowPanel/RootVBox/BodyRow/RightCol/BuildFrame/BuildScroll/BuildVBox/WicksList/WickBadge11" to="." method="_on_wick_badge_hovered" binds=[11]]
+[connection signal="mouse_exited" from="CenterBox/WindowPanel/RootVBox/BodyRow/RightCol/BuildFrame/BuildScroll/BuildVBox/WicksList/WickBadge11" to="." method="_on_badge_unhovered"]
+[connection signal="mouse_entered" from="CenterBox/WindowPanel/RootVBox/BodyRow/RightCol/BuildFrame/BuildScroll/BuildVBox/WicksList/WickBadge12" to="." method="_on_wick_badge_hovered" binds=[12]]
+[connection signal="mouse_exited" from="CenterBox/WindowPanel/RootVBox/BodyRow/RightCol/BuildFrame/BuildScroll/BuildVBox/WicksList/WickBadge12" to="." method="_on_badge_unhovered"]
+[connection signal="mouse_entered" from="CenterBox/WindowPanel/RootVBox/BodyRow/RightCol/BuildFrame/BuildScroll/BuildVBox/WicksList/WickBadge13" to="." method="_on_wick_badge_hovered" binds=[13]]
+[connection signal="mouse_exited" from="CenterBox/WindowPanel/RootVBox/BodyRow/RightCol/BuildFrame/BuildScroll/BuildVBox/WicksList/WickBadge13" to="." method="_on_badge_unhovered"]
+[connection signal="mouse_entered" from="CenterBox/WindowPanel/RootVBox/BodyRow/RightCol/BuildFrame/BuildScroll/BuildVBox/WicksList/WickBadge14" to="." method="_on_wick_badge_hovered" binds=[14]]
+[connection signal="mouse_exited" from="CenterBox/WindowPanel/RootVBox/BodyRow/RightCol/BuildFrame/BuildScroll/BuildVBox/WicksList/WickBadge14" to="." method="_on_badge_unhovered"]
+[connection signal="mouse_entered" from="CenterBox/WindowPanel/RootVBox/BodyRow/RightCol/BuildFrame/BuildScroll/BuildVBox/WicksList/WickBadge15" to="." method="_on_wick_badge_hovered" binds=[15]]
+[connection signal="mouse_exited" from="CenterBox/WindowPanel/RootVBox/BodyRow/RightCol/BuildFrame/BuildScroll/BuildVBox/WicksList/WickBadge15" to="." method="_on_badge_unhovered"]
+[connection signal="mouse_entered" from="CenterBox/WindowPanel/RootVBox/BodyRow/RightCol/BuildFrame/BuildScroll/BuildVBox/WicksList/WickBadge16" to="." method="_on_wick_badge_hovered" binds=[16]]
+[connection signal="mouse_exited" from="CenterBox/WindowPanel/RootVBox/BodyRow/RightCol/BuildFrame/BuildScroll/BuildVBox/WicksList/WickBadge16" to="." method="_on_badge_unhovered"]
+[connection signal="mouse_entered" from="CenterBox/WindowPanel/RootVBox/BodyRow/RightCol/BuildFrame/BuildScroll/BuildVBox/WicksList/WickBadge17" to="." method="_on_wick_badge_hovered" binds=[17]]
+[connection signal="mouse_exited" from="CenterBox/WindowPanel/RootVBox/BodyRow/RightCol/BuildFrame/BuildScroll/BuildVBox/WicksList/WickBadge17" to="." method="_on_badge_unhovered"]
+[connection signal="mouse_entered" from="CenterBox/WindowPanel/RootVBox/BodyRow/RightCol/BuildFrame/BuildScroll/BuildVBox/WicksList/WickBadge18" to="." method="_on_wick_badge_hovered" binds=[18]]
+[connection signal="mouse_exited" from="CenterBox/WindowPanel/RootVBox/BodyRow/RightCol/BuildFrame/BuildScroll/BuildVBox/WicksList/WickBadge18" to="." method="_on_badge_unhovered"]
+[connection signal="mouse_entered" from="CenterBox/WindowPanel/RootVBox/BodyRow/RightCol/BuildFrame/BuildScroll/BuildVBox/WicksList/WickBadge19" to="." method="_on_wick_badge_hovered" binds=[19]]
+[connection signal="mouse_exited" from="CenterBox/WindowPanel/RootVBox/BodyRow/RightCol/BuildFrame/BuildScroll/BuildVBox/WicksList/WickBadge19" to="." method="_on_badge_unhovered"]
+[connection signal="mouse_entered" from="CenterBox/WindowPanel/RootVBox/BodyRow/RightCol/BuildFrame/BuildScroll/BuildVBox/WicksList/WickBadge20" to="." method="_on_wick_badge_hovered" binds=[20]]
+[connection signal="mouse_exited" from="CenterBox/WindowPanel/RootVBox/BodyRow/RightCol/BuildFrame/BuildScroll/BuildVBox/WicksList/WickBadge20" to="." method="_on_badge_unhovered"]
+[connection signal="mouse_entered" from="CenterBox/WindowPanel/RootVBox/BodyRow/RightCol/BuildFrame/BuildScroll/BuildVBox/WicksList/WickBadge21" to="." method="_on_wick_badge_hovered" binds=[21]]
+[connection signal="mouse_exited" from="CenterBox/WindowPanel/RootVBox/BodyRow/RightCol/BuildFrame/BuildScroll/BuildVBox/WicksList/WickBadge21" to="." method="_on_badge_unhovered"]
+[connection signal="mouse_entered" from="CenterBox/WindowPanel/RootVBox/BodyRow/RightCol/BuildFrame/BuildScroll/BuildVBox/WicksList/WickBadge22" to="." method="_on_wick_badge_hovered" binds=[22]]
+[connection signal="mouse_exited" from="CenterBox/WindowPanel/RootVBox/BodyRow/RightCol/BuildFrame/BuildScroll/BuildVBox/WicksList/WickBadge22" to="." method="_on_badge_unhovered"]
+[connection signal="mouse_entered" from="CenterBox/WindowPanel/RootVBox/BodyRow/RightCol/BuildFrame/BuildScroll/BuildVBox/WicksList/WickBadge23" to="." method="_on_wick_badge_hovered" binds=[23]]
+[connection signal="mouse_exited" from="CenterBox/WindowPanel/RootVBox/BodyRow/RightCol/BuildFrame/BuildScroll/BuildVBox/WicksList/WickBadge23" to="." method="_on_badge_unhovered"]
+[connection signal="mouse_entered" from="CenterBox/WindowPanel/RootVBox/BodyRow/RightCol/BuildFrame/BuildScroll/BuildVBox/WicksList/WickBadge24" to="." method="_on_wick_badge_hovered" binds=[24]]
+[connection signal="mouse_exited" from="CenterBox/WindowPanel/RootVBox/BodyRow/RightCol/BuildFrame/BuildScroll/BuildVBox/WicksList/WickBadge24" to="." method="_on_badge_unhovered"]
+[connection signal="mouse_entered" from="CenterBox/WindowPanel/RootVBox/BodyRow/RightCol/BuildFrame/BuildScroll/BuildVBox/WicksList/WickBadge25" to="." method="_on_wick_badge_hovered" binds=[25]]
+[connection signal="mouse_exited" from="CenterBox/WindowPanel/RootVBox/BodyRow/RightCol/BuildFrame/BuildScroll/BuildVBox/WicksList/WickBadge25" to="." method="_on_badge_unhovered"]
+[connection signal="mouse_entered" from="CenterBox/WindowPanel/RootVBox/BodyRow/RightCol/BuildFrame/BuildScroll/BuildVBox/WicksList/WickBadge26" to="." method="_on_wick_badge_hovered" binds=[26]]
+[connection signal="mouse_exited" from="CenterBox/WindowPanel/RootVBox/BodyRow/RightCol/BuildFrame/BuildScroll/BuildVBox/WicksList/WickBadge26" to="." method="_on_badge_unhovered"]
+[connection signal="mouse_entered" from="CenterBox/WindowPanel/RootVBox/BodyRow/RightCol/BuildFrame/BuildScroll/BuildVBox/WicksList/WickBadge27" to="." method="_on_wick_badge_hovered" binds=[27]]
+[connection signal="mouse_exited" from="CenterBox/WindowPanel/RootVBox/BodyRow/RightCol/BuildFrame/BuildScroll/BuildVBox/WicksList/WickBadge27" to="." method="_on_badge_unhovered"]
+[connection signal="mouse_entered" from="CenterBox/WindowPanel/RootVBox/BodyRow/RightCol/BuildFrame/BuildScroll/BuildVBox/WicksList/WickBadge28" to="." method="_on_wick_badge_hovered" binds=[28]]
+[connection signal="mouse_exited" from="CenterBox/WindowPanel/RootVBox/BodyRow/RightCol/BuildFrame/BuildScroll/BuildVBox/WicksList/WickBadge28" to="." method="_on_badge_unhovered"]
+[connection signal="mouse_entered" from="CenterBox/WindowPanel/RootVBox/BodyRow/RightCol/BuildFrame/BuildScroll/BuildVBox/WicksList/WickBadge29" to="." method="_on_wick_badge_hovered" binds=[29]]
+[connection signal="mouse_exited" from="CenterBox/WindowPanel/RootVBox/BodyRow/RightCol/BuildFrame/BuildScroll/BuildVBox/WicksList/WickBadge29" to="." method="_on_badge_unhovered"]
+[connection signal="mouse_entered" from="CenterBox/WindowPanel/RootVBox/BodyRow/RightCol/BuildFrame/BuildScroll/BuildVBox/WicksList/WickBadge30" to="." method="_on_wick_badge_hovered" binds=[30]]
+[connection signal="mouse_exited" from="CenterBox/WindowPanel/RootVBox/BodyRow/RightCol/BuildFrame/BuildScroll/BuildVBox/WicksList/WickBadge30" to="." method="_on_badge_unhovered"]
+[connection signal="mouse_entered" from="CenterBox/WindowPanel/RootVBox/BodyRow/RightCol/BuildFrame/BuildScroll/BuildVBox/WicksList/WickBadge31" to="." method="_on_wick_badge_hovered" binds=[31]]
+[connection signal="mouse_exited" from="CenterBox/WindowPanel/RootVBox/BodyRow/RightCol/BuildFrame/BuildScroll/BuildVBox/WicksList/WickBadge31" to="." method="_on_badge_unhovered"]
+
+[editable path="CenterBox/WindowPanel/RootVBox/BodyRow/LeftCol/BoundedFrame/StatsScroll/StatsGrid/StatRow0"]
+[editable path="CenterBox/WindowPanel/RootVBox/BodyRow/LeftCol/BoundedFrame/StatsScroll/StatsGrid/StatRow1"]
+[editable path="CenterBox/WindowPanel/RootVBox/BodyRow/LeftCol/BoundedFrame/StatsScroll/StatsGrid/StatRow2"]
+[editable path="CenterBox/WindowPanel/RootVBox/BodyRow/LeftCol/BoundedFrame/StatsScroll/StatsGrid/StatRow3"]
+[editable path="CenterBox/WindowPanel/RootVBox/BodyRow/LeftCol/BoundedFrame/StatsScroll/StatsGrid/StatRow4"]
+[editable path="CenterBox/WindowPanel/RootVBox/BodyRow/LeftCol/BoundedFrame/StatsScroll/StatsGrid/StatRow5"]
+[editable path="CenterBox/WindowPanel/RootVBox/BodyRow/LeftCol/BoundedFrame/StatsScroll/StatsGrid/StatRow6"]
+[editable path="CenterBox/WindowPanel/RootVBox/BodyRow/LeftCol/BoundedFrame/StatsScroll/StatsGrid/StatRow7"]
+[editable path="CenterBox/WindowPanel/RootVBox/BodyRow/LeftCol/BoundedFrame/StatsScroll/StatsGrid/StatRow8"]
+[editable path="CenterBox/WindowPanel/RootVBox/BodyRow/LeftCol/BoundedFrame/StatsScroll/StatsGrid/StatRow9"]
+[editable path="CenterBox/WindowPanel/RootVBox/BodyRow/LeftCol/BoundedFrame/StatsScroll/StatsGrid/StatRow10"]
+[editable path="CenterBox/WindowPanel/RootVBox/BodyRow/LeftCol/BoundedFrame/StatsScroll/StatsGrid/StatRow11"]
+[editable path="CenterBox/WindowPanel/RootVBox/BodyRow/LeftCol/BoundedFrame/StatsScroll/StatsGrid/StatRow12"]
+[editable path="CenterBox/WindowPanel/RootVBox/BodyRow/LeftCol/BoundedFrame/StatsScroll/StatsGrid/StatRow13"]
+[editable path="CenterBox/WindowPanel/RootVBox/BodyRow/LeftCol/BoundedFrame/StatsScroll/StatsGrid/StatRow14"]
+[editable path="CenterBox/WindowPanel/RootVBox/BodyRow/LeftCol/BoundedFrame/StatsScroll/StatsGrid/StatRow15"]
+[editable path="CenterBox/WindowPanel/RootVBox/BodyRow/LeftCol/BoundedFrame/StatsScroll/StatsGrid/StatRow16"]
+[editable path="CenterBox/WindowPanel/RootVBox/BodyRow/LeftCol/BoundedFrame/StatsScroll/StatsGrid/StatRow17"]

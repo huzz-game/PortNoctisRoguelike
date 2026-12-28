@@ -1,0 +1,35 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://stages/hub/harbor_w1/props/sprites/prop_mooring_bollard.png" id="1_tex"]
+[ext_resource type="Texture2D" path="res://stages/hub/harbor_w1/props/sprites/prop_mooring_bollard_normal.png" id="10_nrm"]
+[ext_resource type="Texture2D" path="res://stages/hub/harbor_w1/props/sprites/prop_mooring_bollard_height.png" id="11_hgt"]
+[ext_resource type="Shader" path="res://assets/shaders/world_25d_modular_lit.gdshader" id="12_lit"]
+[ext_resource type="Texture2D" path="res://stages/hub/harbor_w1/props/sprites/prop_mooring_bollard_attr.png" id="13_attr"]
+
+
+[sub_resource type="ShaderMaterial" id="Mat_lit"]
+shader = ExtResource("12_lit")
+shader_parameter/use_flat_ground = 0.0
+shader_parameter/base_z_px = 0.0
+shader_parameter/normal_tex = ExtResource("10_nrm")
+shader_parameter/height_tex = ExtResource("11_hgt")
+shader_parameter/use_surface_attr = 1.0
+shader_parameter/surface_attr_tex = ExtResource("13_attr")
+
+[node name="MooringBollard" type="Node2D"]
+metadata/softtop_spec = "{\"archetype\": \"cylinder\", \"prop_id\": \"mooring_bollard\", \"sheet_id\": \"cal_mooring_bollard\", \"world_move_polys\": [[[10.08, 0.0], [8.16, 5.93], [3.12, 9.58], [-3.12, 9.58], [-8.16, 5.93], [-10.08, 0.0], [-8.16, -5.93], [-3.12, -9.58], [3.12, -9.58], [8.16, -5.93]]]}"
+
+[node name="Sprite" type="Sprite2D" parent="."]
+material = SubResource("Mat_lit")
+texture_filter = 1
+texture = ExtResource("1_tex")
+centered = false
+offset = Vector2(-19, -29)
+
+[node name="Move_L0" type="StaticBody2D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape_0" type="CollisionPolygon2D" parent="Move_L0"]
+build_mode = 0
+polygon = PackedVector2Array(10.08, -0.08, 8.16, 2.45, 3.12, 4.00, -3.12, 4.00, -8.16, 2.45, -10.08, -0.08, -8.16, -2.61, -3.12, -4.16, 3.12, -4.16, 8.16, -2.61)

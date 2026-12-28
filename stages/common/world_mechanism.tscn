@@ -1,0 +1,60 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://stages/common/world_mechanism.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://components/interactable/interactable.tscn" id="2_iz"]
+[ext_resource type="Texture2D" path="res://stages/wisteria_shallows/assets/shrine_star_bell_ready_96x112.png" id="3_spr"]
+[ext_resource type="Texture2D" path="res://ui/theme/textures/diegetic/ui_wax_seal_locked_24x24.png" id="4_seal"]
+[ext_resource type="Texture2D" path="res://stages/wisteria_shallows/assets/shrine_star_bell_ready_96x112_shadow.png" id="5_shadow"]
+
+[sub_resource type="RectangleShape2D" id="Shape_foot"]
+size = Vector2(60, 36)
+
+[node name="WorldMechanism" type="StaticBody2D"]
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("1_script")
+
+[node name="ShadowSprite" type="Sprite2D" parent="."]
+z_index = -1
+modulate = Color(1, 1, 1, 0.86)
+texture_filter = 1
+position = Vector2(0, -34)
+texture = ExtResource("5_shadow")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(0, -34)
+texture = ExtResource("3_spr")
+
+[node name="FootprintCol" type="CollisionShape2D" parent="."]
+position = Vector2(0, -8)
+shape = SubResource("Shape_foot")
+
+[node name="StateBadge" type="Sprite2D" parent="."]
+visible = false
+z_index = 4
+texture_filter = 1
+position = Vector2(0, -76)
+texture = ExtResource("4_seal")
+
+[node name="HoldBarBg" type="ColorRect" parent="."]
+visible = false
+z_index = 6
+offset_left = -34.0
+offset_top = -114.0
+offset_right = 34.0
+offset_bottom = -104.0
+color = Color(0.08, 0.06, 0.14, 0.92)
+
+[node name="HoldBarFill" type="ColorRect" parent="HoldBarBg"]
+offset_left = 2.0
+offset_top = 2.0
+offset_right = 2.0
+offset_bottom = 8.0
+color = Color(0.96, 0.68, 0.24, 1)
+
+[node name="InteractZone" parent="." instance=ExtResource("2_iz")]
+zone_id = &"world_mechanism"
+prompt_text = "[E] 启动机关"
+prompt_offset_y = -132.0
+interaction_radius = 84.0

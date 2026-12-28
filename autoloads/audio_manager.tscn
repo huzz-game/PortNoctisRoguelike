@@ -1,0 +1,42 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://autoloads/audio_manager.gd" id="1_audio"]
+
+[node name="AudioManager" type="Node"]
+process_mode = 3
+script = ExtResource("1_audio")
+
+[node name="BgmPlayer" type="AudioStreamPlayer" parent="."]
+bus = &"Music"
+
+[node name="BgmPlayerB" type="AudioStreamPlayer" parent="."]
+bus = &"Music"
+
+[node name="SfxPool" type="Node" parent="."]
+
+[node name="SfxPlayer0" type="AudioStreamPlayer" parent="SfxPool"]
+
+[node name="SfxPlayer1" type="AudioStreamPlayer" parent="SfxPool"]
+
+[node name="SfxPlayer2" type="AudioStreamPlayer" parent="SfxPool"]
+
+[node name="SfxPlayer3" type="AudioStreamPlayer" parent="SfxPool"]
+
+[node name="SfxPlayer4" type="AudioStreamPlayer" parent="SfxPool"]
+
+[node name="SfxPlayer5" type="AudioStreamPlayer" parent="SfxPool"]
+
+[node name="SfxPlayer6" type="AudioStreamPlayer" parent="SfxPool"]
+
+[node name="SfxPlayer7" type="AudioStreamPlayer" parent="SfxPool"]
+
+[node name="AmbiencePool" type="Node" parent="."]
+
+[node name="AmbRain" type="AudioStreamPlayer" parent="AmbiencePool"]
+bus = &"SFX_Ambience"
+
+[node name="AmbWind" type="AudioStreamPlayer" parent="AmbiencePool"]
+bus = &"SFX_Ambience"
+
+[node name="AmbSand" type="AudioStreamPlayer" parent="AmbiencePool"]
+bus = &"SFX_Ambience"

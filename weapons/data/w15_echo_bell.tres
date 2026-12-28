@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://core/data/weapon_data.gd" id="1_s"]
+[ext_resource type="Texture2D" path="res://assets/icons/icon_w15_echo_bell_64x64.png" id="2_i"]
+
+[resource]
+script = ExtResource("1_s")
+weapon_id = &"w15_echo_bell"
+display_name = "回声钟波"
+short_desc = "扩散震波强击退 · 震碎敌弹"
+school_name = "镇海声戟"
+icon = ExtResource("2_i")
+pattern = 6
+scaling_tags = 42
+awakened_scaling_tags = 0
+awakened_name = "永夜镇魂钟"
+awakened_desc = "三连扩音巨波 · 精英易伤"
+base_damage_mult = 0.52
+damage_mult_per_level = 0.16
+base_cooldown = 3.1
+cooldown_reduction_per_level = 0.22
+base_projectiles = 1
+projectile_speed = 0.0
+base_pierce = 99
+base_range = 165.0
+base_radius = 165.0
+knockback = 285.0
+cuts_enemy_light_orbs = true

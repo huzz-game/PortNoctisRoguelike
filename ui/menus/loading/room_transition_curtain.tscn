@@ -1,0 +1,398 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/menus/loading/room_transition_curtain.gd" id="1_script"]
+[ext_resource type="Theme" path="res://ui/theme/main_theme.tres" id="2_theme"]
+[ext_resource type="PackedScene" path="res://assets/vfx/tavern_shader_warmup.tscn" id="3_tavern_w"]
+[ext_resource type="PackedScene" path="res://assets/vfx/battle_shader_warmup.tscn" id="4_battle_w"]
+[ext_resource type="Shader" path="res://assets/shaders/screen_transition.gdshader" id="5_trans_sh"]
+[ext_resource type="Texture2D" path="res://ui/menus/loading/assets/ui_loading_astrolabe_256x32.png" id="6_astrolabe"]
+[ext_resource type="Texture2D" path="res://ui/menus/loading/assets/cg_zero_battle_640x360.png" id="7_cg_zero"]
+[ext_resource type="Texture2D" path="res://ui/menus/loading/assets/ui_loading_bar_frame_64x18.png" id="8_bar_frame"]
+[ext_resource type="Material" path="res://assets/shaders/mat_loading_progress_fill.tres" id="9_bar_mat"]
+
+[sub_resource type="ShaderMaterial" id="Mat_curtain_veil"]
+shader = ExtResource("5_trans_sh")
+shader_parameter/mode = 2
+shader_parameter/progress = 0.0
+shader_parameter/invert_dir = 0.0
+shader_parameter/center_uv = Vector2(0.5, 0.5)
+shader_parameter/void_color = Color(0.031, 0.027, 0.063, 1)
+shader_parameter/edge_color = Color(0.96, 0.82, 0.44, 1)
+
+[sub_resource type="AtlasTexture" id="Atlas_loading_icon"]
+atlas = ExtResource("6_astrolabe")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="CanvasItemMaterial" id="CIM_gallery_motes"]
+light_mode = 1
+
+[sub_resource type="Gradient" id="Grad_gallery_motes"]
+offsets = PackedFloat32Array(0, 0.25, 0.8, 1)
+colors = PackedColorArray(1, 0.9, 0.5, 0, 1, 0.86, 0.42, 0.72, 0.92, 0.82, 0.45, 0.52, 0.9, 0.76, 0.36, 0)
+
+[node name="RoomTransitionCurtain" type="CanvasLayer"]
+process_mode = 3
+layer = 118
+visible = false
+script = ExtResource("1_script")
+
+[node name="RootControl" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("2_theme")
+
+[node name="TavernWarmup" parent="RootControl" instance=ExtResource("3_tavern_w")]
+layout_mode = 0
+
+[node name="BattleWarmup" parent="RootControl" instance=ExtResource("4_battle_w")]
+layout_mode = 0
+
+[node name="DiamondVeil" type="ColorRect" parent="RootControl"]
+material = SubResource("Mat_curtain_veil")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.031, 0.027, 0.063, 1)
+
+[node name="AdaptiveCornerBox" type="VBoxContainer" parent="RootControl"]
+visible = false
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -212.0
+offset_top = 20.0
+offset_right = -24.0
+offset_bottom = 78.0
+grow_horizontal = 0
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="Row" type="HBoxContainer" parent="RootControl/AdaptiveCornerBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+alignment = 2
+
+[node name="LoadingLabel" type="Label" parent="RootControl/AdaptiveCornerBox/Row"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(0.84, 0.9, 0.96, 0.92)
+theme_override_colors/font_outline_color = Color(0.04, 0.04, 0.1, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 13
+text = "载入星域中…"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="LoadingIcon" type="TextureRect" parent="RootControl/AdaptiveCornerBox/Row"]
+texture_filter = 1
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = SubResource("Atlas_loading_icon")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="MiniBarSlot" type="Control" parent="RootControl/AdaptiveCornerBox"]
+custom_minimum_size = Vector2(180, 18)
+layout_mode = 2
+size_flags_horizontal = 8
+mouse_filter = 2
+
+[node name="Fill" type="ColorRect" parent="RootControl/AdaptiveCornerBox/MiniBarSlot"]
+material = ExtResource("9_bar_mat")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 14.0
+offset_top = 4.0
+offset_right = -14.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0.152, 1)
+
+[node name="Frame" type="NinePatchRect" parent="RootControl/AdaptiveCornerBox/MiniBarSlot"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("8_bar_frame")
+patch_margin_left = 18
+patch_margin_top = 4
+patch_margin_right = 18
+patch_margin_bottom = 4
+
+[node name="GalleryPanel" type="Control" parent="RootControl"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="VoidBackdrop" type="ColorRect" parent="RootControl/GalleryPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.031, 0.027, 0.063, 1)
+
+[node name="WallpaperRect" type="TextureRect" parent="RootControl/GalleryPanel"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("7_cg_zero")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="StarlightMotes" type="CPUParticles2D" parent="RootControl/GalleryPanel"]
+texture_filter = 1
+material = SubResource("CIM_gallery_motes")
+position = Vector2(640, 380)
+amount = 20
+lifetime = 4.6
+preprocess = 2.0
+emission_shape = 3
+emission_rect_extents = Vector2(580, 220)
+direction = Vector2(0.15, -1)
+spread = 28.0
+gravity = Vector2(0, -4)
+initial_velocity_min = 8.0
+initial_velocity_max = 22.0
+scale_amount_min = 2.0
+scale_amount_max = 3.5
+color = Color(1, 0.88, 0.46, 0.75)
+color_ramp = SubResource("Grad_gallery_motes")
+
+[node name="TopLetterbox" type="ColorRect" parent="RootControl/GalleryPanel"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+offset_bottom = 64.0
+grow_horizontal = 2
+mouse_filter = 2
+color = Color(0.031, 0.027, 0.063, 0.84)
+
+[node name="BottomHairline" type="ColorRect" parent="RootControl/GalleryPanel/TopLetterbox"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -1.0
+grow_horizontal = 2
+mouse_filter = 2
+color = Color(0.64, 0.5, 0.26, 0.62)
+
+[node name="HeaderMargin" type="MarginContainer" parent="RootControl/GalleryPanel/TopLetterbox"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 36
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 12
+
+[node name="HeaderRow" type="HBoxContainer" parent="RootControl/GalleryPanel/TopLetterbox/HeaderMargin"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 14
+
+[node name="DestinationLabel" type="Label" parent="RootControl/GalleryPanel/TopLetterbox/HeaderMargin/HeaderRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(1, 0.93, 0.66, 0.98)
+theme_override_colors/font_outline_color = Color(0.04, 0.04, 0.1, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 18
+text = "正驶向 · 紫霜浅滩 · 第 1 夜"
+vertical_alignment = 1
+
+[node name="ChapterTagLabel" type="Label" parent="RootControl/GalleryPanel/TopLetterbox/HeaderMargin/HeaderRow"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(0.74, 0.87, 0.96, 0.92)
+theme_override_colors/font_outline_color = Color(0.04, 0.04, 0.1, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 14
+text = "旧港纪事 · 叛徒之夜"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="LoadingIcon" type="TextureRect" parent="RootControl/GalleryPanel/TopLetterbox/HeaderMargin/HeaderRow"]
+texture_filter = 1
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = SubResource("Atlas_loading_icon")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="BottomLetterbox" type="ColorRect" parent="RootControl/GalleryPanel"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.745
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+color = Color(0.031, 0.027, 0.063, 0.88)
+
+[node name="TopHairline" type="ColorRect" parent="RootControl/GalleryPanel/BottomLetterbox"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+offset_bottom = 1.0
+grow_horizontal = 2
+mouse_filter = 2
+color = Color(0.68, 0.54, 0.28, 0.68)
+
+[node name="BottomMargin" type="MarginContainer" parent="RootControl/GalleryPanel/BottomLetterbox"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 48
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 48
+theme_override_constants/margin_bottom = 16
+
+[node name="BottomVBox" type="VBoxContainer" parent="RootControl/GalleryPanel/BottomLetterbox/BottomMargin"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="SubtitleLabel" type="Label" parent="RootControl/GalleryPanel/BottomLetterbox/BottomMargin/BottomVBox"]
+custom_minimum_size = Vector2(0, 68)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.96, 0.93, 0.84, 0.98)
+theme_override_colors/font_outline_color = Color(0.03, 0.03, 0.08, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 18
+text = "凡人隔布触核亦会经脉崩裂，唯有那个叫林栖的流浪汉，能赤手握住狂暴的星核，温顺如掌中流萤。"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="ProgressRow" type="HBoxContainer" parent="RootControl/GalleryPanel/BottomLetterbox/BottomMargin/BottomVBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 14
+
+[node name="StageStatusLabel" type="Label" parent="RootControl/GalleryPanel/BottomLetterbox/BottomMargin/BottomVBox/ProgressRow"]
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(0.68, 0.8, 0.92, 0.92)
+theme_override_font_sizes/font_size = 13
+text = "校准定态星核回路…"
+vertical_alignment = 1
+
+[node name="BarCenter" type="CenterContainer" parent="RootControl/GalleryPanel/BottomLetterbox/BottomMargin/BottomVBox/ProgressRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="BarSlot" type="Control" parent="RootControl/GalleryPanel/BottomLetterbox/BottomMargin/BottomVBox/ProgressRow/BarCenter"]
+custom_minimum_size = Vector2(620, 18)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Fill" type="ColorRect" parent="RootControl/GalleryPanel/BottomLetterbox/BottomMargin/BottomVBox/ProgressRow/BarCenter/BarSlot"]
+material = ExtResource("9_bar_mat")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 14.0
+offset_top = 4.0
+offset_right = -14.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0.592, 1)
+
+[node name="Frame" type="NinePatchRect" parent="RootControl/GalleryPanel/BottomLetterbox/BottomMargin/BottomVBox/ProgressRow/BarCenter/BarSlot"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("8_bar_frame")
+patch_margin_left = 18
+patch_margin_top = 4
+patch_margin_right = 18
+patch_margin_bottom = 4
+
+[node name="PctLabel" type="Label" parent="RootControl/GalleryPanel/BottomLetterbox/BottomMargin/BottomVBox/ProgressRow"]
+custom_minimum_size = Vector2(46, 0)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(1, 0.9, 0.58, 0.96)
+theme_override_font_sizes/font_size = 13
+text = "0%"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="SkipHintSlot" type="Control" parent="RootControl/GalleryPanel/BottomLetterbox/BottomMargin/BottomVBox/ProgressRow"]
+custom_minimum_size = Vector2(168, 20)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+
+[node name="SkipHintLabel" type="Label" parent="RootControl/GalleryPanel/BottomLetterbox/BottomMargin/BottomVBox/ProgressRow/SkipHintSlot"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0.92, 0.62, 0.96)
+theme_override_font_sizes/font_size = 13
+text = "[空格 / 点击] 踏入夜域"
+horizontal_alignment = 2
+vertical_alignment = 1

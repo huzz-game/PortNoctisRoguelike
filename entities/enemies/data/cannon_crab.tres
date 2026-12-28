@@ -1,0 +1,72 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://core/data/enemy_data.gd" id="1_scr"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/cannon_crab/base.png" id="3_tex"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/cannon_crab/move_f0.png" id="4_tex"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/cannon_crab/move_f1.png" id="5_tex"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/cannon_crab/move_f2.png" id="6_tex"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/cannon_crab/move_f3.png" id="7_tex"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/cannon_crab/move_f4.png" id="8_tex"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/cannon_crab/move_f5.png" id="9_tex"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/cannon_crab/move_f6.png" id="10_tex"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/cannon_crab/death_f0.png" id="11_tex"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/cannon_crab/death_f1.png" id="12_tex"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/cannon_crab/death_f2.png" id="13_tex"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/cannon_crab/death_f3.png" id="14_tex"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/cannon_crab/death_f4.png" id="15_tex"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/cannon_crab/death_f5.png" id="16_tex"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/cannon_crab/death_f6.png" id="17_tex"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/cannon_crab/death_f7.png" id="18_tex"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/cannon_crab/death_f8.png" id="19_tex"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/cannon_crab/cast_f0.png" id="20_tex"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/cannon_crab/cast_f1.png" id="21_tex"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/cannon_crab/cast_f2.png" id="22_tex"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/cannon_crab/cast_f3.png" id="23_tex"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/cannon_crab/cast_f4.png" id="24_tex"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/cannon_crab/cast_f5.png" id="25_tex"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/cannon_crab/cast_f6.png" id="26_tex"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/cannon_crab/heavy_salvo_f0.png" id="27_tex"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/cannon_crab/heavy_salvo_f1.png" id="28_tex"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/cannon_crab/heavy_salvo_f2.png" id="29_tex"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/cannon_crab/heavy_salvo_f3.png" id="30_tex"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/cannon_crab/heavy_salvo_f4.png" id="31_tex"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/cannon_crab/heavy_salvo_f5.png" id="32_tex"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/cannon_crab/heavy_salvo_f6.png" id="33_tex"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/cannon_crab/heavy_salvo_f7.png" id="34_tex"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/cannon_crab/heavy_salvo_f8.png" id="35_tex"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/cannon_crab/heavy_salvo_f9.png" id="36_tex"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/cannon_crab/heavy_salvo_f10.png" id="37_tex"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/cannon_crab/heavy_salvo_f11.png" id="38_tex"]
+[ext_resource type="Texture2D" path="res://entities/enemies/assets/cannon_crab/heavy_salvo_f12.png" id="39_tex"]
+
+[resource]
+script = ExtResource("1_scr")
+enemy_id = &"cannon_crab"
+display_name = "炮口蟹将"
+tier = 1
+sprite_texture = ExtResource("3_tex")
+anim_frames = Array[Texture2D]([ExtResource("4_tex"), ExtResource("5_tex"), ExtResource("6_tex"), ExtResource("7_tex"), ExtResource("8_tex"), ExtResource("9_tex"), ExtResource("10_tex")])
+anim_fps = 7.5
+death_frames = Array[Texture2D]([ExtResource("11_tex"), ExtResource("12_tex"), ExtResource("13_tex"), ExtResource("14_tex"), ExtResource("15_tex"), ExtResource("16_tex"), ExtResource("17_tex"), ExtResource("18_tex"), ExtResource("19_tex")])
+death_fps = 12.0
+action_clips = {
+&"cast": [ExtResource("20_tex"), ExtResource("21_tex"), ExtResource("22_tex"), ExtResource("23_tex"), ExtResource("24_tex"), ExtResource("25_tex"), ExtResource("26_tex")],
+&"heavy_salvo": [ExtResource("27_tex"), ExtResource("28_tex"), ExtResource("29_tex"), ExtResource("30_tex"), ExtResource("31_tex"), ExtResource("32_tex"), ExtResource("33_tex"), ExtResource("34_tex"), ExtResource("35_tex"), ExtResource("36_tex"), ExtResource("37_tex"), ExtResource("38_tex"), ExtResource("39_tex")]
+}
+sprite_offset_y = -68.6
+foot_radius = 28.0
+hurtbox_radius = 42.0
+hurtbox_height = 116.0
+hurtbox_offset_y = -60.0
+cast_anchor_offset = Vector2(34, -66)
+max_hp = 1320.0
+move_speed = 56.0
+contact_damage = 26.0
+knockback_resist = 0.84
+xp_drops = 22
+star_core_drops = 8
+trait_front_block = true
+front_block_damage_mult = 0.5
+trait_ranged_caster = true
+cast_interval = 4.6
+sfx_prefix = "enemy_cannon_boom"

@@ -1,0 +1,457 @@
+{
+  "schema_version": 3,
+  "factions": [
+    {
+      "id": "starfall",
+      "name": "落星酒馆 / 北门灰区",
+      "leader_npc": "old_anchor",
+      "opposed_factions": [
+        "council"
+      ],
+      "desc": "北门防线旁的星核附魔据点，老锚以三百年不朽炼金躯壳维系全港固态星核压模，庇护流亡旅人。"
+    },
+    {
+      "id": "council",
+      "name": "无日港执政议会",
+      "leader_npc": "elder_cangji",
+      "opposed_factions": [
+        "starfall",
+        "black_market"
+      ],
+      "desc": "旧贵族与大商团演化的统治机构，掘核派元老执意开采星核坠坑续命光穹，并颁布《星核专营法》。"
+    },
+    {
+      "id": "old_schools",
+      "name": "旧世四学派流亡者",
+      "leader_npc": "os_scholar_lin",
+      "opposed_factions": [],
+      "desc": "观星学院、炼金术派、司钟修会与皇家钟楼的遗脉，整理残谱与星轨档案，凡武装压模仍须回老锚炉边。"
+    },
+    {
+      "id": "expedition_kin",
+      "name": "远征军遗属会",
+      "leader_npc": "ek_widow_mei",
+      "opposed_factions": [
+        "council"
+      ],
+      "desc": "十五年前王庭最后远征舰队的后裔与遗属，聚居北门码头远征碑下，盼望找回同袍遗物。"
+    },
+    {
+      "id": "harbor_guild",
+      "name": "港务灯油行会",
+      "leader_npc": "guild_fishmaster",
+      "opposed_factions": [
+        "black_market"
+      ],
+      "desc": "维系无日港下城灯油配给、船坞修缮与退潮磁钩打捞的平民商团与老港工。"
+    },
+    {
+      "id": "black_market",
+      "name": "港底暗渠旧货网",
+      "leader_npc": "queen_moya",
+      "opposed_factions": [
+        "council",
+        "harbor_guild"
+      ],
+      "desc": "藏于高崖排水暗渠的地下情报与纸面残谱集市，倒卖议会封禁账目与无核旧派抄本。"
+    }
+  ],
+  "hubs": [
+    {
+      "id": "h1_starfall_tavern",
+      "code": "H1",
+      "name": "落星酒馆",
+      "act_unlock": 0,
+      "dome_zone": "inside_dome",
+      "permanent_residents": true,
+      "scene_path": "res://stages/hub/starfall_tavern.tscn",
+      "faction": "starfall",
+      "services": [
+        "enchant_forge",
+        "alchemy_corner",
+        "bounty_board",
+        "north_gate",
+        "honor_wall"
+      ],
+      "desc": "暖金光穹最北端的灰区酒馆，青石地砖嵌着七年前留下的旧星盘，老锚在此切磨固态星核。"
+    },
+    {
+      "id": "h2_lower_market",
+      "code": "H2",
+      "name": "下城星油集市",
+      "act_unlock": 0,
+      "dome_zone": "inside_dome",
+      "permanent_residents": true,
+      "scene_path": "res://stages/hub/port_noctis_harbor.tscn",
+      "faction": "harbor_guild",
+      "services": [
+        "guild_contracts",
+        "material_exchange",
+        "citizen_rumors"
+      ],
+      "desc": "光穹庇护下的平民街市，满街暖黄星油灯与商贩吆喝，灯油价目表最先反映主核兴衰。"
+    },
+    {
+      "id": "h3_harbor_dock",
+      "code": "H3",
+      "name": "北门出港码头",
+      "act_unlock": 0,
+      "dome_zone": "inside_dome",
+      "permanent_residents": true,
+      "scene_path": "res://stages/hub/port_noctis_harbor.tscn",
+      "faction": "expedition_kin",
+      "services": [
+        "fast_travel",
+        "salvage_exchange",
+        "expedition_memorial"
+      ],
+      "desc": "面朝东海黑雾的高崖石堤，远征舰队遗属在此点灯守望，也是退潮磁钩打捞物的集散口。"
+    },
+    {
+      "id": "h4_sanctum_terrace",
+      "code": "H4",
+      "name": "中央圣台外阶",
+      "act_unlock": 1,
+      "dome_zone": "inside_dome",
+      "permanent_residents": true,
+      "scene_path": "res://stages/hub/port_noctis_harbor.tscn",
+      "faction": "council",
+      "services": [
+        "council_audits",
+        "old_school_archives",
+        "spire_outlook"
+      ],
+      "desc": "仰望参天断楔主核的石阶广场，执政议会告示栏、准首席督猎厅与城防哨卡皆设于此。"
+    },
+    {
+      "id": "h5_underchannel_market",
+      "code": "H5",
+      "name": "港底暗渠旧货场",
+      "act_unlock": 2,
+      "dome_zone": "inside_dome",
+      "permanent_residents": true,
+      "scene_path": "res://stages/hub/underchannel_market.tscn",
+      "faction": "black_market",
+      "services": [
+        "paper_blueprints",
+        "intel_trade",
+        "night_pacts_broker"
+      ],
+      "desc": "高崖下城排水暗渠里的避风旧货场，收售议会禁账与无核旧派纸谱（武装压模仍须交老锚）。"
+    },
+    {
+      "id": "h6_wisteria_lighthouse",
+      "code": "H6",
+      "name": "紫藤古灯塔封舱哨",
+      "act_unlock": 1,
+      "dome_zone": "ebb_tide_sealed_outpost",
+      "permanent_residents": false,
+      "scene_path": "res://stages/wisteria_shallows/wisteria_shallows.tscn",
+      "faction": "starfall",
+      "services": [
+        "ebb_material_sift",
+        "warm_lamp_shelter"
+      ],
+      "desc": "无人常驻的青铜抗潮封舱灯塔；仅在每日 23:45-00:00 退潮窗向巡猎者解封，涨潮前闭舱。"
+    },
+    {
+      "id": "h7_driftwood_flotilla",
+      "code": "H7",
+      "name": "雾湾抗潮铁驳哨",
+      "act_unlock": 2,
+      "dome_zone": "ebb_tide_sealed_outpost",
+      "permanent_residents": false,
+      "scene_path": "res://stages/wreckmist_bay/wreckmist_bay.tscn",
+      "faction": "expedition_kin",
+      "services": [
+        "ebb_salvage_drop",
+        "beacon_relay"
+      ],
+      "desc": "无人常驻的重锚铁壳补给驳船，浮桥稳固后借岸基导光柱维持退潮窗停泊，零点前全员撤回港城。"
+    },
+    {
+      "id": "h8_starwatch_spire",
+      "code": "H8",
+      "name": "观星崖残塔校准哨",
+      "act_unlock": 3,
+      "dome_zone": "ebb_tide_sealed_outpost",
+      "permanent_residents": false,
+      "scene_path": "res://stages/sol_crater/sol_crater.tscn",
+      "faction": "old_schools",
+      "services": [
+        "star_chart_calibration",
+        "oil_preheat"
+      ],
+      "desc": "无人常驻的黑曜裂谷边缘密封观测塔，仅于退潮窗启封，供旅人校对星图与预热星油，不涉固态星核切磨。"
+    },
+    {
+      "id": "h9_tavern_cellar",
+      "code": "H9",
+      "name": "酒馆地下密窖",
+      "act_unlock": 1,
+      "dome_zone": "inside_dome",
+      "permanent_residents": true,
+      "scene_path": "res://stages/hub/tavern_cellar.tscn",
+      "faction": "starfall",
+      "services": [
+        "clue_web_board",
+        "vault_archive_desk",
+        "endless_trial_pedestal"
+      ],
+      "desc": "老锚藏匿三百年星核损耗旧账与沉海档案的防潮地窖，落星小队在此拼合线索全貌。"
+    }
+  ],
+  "combat_regions": [
+    {
+      "id": "wisteria_shallows",
+      "code": "R1",
+      "tier": "main",
+      "name": "紫霜浅滩",
+      "unlock_rank": 10,
+      "stage_scene": "res://stages/wisteria_shallows/wisteria_shallows.tscn",
+      "boss_id": "haishi_boss",
+      "boss_name": "深潮拟态·海市",
+      "mechanic": "近岸紫藤古道、退潮星火台与旧暗渠机关，适合新手建立暖灯避潮区。"
+    },
+    {
+      "id": "wreckmist_bay",
+      "code": "R2",
+      "tier": "main",
+      "name": "沉舟雾湾",
+      "unlock_rank": 7,
+      "stage_scene": "res://stages/wreckmist_bay/wreckmist_bay.tscn",
+      "boss_id": "greed_galleon",
+      "boss_name": "黄金船骸·贪婪号",
+      "mechanic": "十五年前王庭最后远征舰队葬身地，退潮栈桥狭窄且浓雾压迫，须稳固议会暗锁浮桥。"
+    },
+    {
+      "id": "sol_crater",
+      "code": "R3",
+      "tier": "main",
+      "name": "星核坠坑",
+      "unlock_rank": 5,
+      "stage_scene": "res://stages/sol_crater/sol_crater.tscn",
+      "boss_id": "dying_sun_jailer",
+      "boss_name": "残日狱卒",
+      "mechanic": "黑曜石环形裂谷与抽核废阵，退潮时坑缘干涸可直抵深海渊口。"
+    }
+  ],
+  "planned_branch_routes": [
+    {
+      "id": "withered_saltmarsh",
+      "code": "R1-B",
+      "parent_region": "wisteria_shallows",
+      "status": "planned_blueprint",
+      "stage_scene": "res://stages/branch_regions/r1b_withered_saltmarsh.tscn",
+      "boss_id": "salt_rot_matron",
+      "name": "枯藤盐沼（支线航道蓝图）",
+      "mechanic": "地下毒盐暗涌间歇涨落与晶盐地刺走位，待实装独立地貌场景与专属首领后开放。"
+    },
+    {
+      "id": "ruined_beacon_cliff",
+      "code": "R1-C",
+      "parent_region": "wisteria_shallows",
+      "status": "planned_blueprint",
+      "stage_scene": "res://stages/branch_regions/r1c_ruined_beacon_cliff.tscn",
+      "boss_id": "broken_beacon_warden",
+      "name": "废灯崖栈道（支线航道蓝图）",
+      "mechanic": "七年前熄灭的外围古灯塔残壁与高空强风走廊，待实装独立场景后开放。"
+    },
+    {
+      "id": "whalebone_oilpool",
+      "code": "R2-B",
+      "parent_region": "wreckmist_bay",
+      "status": "planned_blueprint",
+      "stage_scene": "res://stages/branch_regions/r2b_whalebone_oilpool.tscn",
+      "boss_id": "whalebone_abyssal",
+      "name": "鲸骨暗油池（支线航道蓝图）",
+      "mechanic": "易燃漂浮星油海面与链式点燃地形，待实装独立场景后开放。"
+    },
+    {
+      "id": "mute_bell_sunken_city",
+      "code": "R2-C",
+      "parent_region": "wreckmist_bay",
+      "status": "planned_blueprint",
+      "stage_scene": "res://stages/branch_regions/r2c_mute_bell_sunken_city.tscn",
+      "boss_id": "silent_archbell",
+      "name": "哑钟沉城（支线航道蓝图）",
+      "mechanic": "昔日沿海司钟城邦遗址与共振声波回廊，待实装独立场景后开放。"
+    },
+    {
+      "id": "mirror_frost_gallery",
+      "code": "R3-B",
+      "parent_region": "sol_crater",
+      "status": "planned_blueprint",
+      "stage_scene": "res://stages/branch_regions/r3b_mirror_frost_gallery.tscn",
+      "boss_id": "myriad_prism_doll",
+      "name": "裂镜寒晶廊（支线航道蓝图）",
+      "mechanic": "天然棱镜折射地形与光束反弹迷宫，待实装独立场景后开放。"
+    },
+    {
+      "id": "council_siphon_ruins",
+      "code": "R3-C",
+      "parent_region": "sol_crater",
+      "status": "planned_blueprint",
+      "stage_scene": "res://stages/branch_regions/r3c_council_siphon_ruins.tscn",
+      "boss_id": "senate_siphon_colossus",
+      "name": "议会掘核废阵（支线航道蓝图）",
+      "mechanic": "七年前被林栖捣毁的抽核导流巨阵遗址，待实装独立场景后开放。"
+    }
+  ],
+  "sunken_vaults": [
+    {
+      "id": "v5_core_shaft",
+      "region": "wisteria_shallows",
+      "name": "焦黑旧井密室",
+      "theme": "七年前损毁的近岸勘探暗井，外舱保底、拉闸后海水倒灌。"
+    },
+    {
+      "id": "v2_bell_well",
+      "region": "wreckmist_bay",
+      "name": "镇海钟井密室",
+      "theme": "沉没司钟修会的水下钟腔，音律石柱可共振破封。"
+    },
+    {
+      "id": "v3_oil_atelier",
+      "region": "wreckmist_bay",
+      "name": "远征底舱工坊",
+      "theme": "远征旗舰从内部反锁的底层炼金舱，留有护航骑士封舱遗录。"
+    },
+    {
+      "id": "v1_tidal_calibrator",
+      "region": "sol_crater",
+      "name": "潮汐校准室",
+      "theme": "十二座黄铜潮汐钟同时停摆的旧世观测底舱。"
+    },
+    {
+      "id": "v4_armillary_dome",
+      "region": "sol_crater",
+      "name": "浑天镜穹密室",
+      "theme": "刻着白昼星衰变星轨石板的残破观星穹顶。"
+    }
+  ],
+  "night_forecasts": [
+    {
+      "id": "calm_ebbtide",
+      "name": "平潮微风",
+      "risk": 0,
+      "effect": "常规退潮窗，星屑与残材掉落均衡。",
+      "modifiers": {}
+    },
+    {
+      "id": "silver_mist",
+      "name": "银雾低垂",
+      "risk": 1,
+      "effect": "视野微缩但远程弹速降低，适合贴身近战。",
+      "modifiers": {
+        "visibility_mult": 0.85,
+        "enemy_proj_speed_mult": 0.8,
+        "melee_dmg_mult": 1.12
+      }
+    },
+    {
+      "id": "phosphor_bloom",
+      "name": "暗磷涌光",
+      "risk": 1,
+      "effect": "潮兽更常析出高纯暗磷粉与紫藤脂。",
+      "modifiers": {
+        "material_drop_mult": 1.45,
+        "phosphor_bias": 2.0
+      }
+    },
+    {
+      "id": "bell_resonance",
+      "name": "残钟回响",
+      "risk": 1,
+      "effect": "音波与震荡类武装范围扩大，摇铃客更活跃。",
+      "modifiers": {
+        "aoe_area_mult": 1.15,
+        "elite_bell_weight": 1.8,
+        "core_drop_mult": 1.15
+      }
+    },
+    {
+      "id": "council_patrol",
+      "name": "议会暗哨夜巡",
+      "risk": 2,
+      "effect": "城防暗哨紧盯北门，星核悬赏提高但精英密度上升。",
+      "modifiers": {
+        "elite_spawn_mult": 1.3,
+        "core_drop_mult": 1.35,
+        "bounty_bonus_mult": 1.3
+      }
+    },
+    {
+      "id": "oil_slick_tide",
+      "name": "残油浮潮",
+      "risk": 1,
+      "effect": "退潮浅洼浮现古船残油，星焰持续灼烧延长。",
+      "modifiers": {
+        "burn_duration_mult": 1.35,
+        "oil_puddle_density": 1.4
+      }
+    },
+    {
+      "id": "starfall_shower",
+      "name": "余辉碎雨",
+      "risk": 1,
+      "effect": "星屑凝聚加快，三格聚星环充能提速。",
+      "modifiers": {
+        "xp_gain_mult": 1.15,
+        "charge_rate_mult": 1.25
+      }
+    },
+    {
+      "id": "smuggler_raft",
+      "name": "残灯偷渡筏",
+      "risk": 2,
+      "effect": "暗渠亡命小筏借偷改的残次隔光罩贴岸潜行，仅敢停靠浅滩外缘兜售残谱。",
+      "modifiers": {
+        "force_encounter": "e13_smuggler_raft",
+        "enemy_dmg_mult": 1.12
+      }
+    },
+    {
+      "id": "clockwork_drift",
+      "name": "慢拍潮汐",
+      "risk": 1,
+      "effect": "冷却缩减略微提升，弹道节奏更加清晰。",
+      "modifiers": {
+        "cooldown_mult": 0.9,
+        "enemy_proj_speed_mult": 0.88
+      }
+    },
+    {
+      "id": "relic_upwelling",
+      "name": "沉物翻涌",
+      "risk": 1,
+      "effect": "古灯桩边磁钩打捞高价值沉物概率提升。",
+      "modifiers": {
+        "salvage_rare_mult": 1.6,
+        "treasure_rat_mult": 1.5
+      }
+    },
+    {
+      "id": "frost_wisteria",
+      "name": "紫霜凝露",
+      "risk": 2,
+      "effect": "寒霜凝结加速，移动速度微降但暴击回报提高。",
+      "modifiers": {
+        "player_speed_mult": 0.92,
+        "crit_dmg_add": 0.35,
+        "enemy_speed_mult": 0.92
+      }
+    },
+    {
+      "id": "darktide_surge",
+      "name": "暗蚀大潮（高危）",
+      "risk": 3,
+      "effect": "今夜潮汐格外狂暴，全图潮兽血量提升，星核收益翻倍。",
+      "modifiers": {
+        "enemy_hp_mult": 1.35,
+        "enemy_dmg_mult": 1.2,
+        "core_drop_mult": 2.0
+      }
+    }
+  ]
+}
